@@ -254,6 +254,8 @@ MonoBehaviour:
   drawDebugGizmos: 1
   chaseRepathInterval: 0.2
   chaseRepathDistance: 0.35
+  engagementRangeFraction: 0.85
+  engagementStoppingDistanceFraction: 0.05
   proxyInterpolationSeconds: 0.18
   proxySnapDistance: 8
   rewardEligibility:
@@ -338,7 +340,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a63543793373354ab12e43e89c38916, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.008
+      value: -0.116
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a63543793373354ab12e43e89c38916, type: 3}
       propertyPath: m_LocalPosition.z
@@ -379,7 +381,7 @@ PrefabInstance:
     - target: {fileID: 5866666021909216657, guid: 9a63543793373354ab12e43e89c38916, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: 720c4059834e8cd46a22302e63fd7e52, type: 2}
+      objectReference: {fileID: 9100000, guid: be4d0986a2d04b34c8b0dc82b9289714, type: 2}
     - target: {fileID: 7969328392539465805, guid: 9a63543793373354ab12e43e89c38916, type: 3}
       propertyPath: m_ReceiveShadows
       value: 0

@@ -141,7 +141,8 @@ namespace RPGClone.EditorTools
             EnsureTreeCollisionSynchronizer(target);
 
             MMOTerrainPathPaintingConfigurator.ConfigureTerrainForPathPainting(target);
-            MMOClassicGrassFoliageBuilder.ApplyToTerrain(target);
+            // Keep the source's authored look; rebuilding from defaults also paints new patches.
+            MMOTerrainFoliageIdentityUtility.SyncFromSource(source, target);
             MMOTerrainTreePrototypeInstaller.ConfigureTerrainTrees(target);
 
             EditorUtility.SetDirty(target);
