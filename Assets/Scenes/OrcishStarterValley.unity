@@ -8740,9 +8740,61 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: level
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: profile
+      value: 
+      objectReference: {fileID: 11400000, guid: 8406091fb6072344e8363806919149d5, type: 2}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.armor
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.spirit
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.agility
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.stamina
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.strength
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.maxValue
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.attackPower
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.currentValue
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMaxDamage
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMinDamage
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 827dbf94eaa41024594f66256406c7ff, type: 2}
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: ec699b0bca1a42f8b605ab00d5ea2979
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -29443,7 +29495,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: 888ee04fa72644e69df6427f8edd69ba
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -62257,9 +62309,61 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: level
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: profile
+      value: 
+      objectReference: {fileID: 11400000, guid: 95beb412314ad864f8cfaf259e580e1b, type: 2}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.armor
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.spirit
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.agility
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.stamina
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.strength
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.maxValue
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.attackPower
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.currentValue
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMaxDamage
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMinDamage
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 78ec6ad803287bf4c8b99b8fbb193fb8, type: 2}
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: dd208875e17e43109190f6a59d99fbc6
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -75211,9 +75315,61 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: level
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: profile
+      value: 
+      objectReference: {fileID: 11400000, guid: 95beb412314ad864f8cfaf259e580e1b, type: 2}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.armor
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.spirit
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.agility
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.stamina
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.strength
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.maxValue
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.attackPower
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.currentValue
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMaxDamage
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMinDamage
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 78ec6ad803287bf4c8b99b8fbb193fb8, type: 2}
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: 7670cc7565d0412c975fd5473dca8c89
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -84954,7 +85110,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: 3f26b059783c4001b2d0fd27536aba93
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -85474,7 +85630,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: efb37dd79b954c2da4cabdc1de6c9893
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -124289,7 +124445,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: e253c09f5ca441178d4cb2aa3ca4b262
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -133476,7 +133632,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: 2028dc9ccec4440b91fab8bc7d76cee5
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -143659,7 +143815,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: 30f4d29f739c4a4e8ffa128b7d0fd171
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -156594,7 +156750,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: 979240c3a7fa4fe6ae2ff8937c7c4f7e
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -167902,7 +168058,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: 424e09e37b0244d98f53c6bc9c1d3f4c
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -168923,7 +169079,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: 42d14e213c514c3fa1bed790ace86248
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -168987,9 +169143,61 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: level
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: profile
+      value: 
+      objectReference: {fileID: 11400000, guid: 8406091fb6072344e8363806919149d5, type: 2}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.armor
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.spirit
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.agility
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.stamina
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.strength
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.maxValue
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.attackPower
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.currentValue
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMaxDamage
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMinDamage
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 827dbf94eaa41024594f66256406c7ff, type: 2}
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: 4ce09ceff72642b49a64c7eb553188fd
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -170463,7 +170671,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: d9d4ad64807346b997a6eccb85af9555
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -194994,7 +195202,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: eb958536e0254c558496e6976dcf8162
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -215587,9 +215795,61 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: level
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: profile
+      value: 
+      objectReference: {fileID: 11400000, guid: 8406091fb6072344e8363806919149d5, type: 2}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.armor
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.spirit
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.agility
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.stamina
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.strength
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.maxValue
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.attackPower
+      value: 19
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.currentValue
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMaxDamage
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMinDamage
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 827dbf94eaa41024594f66256406c7ff, type: 2}
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: b17c6bf744914fb08604bfc4ba304d9a
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x
@@ -215785,9 +216045,61 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: level
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: profile
+      value: 
+      objectReference: {fileID: 11400000, guid: 95beb412314ad864f8cfaf259e580e1b, type: 2}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.armor
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.spirit
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.agility
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.stamina
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.strength
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.maxValue
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.attackPower
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: health.currentValue
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMaxDamage
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 948774279036167165, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stats.meleeMinDamage
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 78ec6ad803287bf4c8b99b8fbb193fb8, type: 2}
     - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: stableSpawnId
-      value: 03f16b9baa45409fb46537b5059e782b
+      value: eb17aa5100824bc1a63f61d424994203
       objectReference: {fileID: 0}
     - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
       propertyPath: m_LocalPosition.x

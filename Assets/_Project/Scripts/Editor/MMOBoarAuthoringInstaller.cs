@@ -29,6 +29,114 @@ namespace RPGClone.EditorTools
         public const string LootPath = "Assets/_Project/Configs/Loot/Boar_Trash_Loot.asset";
         private const string ReportFolder = "Library/BoarIntegration";
 
+        [MenuItem("Tools/RPG Clone/Creatures/Boar/Set Windmill Boars To Levels 4 And 5")]
+        public static void SetWindmillBoarLevels()
+        {
+            Scene scene = SceneManager.GetActiveScene();
+            if (EditorApplication.isPlaying || scene.path != "Assets/Scenes/OrcishStarterValley.unity" || scene.rootCount == 0)
+                throw new InvalidOperationException("Open OrcishStarterValley in Edit Mode before tuning its Boars.");
+
+            int[] level4Numbers = { 12, 15, 17 };
+            int[] level5Numbers = { 13, 14, 16 };
+            MMOEnemyController[] allEnemies = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<MMOEnemyController>(true)).ToArray();
+            var targets = level4Numbers.Concat(level5Numbers).ToDictionary(
+                number => number,
+                number => allEnemies.Single(enemy => enemy.name == $"Boar ({number})"));
+            if (targets.Values.Any(enemy => enemy.Definition?.CharacterProfile?.DisplayName != "Boar"))
+                throw new InvalidOperationException("A selected windmill spawn is not configured as a Boar.");
+
+            var originalTransforms = allEnemies.ToDictionary(enemy => enemy,
+                enemy => (enemy.transform.position, enemy.transform.rotation, enemy.transform.localScale));
+            var untouched = allEnemies.Except(targets.Values).ToDictionary(enemy => enemy,
+                enemy => (enemy.Definition, JsonUtility.ToJson(enemy.GetComponent<MMOCharacterIdentity>())));
+            MMOEnemyDefinition level4 = CreateBoarLevelVariant(4);
+            MMOEnemyDefinition level5 = CreateBoarLevelVariant(5);
+
+            // Register both variants with the same visual definition used by the shared rebuild tools.
+            var visual = AssetDatabase.LoadAssetAtPath<MMOCreatureVisualDefinition>(VisualPath);
+            var serializedVisual = new SerializedObject(visual);
+            SerializedProperty matches = serializedVisual.FindProperty("matchingEnemyDefinitions");
+            foreach (MMOEnemyDefinition variant in new[] { level4, level5 })
+            {
+                bool present = Enumerable.Range(0, matches.arraySize)
+                    .Any(index => matches.GetArrayElementAtIndex(index).objectReferenceValue == variant);
+                if (!present)
+                {
+                    int index = matches.arraySize++;
+                    matches.GetArrayElementAtIndex(index).objectReferenceValue = variant;
+                }
+            }
+            serializedVisual.ApplyModifiedPropertiesWithoutUndo();
+
+            var report = new StringBuilder();
+            foreach (var target in targets.OrderBy(pair => pair.Key))
+            {
+                MMOEnemyController enemy = target.Value;
+                var identity = enemy.GetComponent<MMOCharacterIdentity>();
+                Undo.RecordObjects(new UnityEngine.Object[] { enemy, identity }, "Set windmill Boar level and stats");
+                MMOEnemyDefinition definition = level4Numbers.Contains(target.Key) ? level4 : level5;
+                enemy.SetDefinition(definition, true);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(enemy);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(identity);
+                EditorUtility.SetDirty(enemy);
+                EditorUtility.SetDirty(identity);
+                if (identity.Level != definition.Level || identity.Profile != definition.CharacterProfile
+                    || identity.Health.MaxValue != definition.CharacterProfile.MaxHealth)
+                    throw new InvalidOperationException($"{enemy.name} did not receive its level and stats.");
+                report.AppendLine($"{enemy.name}: level {identity.Level}, HP {identity.Health.MaxValue}, " +
+                    $"base damage {identity.Stats.MeleeMinDamage}-{identity.Stats.MeleeMaxDamage}, " +
+                    $"base armor {identity.Stats.BaseArmor}, base attack power {identity.Stats.BaseAttackPower}, " +
+                    $"XP {definition.ExperienceReward}; profile={identity.Profile.name}");
+            }
+
+            foreach (var entry in originalTransforms)
+            {
+                var transform = entry.Key.transform;
+                if (transform.position != entry.Value.Item1 || transform.rotation != entry.Value.Item2
+                    || transform.localScale != entry.Value.Item3)
+                    throw new InvalidOperationException($"Placement changed for {entry.Key.name}.");
+            }
+            foreach (var entry in untouched)
+                if (entry.Key.Definition != entry.Value.Item1
+                    || JsonUtility.ToJson(entry.Key.GetComponent<MMOCharacterIdentity>()) != entry.Value.Item2)
+                    throw new InvalidOperationException($"Unrelated enemy changed: {entry.Key.name}.");
+
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.MarkSceneDirty(scene);
+            if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save the Boar level overrides.");
+            Directory.CreateDirectory(ReportFolder);
+            report.AppendLine($"Validated six targeted Boars, {untouched.Count} unchanged enemies, and unchanged placements for all {allEnemies.Length} enemies. Scene roots: {scene.rootCount}.");
+            File.WriteAllText(ReportFolder + "/windmill-boar-levels.txt", report.ToString());
+            Debug.Log(report.ToString());
+        }
+
+        private static MMOEnemyDefinition CreateBoarLevelVariant(int level)
+        {
+            string profilePath = $"Assets/_Project/Configs/Characters/Boar_Level{level}.asset";
+            string enemyPath = $"Assets/_Project/Configs/Enemies/Boar_Level{level}_Aggressive.asset";
+            var sourceProfile = AssetDatabase.LoadAssetAtPath<MMOCharacterProfile>(ProfilePath);
+            var profile = CloneOrLoad<MMOCharacterProfile>(ProfilePath, profilePath);
+            var stats = new MMOCharacterStats();
+            if (level == 4)
+                stats.Configure(12, 14, 15, 3, 6, 12, 16, 0, 5f, 9f, 2.1f, 2.8f);
+            else if (level == 5)
+                stats.Configure(14, 16, 16, 3, 7, 15, 19, 0, 6f, 10f, 2.1f, 2.8f);
+            else
+                throw new ArgumentOutOfRangeException(nameof(level));
+            profile.Configure("Boar", level, level == 4 ? 130 : 150, 0, sourceProfile.PortraitTint,
+                sourceProfile.Portrait, sourceProfile.Selectable, sourceProfile.Faction, stats);
+            EditorUtility.SetDirty(profile);
+
+            var definition = CloneOrLoad<MMOEnemyDefinition>(EnemyPath, enemyPath);
+            var serialized = new SerializedObject(definition);
+            serialized.FindProperty("characterProfile").objectReferenceValue = profile;
+            serialized.FindProperty("experienceReward").intValue = level == 4 ? 75 : 90;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(definition);
+            return definition;
+        }
+
         [MenuItem("Tools/RPG Clone/Creatures/Boar/Install Boar In Active World")]
         public static void Install()
         {
