@@ -101,6 +101,7 @@ namespace RPGClone.Combat
 
         public void ApplyDamage(MMOCombatant source, MMOAbilityDefinition ability, int amount, bool isCritical = false, bool publishToCombatEventStream = true)
         {
+            if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly && publishToCombatEventStream) return;
             if (!IsAlive || amount <= 0 || !CanReceiveHostileActions()
                 || (source != null && !MMOFactionRules.CanDamage(source.Identity, Identity)))
             {
@@ -243,6 +244,7 @@ namespace RPGClone.Combat
 
         public void ApplyHeal(MMOCombatant source, MMOAbilityDefinition ability, int amount, bool publishToCombatEventStream = true)
         {
+            if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly && publishToCombatEventStream) return;
             if (!IsAlive || amount <= 0)
             {
                 return;

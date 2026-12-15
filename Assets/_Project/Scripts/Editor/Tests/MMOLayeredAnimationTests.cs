@@ -62,7 +62,12 @@ namespace RPGClone.EditorTests
                 MMOLayeredAnimationInstaller.WolfControllerPath,
                 "Assets/Characters/Wolf/Animations/Controllers/Wolf_UpperBody.mask",
                 "rig/c_pos/c_traj/c_root_master.x",
-                "rig/c_pos/c_traj/c_root_master.x/c_spine_01.x")
+                "rig/c_pos/c_traj/c_root_master.x/c_spine_01.x"),
+            new ControllerExpectation(
+                MMOLayeredAnimationInstaller.BoarControllerPath,
+                "Assets/Characters/Boar/Animations/Controllers/Boar_UpperBody.mask",
+                "root/root.x",
+                "root/root.x/spine_01.x")
         };
 
         [Test]
@@ -134,6 +139,10 @@ namespace RPGClone.EditorTests
             AssertController<MMOCreatureAnimationSet>(
                 "Assets/Characters/Wolf/Animations/Clips/Wolf_AnimationSet.asset",
                 MMOLayeredAnimationInstaller.WolfControllerPath,
+                set => set.BaseController);
+            AssertController<MMOCreatureAnimationSet>(
+                MMOBoarAuthoringInstaller.AnimationSetPath,
+                MMOLayeredAnimationInstaller.BoarControllerPath,
                 set => set.BaseController);
         }
 

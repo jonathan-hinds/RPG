@@ -39,6 +39,12 @@ namespace RPGClone.Multiplayer
         private static bool applyingRemoteEnemySnapshot;
 
         public static bool IsApplyingRemoteOperation => applyingRemoteOperation;
+        public static void BindAuthenticatedClient(ulong clientId, string characterId)
+        {
+            if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer)
+                throw new InvalidOperationException("Only the realm can bind a character to a connection.");
+            HostCharacterIdsByClientId[clientId] = characterId;
+        }
         public static bool IsApplyingSnapshot => applyingSnapshot;
         public static bool HasRemoteClients
         {
@@ -64,7 +70,7 @@ namespace RPGClone.Multiplayer
 
         public static bool ShouldSubmitToHost => NetworkManager.Singleton != null
             && NetworkManager.Singleton.IsClient
-            && !NetworkManager.Singleton.IsHost
+            && !NetworkManager.Singleton.IsServer
             && NetworkManager.Singleton.IsConnectedClient
             && !applyingRemoteOperation
             && !applyingSnapshot
@@ -72,7 +78,7 @@ namespace RPGClone.Multiplayer
             && !applyingRemoteEnemySnapshot;
 
         private static bool ShouldBroadcastFromHost => NetworkManager.Singleton != null
-            && NetworkManager.Singleton.IsHost
+            && NetworkManager.Singleton.IsServer
             && NetworkManager.Singleton.IsListening
             && !applyingRemoteOperation
             && !applyingSnapshot
@@ -182,7 +188,7 @@ namespace RPGClone.Multiplayer
             Initialize();
             NetworkManager manager = NetworkManager.Singleton;
             if (manager?.CustomMessagingManager == null
-                || !manager.IsHost
+                || !manager.IsServer
                 || !manager.IsListening
                 || applyingRemoteEnemySnapshot
                 || !IsValidEnemyRuntimeSnapshot(snapshot))
@@ -216,7 +222,7 @@ namespace RPGClone.Multiplayer
             NetworkManager manager = NetworkManager.Singleton;
             if (string.IsNullOrWhiteSpace(snapshotJson)
                 || manager == null
-                || !manager.IsHost
+                || !manager.IsServer
                 || applyingRemoteOperation
                 || applyingSnapshot)
             {
@@ -263,7 +269,7 @@ namespace RPGClone.Multiplayer
         private static void OnClientConnected(ulong clientId)
         {
             NetworkManager manager = NetworkManager.Singleton;
-            if (manager == null || !manager.IsHost || clientId == manager.LocalClientId)
+            if (manager == null || !manager.IsServer || clientId == manager.LocalClientId)
             {
                 return;
             }
@@ -290,13 +296,13 @@ namespace RPGClone.Multiplayer
             }
 
             MMOSharedSessionNetworkOperation operation = JsonUtility.FromJson<MMOSharedSessionNetworkOperation>(json);
-            if (!manager.IsHost && senderClientId != NetworkManager.ServerClientId)
+            if (!manager.IsServer && senderClientId != NetworkManager.ServerClientId)
             {
                 Debug.LogWarning($"Rejected shared session operation from non-host client {senderClientId}.");
                 return;
             }
 
-            if (manager.IsHost
+            if (manager.IsServer
                 && operation != null
                 && operation.kind == MMOSharedSessionNetworkOperationKind.RequestSnapshot)
             {
@@ -304,13 +310,13 @@ namespace RPGClone.Multiplayer
                 return;
             }
 
-            if (manager.IsHost && !IsOperationAllowedFromClient(senderClientId, operation))
+            if (manager.IsServer && !IsOperationAllowedFromClient(senderClientId, operation))
             {
                 Debug.LogWarning($"Rejected shared session operation '{operation?.kind}' from client {senderClientId}.");
                 return;
             }
 
-            if (manager.IsHost)
+            if (manager.IsServer)
             {
                 NormalizeOperationTimestampsForReceiver(operation, true);
                 if (operation != null
@@ -390,7 +396,7 @@ namespace RPGClone.Multiplayer
                 applyingRemoteOperation = false;
             }
 
-            if (manager.IsHost)
+            if (manager.IsServer)
             {
                 TrackClientParticipant(senderClientId, operation);
                 BroadcastOperationJsonIfHost(json);
@@ -411,19 +417,10 @@ namespace RPGClone.Multiplayer
                 return;
             }
 
-            if (manager.IsHost)
+            if (manager.IsServer)
             {
-                if (senderClientId == manager.LocalClientId
-                    || !IsRegisteredSenderParticipant(senderClientId, snapshot.characterId))
-                {
-                    Debug.LogWarning($"Rejected participant runtime snapshot from client {senderClientId}.");
-                    return;
-                }
-
-                ApplyAuthoritativeParticipantResources(snapshot);
-                ApplyParticipantRuntimeSnapshot(snapshot);
-                HostCharacterIdsByClientId[senderClientId] = snapshot.characterId;
-                BroadcastParticipantRuntimeIfHost(snapshot, senderClientId);
+                // Human clients send controls on the realm input channel.
+                // They cannot replace server transforms or resources.
                 return;
             }
 
@@ -440,7 +437,7 @@ namespace RPGClone.Multiplayer
         {
             NetworkManager manager = NetworkManager.Singleton;
             if (manager == null
-                || manager.IsHost
+                || manager.IsServer
                 || senderClientId != NetworkManager.ServerClientId
                 || !TryReadEnemyRuntime(reader, out EnemySnapshot snapshot))
             {
@@ -460,7 +457,7 @@ namespace RPGClone.Multiplayer
         {
             NetworkManager manager = NetworkManager.Singleton;
             if (manager != null
-                && manager.IsHost
+                && manager.IsServer
                 && HostCharacterIdsByClientId.TryGetValue(clientId, out string characterId))
             {
                 MMOSharedSessionState.RemoveParticipant(MMOGameplaySessionService.SessionId, characterId);
@@ -493,7 +490,7 @@ namespace RPGClone.Multiplayer
                 return false;
             }
 
-            if (manager == null || !manager.IsHost || senderClientId == manager.LocalClientId)
+            if (manager == null || !manager.IsServer || senderClientId == manager.LocalClientId)
             {
                 return true;
             }
@@ -501,28 +498,28 @@ namespace RPGClone.Multiplayer
             return operation.kind switch
             {
                 MMOSharedSessionNetworkOperationKind.UpsertParticipant
-                    => IsSenderParticipant(senderClientId, operation.participant?.characterId),
+                    => false,
                 MMOSharedSessionNetworkOperationKind.RemoveParticipant
-                    => IsRegisteredSenderParticipant(senderClientId, operation.characterId),
+                    => false,
                 MMOSharedSessionNetworkOperationKind.PublishAbilityEvent
-                    => IsRegisteredSenderParticipant(senderClientId, operation.abilityEvent?.casterCharacterId),
+                    => false,
                 MMOSharedSessionNetworkOperationKind.MarkAbilityEventApplied
                     => IsRegisteredSenderParticipant(senderClientId, operation.characterId),
                 MMOSharedSessionNetworkOperationKind.PublishCombatRequest
-                    => IsRegisteredSenderParticipant(senderClientId, operation.combatRequest?.casterCharacterId),
+                    => false,
                 MMOSharedSessionNetworkOperationKind.MarkCombatEventApplied
                     => IsRegisteredSenderParticipant(senderClientId, operation.characterId),
                 MMOSharedSessionNetworkOperationKind.MarkRewardEventApplied
                     => IsRegisteredSenderParticipant(senderClientId, operation.characterId),
                 MMOSharedSessionNetworkOperationKind.UpsertCorpseLootSnapshot
-                    => IsSenderCorpseLootParticipant(senderClientId, operation.corpseLootSnapshot),
+                    => false,
                 MMOSharedSessionNetworkOperationKind.PublishWorldObjectInteractionRequest
-                    => IsRegisteredSenderParticipant(senderClientId, operation.worldObjectInteractionRequest?.actorCharacterId),
+                    => false,
                 MMOSharedSessionNetworkOperationKind.UpsertNpcFacingSnapshot
                     => IsRegisteredSenderParticipant(senderClientId, operation.npcFacingSnapshot?.actorCharacterId)
                         && MMONpcInteractionFacing.IsValidRemoteInteraction(operation.npcFacingSnapshot),
                 MMOSharedSessionNetworkOperationKind.RequestConsumableUse
-                    => IsRegisteredSenderParticipant(senderClientId, operation.consumableUseRequest?.characterId),
+                    => false,
                 MMOSharedSessionNetworkOperationKind.SubmitPlayerInteractionRequest
                     => IsRegisteredSenderParticipant(senderClientId, operation.playerInteractionRequest?.actorCharacterId),
                 _ => false
@@ -684,7 +681,7 @@ namespace RPGClone.Multiplayer
         private static void OnSnapshotMessage(ulong senderClientId, FastBufferReader reader)
         {
             NetworkManager manager = NetworkManager.Singleton;
-            if (manager == null || manager.IsHost || senderClientId != NetworkManager.ServerClientId)
+            if (manager == null || manager.IsServer || senderClientId != NetworkManager.ServerClientId)
             {
                 return;
             }
@@ -779,7 +776,7 @@ namespace RPGClone.Multiplayer
             NetworkManager manager = NetworkManager.Singleton;
             if (string.IsNullOrWhiteSpace(json)
                 || manager == null
-                || !manager.IsHost
+                || !manager.IsServer
                 || !manager.IsListening
                 || applyingRemoteOperation
                 || applyingSnapshot)
@@ -803,7 +800,7 @@ namespace RPGClone.Multiplayer
             Initialize();
             NetworkManager manager = NetworkManager.Singleton;
             if (manager?.CustomMessagingManager == null
-                || !manager.IsHost
+                || !manager.IsServer
                 || !manager.IsListening
                 || applyingRemoteRuntimeSnapshot)
             {

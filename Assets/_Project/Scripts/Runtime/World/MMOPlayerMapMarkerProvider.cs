@@ -16,9 +16,11 @@ namespace RPGClone.World
                 return;
             }
 
+            MMOPartySnapshot party = MMOGameplaySessionService.Party.GetCurrentParty();
             foreach (MMOPlayerParticipant participant in MMOGameplaySessionService.Players.Participants)
             {
-                if (!IsTrackableRemotePlayer(participant, out MMOCharacterIdentity identity))
+                if (!party.ContainsCharacter(participant.CharacterId)
+                    || !IsTrackableRemotePlayer(participant, out MMOCharacterIdentity identity))
                 {
                     continue;
                 }

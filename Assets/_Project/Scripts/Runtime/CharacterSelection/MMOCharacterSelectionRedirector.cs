@@ -10,7 +10,7 @@ namespace RPGClone.CharacterSelection
 
         private void Start()
         {
-            if (!redirectWhenNoCharacterSession || MMOCharacterSession.HasSelectedCharacter)
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess || !redirectWhenNoCharacterSession || MMOCharacterSession.HasSelectedCharacter)
             {
                 return;
             }

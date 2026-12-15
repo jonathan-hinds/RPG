@@ -1,259 +1,167 @@
 using System;
+using System.Collections.Generic;
+using System.Text;
 using System.Threading.Tasks;
+using RPGClone.CharacterSelection;
 using RPGClone.Services;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
-using Unity.Services.Multiplayer;
 using UnityEngine;
 
 namespace RPGClone.Multiplayer
 {
+    /// <summary>Every human joins the fixed realm; only the server process has authority.</summary>
     public static class MMONetcodeSessionService
     {
-        private const int DefaultMaxPlayers = 6;
-        private static ISession activeSession;
-        private static Task<bool> activeConnectionTask;
-        private static NetworkManager networkManager;
-
+        private static Task<bool> connectionTask;
+        private static readonly HashSet<ulong> PendingApprovals = new();
         public static event Action Changed;
-
-        public static bool IsConnected => NetworkManager.Singleton != null
-            && (NetworkManager.Singleton.IsListening || NetworkManager.Singleton.IsConnectedClient);
-
-        public static bool IsHost => NetworkManager.Singleton != null && NetworkManager.Singleton.IsHost;
-        public static bool IsClientOnly => NetworkManager.Singleton != null && NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsHost;
-        public static string SessionId => activeSession?.Id ?? string.Empty;
-        public static string JoinCode => activeSession?.Code ?? string.Empty;
+        public static bool IsConnected => NetworkManager.Singleton != null &&
+            (NetworkManager.Singleton.IsServer && NetworkManager.Singleton.IsListening || NetworkManager.Singleton.IsConnectedClient);
+        public static bool IsHost => NetworkManager.Singleton != null && NetworkManager.Singleton.IsServer;
+        public static bool IsClientOnly => NetworkManager.Singleton != null && NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsServer;
+        public static string SessionId => IsConnected ? MMORealmConfiguration.RealmId : string.Empty;
+        public static string JoinCode => string.Empty;
         public static string LastError { get; private set; } = string.Empty;
-        public static bool IsConnecting => activeConnectionTask != null && !activeConnectionTask.IsCompleted;
+        public static bool IsConnecting => connectionTask != null && !connectionTask.IsCompleted;
 
-        public static void StartHost(string requestedSessionName = null)
+        // Compatibility names for existing consumers; neither entry point creates a host.
+        public static void StartHost(string requestedSessionName = null) => Connect();
+        public static void JoinByCode(string joinCode) => Connect();
+        public static void Connect()
         {
-            if (IsConnecting)
-            {
-                return;
-            }
+            if (!IsConnecting) connectionTask = ConnectAsync();
+        }
+        public static Task<bool> WaitForConnectionAsync() => connectionTask ?? Task.FromResult(IsConnected);
 
-            activeConnectionTask = StartHostAsync(requestedSessionName);
+        public static async Task DisconnectAsync()
+        {
+            NetworkManager manager = NetworkManager.Singleton;
+            if (manager != null && !manager.IsServer)
+            {
+                MMONetcodeSharedSessionTransport.ResetRegistration();
+                MMORealmMessages.ResetRegistration();
+                manager.Shutdown();
+                float deadline = Time.realtimeSinceStartup + 5f;
+                while (manager.IsListening && Time.realtimeSinceStartup < deadline) await Task.Yield();
+            }
+            connectionTask = null;
+            MMOGameplaySessionService.EndSession();
+            Changed?.Invoke();
         }
 
-        public static void JoinByCode(string joinCode)
-        {
-            if (IsConnecting)
-            {
-                return;
-            }
-
-            activeConnectionTask = JoinByCodeAsync(joinCode);
-        }
-
-        public static async Task<bool> WaitForConnectionAsync()
-        {
-            if (activeConnectionTask != null)
-            {
-                return await activeConnectionTask;
-            }
-
-            return IsConnected;
-        }
-
-        private static async Task<bool> StartHostAsync(string requestedSessionName)
+        private static async Task<bool> ConnectAsync()
         {
             try
             {
                 LastError = string.Empty;
-                if (NetworkManager.Singleton != null
-                    && NetworkManager.Singleton.IsHost
-                    && NetworkManager.Singleton.IsListening
-                    && activeSession != null)
-                {
-                    Changed?.Invoke();
-                    return true;
-                }
-
-                await LeaveActiveSessionAsync();
+                if (IsConnected) return true;
+                if (MMORealmConfiguration.IsServerProcess) throw new InvalidOperationException("A realm server cannot log in as a player.");
+                if (!MMOCharacterSession.HasSelectedCharacter) throw new InvalidOperationException("Select a character first.");
                 await MMOUnityServicesBootstrap.EnsureAuthenticatedAsync();
-                EnsureNetworkManager();
+                TicketResponse ticket = await MMORealmApi.SendAsync<TicketResponse>("/v1/ticket", new TicketRequest { characterId = MMOCharacterSession.SelectedCharacter.characterId });
+                NetworkManager manager = EnsureNetworkManager();
+                UnityTransport transport = (UnityTransport)manager.NetworkConfig.NetworkTransport;
+                transport.SetConnectionData(MMORealmConfiguration.Address, MMORealmConfiguration.Port);
+                transport.UseEncryption = true;
+                transport.SetClientSecrets("rpg-realm", MMORealmConfiguration.PublicCertificate);
+                manager.NetworkConfig.ConnectionData = Encoding.ASCII.GetBytes(ticket.ticket);
                 MMONetcodeSharedSessionTransport.Initialize();
-
-                SessionOptions options = new()
+                MMORealmMessages.Initialize();
+                if (!manager.StartClient()) throw new InvalidOperationException("The game connection could not start.");
+                MMONetcodeSharedSessionTransport.Initialize();
+                MMORealmMessages.Initialize();
+                float deadline = Time.realtimeSinceStartup + 25f;
+                while (!manager.IsConnectedClient && manager.IsListening && Time.realtimeSinceStartup < deadline) await Task.Yield();
+                if (!manager.IsConnectedClient)
                 {
-                    MaxPlayers = DefaultMaxPlayers,
-                    IsPrivate = false,
-                    Name = string.IsNullOrWhiteSpace(requestedSessionName)
-                        ? $"{Application.productName} Session"
-                        : requestedSessionName
-                };
-                options.WithRelayNetwork();
-
-                activeSession = await MultiplayerService.Instance.CreateSessionAsync(options);
-                Debug.Log($"Hosted Unity multiplayer session {activeSession.Id}. Join code: {activeSession.Code}");
-                bool hostReady = await WaitForNetworkReadyAsync(true);
-                if (!hostReady)
-                {
-                    LastError = "Unity session was created, but Netcode host did not start listening.";
-                    Debug.LogError(LastError);
-                    Changed?.Invoke();
-                    return false;
+                    string reason = manager.DisconnectReason;
+                    manager.Shutdown();
+                    throw new InvalidOperationException(string.IsNullOrWhiteSpace(reason) ? "The realm did not respond. Please retry." : reason);
                 }
-
-                MMOGameplaySessionService.CompleteUnityHostedSession(activeSession.Id, activeSession.Code);
-                MMONetcodeSharedSessionTransport.Initialize();
-                Changed?.Invoke();
-                return true;
-            }
-            catch (Exception exception)
-            {
-                LastError = exception.Message;
-                Debug.LogError($"Failed to host Unity multiplayer session. {exception}");
-                Changed?.Invoke();
-                return false;
-            }
-        }
-
-        private static async Task<bool> JoinByCodeAsync(string joinCode)
-        {
-            if (string.IsNullOrWhiteSpace(joinCode))
-            {
-                LastError = "Cannot join a Unity multiplayer session without a join code.";
-                Debug.LogWarning(LastError);
-                Changed?.Invoke();
-                return false;
-            }
-
-            try
-            {
-                LastError = string.Empty;
-                if (NetworkManager.Singleton != null
-                    && NetworkManager.Singleton.IsConnectedClient
-                    && !NetworkManager.Singleton.IsHost
-                    && activeSession != null
-                    && string.Equals(activeSession.Code, joinCode.Trim(), StringComparison.OrdinalIgnoreCase))
-                {
-                    Changed?.Invoke();
-                    return true;
-                }
-
-                await LeaveActiveSessionAsync();
-                await MMOUnityServicesBootstrap.EnsureAuthenticatedAsync();
-                EnsureNetworkManager();
-                MMONetcodeSharedSessionTransport.Initialize();
-
-                activeSession = await MultiplayerService.Instance.JoinSessionByCodeAsync(joinCode.Trim());
-                Debug.Log($"Joined Unity multiplayer session {activeSession.Id}.");
-                bool clientReady = await WaitForNetworkReadyAsync(false);
-                if (!clientReady)
-                {
-                    LastError = "Unity session joined, but Netcode client did not connect to the host.";
-                    Debug.LogError(LastError);
-                    Changed?.Invoke();
-                    return false;
-                }
-
-                MMOGameplaySessionService.CompleteUnityJoinedSession(activeSession.Id);
-                MMONetcodeSharedSessionTransport.Initialize();
+                MMOGameplaySessionService.CompleteUnityJoinedSession(MMORealmConfiguration.RealmId);
                 MMONetcodeSharedSessionTransport.RequestSnapshotFromHost();
                 Changed?.Invoke();
                 return true;
             }
             catch (Exception exception)
             {
+                MMONetcodeSharedSessionTransport.ResetRegistration();
+                MMORealmMessages.ResetRegistration();
+                if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening) NetworkManager.Singleton.Shutdown();
                 LastError = exception.Message;
-                Debug.LogError($"Failed to join Unity multiplayer session. {exception}");
+                Debug.LogError($"Realm connection failed: {LastError}");
                 Changed?.Invoke();
                 return false;
             }
         }
 
-        private static async Task<bool> WaitForNetworkReadyAsync(bool host)
+        public static void StartDedicatedServer()
         {
-            float deadline = Time.realtimeSinceStartup + 10f;
-            while (Time.realtimeSinceStartup < deadline)
+            if (!MMORealmConfiguration.IsServerProcess) throw new InvalidOperationException("Dedicated server startup requires -realmServer.");
+            NetworkManager manager = EnsureNetworkManager();
+            UnityTransport transport = (UnityTransport)manager.NetworkConfig.NetworkTransport;
+            transport.SetConnectionData("127.0.0.1", MMORealmConfiguration.Port, "0.0.0.0");
+            transport.UseEncryption = true;
+            transport.SetServerSecrets(MMORealmConfiguration.ReadServerFile("realm.crt"), MMORealmConfiguration.ReadServerFile("realm.key"));
+            manager.ConnectionApprovalCallback = ApproveConnection;
+            MMONetcodeSharedSessionTransport.Initialize();
+            MMORealmMessages.Initialize();
+            if (!manager.StartServer()) throw new InvalidOperationException("Realm socket could not start.");
+            MMONetcodeSharedSessionTransport.Initialize();
+            MMORealmMessages.Initialize();
+            MMOGameplaySessionService.CompleteUnityHostedSession(MMORealmConfiguration.RealmId, string.Empty);
+            Changed?.Invoke();
+        }
+
+        private static async void ApproveConnection(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
+        {
+            response.Pending = true;
+            response.CreatePlayerObject = false;
+            ulong clientId = request.ClientNetworkId;
+            try
             {
                 NetworkManager manager = NetworkManager.Singleton;
-                if (manager != null)
-                {
-                    if (host && manager.IsHost && manager.IsListening)
-                    {
-                        return true;
-                    }
-
-                    if (!host && manager.IsClient && manager.IsConnectedClient)
-                    {
-                        return true;
-                    }
-                }
-
-                await Task.Yield();
+                if (manager.ConnectedClientsIds.Count + PendingApprovals.Count >= MMORealmConfiguration.MaximumPlayers)
+                    throw new InvalidOperationException("This realm is full (five players).");
+                if (request.Payload == null || request.Payload.Length < 32 || request.Payload.Length > 64)
+                    throw new InvalidOperationException("Invalid join ticket.");
+                PendingApprovals.Add(clientId);
+                MMORealmAdmission admission = await MMORealmApi.SendAsync<MMORealmAdmission>("/internal/consume", new TicketResponse { ticket = Encoding.ASCII.GetString(request.Payload) });
+                MMORealmServer.StageAdmission(clientId, admission);
+                response.Approved = true;
             }
-
-            return false;
-        }
-
-        private static void EnsureNetworkManager()
-        {
-            if (NetworkManager.Singleton != null)
+            catch (Exception exception)
             {
-                networkManager = NetworkManager.Singleton;
-                networkManager.NetworkConfig ??= new NetworkConfig();
-                EnsureTransport(networkManager);
-                return;
+                response.Approved = false;
+                response.Reason = exception.Message;
             }
-
-            GameObject networkObject = new("RPG Clone NetworkManager");
-            UnityEngine.Object.DontDestroyOnLoad(networkObject);
-            networkManager = networkObject.AddComponent<NetworkManager>();
-            UnityTransport transport = networkObject.AddComponent<UnityTransport>();
-            networkManager.NetworkConfig ??= new NetworkConfig();
-            networkManager.NetworkConfig.NetworkTransport = transport;
-            networkManager.NetworkConfig.EnableSceneManagement = false;
-        }
-
-        private static void EnsureTransport(NetworkManager manager)
-        {
-            if (manager.NetworkConfig.NetworkTransport != null)
+            finally
             {
-                return;
+                PendingApprovals.Remove(clientId);
+                response.Pending = false;
             }
-
-            UnityTransport transport = manager.GetComponent<UnityTransport>() ?? manager.gameObject.AddComponent<UnityTransport>();
-            manager.NetworkConfig.NetworkTransport = transport;
         }
 
-        private static async Task LeaveActiveSessionAsync()
+        private static NetworkManager EnsureNetworkManager()
         {
             NetworkManager manager = NetworkManager.Singleton;
-            if (manager != null && (manager.IsListening || manager.IsConnectedClient || manager.IsHost || manager.IsServer))
+            if (manager == null)
             {
-                MMONetcodeSharedSessionTransport.ResetRegistration();
-                manager.Shutdown();
-                await WaitForShutdownAsync(manager);
+                GameObject root = new("Realm Network");
+                UnityEngine.Object.DontDestroyOnLoad(root);
+                manager = root.AddComponent<NetworkManager>();
             }
-
-            if (activeSession != null)
-            {
-                try
-                {
-                    await activeSession.LeaveAsync();
-                }
-                catch (Exception exception)
-                {
-                    Debug.LogWarning($"Failed to leave previous Unity multiplayer session cleanly. {exception.Message}");
-                }
-
-                activeSession = null;
-            }
+            manager.NetworkConfig ??= new NetworkConfig();
+            manager.NetworkConfig.ProtocolVersion = MMORealmConfiguration.GameProtocolVersion;
+            manager.NetworkConfig.NetworkTransport = manager.GetComponent<UnityTransport>() ?? manager.gameObject.AddComponent<UnityTransport>();
+            manager.NetworkConfig.EnableSceneManagement = false;
+            manager.NetworkConfig.ConnectionApproval = true;
+            manager.NetworkConfig.ClientConnectionBufferTimeout = 25;
+            return manager;
         }
 
-        private static async Task WaitForShutdownAsync(NetworkManager manager)
-        {
-            float deadline = Time.realtimeSinceStartup + 5f;
-            while (manager != null
-                && Time.realtimeSinceStartup < deadline
-                && (manager.IsListening || manager.IsConnectedClient || manager.IsHost || manager.IsServer))
-            {
-                await Task.Yield();
-            }
-        }
+        [Serializable] private sealed class TicketRequest { public string characterId; }
+        [Serializable] private sealed class TicketResponse { public string ticket; }
     }
 }

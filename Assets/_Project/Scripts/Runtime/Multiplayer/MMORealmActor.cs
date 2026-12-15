@@ -1,0 +1,138 @@
+using System;
+using System.Collections.Generic;
+using RPGClone.CharacterSelection;
+using RPGClone.Characters;
+using RPGClone.Player;
+using RPGClone.Services;
+using UnityEngine;
+
+namespace RPGClone.Multiplayer
+{
+    [DisallowMultipleComponent]
+    public sealed class MMORealmActor : MonoBehaviour
+    {
+        private MMOCharacterPersistenceAgent persistence;
+        private MMOCharacterIdentity identity;
+        private float nextPublish;
+        private float nextRuntime;
+        private readonly HashSet<string> commands = new();
+        private readonly Queue<string> commandOrder = new();
+        private uint inputSequence;
+        private uint observedJumpSequence;
+        private float inputAt;
+        private MMORealmInput controls;
+        private string interactionWorldId;
+        private float interactionReadyAt;
+        private float interactionExpiresAt;
+        private Vector3 interactionOrigin;
+        public ulong ClientId { get; private set; }
+        public MMORealmAdmission Admission { get; private set; }
+        public string CharacterId => Admission.characterData.characterId;
+        public float AimYaw => controls?.yaw ?? transform.eulerAngles.y;
+        public MMOInputState MovementInput
+        {
+            get
+            {
+                if (controls == null || Time.unscaledTime - inputAt > 0.3f) return default;
+                bool jump = controls.jump;
+                controls.jump = false;
+                return new MMOInputState(controls.forward, controls.strafe, controls.turn, jump, false, controls.facingCamera, Vector2.zero, 0);
+            }
+        }
+
+        public void ReceiveInput(MMORealmInput input)
+        {
+            if (input.sequence <= inputSequence) return;
+            inputSequence = input.sequence;
+            bool newJump = input.jumpSequence != observedJumpSequence;
+            observedJumpSequence = input.jumpSequence;
+            input.jump = newJump || controls != null && controls.jump;
+            controls = input;
+            inputAt = Time.unscaledTime;
+        }
+
+        public void BeginWorldInteraction(string worldId, float seconds)
+        {
+            interactionWorldId = worldId;
+            interactionReadyAt = Time.unscaledTime + Mathf.Max(0f, seconds);
+            interactionExpiresAt = interactionReadyAt + 60f;
+            interactionOrigin = transform.position;
+        }
+
+        public bool CanCompleteWorldInteraction(string worldId) => interactionWorldId == worldId
+            && Time.unscaledTime + 0.15f >= interactionReadyAt && Time.unscaledTime <= interactionExpiresAt
+            && (transform.position - interactionOrigin).sqrMagnitude <= 0.25f;
+
+        public void CompleteWorldInteraction() { interactionWorldId = null; }
+
+        public bool RememberCommand(string requestId)
+        {
+            if (!commands.Add(requestId)) return false;
+            commandOrder.Enqueue(requestId);
+            while (commandOrder.Count > 2048) commands.Remove(commandOrder.Dequeue());
+            return true;
+        }
+
+        public bool SetActionBarPreferences(List<MMOActionBarSlotSaveData> slots)
+        {
+            if (slots == null || slots.Count > 128) return false;
+            HashSet<int> indices = new();
+            foreach (MMOActionBarSlotSaveData slot in slots)
+            {
+                if (slot == null || slot.slotIndex < 0 || slot.slotIndex >= 128 || !indices.Add(slot.slotIndex)
+                    || !Enum.IsDefined(typeof(RPGClone.UI.MMOActionBarSlotBindingType), slot.bindingType)
+                    || !Enum.IsDefined(typeof(UnityEngine.InputSystem.Key), slot.key)) return false;
+            }
+            persistence.SetRealmActionBarPreferences(slots);
+            return true;
+        }
+
+        public void Initialize(ulong clientId, MMORealmAdmission admission, Vector3 spawn)
+        {
+            ClientId = clientId;
+            Admission = admission;
+            identity = GetComponent<MMOCharacterIdentity>();
+            persistence = GetComponent<MMOCharacterPersistenceAgent>();
+            persistence.ApplyRealmState(admission.characterData, true);
+            persistence.enabled = false;
+            Vector3 position = admission.characterData.position.ToVector3();
+            if (position == Vector3.zero || admission.characterData.currentHealth <= 0)
+            {
+                position = spawn;
+                identity.Health.SetCurrent(identity.Health.MaxValue);
+                identity.Mana.SetCurrent(identity.Mana.MaxValue);
+            }
+            transform.SetPositionAndRotation(position, Quaternion.Euler(admission.characterData.rotationEuler.ToVector3()));
+            MMOGameplaySessionService.RegisterPlayerCharacter(identity, admission.characterData.accountId, CharacterId, false, true);
+            if (!TryGetComponent(out MMOSharedSessionReplicator _)) gameObject.AddComponent<MMOSharedSessionReplicator>();
+        }
+
+        public MMOCharacterSaveData Capture() => persistence.CaptureCurrentCharacterData();
+
+        public void PublishCharacter()
+        {
+            MMOCharacterSaveData state = Capture();
+            MMOSharedSessionState.UpsertParticipant(new MMOSessionParticipantSnapshot
+            {
+                participantId = state.accountId, accountId = state.accountId, characterId = CharacterId,
+                characterData = state, sceneName = MMORealmConfiguration.WorldScene,
+                sessionId = MMORealmConfiguration.RealmId, isHost = false
+            });
+        }
+
+        private void Update()
+        {
+            if (Time.unscaledTime >= nextPublish)
+            {
+                nextPublish = Time.unscaledTime + 0.5f;
+                PublishCharacter();
+            }
+            if (Time.unscaledTime >= nextRuntime)
+            {
+                nextRuntime = Time.unscaledTime + 0.05f;
+                MMOSharedSessionState.UpsertParticipantRuntime(MMORealmConfiguration.RealmId, CharacterId,
+                    transform.position, transform.eulerAngles, identity.Health.CurrentValue, identity.Mana.CurrentValue);
+            }
+        }
+    }
+}

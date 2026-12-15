@@ -178,6 +178,11 @@ namespace RPGClone.Vfx
             bool suppressAutomaticHit)
         {
             Vector3 sourcePosition = anchors != null ? anchors.ResolveCastOriginPosition(definition) : transform.TransformPoint(definition.CastOriginLocalOffset);
+            if (ability.Projectile.Enabled)
+            {
+                sourcePosition = ability.Projectile.Origin(transform);
+                if (target != null) targetPosition = ability.Projectile.Target(target.transform);
+            }
             bool hitRequested = false;
             void RequestHit()
             {

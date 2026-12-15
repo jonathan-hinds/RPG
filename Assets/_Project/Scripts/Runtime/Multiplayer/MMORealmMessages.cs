@@ -1,0 +1,240 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using RPGClone.CharacterSelection;
+using RPGClone.Player;
+using RPGClone.Services;
+using Unity.Collections;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace RPGClone.Multiplayer
+{
+    [Serializable]
+    public sealed class MMORealmCommand
+    {
+        public string requestId;
+        public string kind;
+        public string id;
+        public string target;
+        public string choice;
+        public int index;
+        public int otherIndex;
+        public int quantity;
+        public bool flag;
+        public Vector3SaveData position;
+        public List<MMOActionBarSlotSaveData> actionBarSlots;
+    }
+
+    [Serializable]
+    public sealed class MMORealmInput
+    {
+        public uint sequence;
+        public float forward;
+        public float strafe;
+        public float turn;
+        public float yaw;
+        public bool jump;
+        public bool facingCamera;
+        public uint jumpSequence;
+    }
+
+    public static class MMORealmMessages
+    {
+        private const string CommandMessage = "realm_command_v1";
+        private const string InputMessage = "realm_input_v1";
+        private const string ResultMessage = "realm_result_v1";
+        private const string GroupMessage = "realm_groups_v1";
+        private static NetworkManager registered;
+        private static uint sequence;
+        private static uint jumpSequence;
+        private static float nextInputTime;
+        private static bool jumpQueued;
+        private static readonly Dictionary<ulong, RateLimit> Limits = new();
+        private static readonly Dictionary<string, TaskCompletionSource<bool>> PendingResults = new();
+        public static event Action<string> CommandFailed;
+
+        public static void Initialize()
+        {
+            NetworkManager manager = NetworkManager.Singleton;
+            if (manager == null || manager.CustomMessagingManager == null || manager == registered) return;
+            registered = manager;
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(CommandMessage, OnCommand);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(InputMessage, OnInput);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(ResultMessage, OnResult);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(GroupMessage, OnGroups);
+            manager.OnClientDisconnectCallback += OnDisconnected;
+        }
+
+        public static void ResetRegistration()
+        {
+            if (registered != null && registered.CustomMessagingManager != null)
+            {
+                registered.CustomMessagingManager.UnregisterNamedMessageHandler(CommandMessage);
+                registered.CustomMessagingManager.UnregisterNamedMessageHandler(InputMessage);
+                registered.CustomMessagingManager.UnregisterNamedMessageHandler(ResultMessage);
+                registered.CustomMessagingManager.UnregisterNamedMessageHandler(GroupMessage);
+                registered.OnClientDisconnectCallback -= OnDisconnected;
+            }
+            registered = null;
+            foreach (TaskCompletionSource<bool> completion in PendingResults.Values) completion.TrySetResult(false);
+            PendingResults.Clear();
+            Limits.Clear();
+            jumpQueued = false;
+            jumpSequence = 0;
+            nextInputTime = 0;
+        }
+
+        private static void OnDisconnected(ulong id)
+        {
+            Limits.Remove(id);
+            if (!MMORealmConfiguration.IsServerProcess) MMORealmGroups.Reset();
+        }
+
+        public static bool SendCommand(MMORealmCommand command)
+        {
+            Initialize();
+            if (!MMONetcodeSessionService.IsConnected || !MMONetcodeSessionService.IsClientOnly) return false;
+            command.requestId ??= Guid.NewGuid().ToString("N");
+            Send(CommandMessage, NetworkManager.ServerClientId, command, NetworkDelivery.ReliableFragmentedSequenced);
+            return true;
+        }
+
+        public static async Task<bool> SendAndWaitAsync(MMORealmCommand command)
+        {
+            command.requestId = Guid.NewGuid().ToString("N");
+            TaskCompletionSource<bool> completion = new();
+            PendingResults[command.requestId] = completion;
+            try
+            {
+                if (!SendCommand(command)) return false;
+                float deadline = Time.realtimeSinceStartup + 10f;
+                while (!completion.Task.IsCompleted && Time.realtimeSinceStartup < deadline) await Task.Yield();
+                return completion.Task.IsCompleted && await completion.Task;
+            }
+            finally { PendingResults.Remove(command.requestId); }
+        }
+
+        public static void SendInput(MMOInputState input, float yaw)
+        {
+            Initialize();
+            jumpQueued |= input.JumpPressed;
+            if (input.JumpPressed) jumpSequence++;
+            if (!MMONetcodeSessionService.IsConnected || Time.unscaledTime < nextInputTime) return;
+            nextInputTime = Time.unscaledTime + 0.05f;
+            Send(InputMessage, NetworkManager.ServerClientId, new MMORealmInput
+            {
+                sequence = ++sequence, forward = input.Forward, strafe = input.Strafe, turn = input.Turn,
+                jump = jumpQueued, jumpSequence = jumpSequence, yaw = yaw, facingCamera = input.RightMouseHeld
+            }, NetworkDelivery.UnreliableSequenced);
+            jumpQueued = false;
+        }
+
+        private static void OnInput(ulong clientId, FastBufferReader reader)
+        {
+            if (!NetworkManager.Singleton.IsServer || !MMORealmServer.TryGetActor(clientId, out MMORealmActor actor)
+                || !Allow(clientId, true) || !TryRead(reader, out MMORealmInput input)) return;
+            if (!Finite(input.forward) || !Finite(input.strafe) || !Finite(input.turn) || !Finite(input.yaw)) return;
+            actor.ReceiveInput(input);
+        }
+
+        private static void OnCommand(ulong clientId, FastBufferReader reader)
+        {
+            if (!NetworkManager.Singleton.IsServer || !MMORealmServer.TryGetActor(clientId, out MMORealmActor actor)
+                || !Allow(clientId, false) || !TryRead(reader, out MMORealmCommand command)) return;
+            string failure = null;
+            try
+            {
+                if (string.IsNullOrWhiteSpace(command.requestId) || command.requestId.Length != 32
+                    || !actor.RememberCommand(command.requestId)) return;
+                if (!MMORealmCommandRouter.Execute(actor, command, out failure))
+                    failure ??= "That action is not available.";
+                else
+                {
+                    actor.PublishCharacter();
+                    MMORealmServer.RequestCheckpoint();
+                }
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError($"Realm command '{command.kind}' failed: {exception}");
+                failure = "The realm could not perform that action.";
+            }
+            Send(ResultMessage, clientId, new CommandResult { requestId = command.requestId, error = failure }, NetworkDelivery.ReliableFragmentedSequenced);
+        }
+
+        private static void OnResult(ulong clientId, FastBufferReader reader)
+        {
+            if (NetworkManager.Singleton.IsServer || clientId != NetworkManager.ServerClientId || !TryRead(reader, out CommandResult result)) return;
+            if (!string.IsNullOrWhiteSpace(result.requestId) && PendingResults.TryGetValue(result.requestId, out TaskCompletionSource<bool> completion))
+                completion.TrySetResult(string.IsNullOrEmpty(result.error));
+            if (!string.IsNullOrEmpty(result.error))
+            {
+                Debug.LogWarning(result.error);
+                CommandFailed?.Invoke(result.error);
+            }
+        }
+
+        public static void BroadcastGroups()
+        {
+            if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer) return;
+            foreach (ulong client in NetworkManager.Singleton.ConnectedClientsIds)
+                Send(GroupMessage, client, MMORealmGroups.State, NetworkDelivery.ReliableFragmentedSequenced);
+        }
+
+        private static void OnGroups(ulong clientId, FastBufferReader reader)
+        {
+            if (NetworkManager.Singleton.IsServer || clientId != NetworkManager.ServerClientId || !TryRead(reader, out MMORealmGroupState snapshot)) return;
+            MMORealmGroups.Apply(snapshot);
+        }
+
+        private static bool TryRead<T>(FastBufferReader reader, out T value) where T : class
+        {
+            value = null;
+            if (reader.Length > 65536) return false;
+            try
+            {
+                reader.ReadValueSafe(out string json);
+                value = JsonUtility.FromJson<T>(json);
+                return value != null;
+            }
+            catch (Exception) { return false; }
+        }
+
+        private static void Send(string name, ulong target, object payload, NetworkDelivery delivery)
+        {
+            string json = JsonUtility.ToJson(payload);
+            int capacity = json.Length * sizeof(char) + 8;
+            if (capacity > 65536) throw new InvalidOperationException("Realm command exceeds the message size limit.");
+            using FastBufferWriter writer = new(capacity, Allocator.Temp);
+            writer.WriteValueSafe(json);
+            NetworkManager.Singleton.CustomMessagingManager.SendNamedMessage(name, target, writer, delivery);
+        }
+
+        private static bool Allow(ulong clientId, bool input)
+        {
+            if (!Limits.TryGetValue(clientId, out RateLimit limit)) Limits[clientId] = limit = new RateLimit();
+            float now = Time.unscaledTime;
+            if (now - limit.window >= 1f) { limit.window = now; limit.inputs = 0; limit.commands = 0; }
+            return input ? ++limit.inputs <= 50 : ++limit.commands <= 30;
+        }
+        private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+        private sealed class RateLimit { public float window; public int inputs; public int commands; }
+        [Serializable] private sealed class CommandResult { public string requestId; public string error; }
+    }
+
+    /// <summary>Routes intentions; projection restores never submit commands.</summary>
+    public static class MMORealmCommands
+    {
+        private static int projectionDepth;
+        public static bool IsProjecting => projectionDepth > 0;
+        public static bool ShouldRoute(Component owner) => !MMORealmConfiguration.IsServerProcess && projectionDepth == 0
+            && MMOCharacterSession.HasSelectedCharacter && owner != null
+            && owner.gameObject == MMOGameplaySessionService.LocalPlayer.PlayerObject;
+        public static bool Send(string kind, string id = null, int index = 0, int otherIndex = 0, string target = null, string choice = null, bool flag = false, Vector3? position = null)
+            => MMORealmMessages.SendCommand(new MMORealmCommand { kind = kind, id = id, index = index, otherIndex = otherIndex,
+                target = target, choice = choice, flag = flag, position = new Vector3SaveData(position ?? Vector3.zero) });
+        public static IDisposable Projection() { projectionDepth++; return new ProjectionScope(); }
+        private sealed class ProjectionScope : IDisposable { public void Dispose() { projectionDepth--; } }
+    }
+}

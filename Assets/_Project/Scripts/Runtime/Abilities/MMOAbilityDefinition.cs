@@ -8,6 +8,9 @@ namespace RPGClone.Abilities
     [CreateAssetMenu(menuName = "RPG Clone/Abilities/Ability", fileName = "Ability")]
     public sealed class MMOAbilityDefinition : ScriptableObject
     {
+        [SerializeField] private MMOProjectileSettings projectile = new();
+        public MMOProjectileSettings Projectile => projectile ??= new();
+        public void ConfigureProjectile(MMOProjectileSettings settings) => projectile = settings ?? new();
         [SerializeField] private string abilityId = "ability";
         [SerializeField] private string displayName = "Ability";
         [SerializeField, TextArea] private string description;

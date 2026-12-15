@@ -69,7 +69,11 @@ namespace RPGClone.Player
 
         private void Update()
         {
-            MMOInputState input = inputReader.Current;
+            RPGClone.Multiplayer.MMORealmActor realmActor = GetComponent<RPGClone.Multiplayer.MMORealmActor>();
+            if (!RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess && !RPGClone.Multiplayer.MMONetcodeSessionService.IsConnected) return;
+            MMOInputState input = realmActor != null ? realmActor.MovementInput : inputReader.Current;
+            if (realmActor == null)
+                RPGClone.Multiplayer.MMORealmMessages.SendInput(input, cameraController != null ? cameraController.PlanarYaw : transform.eulerAngles.y);
             MMOPlayerMovementConfig config = movementConfig;
             if (config == null)
             {
@@ -107,9 +111,10 @@ namespace RPGClone.Player
 
         private void UpdateFacing(MMOInputState input, MMOPlayerMovementConfig config)
         {
-            if (input.RightMouseHeld && cameraController != null)
+            RPGClone.Multiplayer.MMORealmActor realmActor = GetComponent<RPGClone.Multiplayer.MMORealmActor>();
+            if (input.RightMouseHeld && (realmActor != null || cameraController != null))
             {
-                Quaternion targetRotation = Quaternion.Euler(0f, cameraController.PlanarYaw, 0f);
+                Quaternion targetRotation = Quaternion.Euler(0f, realmActor != null ? realmActor.AimYaw : cameraController.PlanarYaw, 0f);
                 transform.rotation = Quaternion.Slerp(
                     transform.rotation,
                     targetRotation,

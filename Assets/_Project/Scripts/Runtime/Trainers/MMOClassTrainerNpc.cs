@@ -97,6 +97,11 @@ namespace RPGClone.Trainers
 
         public bool TryTrain(MMOTrainerOfferEntry offer, GameObject player, out string result)
         {
+            if (player != null && RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(player.transform))
+            {
+                result = "Training request sent to the realm.";
+                return offer != null && offer.Ability != null && RPGClone.Multiplayer.MMORealmCommands.Send("trainer.learn", TrainerId, choice: offer.Ability.AbilityId);
+            }
             if (!CanTrain(offer, player, out result))
             {
                 return false;

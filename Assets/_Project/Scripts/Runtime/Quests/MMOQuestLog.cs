@@ -67,12 +67,23 @@ namespace RPGClone.Quests
             Changed?.Invoke(this);
         }
 
-        public void RestoreState(IEnumerable<MMOQuestRuntimeState> restoredActiveQuests, IEnumerable<MMOQuestDefinition> restoredCompletedQuests, MMOItemDefinition restoredPendingUsableItem)
+        public void RestoreState(IEnumerable<MMOQuestRuntimeState> restoredActiveQuests, IEnumerable<MMOQuestDefinition> restoredCompletedQuests, MMOItemDefinition restoredPendingUsableItem, bool notifyProgress = false)
         {
+            List<MMOQuestRuntimeState> previous = activeQuests;
             activeQuests = restoredActiveQuests != null ? new List<MMOQuestRuntimeState>(restoredActiveQuests) : new List<MMOQuestRuntimeState>();
             completedQuests = restoredCompletedQuests != null ? new List<MMOQuestDefinition>(restoredCompletedQuests) : new List<MMOQuestDefinition>();
             pendingUsableItem = restoredPendingUsableItem;
             RefreshCollectionObjectives(false);
+            if (notifyProgress)
+                foreach (MMOQuestRuntimeState current in activeQuests)
+                {
+                    MMOQuestRuntimeState old = previous.Find(candidate => candidate.Quest != null && current.Quest != null && candidate.Quest.QuestId == current.Quest.QuestId);
+                    if (old == null) continue;
+                    for (int i = 0; i < current.Quest.Objectives.Count; i++)
+                        if (current.GetProgress(i) > old.GetProgress(i))
+                            ObjectiveProgressed?.Invoke(new MMOQuestObjectiveProgressEvent(current.Quest, current.Quest.Objectives[i], i,
+                                old.GetProgress(i), current.GetProgress(i), current.Quest.Objectives[i].RequiredCount));
+                }
             Changed?.Invoke(this);
         }
 
@@ -124,6 +135,8 @@ namespace RPGClone.Quests
 
         public bool TryAccept(MMOQuestDefinition quest)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                return CanAccept(quest) && RPGClone.Multiplayer.MMORealmCommands.Send("quest.accept", quest.QuestId);
             if (!CanAccept(quest))
             {
                 return false;
@@ -140,6 +153,8 @@ namespace RPGClone.Quests
 
         public bool TryComplete(MMOQuestDefinition quest, MMOItemDefinition chosenReward = null)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                return quest != null && RPGClone.Multiplayer.MMORealmCommands.Send("quest.complete", quest.QuestId, choice: chosenReward != null ? chosenReward.ItemId : null);
             MMOQuestRuntimeState state = FindActiveState(quest);
             if (state == null || !IsReadyToTurnIn(state))
             {
@@ -177,6 +192,11 @@ namespace RPGClone.Quests
 
         public void SetTracked(MMOQuestDefinition quest, bool tracked)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+            {
+                if (quest != null) RPGClone.Multiplayer.MMORealmCommands.Send("quest.track", quest.QuestId, flag: tracked);
+                return;
+            }
             MMOQuestRuntimeState state = FindActiveState(quest);
             if (state == null)
             {
@@ -251,7 +271,8 @@ namespace RPGClone.Quests
             }
 
             ResolveReferences();
-            if (inventory == null || !inventory.TryAddItem(item, Mathf.Max(1, quantity), out int remaining) || remaining > 0)
+            if (inventory == null || !inventory.CanAddItem(item, Mathf.Max(1, quantity))
+                || !inventory.TryAddItem(item, Mathf.Max(1, quantity), out int remaining) || remaining > 0)
             {
                 return false;
             }
@@ -268,6 +289,8 @@ namespace RPGClone.Quests
 
         public bool TryBeginUseQuestItem(MMOItemDefinition item)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                return item != null && RPGClone.Multiplayer.MMORealmCommands.Send("quest.item", item.ItemId);
             if (!CanBeginUseQuestItem(item))
             {
                 return false;
@@ -283,8 +306,10 @@ namespace RPGClone.Quests
             return pendingUsableItem != null && FindUseObjective(pendingUsableItem, worldObjectId, out _, out _);
         }
 
-        public bool TryUsePendingItemOnWorldObject(string worldObjectId)
+        public bool TryUsePendingItemOnWorldObject(string worldObjectId, string instanceId = null)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                return !string.IsNullOrWhiteSpace(instanceId) && RPGClone.Multiplayer.MMORealmCommands.Send("world.use", instanceId);
             if (pendingUsableItem == null || !FindUseObjective(pendingUsableItem, worldObjectId, out MMOQuestRuntimeState state, out int objectiveIndex))
             {
                 return false;
@@ -372,6 +397,11 @@ namespace RPGClone.Quests
 
         public void RecordSpeakToNpc(string npcId)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+            {
+                RPGClone.Multiplayer.MMORealmCommands.Send("quest.speak", npcId);
+                return;
+            }
             if (string.IsNullOrWhiteSpace(npcId))
             {
                 return;
@@ -548,6 +578,7 @@ namespace RPGClone.Quests
 
         private void OnInventoryChanged()
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.IsProjecting) return;
             RefreshCollectionObjectives(true);
             Changed?.Invoke(this);
         }

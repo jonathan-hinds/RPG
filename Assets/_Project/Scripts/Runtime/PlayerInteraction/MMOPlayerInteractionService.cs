@@ -198,6 +198,7 @@ namespace RPGClone.PlayerInteraction
 
         public static bool TryApplyLocalTradeSettlement(MMOTradeSessionSnapshot trade)
         {
+            if (MMONetcodeSessionService.IsClientOnly) return false;
             string characterId = LocalCharacterId;
             if (trade == null || trade.status != MMOTradeSessionStatus.Completed || !trade.Includes(characterId)
                 || AppliedTradeSettlements.Contains(trade.tradeId)

@@ -12,6 +12,7 @@ namespace RPGClone.Quests
 
         public void AddCopper(int amount)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this)) return;
             if (amount <= 0)
             {
                 return;
@@ -23,6 +24,7 @@ namespace RPGClone.Quests
 
         public void SetCopper(int amount)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this)) return;
             int clampedAmount = Mathf.Max(0, amount);
             if (copper == clampedAmount)
             {
@@ -35,6 +37,7 @@ namespace RPGClone.Quests
 
         public bool TrySpendCopper(int amount)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this)) return false;
             if (amount <= 0)
             {
                 return true;

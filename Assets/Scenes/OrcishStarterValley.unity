@@ -728,6 +728,24 @@ Transform:
   - {fileID: 331508110}
   - {fileID: 1506261222}
   - {fileID: 1451909639}
+  - {fileID: 668974149}
+  - {fileID: 1285494815}
+  - {fileID: 1444560006}
+  - {fileID: 710623531}
+  - {fileID: 1110282650}
+  - {fileID: 1563486131}
+  - {fileID: 451599208}
+  - {fileID: 2033031902}
+  - {fileID: 78424351}
+  - {fileID: 613179963}
+  - {fileID: 1563939430}
+  - {fileID: 2034276234}
+  - {fileID: 1551867899}
+  - {fileID: 705325329}
+  - {fileID: 1868132702}
+  - {fileID: 211104230}
+  - {fileID: 1598372044}
+  - {fileID: 1028974970}
   m_Father: {fileID: 1398257681}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &7363543
@@ -1872,6 +1890,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: c6a0ba291f724667a4c646ae11a9e923
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2717,6 +2739,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 74041cb651314d29b085b062b94345a8
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: 46.87
@@ -8706,6 +8732,72 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5082155420828370833, guid: 428901e373e6aff4ca2c6cee002609b6, type: 3}
+--- !u!1001 &78424350
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -13.799999
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 141.29001
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (14)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &78424351 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 78424350}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &78908247
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8753,6 +8845,10 @@ PrefabInstance:
     - target: {fileID: 4751076998740542954, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: e4508d5bcaad475d97ce830aa06c9608
       objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
@@ -9546,6 +9642,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 03d6c993356e413db87c5b06372d83f0
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: 79.3
@@ -11463,6 +11563,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: 9989f60823b7442493a879d4f2b1de4d
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12465,6 +12569,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 06e3333efa884f488b5bb1fe53074cb6
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: 52.69
@@ -22890,6 +22998,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: 09f089344c2945b7b918dcf9d7a4fe7b
+      objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
       value: Ash Canyon Creature 01 (5)
@@ -23036,6 +23148,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: a2df4d23ac6d425ea178e9cc67923492
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: -106.729996
@@ -25575,6 +25691,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: bristleback_battle_plans
+  stableInstanceId: d9f407e7b5c84c6690feb650e9417eaa
   displayName: Bristleback Battle Plans
   lootItem: {fileID: 11400000, guid: c987c6fceb3e68a4eb67dead6ca9210c, type: 2}
   lootQuantity: 1
@@ -28509,6 +28626,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 1747883186900913948, guid: 9e9fc0d92dc3f434484d46be0596a9f1, type: 3}
+      propertyPath: stableSpawnId
+      value: 2a1bfdeefdb9469097c2f5777ac44e9f
+      objectReference: {fileID: 0}
     - target: {fileID: 3099100334044622747, guid: 9e9fc0d92dc3f434484d46be0596a9f1, type: 3}
       propertyPath: m_Name
       value: Trog Caster 01 (3)
@@ -28876,6 +28997,10 @@ PrefabInstance:
     - target: {fileID: 6473527541512483659, guid: fe7cb00e0c7d0904080af81a2ed6d460, type: 3}
       propertyPath: m_Name
       value: Bristleback Invader 01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6592192778488089195, guid: fe7cb00e0c7d0904080af81a2ed6d460, type: 3}
+      propertyPath: stableSpawnId
+      value: 78c503ac8f2142129e564803dda5491b
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -29308,6 +29433,72 @@ PhysicsMaterial:
   m_Bounciness: 0
   m_FrictionCombine: 0
   m_BounceCombine: 0
+--- !u!1001 &211104229
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.340004
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 19.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (10)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &211104230 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 211104229}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &211382198
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29316,6 +29507,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 1d5c1535def34acdbaf0d28bdce86457
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: 73
@@ -30463,6 +30658,10 @@ PrefabInstance:
     - target: {fileID: 5756905518340762693, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: 17cd9ff33c0f48b9b8ed5e3fb8785ea8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -32652,6 +32851,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 1747883186900913948, guid: 9e9fc0d92dc3f434484d46be0596a9f1, type: 3}
+      propertyPath: stableSpawnId
+      value: 71c1b5d9cef14c8ca55df0e3c9e5dc97
+      objectReference: {fileID: 0}
     - target: {fileID: 3099100334044622747, guid: 9e9fc0d92dc3f434484d46be0596a9f1, type: 3}
       propertyPath: m_Name
       value: Trog Caster 01 (1)
@@ -32821,6 +33024,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: damaged_fence_post
+  stableInstanceId: 8f1f97845cdd4ff0896c4a7120567edb
   displayName: Damaged Fence Post
   lootItem: {fileID: 0}
   lootQuantity: 1
@@ -33995,6 +34199,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: bristleback_battle_plans
+  stableInstanceId: e0cd3274a39c44bc9861235542e62fba
   displayName: Bristleback Battle Plans
   lootItem: {fileID: 11400000, guid: c987c6fceb3e68a4eb67dead6ca9210c, type: 2}
   lootQuantity: 1
@@ -40486,6 +40691,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 1747883186900913948, guid: 9e9fc0d92dc3f434484d46be0596a9f1, type: 3}
+      propertyPath: stableSpawnId
+      value: ce5733ca90d64472af310b471bb16d88
+      objectReference: {fileID: 0}
     - target: {fileID: 3099100334044622747, guid: 9e9fc0d92dc3f434484d46be0596a9f1, type: 3}
       propertyPath: m_Name
       value: Trog Caster 01 (2)
@@ -46195,6 +46404,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bristleback Invader 01 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 6592192778488089195, guid: fe7cb00e0c7d0904080af81a2ed6d460, type: 3}
+      propertyPath: stableSpawnId
+      value: ccaf58edcedd48f9874f44854dd170c2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -47200,6 +47413,10 @@ PrefabInstance:
     - target: {fileID: 5756905518340762693, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: 5f19cd348824472bbb6a60665b97ffb1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -60701,6 +60918,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: 72bef50e260f416596f2e0669aa98023
+      objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
       value: Ash Canyon Creature 02
@@ -60751,7 +60972,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &431344889
 Transform:
   m_ObjectHideFlags: 0
@@ -62028,6 +62249,72 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5461320835613783329, guid: 1df135b3c4a71104783837233b44e908, type: 3}
+--- !u!1001 &451599207
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -33.699997
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 109.490005
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (12)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &451599208 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 451599207}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &453798765
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -65258,6 +65545,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: f44db3425afa4163801970f48a99c7b8
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: 61.5
@@ -66050,6 +66341,10 @@ PrefabInstance:
     - target: {fileID: 4751076998740542954, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: ba4ef3fbfe1848e1b69987269657a146
       objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
@@ -67300,6 +67595,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: valley_rune_shard
+  stableInstanceId: 2b969f1ad83f4d4e8b93eaee6ec1e16b
   displayName: Valley Rune Shard
   lootItem: {fileID: 11400000, guid: fbc59e2a20ba90d4ea119d7fc86ca52d, type: 2}
   lootQuantity: 1
@@ -72684,6 +72980,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 169af715b6094e85bccd0496b4cd6a71
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: 102.63
@@ -72785,6 +73085,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 1b7e62c179d7446e9b86bb894a08fbb6
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: -36.87
@@ -74617,6 +74921,10 @@ PrefabInstance:
       propertyPath: definition
       value: 
       objectReference: {fileID: 11400000, guid: a226414d38309784f9d93c8c14f0cb16, type: 2}
+    - target: {fileID: 8878796999819628895, guid: 6e34bf455cd38ab448e8d6ea1971e93e, type: 3}
+      propertyPath: stableSpawnId
+      value: 71b2748861ea4d3988ee9fb5d23bbe19
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -74895,6 +75203,72 @@ PhysicsMaterial:
   m_Bounciness: 0
   m_FrictionCombine: 0
   m_BounceCombine: 0
+--- !u!1001 &613179962
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 17.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 117.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (15)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &613179963 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 613179962}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &613751094
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -75090,6 +75464,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: c086ce55d51f427cb89f4e89f561aacc
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: -19.3
@@ -75305,6 +75683,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: bristleback_battle_plans
+  stableInstanceId: ac91ccb1e1d247bcbc94006180cb1e1d
   displayName: Bristleback Battle Plans
   lootItem: {fileID: 11400000, guid: c987c6fceb3e68a4eb67dead6ca9210c, type: 2}
   lootQuantity: 1
@@ -75581,6 +75960,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: bristleback_battle_plans
+  stableInstanceId: 177a959acb50450db9947c95f8aaa295
   displayName: Bristleback Battle Plans
   lootItem: {fileID: 11400000, guid: c987c6fceb3e68a4eb67dead6ca9210c, type: 2}
   lootQuantity: 1
@@ -76117,6 +76497,10 @@ PrefabInstance:
     - target: {fileID: 4751076998740542954, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: f0777077f9ac4583b6252bfd29e5664a
       objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
@@ -77086,6 +77470,10 @@ PrefabInstance:
     - target: {fileID: 5756905518340762693, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: 177827feee494c55ad89960142d97504
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -82689,6 +83077,72 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1492792936695012328, guid: 3901fb24c7d0b364f9a8a590c19d4544, type: 3}
+--- !u!1001 &668974148
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 17.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -159
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &668974149 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 668974148}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &669307713
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -84490,6 +84944,72 @@ PhysicsMaterial:
   m_Bounciness: 0
   m_FrictionCombine: 0
   m_BounceCombine: 0
+--- !u!1001 &705325328
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -27.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 12.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (8)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &705325329 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 705325328}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &705343261
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -84944,6 +85464,72 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -6475608720471657349, guid: 8e33530482745e04a9eaf67f827b97c7, type: 3}
+--- !u!1001 &710623530
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 37.710003
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -140.79001
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &710623531 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 710623530}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &711255803
 GameObject:
   m_ObjectHideFlags: 0
@@ -86107,6 +86693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: bristleback_command_cache
+  stableInstanceId: 933de3c523e14174aa16b44c82914ac1
   displayName: Bristleback Command Cache
   lootItem: {fileID: 11400000, guid: 1d02c547a60221d47b64286b8b3f88c0, type: 2}
   lootQuantity: 1
@@ -86600,6 +87187,10 @@ PrefabInstance:
     - target: {fileID: 4751076998740542954, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: 16901e16d5ac4e94b14e2631092b6871
       objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
@@ -87668,6 +88259,10 @@ PrefabInstance:
       propertyPath: definition
       value: 
       objectReference: {fileID: 11400000, guid: a226414d38309784f9d93c8c14f0cb16, type: 2}
+    - target: {fileID: 8878796999819628895, guid: 6e34bf455cd38ab448e8d6ea1971e93e, type: 3}
+      propertyPath: stableSpawnId
+      value: d8e08fc705394ef3805963125ac033ec
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -94528,6 +95123,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: smoldering_vent
+  stableInstanceId: c46b40d213704f989349e924faf65731
   displayName: Smoldering Vent
   lootItem: {fileID: 0}
   lootQuantity: 1
@@ -95559,6 +96155,10 @@ PrefabInstance:
       propertyPath: definition
       value: 
       objectReference: {fileID: 11400000, guid: a226414d38309784f9d93c8c14f0cb16, type: 2}
+    - target: {fileID: 8878796999819628895, guid: 6e34bf455cd38ab448e8d6ea1971e93e, type: 3}
+      propertyPath: stableSpawnId
+      value: fb44ba9f111e42b0b9867afa929daa34
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -95981,6 +96581,10 @@ PrefabInstance:
     - target: {fileID: 4751076998740542954, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: 8be2ae947e8a41b2a1777d201118bf57
       objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
@@ -97788,6 +98392,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: damaged_fence_post
+  stableInstanceId: 36d6e82b3f4f430291dce28ec8394fda
   displayName: Damaged Fence Post
   lootItem: {fileID: 0}
   lootQuantity: 1
@@ -100167,6 +100772,10 @@ PrefabInstance:
     - target: {fileID: 4751076998740542954, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: 88bf4c45ef0f4573a9ae25a62e025d12
       objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
@@ -115647,6 +116256,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 9b4311eab1914e59bc3b2f9e96db6183
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: 54.5
@@ -123346,6 +123959,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: valley_rune_shard
+  stableInstanceId: 2477da3e06954ba0821c8da222784c88
   displayName: Valley Rune Shard
   lootItem: {fileID: 11400000, guid: fbc59e2a20ba90d4ea119d7fc86ca52d, type: 2}
   lootQuantity: 1
@@ -123533,6 +124147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: valley_rune_shard
+  stableInstanceId: 823e0d4ff1864c0c801ce9d33942bcfe
   displayName: Valley Rune Shard
   lootItem: {fileID: 11400000, guid: fbc59e2a20ba90d4ea119d7fc86ca52d, type: 2}
   lootQuantity: 1
@@ -123664,6 +124279,72 @@ PhysicsMaterial:
   m_Bounciness: 0
   m_FrictionCombine: 0
   m_BounceCombine: 0
+--- !u!1001 &1028974969
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 31.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -157.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &1028974970 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 1028974969}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &1030627508
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -123697,6 +124378,10 @@ PrefabInstance:
     - target: {fileID: 247471514649066757, guid: 266d806192301f14dad5ac952d50c5e3, type: 3}
       propertyPath: m_Name
       value: Ogre 01 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102643129967587567, guid: 266d806192301f14dad5ac952d50c5e3, type: 3}
+      propertyPath: stableSpawnId
+      value: b76055a0901142199887c3279eb080f6
       objectReference: {fileID: 0}
     - target: {fileID: 3840556910113171652, guid: 266d806192301f14dad5ac952d50c5e3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -130630,6 +131315,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bristleback Invader 01
       objectReference: {fileID: 0}
+    - target: {fileID: 6592192778488089195, guid: fe7cb00e0c7d0904080af81a2ed6d460, type: 3}
+      propertyPath: stableSpawnId
+      value: 7fbf61efdd30422eb987fa93fabf2daa
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -132298,6 +132987,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: 893ccd3a046148be883f99ef90204346
+      objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
       value: Ash Canyon Creature 01 (3)
@@ -132478,6 +133171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: bristleback_battle_plans
+  stableInstanceId: a94aa60484c44279b4aa74979f58e26a
   displayName: Bristleback Battle Plans
   lootItem: {fileID: 11400000, guid: c987c6fceb3e68a4eb67dead6ca9210c, type: 2}
   lootQuantity: 1
@@ -132745,6 +133439,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bristleback Invader 01 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 6592192778488089195, guid: fe7cb00e0c7d0904080af81a2ed6d460, type: 3}
+      propertyPath: stableSpawnId
+      value: 99215da2ad6b4e3e9efc74f54328fa71
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -132768,6 +133466,72 @@ PhysicsMaterial:
   m_Bounciness: 0
   m_FrictionCombine: 0
   m_BounceCombine: 0
+--- !u!1001 &1110282649
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 45.47
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -147.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (5)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &1110282650 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 1110282649}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &1111210235
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -133440,6 +134204,10 @@ PrefabInstance:
     - target: {fileID: 247471514649066757, guid: 266d806192301f14dad5ac952d50c5e3, type: 3}
       propertyPath: m_Name
       value: Ogre 01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1102643129967587567, guid: 266d806192301f14dad5ac952d50c5e3, type: 3}
+      propertyPath: stableSpawnId
+      value: 677949f2979f4b62be60a129c7890a23
       objectReference: {fileID: 0}
     - target: {fileID: 3840556910113171652, guid: 266d806192301f14dad5ac952d50c5e3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -136631,6 +137399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: damaged_fence_post
+  stableInstanceId: 8a10dd2c8ba64cfe8c2a612de19ebc2c
   displayName: Damaged Fence Post
   lootItem: {fileID: 0}
   lootQuantity: 1
@@ -137656,6 +138425,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: d91170a5ab4841998e66d89214b8dd4d
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -137738,6 +138511,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 1747883186900913948, guid: 9e9fc0d92dc3f434484d46be0596a9f1, type: 3}
+      propertyPath: stableSpawnId
+      value: 69187487f6c24a5e9c0bd83f4cf200e7
+      objectReference: {fileID: 0}
     - target: {fileID: 3099100334044622747, guid: 9e9fc0d92dc3f434484d46be0596a9f1, type: 3}
       propertyPath: m_Name
       value: Trog Caster 01 (4)
@@ -140894,6 +141671,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: windmill_repair_line
+  stableInstanceId: 0700955088794da294101732905f7f0d
   displayName: Windmill Repair Line
   lootItem: {fileID: 0}
   lootQuantity: 1
@@ -141050,6 +141828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: valley_rune_shard
+  stableInstanceId: c35e01a193754737aa5066df96e446d1
   displayName: Valley Rune Shard
   lootItem: {fileID: 11400000, guid: fbc59e2a20ba90d4ea119d7fc86ca52d, type: 2}
   lootQuantity: 1
@@ -142853,6 +143632,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: 6fcde4acd59343edb45b53c1931ec7ca
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -142865,6 +143648,72 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5756905518340762693, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
   m_PrefabInstance: {fileID: 1284221620}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1285494814
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 23.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -149.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &1285494815 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 1285494814}
   m_PrefabAsset: {fileID: 0}
 --- !u!64 &1286277424
 MeshCollider:
@@ -143646,6 +144495,10 @@ PrefabInstance:
       propertyPath: definition
       value: 
       objectReference: {fileID: 11400000, guid: a226414d38309784f9d93c8c14f0cb16, type: 2}
+    - target: {fileID: 8878796999819628895, guid: 6e34bf455cd38ab448e8d6ea1971e93e, type: 3}
+      propertyPath: stableSpawnId
+      value: 551a71a2e0f84d2b81662eda490342e5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -143999,6 +144852,10 @@ PrefabInstance:
     - target: {fileID: 4751076998740542954, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: 4abc8917f7f34df8b9d54ff50c7e5058
       objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
@@ -145456,6 +146313,10 @@ PrefabInstance:
     - target: {fileID: 4751076998740542954, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: 6eca5488ba6d4b498aac73fe9e0f6718
       objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
@@ -155723,6 +156584,72 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5461320835613783329, guid: 1df135b3c4a71104783837233b44e908, type: 3}
+--- !u!1001 &1444560005
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 31.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -149.83
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &1444560006 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 1444560005}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1444886089
 GameObject:
   m_ObjectHideFlags: 0
@@ -156387,6 +157314,10 @@ PrefabInstance:
     - target: {fileID: 6473527541512483659, guid: fe7cb00e0c7d0904080af81a2ed6d460, type: 3}
       propertyPath: m_Name
       value: Bristleback Invader 03
+      objectReference: {fileID: 0}
+    - target: {fileID: 6592192778488089195, guid: fe7cb00e0c7d0904080af81a2ed6d460, type: 3}
+      propertyPath: stableSpawnId
+      value: 6977f954ac774baca8e3d8c92ef4385b
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -161515,6 +162446,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: windmill_repair_line
+  stableInstanceId: 3d6791e667224255b62c5f97b5dbf8f3
   displayName: Windmill Repair Line
   lootItem: {fileID: 0}
   lootQuantity: 1
@@ -161705,6 +162637,10 @@ PrefabInstance:
     - target: {fileID: 6473527541512483659, guid: fe7cb00e0c7d0904080af81a2ed6d460, type: 3}
       propertyPath: m_Name
       value: Bristleback Invader 02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6592192778488089195, guid: fe7cb00e0c7d0904080af81a2ed6d460, type: 3}
+      propertyPath: stableSpawnId
+      value: d92100e549a144d1a3a499cc40f3fe99
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -162254,6 +163190,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: a3632ed4da5144579c8af919d0f87c66
+      objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
       value: Ash Canyon Creature 05
@@ -162484,6 +163424,10 @@ PrefabInstance:
     - target: {fileID: 4751076998740542954, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: 4efb9e1726544df483bcd3d992504bbe
       objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
@@ -163119,6 +164063,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 4e962f6f3dd04837baf4e720c559eca3
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: 55.82129
@@ -164053,6 +165001,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: damaged_fence_post
+  stableInstanceId: e419c379c0144363b75d8090637b053e
   displayName: Damaged Fence Post
   lootItem: {fileID: 0}
   lootQuantity: 1
@@ -164817,6 +165766,10 @@ PrefabInstance:
     - target: {fileID: 6473527541512483659, guid: fe7cb00e0c7d0904080af81a2ed6d460, type: 3}
       propertyPath: m_Name
       value: Bristleback Invader 02 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6592192778488089195, guid: fe7cb00e0c7d0904080af81a2ed6d460, type: 3}
+      propertyPath: stableSpawnId
+      value: 021821148e964098b660ee7366d67c53
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -166316,6 +167269,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 34a99507111644078f06ce7e1389cf6e
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: -55
@@ -166935,6 +167892,72 @@ PhysicsMaterial:
   m_Bounciness: 0
   m_FrictionCombine: 0
   m_BounceCombine: 0
+--- !u!1001 &1551867898
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -23.820005
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 30.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (7)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &1551867899 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 1551867898}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1551935757
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -167199,6 +168222,10 @@ PrefabInstance:
       propertyPath: definition
       value: 
       objectReference: {fileID: 11400000, guid: a226414d38309784f9d93c8c14f0cb16, type: 2}
+    - target: {fileID: 8878796999819628895, guid: 6e34bf455cd38ab448e8d6ea1971e93e, type: 3}
+      propertyPath: stableSpawnId
+      value: cf0e1d7e052d499d9212d6c0ac60556d
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -167461,6 +168488,10 @@ PrefabInstance:
     - target: {fileID: 5756905518340762693, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: 5505615120a948539d9a5f314d90d080
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -167882,6 +168913,138 @@ MonoBehaviour:
   displayNameOverride: Gorvak Steelarm
   titleOverride: Warrior Trainer
   applyOnAwake: 1
+--- !u!1001 &1563486130
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -47.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -19.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (6)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &1563486131 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 1563486130}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1563939429
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.759996
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 148.39
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (16)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &1563939430 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 1563939429}
+  m_PrefabAsset: {fileID: 0}
 --- !u!134 &1564249839
 PhysicsMaterial:
   m_ObjectHideFlags: 0
@@ -169290,6 +170453,72 @@ PhysicsMaterial:
   m_Bounciness: 0
   m_FrictionCombine: 0
   m_BounceCombine: 0
+--- !u!1001 &1598372043
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -16.060005
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -27.639988
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (11)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &1598372044 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 1598372043}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1599029564
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -169774,6 +171003,10 @@ PrefabInstance:
     - target: {fileID: 5756905518340762693, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: d1ac38713f4a4711bc680fcbae3b07d6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -170475,6 +171708,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: d94758b2426b47bc97ec3096c07b1113
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -170821,6 +172058,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 1747883186900913948, guid: 9e9fc0d92dc3f434484d46be0596a9f1, type: 3}
+      propertyPath: stableSpawnId
+      value: f294ea3b7cf54edfbbd8e14c6a42c46c
+      objectReference: {fileID: 0}
     - target: {fileID: 3099100334044622747, guid: 9e9fc0d92dc3f434484d46be0596a9f1, type: 3}
       propertyPath: m_Name
       value: Trog Caster 01
@@ -171184,6 +172425,10 @@ PrefabInstance:
     - target: {fileID: 4751076998740542954, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: 2d3bb73a721c4f8997967d0ec89a8157
       objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
@@ -172067,6 +173312,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 622b92c3a8e44dd9888170cc5cd6b3e2
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: 65
@@ -173755,6 +175004,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: 1f4aa064c8b74340b650608e8776d9c9
+      objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
       value: Ash Canyon Creature 01 (4)
@@ -175237,6 +176490,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1643661523216325010, guid: 92f1e3ce516fd824d9d9d11d7a7f3bca, type: 3}
+      propertyPath: stableSpawnId
+      value: f4e0ea516ad949f9b21ef230fa922a5f
+      objectReference: {fileID: 0}
     - target: {fileID: 9112715249025712577, guid: 92f1e3ce516fd824d9d9d11d7a7f3bca, type: 3}
       propertyPath: m_Name
       value: AshGeneralEnemy
@@ -175552,6 +176809,10 @@ PrefabInstance:
       propertyPath: definition
       value: 
       objectReference: {fileID: 11400000, guid: a226414d38309784f9d93c8c14f0cb16, type: 2}
+    - target: {fileID: 8878796999819628895, guid: 6e34bf455cd38ab448e8d6ea1971e93e, type: 3}
+      propertyPath: stableSpawnId
+      value: 0ee1f9ab8b864c9985f5768b473cc953
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -183615,6 +184876,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: smoldering_vent
+  stableInstanceId: eaba6e714b314be199061f975bc1a161
   displayName: Smoldering Vent
   lootItem: {fileID: 0}
   lootQuantity: 1
@@ -185859,6 +187121,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: f2a7d54315db44ddab62a3990e6f3ca1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -187271,6 +188537,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: ed02cb4a00b74cb58f7f7f7a0c5b4be7
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: 59.86048
@@ -192349,6 +193619,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 00c5bed74d444aea98b5eac397271fd9
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: 87.8
@@ -192411,6 +193685,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: 88e7ec591d6b45e396513a41154f3ddf
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: -88.6
@@ -193706,6 +194984,72 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5663843026744939033, guid: 3901fb24c7d0b364f9a8a590c19d4544, type: 3}
+--- !u!1001 &1868132701
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -11.29
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (9)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &1868132702 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 1868132701}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1868628430
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -194406,6 +195750,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: b7c063eac41f41a58879c206f17e5c27
+      objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
       value: Ash Canyon Creature 01
@@ -194883,6 +196231,10 @@ PrefabInstance:
     - target: {fileID: 4751076998740542954, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4981472162413739857, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
+      propertyPath: stableSpawnId
+      value: a8f6c1c2f4864beba3cbd0da9b33af64
       objectReference: {fileID: 0}
     - target: {fileID: 5676717378970193742, guid: 6ca95ff58ae8892439034e4706641c8f, type: 3}
       propertyPath: m_Name
@@ -196086,6 +197438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: windmill_repair_line
+  stableInstanceId: 42624c74f5694a65ada285f9fba39c86
   displayName: Windmill Repair Line
   lootItem: {fileID: 0}
   lootQuantity: 1
@@ -207475,6 +208828,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ogre 01
       objectReference: {fileID: 0}
+    - target: {fileID: 1102643129967587567, guid: 266d806192301f14dad5ac952d50c5e3, type: 3}
+      propertyPath: stableSpawnId
+      value: c6086bc68a6a44a0918c6a4e1c9390d9
+      objectReference: {fileID: 0}
     - target: {fileID: 3840556910113171652, guid: 266d806192301f14dad5ac952d50c5e3, type: 3}
       propertyPath: m_LocalPosition.x
       value: -73.33
@@ -210368,6 +211725,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: smoldering_vent
+  stableInstanceId: 7e07c38111ad4987b6136d8636aaf067
   displayName: Smoldering Vent
   lootItem: {fileID: 0}
   lootQuantity: 1
@@ -214221,6 +215579,72 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5461320835613783329, guid: 1df135b3c4a71104783837233b44e908, type: 3}
+--- !u!1001 &2033031901
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.720005
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 159.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (13)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &2033031902 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 2033031901}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2033461815
 GameObject:
   m_ObjectHideFlags: 0
@@ -214353,6 +215777,72 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5319319bdd7f71e49a311ae3deb88162, type: 3}
+--- !u!1001 &2034276233
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6792446}
+    m_Modifications:
+    - target: {fileID: 3670303907451190461, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: stableSpawnId
+      value: 03f16b9baa45409fb46537b5059e782b
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.9600048
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 101.05002
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.15643445
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.98768836
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7471633143467172792, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+      propertyPath: m_Name
+      value: Boar (17)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+--- !u!4 &2034276234 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5454289402401748169, guid: a3dae8cadb8cffd47a7c9c3bcb846248, type: 3}
+  m_PrefabInstance: {fileID: 2034276233}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2035149207
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -215581,6 +217071,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: windmill_repair_line
+  stableInstanceId: b1780798edc84ec5a057cb76cd1506b1
   displayName: Windmill Repair Line
   lootItem: {fileID: 0}
   lootQuantity: 1
@@ -215811,6 +217302,10 @@ PrefabInstance:
     - target: {fileID: 5756905518340762693, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: ac34f3ffaabe441a889532b154345558
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -216961,6 +218456,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6792446}
     m_Modifications:
+    - target: {fileID: 3270694367857392697, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
+      propertyPath: stableSpawnId
+      value: b7ac236307914d2490d29aabc8eaced4
+      objectReference: {fileID: 0}
     - target: {fileID: 4405635880329512546, guid: ec49a5914f42b0a42b6639aa0680f613, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.1699982
@@ -223581,6 +225080,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9170097701054843545, guid: fa49f7b2c3e6b484192f4212029f334c, type: 3}
+      propertyPath: stableSpawnId
+      value: 753cd6e91d1144a181d73d2dbe2ffa4e
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -228818,6 +230321,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestWorldInteractable
   worldObjectId: damaged_fence_post
+  stableInstanceId: 08f57abdb3864ea7be30472a1aa8bd90
   displayName: Damaged Fence Post
   lootItem: {fileID: 0}
   lootQuantity: 1

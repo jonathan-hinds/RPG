@@ -41,12 +41,12 @@ namespace RPGClone.Services
 
             MMONetcodeSessionService.StartHost(sessionName);
             bool connectionCompleted = await MMONetcodeSessionService.WaitForConnectionAsync();
-            bool hosted = connectionCompleted && IsHosting;
+            bool hosted = connectionCompleted && MMONetcodeSessionService.IsConnected;
             LastError = hosted
                 ? string.Empty
                 : !string.IsNullOrWhiteSpace(MMONetcodeSessionService.LastError)
                     ? MMONetcodeSessionService.LastError
-                    : "The Unity session operation completed without establishing host authority.";
+                    : "The dedicated realm connection was not established.";
             return hosted;
         }
 
@@ -76,10 +76,7 @@ namespace RPGClone.Services
 
             string joinError = MMONetcodeSessionService.LastError;
             ClearSessionState();
-            bool soloRestored = await StartHostedSessionAsync();
-            LastError = soloRestored
-                ? $"{joinError} Your solo Unity session was restored."
-                : $"{joinError} Restoring a solo Unity session also failed: {MMONetcodeSessionService.LastError}";
+            LastError = joinError;
             return false;
         }
 
@@ -160,7 +157,8 @@ namespace RPGClone.Services
 
         private static void EnsureSession()
         {
-            if (string.IsNullOrWhiteSpace(SessionId))
+            if (!MMORealmConfiguration.IsServerProcess && string.IsNullOrWhiteSpace(SessionId)
+                && RPGClone.CharacterSelection.MMOCharacterSession.HasSelectedCharacter)
             {
                 StartHostedSession();
             }
@@ -168,6 +166,7 @@ namespace RPGClone.Services
 
         private static void ClearSessionState()
         {
+            MMORealmGroups.Reset();
             SessionId = string.Empty;
             HostCharacterId = string.Empty;
             SessionSceneName = string.Empty;
@@ -176,6 +175,12 @@ namespace RPGClone.Services
             Players.Clear();
             LocalPlayer.ClearLocalPlayer();
             SessionChanged?.Invoke();
+        }
+
+        public static void EndSession()
+        {
+            ClearSessionState();
+            MMOSharedSessionState.Reset();
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

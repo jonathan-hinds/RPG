@@ -14,6 +14,9 @@ namespace RPGClone.Vfx
         private float startTime;
         private bool initialized;
         private bool requestedHit;
+        private RPGClone.Abilities.MMOProjectileFlight flight;
+        public float Speed => speed;
+        public float MaximumLifetime => maxLifetimeSeconds;
 
         public void Configure(float newSpeed, float newArcHeight, float newMaxLifetimeSeconds, bool newRequestHitOnArrival)
         {
@@ -31,6 +34,8 @@ namespace RPGClone.Vfx
             initialized = true;
             requestedHit = false;
             transform.position = startPosition;
+            flight = context.Ability != null && context.Ability.Projectile.Enabled
+                ? new RPGClone.Abilities.MMOProjectileFlight(context.Ability.Projectile, startPosition, ResolveTargetPosition()) : null;
         }
 
         private void Update()
@@ -41,6 +46,15 @@ namespace RPGClone.Vfx
             }
 
             Vector3 targetPosition = ResolveTargetPosition();
+            if (flight != null)
+            {
+                RPGClone.Abilities.MMOProjectileResult result = flight.Advance(targetPosition, Time.deltaTime);
+                transform.position = flight.Position;
+                if (result == RPGClone.Abilities.MMOProjectileResult.Impact && requestHitOnArrival) RequestHitOnce();
+                if (result != RPGClone.Abilities.MMOProjectileResult.Flying) Destroy(gameObject);
+                else if ((targetPosition - transform.position).sqrMagnitude > 0.001f) transform.rotation = Quaternion.LookRotation(targetPosition - transform.position);
+                return;
+            }
             Vector3 toTarget = targetPosition - transform.position;
             float step = speed * Time.deltaTime;
             if (toTarget.sqrMagnitude <= step * step || Time.time - startTime >= maxLifetimeSeconds)
@@ -75,6 +89,7 @@ namespace RPGClone.Vfx
         {
             if (context.Target != null)
             {
+                if (context.Ability != null && context.Ability.Projectile.Enabled) return context.Ability.Projectile.Target(context.Target.transform);
                 MMOAbilityVfxAnchors targetAnchors = context.Target.GetComponent<MMOAbilityVfxAnchors>();
                 if (targetAnchors != null)
                 {

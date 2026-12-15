@@ -20,6 +20,7 @@ namespace RPGClone.EditorTools
         public const string TrogControllerPath = "Assets/Characters/Trog/Animations/Controllers/Trog_Layered.controller";
         public const string OgreControllerPath = "Assets/Characters/Ogre/Animations/Controllers/Ogre_Layered.controller";
         public const string WolfControllerPath = "Assets/Characters/Wolf/Animations/Controllers/Wolf_Layered.controller";
+        public const string BoarControllerPath = "Assets/Characters/Boar/Animations/Controllers/Boar_Layered.controller";
 
         private const string EmptyClipPath = "Assets/_Project/Animations/Creatures/MMO_UpperBodyEmpty.anim";
 
@@ -94,8 +95,24 @@ namespace RPGClone.EditorTools
                     "rig/c_pos/c_traj/c_root_master.x/c_spine_01.x",
                     "rig/c_pos/c_traj/head_scale_fix.x"
                 },
-                new[] { "Assets/Characters/Wolf/Animations/Clips/Wolf_AnimationSet.asset" })
+                new[] { "Assets/Characters/Wolf/Animations/Clips/Wolf_AnimationSet.asset" }),
+            new RigDefinition(
+                "Boar",
+                "Assets/Characters/Boar/Models/Boar.fbx",
+                "Assets/Characters/Boar/Animations/Controllers/Boar_UpperBody.mask",
+                BoarControllerPath,
+                new[] { "root/root.x/spine_01.x" },
+                new[] { "Assets/Characters/Boar/Animations/Clips/Boar_AnimationSet.asset" })
         };
+
+        public static AnimatorController RebuildRigController(string displayName)
+        {
+            RigDefinition rig = RigDefinitions.Single(candidate => candidate.DisplayName == displayName);
+            AvatarMask mask = CreateOrUpdateMask(rig);
+            AnimatorController controller = CreateOrUpdateController(rig, mask);
+            AssignControllerToAnimationSets(rig, controller);
+            return controller;
+        }
 
         [MenuItem("Tools/RPG Clone/Animation/Install Layered Action Animations")]
         public static void InstallLayeredActionAnimations()

@@ -1,0 +1,30 @@
+[Unit]
+Description=RPG Clone authenticated realm persistence API
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=rpg-server
+Group=rpg-server
+WorkingDirectory=/opt/rpg-clone/current/Api
+ExecStart=/usr/bin/python3 -B /opt/rpg-clone/current/Api/realm_api.py
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+Environment=RPG_CONFIG=/etc/rpg-clone
+Environment=RPG_STATE=/var/lib/rpg-clone
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/rpg-clone
+MemoryMax=256M
+TasksMax=48
+LimitNOFILE=1024
+
+[Install]
+WantedBy=multi-user.target

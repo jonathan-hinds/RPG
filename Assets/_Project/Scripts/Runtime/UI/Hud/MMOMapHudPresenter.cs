@@ -66,6 +66,7 @@ namespace RPGClone.UI
 
         private void Awake()
         {
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) { enabled = false; return; }
             ResolveReferences();
             BuildIfNeeded();
             EnsureMapCameras();
@@ -75,6 +76,7 @@ namespace RPGClone.UI
 
         private void OnEnable()
         {
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) return;
             Canvas.willRenderCanvases -= OnWillRenderCanvases;
             Canvas.willRenderCanvases += OnWillRenderCanvases;
             ResolveReferences();
@@ -92,6 +94,8 @@ namespace RPGClone.UI
 
             MMOGameplaySessionService.Players.Changed -= OnPlayersChanged;
             MMOGameplaySessionService.Players.Changed += OnPlayersChanged;
+            MMOGameplaySessionService.Party.Changed -= OnPlayersChanged;
+            MMOGameplaySessionService.Party.Changed += OnPlayersChanged;
             MMOGameplaySessionService.SessionChanged -= OnSessionChanged;
             MMOGameplaySessionService.SessionChanged += OnSessionChanged;
         }
@@ -110,6 +114,7 @@ namespace RPGClone.UI
             }
 
             MMOGameplaySessionService.Players.Changed -= OnPlayersChanged;
+            MMOGameplaySessionService.Party.Changed -= OnPlayersChanged;
             MMOGameplaySessionService.SessionChanged -= OnSessionChanged;
         }
 

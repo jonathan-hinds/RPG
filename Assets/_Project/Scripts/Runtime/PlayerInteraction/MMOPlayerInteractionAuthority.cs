@@ -318,6 +318,8 @@ namespace RPGClone.PlayerInteraction
 
         private static bool SetTradeAccepted(MMOPlayerInteractionRequest request, out string failureReason)
         {
+            if (MMORealmConfiguration.IsServerProcess)
+                foreach (MMORealmActor actor in MMORealmServer.Actors.Values) actor.PublishCharacter();
             failureReason = string.Empty;
             MMOTradeSessionSnapshot trade = MMOPlayerInteractionState.FindTrade(request.interactionId);
             if (!ValidateOpenTradeActor(trade, request.actorCharacterId, out failureReason))
@@ -372,6 +374,18 @@ namespace RPGClone.PlayerInteraction
                 trade.recipientCharacterId,
                 recipientInventory,
                 recipientCopper);
+            if (MMORealmConfiguration.IsServerProcess)
+            {
+                foreach (MMORealmActor actor in MMORealmServer.Actors.Values)
+                {
+                    if (actor.CharacterId == trade.initiatorCharacterId)
+                        actor.GetComponent<MMOCharacterPersistenceAgent>().ApplyRealmInventory(initiatorInventory, initiatorCopper);
+                    else if (actor.CharacterId == trade.recipientCharacterId)
+                        actor.GetComponent<MMOCharacterPersistenceAgent>().ApplyRealmInventory(recipientInventory, recipientCopper);
+                    actor.PublishCharacter();
+                }
+                MMORealmServer.RequestCheckpoint();
+            }
             TouchAndPublish(trade);
             MMOPlayerInteractionService.TryApplyLocalTradeSettlement(trade);
             return true;

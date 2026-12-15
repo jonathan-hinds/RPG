@@ -41,6 +41,7 @@ namespace RPGClone.CharacterSelection
         private float nextCloudAutosaveTime;
         private bool cloudSaveInProgress;
         private bool isRemoteSessionReplica;
+        private MMOCharacterSaveData realmCharacterIdentity;
 
         public bool IsRemoteSessionReplica => isRemoteSessionReplica;
 
@@ -59,7 +60,7 @@ namespace RPGClone.CharacterSelection
 
         private void Start()
         {
-            if (isRemoteSessionReplica)
+            if (MMORealmConfiguration.IsServerProcess || isRemoteSessionReplica)
             {
                 return;
             }
@@ -211,6 +212,17 @@ namespace RPGClone.CharacterSelection
 
         public async Task SaveCurrentCharacterAsync()
         {
+            // Durable gameplay state is captured and committed by the realm.
+            // Client UI preferences are handled separately from progression.
+            if (MMORealmConfiguration.IsServerProcess) return;
+            if (MMONetcodeSessionService.IsClientOnly)
+            {
+                if (isRemoteSessionReplica || !MMOCharacterSession.HasSelectedCharacter) return;
+                MMOCharacterSaveData preferences = new();
+                CaptureActionBar(preferences);
+                await MMORealmMessages.SendAndWaitAsync(new MMORealmCommand { kind = "preferences.actionbar", actionBarSlots = preferences.actionBarSlots });
+                return;
+            }
             if (cloudSaveInProgress
                 || isRemoteSessionReplica
                 || !MMOCharacterSession.HasSelectedCharacter
@@ -269,7 +281,7 @@ namespace RPGClone.CharacterSelection
 
         public MMOCharacterSaveData CaptureCurrentCharacterData()
         {
-            if (isRemoteSessionReplica)
+            if (isRemoteSessionReplica && realmCharacterIdentity == null)
             {
                 return new MMOCharacterSaveData();
             }
@@ -327,9 +339,50 @@ namespace RPGClone.CharacterSelection
             }
         }
 
+        public void ApplyRealmState(MMOCharacterSaveData saveData, bool authority)
+        {
+            if (identity == null) Awake();
+            bool notifyProgress = !authority && realmCharacterIdentity != null;
+            using (MMORealmCommands.Projection())
+            {
+                realmCharacterIdentity = JsonUtility.FromJson<MMOCharacterSaveData>(JsonUtility.ToJson(saveData));
+                ApplySessionReplica(saveData, true);
+                ApplyWallet(saveData);
+                ApplyQuests(saveData, notifyProgress);
+                if (experience != null)
+                {
+                    MMOCharacterArchetypeDefinition archetype = archetypeCatalog != null ? archetypeCatalog.Find(saveData.race, saveData.characterClass) : null;
+                    if (archetype != null) experience.SetProgression(archetype.Progression);
+                    experience.SetExperienceState(saveData.currentExperience, saveData.totalExperienceEarned);
+                }
+                identity.Health.SetCurrent(saveData.currentHealth);
+                identity.Mana.SetCurrent(saveData.currentMana);
+                if (!authority) isRemoteSessionReplica = false;
+                }
+        }
+
+        public void ApplyRealmInventory(List<MMOInventorySlotSaveData> slots, int copper)
+        {
+            MMOCharacterSaveData current = CaptureCurrentCharacterData();
+            current.inventory = slots;
+            current.copper = copper;
+            ApplyInventory(current);
+            ApplyWallet(current);
+        }
+
+        public void SetRealmActionBarPreferences(List<MMOActionBarSlotSaveData> slots)
+        {
+            if (!MMORealmConfiguration.IsServerProcess || realmCharacterIdentity == null) return;
+            realmCharacterIdentity.actionBarSlots = slots;
+        }
+
         private void Capture(MMOCharacterSaveData saveData)
         {
-            if (MMOCharacterSession.HasSelectedCharacter)
+            if (realmCharacterIdentity != null)
+            {
+                CopyCanonicalIdentity(realmCharacterIdentity, saveData);
+            }
+            else if (MMOCharacterSession.HasSelectedCharacter)
             {
                 CopyCanonicalIdentity(MMOCharacterSession.SelectedCharacter, saveData);
             }
@@ -347,7 +400,7 @@ namespace RPGClone.CharacterSelection
             }
 
             MMOCharacterAppearanceVisuals appearanceVisuals = GetComponent<MMOCharacterAppearanceVisuals>();
-            if (appearanceVisuals != null)
+            if (appearanceVisuals != null && !MMORealmConfiguration.IsServerProcess)
             {
                 saveData.headStyleId = appearanceVisuals.HeadStyleId;
                 saveData.faceId = appearanceVisuals.FaceId;
@@ -373,7 +426,9 @@ namespace RPGClone.CharacterSelection
             CaptureEquipment(saveData);
             CaptureWeaponSkills(saveData);
             CaptureLearnedAbilities(saveData);
-            CaptureActionBar(saveData);
+            if (MMORealmConfiguration.IsServerProcess && realmCharacterIdentity != null)
+                saveData.actionBarSlots = realmCharacterIdentity.actionBarSlots;
+            else CaptureActionBar(saveData);
             CaptureQuests(saveData);
         }
 
@@ -429,7 +484,7 @@ namespace RPGClone.CharacterSelection
             }
 
             destination.characterId = source.characterId;
-            destination.accountId = MMOSocialIdentityService.AccountId;
+            destination.accountId = source.accountId;
             destination.headStyleId = source.headStyleId;
             destination.faceId = source.faceId;
             destination.hairstyleId = source.hairstyleId;
@@ -634,21 +689,32 @@ namespace RPGClone.CharacterSelection
                 return;
             }
 
-            System.Collections.Generic.List<MMOItemDefinition> equippedBags = new();
-            foreach (string itemId in saveData.equippedBagItemIds ?? new System.Collections.Generic.List<string>())
-            {
-                MMOItemDefinition bag = ResolveItem(itemId);
-                equippedBags.Add(bag != null && bag.IsContainer ? bag : null);
-            }
+            // Resolve before changing anything: a missing definition must not erase a saved item.
+            foreach (MMOInventorySlotSaveData saved in saveData.inventory ?? new List<MMOInventorySlotSaveData>())
+                if (saved != null && saved.quantity > 0 && ResolveItem(saved.itemId) == null)
+                    throw new InvalidOperationException($"Inventory item definition is missing: {saved.itemId}");
+            foreach (string bagId in saveData.equippedBagItemIds ?? new List<string>())
+                if (!string.IsNullOrWhiteSpace(bagId) && ResolveItem(bagId) == null)
+                    throw new InvalidOperationException($"Bag definition is missing: {bagId}");
 
-            inventory.RestoreEquippedBags(equippedBags);
-            inventory.Clear();
-            foreach (MMOInventorySlotSaveData slot in saveData.inventory ?? new System.Collections.Generic.List<MMOInventorySlotSaveData>())
+            using (inventory.BeginUpdate())
             {
-                MMOItemDefinition item = ResolveItem(slot.itemId);
-                if (item != null)
+                System.Collections.Generic.List<MMOItemDefinition> equippedBags = new();
+                foreach (string itemId in saveData.equippedBagItemIds ?? new System.Collections.Generic.List<string>())
                 {
-                    inventory.SetSlot(slot.slotIndex, item, slot.quantity);
+                    MMOItemDefinition bag = ResolveItem(itemId);
+                    equippedBags.Add(bag != null && bag.IsContainer ? bag : null);
+                }
+
+                inventory.RestoreEquippedBags(equippedBags);
+                inventory.Clear();
+                foreach (MMOInventorySlotSaveData slot in saveData.inventory ?? new System.Collections.Generic.List<MMOInventorySlotSaveData>())
+                {
+                    MMOItemDefinition item = ResolveItem(slot.itemId);
+                    if (item != null)
+                    {
+                        inventory.SetSlot(slot.slotIndex, item, slot.quantity);
+                    }
                 }
             }
         }
@@ -855,7 +921,7 @@ namespace RPGClone.CharacterSelection
             presenter.ApplySlots(restoredSlots);
         }
 
-        private void ApplyQuests(MMOCharacterSaveData saveData)
+        private void ApplyQuests(MMOCharacterSaveData saveData, bool notifyProgress = false)
         {
             if (questLog == null || questLog.QuestCatalog == null)
             {
@@ -892,11 +958,12 @@ namespace RPGClone.CharacterSelection
                 }
             }
 
-            questLog.RestoreState(restoredActive, restoredCompleted, ResolveItem(saveData.pendingUsableItemId));
+            questLog.RestoreState(restoredActive, restoredCompleted, ResolveItem(saveData.pendingUsableItemId), notifyProgress);
         }
 
         private void ApplyCharacterVisuals(MMOPlayableRace race, MMOCharacterArchetypeDefinition archetype)
         {
+            if (MMORealmConfiguration.IsServerProcess) return;
             Transform visualRoot = transform.Find("Capsule Visual");
             Renderer renderer = visualRoot != null
                 ? visualRoot.GetComponentInChildren<Renderer>(true)
@@ -919,11 +986,12 @@ namespace RPGClone.CharacterSelection
 
         private MMOItemDefinition ResolveItem(string itemId)
         {
-            return itemCatalog != null ? itemCatalog.FindById(itemId) : null;
+            return MMOItemCatalog.FindLoadedById(itemId) ?? itemCatalog?.FindById(itemId);
         }
 
         private void ApplyCharacterAppearance(MMOCharacterSaveData saveData)
         {
+            if (MMORealmConfiguration.IsServerProcess) return;
             appearanceCatalog ??= Resources.Load<MMOCharacterAppearanceCatalog>("RPGClone/Character_Appearance_Catalog");
             MMOCharacterAppearanceVisuals appearanceVisuals = GetComponent<MMOCharacterAppearanceVisuals>()
                 ?? gameObject.AddComponent<MMOCharacterAppearanceVisuals>();

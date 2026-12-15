@@ -44,6 +44,8 @@ namespace RPGClone.UI
 
             MMOGameplaySessionService.Players.Changed -= OnPlayersChanged;
             MMOGameplaySessionService.Players.Changed += OnPlayersChanged;
+            MMOGameplaySessionService.Party.Changed -= OnPartyChanged;
+            MMOGameplaySessionService.Party.Changed += OnPartyChanged;
             MMOGameplaySessionService.LocalPlayer.Changed -= OnLocalPlayerChanged;
             MMOGameplaySessionService.LocalPlayer.Changed += OnLocalPlayerChanged;
             ApplyConfiguredSpacing();
@@ -60,6 +62,7 @@ namespace RPGClone.UI
 
             UnsubscribePartyFrames();
             MMOGameplaySessionService.Players.Changed -= OnPlayersChanged;
+            MMOGameplaySessionService.Party.Changed -= OnPartyChanged;
             MMOGameplaySessionService.LocalPlayer.Changed -= OnLocalPlayerChanged;
         }
 
@@ -172,6 +175,8 @@ namespace RPGClone.UI
             }
         }
 
+        private void OnPartyChanged() => RebuildPartyFrames();
+
         private void OnPlayersChanged()
         {
             ResolveReferences();
@@ -233,18 +238,13 @@ namespace RPGClone.UI
 
             EnsurePartyFrameRoot();
             UnsubscribePartyFrames();
-            foreach (MMOUnitFrameView frame in partyFrames)
-            {
-                if (frame != null)
-                {
-                    Destroy(frame.gameObject);
-                }
-            }
-
             partyFrames.Clear();
             for (int i = partyFrameRoot.childCount - 1; i >= 0; i--)
             {
-                Destroy(partyFrameRoot.GetChild(i).gameObject);
+                GameObject frameObject = partyFrameRoot.GetChild(i).gameObject;
+                frameObject.SetActive(false);
+                if (Application.isPlaying) Destroy(frameObject);
+                else DestroyImmediate(frameObject);
             }
 
             int index = 0;

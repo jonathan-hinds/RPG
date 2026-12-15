@@ -102,6 +102,8 @@ namespace RPGClone.Inventory
 
         public bool TryEquipFromInventory(MMOInventoryContainer inventory, int slotIndex)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                return RPGClone.Multiplayer.MMORealmCommands.Send("gear.equip", index: slotIndex);
             if (inventory == null)
             {
                 return false;
@@ -149,6 +151,8 @@ namespace RPGClone.Inventory
 
         public bool TryUnequipToInventory(MMOInventoryContainer inventory, MMOEquipmentSlotType slotType, int preferredSlotIndex = -1)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                return RPGClone.Multiplayer.MMORealmCommands.Send("gear.unequip", index: (int)slotType, otherIndex: preferredSlotIndex);
             if (inventory == null)
             {
                 return false;

@@ -19,6 +19,8 @@ namespace RPGClone.UI
         private IMMOLootSource lootSource;
         private Coroutine autoLootRoutine;
         private Canvas canvas;
+        private bool lootRequestPending;
+        private int windowVersion;
 
         public static MMOLootWindowPresenter Instance { get; private set; }
 
@@ -63,6 +65,8 @@ namespace RPGClone.UI
 
             BuildIfNeeded();
             lootSource = newLootSource;
+            windowVersion++;
+            lootRequestPending = false;
             gameObject.SetActive(true);
             PositionAt(screenPosition);
             Refresh();
@@ -78,6 +82,8 @@ namespace RPGClone.UI
 
         public void Close()
         {
+            windowVersion++;
+            lootRequestPending = false;
             if (autoLootRoutine != null)
             {
                 StopCoroutine(autoLootRoutine);
@@ -95,8 +101,13 @@ namespace RPGClone.UI
             LootAll();
         }
 
-        private void LootAll()
+        private async void LootAll() => await RequestLootAsync(null);
+
+        private async void LootSingle(int index) => await RequestLootAsync(index);
+
+        private async System.Threading.Tasks.Task RequestLootAsync(int? index)
         {
+            if (lootRequestPending) return;
             if (lootSource == null)
             {
                 Close();
@@ -104,40 +115,22 @@ namespace RPGClone.UI
             }
 
             MMOInventoryContainer inventory = ResolvePlayerInventory();
-            if (inventory != null && lootSource.TryLootToInventory(inventory))
+            if (inventory == null) return;
+            if (autoLootRoutine != null) { StopCoroutine(autoLootRoutine); autoLootRoutine = null; }
+            IMMOLootSource source = lootSource;
+            int version = windowVersion;
+            lootRequestPending = true;
+            try
             {
-                SavePlayerProgress();
+                bool changed = source is IMMORemoteLootSource remote
+                    ? await remote.TryLootAsync(inventory, index)
+                    : index.HasValue ? source.TryLootStackToInventory(index.Value, inventory) : source.TryLootToInventory(inventory);
+                if (this == null || version != windowVersion) return;
+                if (changed) SavePlayerProgress();
+                if (!source.HasLoot || changed && !index.HasValue) Close();
+                else Refresh();
             }
-
-            Close();
-        }
-
-        private void LootSingle(int index)
-        {
-            if (lootSource == null)
-            {
-                Close();
-                return;
-            }
-
-            MMOInventoryContainer inventory = ResolvePlayerInventory();
-            if (inventory == null)
-            {
-                return;
-            }
-
-            if (lootSource.TryLootStackToInventory(index, inventory))
-            {
-                SavePlayerProgress();
-            }
-            if (lootSource.HasLoot)
-            {
-                Refresh();
-            }
-            else
-            {
-                Close();
-            }
+            finally { if (this != null && version == windowVersion) lootRequestPending = false; }
         }
 
         private MMOInventoryContainer ResolvePlayerInventory()

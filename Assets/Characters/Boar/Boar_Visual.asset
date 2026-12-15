@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec76b4c3da7c5745bc508990c32e1e4, type: 3}
+  m_Name: Boar_Visual
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Animation.MMOCreatureVisualDefinition
+  creatureId: Boar
+  displayName: Boar
+  modelPrefab: {fileID: 919132149155446097, guid: 2bda4142909bbfc428c10ed4a823d756, type: 3}
+  diffuseTexture: {fileID: 2800000, guid: 3d56349b24990154db97450fb343329a, type: 3}
+  normalTexture: {fileID: 2800000, guid: b7760f99d15bb27478dd2164f239db97, type: 3}
+  animationSet: {fileID: 11400000, guid: 89df80f484679ba40ab3702b0bbbc708, type: 2}
+  defaultEnemyDefinition: {fileID: 11400000, guid: 24688d0b0d4c2ad4386dca5c3590fa79, type: 2}
+  matchingEnemyDefinitions:
+  - {fileID: 11400000, guid: 24688d0b0d4c2ad4386dca5c3590fa79, type: 2}
+  sceneNamePrefixes:
+  - Boar
+  bodyType: 1
+  targetHeight: 1.15
+  colliderRadius: 0.43
+  colliderLength: 1.9
+  colliderCenter: {x: 0, y: 0.55, z: 0.15}
+  visualLocalOffset: {x: 0, y: 0, z: -0.2}
+  visualLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelYawOffsetDegrees: 0
+  smoothness: 0.25
+  metallic: 0

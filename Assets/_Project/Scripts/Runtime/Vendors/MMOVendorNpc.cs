@@ -103,6 +103,8 @@ namespace RPGClone.Vendors
 
         public bool TryBuy(MMOVendorStockEntry entry, MMOInventoryContainer inventory, MMOCurrencyWallet wallet)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(inventory))
+                return entry != null && RPGClone.Multiplayer.MMORealmCommands.Send("vendor.buy", VendorId, stock.IndexOf(entry));
             if (entry == null || !entry.IsValid || inventory == null || wallet == null)
             {
                 return false;
@@ -129,6 +131,11 @@ namespace RPGClone.Vendors
 
         public int SellTrash(MMOInventoryContainer inventory, MMOCurrencyWallet wallet)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(inventory))
+            {
+                RPGClone.Multiplayer.MMORealmCommands.Send("vendor.trash", VendorId);
+                return 0;
+            }
             if (!buysTrash || inventory == null || wallet == null)
             {
                 return 0;
@@ -159,6 +166,8 @@ namespace RPGClone.Vendors
         {
             earnedCopper = 0;
             itemName = string.Empty;
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(inventory))
+                return RPGClone.Multiplayer.MMORealmCommands.Send("vendor.sell", VendorId, slotIndex);
             if (inventory == null || wallet == null)
             {
                 return false;

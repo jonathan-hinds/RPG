@@ -66,72 +66,20 @@ namespace RPGClone.Services
 
         public int MaxPartySize { get; set; } = DefaultMaxPartySize;
 
-        public MMOPartySnapshot GetCurrentParty()
+        public event Action Changed
         {
-            MMOPartySnapshot snapshot = new()
-            {
-                sessionId = MMOGameplaySessionService.SessionId ?? string.Empty,
-                partyId = string.IsNullOrWhiteSpace(MMOGameplaySessionService.SessionId)
-                    ? "solo-party"
-                    : $"{MMOGameplaySessionService.SessionId}:party"
-            };
-
-            List<MMOPlayerParticipant> participants = new(MMOGameplaySessionService.Players.Participants);
-            if (participants.Count == 0 && MMOGameplaySessionService.LocalPlayer.Identity != null)
-            {
-                participants.Add(new MMOPlayerParticipant(
-                    MMOGameplaySessionService.LocalPlayer.ParticipantId,
-                    MMOGameplaySessionService.LocalPlayer.CharacterId,
-                    true,
-                    MMOGameplaySessionService.IsHostAuthority,
-                    MMOGameplaySessionService.LocalPlayer.Identity));
-            }
-
-            MMOPlayerParticipant leader = default;
-            foreach (MMOPlayerParticipant participant in participants)
-            {
-                if (participant.IsValid && participant.IsHostAuthority)
-                {
-                    leader = participant;
-                    break;
-                }
-            }
-
-            if (!leader.IsValid)
-            {
-                foreach (MMOPlayerParticipant participant in participants)
-                {
-                    if (participant.IsValid)
-                    {
-                        leader = participant;
-                        break;
-                    }
-                }
-            }
-
-            snapshot.leaderCharacterId = leader.IsValid ? leader.CharacterId : MMOGameplaySessionService.HostCharacterId ?? string.Empty;
-            int maxMembers = Mathf.Max(1, MaxPartySize);
-            foreach (MMOPlayerParticipant participant in participants)
-            {
-                if (!participant.IsValid || snapshot.members.Count >= maxMembers)
-                {
-                    continue;
-                }
-
-                snapshot.members.Add(new MMOPartyMember(participant, participant.CharacterId == snapshot.leaderCharacterId));
-            }
-
-            return snapshot;
+            add => RPGClone.Multiplayer.MMORealmGroups.Changed += value;
+            remove => RPGClone.Multiplayer.MMORealmGroups.Changed -= value;
         }
+
+        public MMOPartySnapshot GetCurrentParty() => GetPartyFor(MMOGameplaySessionService.LocalPlayer.CharacterId);
+
+        public MMOPartySnapshot GetPartyFor(string characterId) => RPGClone.Multiplayer.MMORealmGroups.PartyFor(characterId);
 
         public bool ArePartyMembers(string firstCharacterId, string secondCharacterId)
         {
-            if (string.IsNullOrWhiteSpace(firstCharacterId) || string.IsNullOrWhiteSpace(secondCharacterId))
-            {
-                return false;
-            }
-
-            MMOPartySnapshot party = GetCurrentParty();
+            if (string.IsNullOrWhiteSpace(firstCharacterId) || string.IsNullOrWhiteSpace(secondCharacterId)) return false;
+            MMOPartySnapshot party = GetPartyFor(firstCharacterId);
             return party.ContainsCharacter(firstCharacterId) && party.ContainsCharacter(secondCharacterId);
         }
     }
@@ -197,7 +145,7 @@ namespace RPGClone.Services
             bool requireAlive = true)
         {
             List<MMOPlayerParticipant> eligible = new();
-            MMOPartySnapshot party = MMOGameplaySessionService.Party.GetCurrentParty();
+            MMOPartySnapshot party = MMOGameplaySessionService.Party.GetPartyFor(eventSource.CharacterId);
             foreach (MMOPlayerParticipant participant in MMOGameplaySessionService.Players.Participants)
             {
                 if (!participant.IsValid || !party.ContainsCharacter(participant.CharacterId))

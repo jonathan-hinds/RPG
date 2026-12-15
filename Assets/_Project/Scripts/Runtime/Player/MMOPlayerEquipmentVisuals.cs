@@ -209,6 +209,7 @@ namespace RPGClone.Player
 
         private void RebuildEquipmentVisuals()
         {
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) return;
             EnsureReferences();
             EnsureBodyPartSlots();
             CacheOriginalMaterials();

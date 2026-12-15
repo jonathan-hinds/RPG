@@ -36,6 +36,7 @@ namespace RPGClone.Characters
 
         private void Update()
         {
+            if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly) return;
             EnsureReferences();
             if (identity == null || combatant == null || !combatant.IsAlive || Time.time < nextAllowedRegenTime || Time.time < nextRegenTime)
             {

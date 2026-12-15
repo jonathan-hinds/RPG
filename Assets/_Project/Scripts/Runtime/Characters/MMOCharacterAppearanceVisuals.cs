@@ -110,6 +110,7 @@ namespace RPGClone.Characters
 
         private void Rebuild()
         {
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) return;
             ClearGeneratedVisuals();
             headStyleBound = false;
 

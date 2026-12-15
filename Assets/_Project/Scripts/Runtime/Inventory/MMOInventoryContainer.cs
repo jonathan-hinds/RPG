@@ -17,6 +17,37 @@ namespace RPGClone.Inventory
         [SerializeField] private List<MMOItemStack> slots = new();
 
         public event Action Changed;
+        private int updateDepth;
+        private bool updatePending;
+
+        public IDisposable BeginUpdate()
+        {
+            updateDepth++;
+            return new UpdateScope(this);
+        }
+
+        private void NotifyChanged()
+        {
+            if (updateDepth > 0) updatePending = true;
+            else Changed?.Invoke();
+        }
+
+        private sealed class UpdateScope : IDisposable
+        {
+            private MMOInventoryContainer owner;
+            public UpdateScope(MMOInventoryContainer inventory) => owner = inventory;
+            public void Dispose()
+            {
+                if (owner == null) return;
+                MMOInventoryContainer inventory = owner;
+                owner = null;
+                if (--inventory.updateDepth == 0 && inventory.updatePending)
+                {
+                    inventory.updatePending = false;
+                    inventory.Changed?.Invoke();
+                }
+            }
+        }
         public int SlotCount => CalculateTotalSlotCount();
         public int BaseSlotCount => Mathf.Max(0, baseSlotCount);
         public int BagSlotCount => Mathf.Max(0, bagSlotCount);
@@ -46,7 +77,7 @@ namespace RPGClone.Inventory
 
             baseSlotCount = clampedSlotCount;
             EnsureSlotList();
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         public MMOItemDefinition GetEquippedBag(int bagSlotIndex)
@@ -111,6 +142,8 @@ namespace RPGClone.Inventory
 
         public bool TryEquipBagFromInventory(int inventorySlotIndex, int bagSlotIndex = -1)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                return RPGClone.Multiplayer.MMORealmCommands.Send("inventory.bag.equip", index: inventorySlotIndex, otherIndex: bagSlotIndex);
             if (!CanEquipBagFromInventory(inventorySlotIndex, bagSlotIndex))
             {
                 return false;
@@ -139,7 +172,7 @@ namespace RPGClone.Inventory
             }
 
             EnsureSlotList();
-            Changed?.Invoke();
+            NotifyChanged();
             return true;
         }
 
@@ -175,6 +208,8 @@ namespace RPGClone.Inventory
 
         public bool TryUnequipBagToInventory(int bagSlotIndex, int targetInventorySlotIndex = -1)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                return RPGClone.Multiplayer.MMORealmCommands.Send("inventory.bag.unequip", index: bagSlotIndex, otherIndex: targetInventorySlotIndex);
             if (!CanUnequipBagToInventory(bagSlotIndex, targetInventorySlotIndex))
             {
                 return false;
@@ -205,7 +240,7 @@ namespace RPGClone.Inventory
             }
 
             slots[target].Configure(bag, 1);
-            Changed?.Invoke();
+            NotifyChanged();
             return true;
         }
 
@@ -227,7 +262,7 @@ namespace RPGClone.Inventory
 
             EnsureBagList();
             EnsureSlotList();
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         public MMOItemStack GetSlot(int index)
@@ -238,6 +273,7 @@ namespace RPGClone.Inventory
 
         public bool TryAddItem(MMOItemDefinition item, int quantity, out int remainingQuantity)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this)) { remainingQuantity = quantity; return false; }
             EnsureSlotList();
             remainingQuantity = Mathf.Max(0, quantity);
             if (item == null || remainingQuantity <= 0)
@@ -272,7 +308,7 @@ namespace RPGClone.Inventory
             bool acceptedAny = remainingQuantity != quantity;
             if (acceptedAny)
             {
-                Changed?.Invoke();
+                NotifyChanged();
             }
 
             return remainingQuantity <= 0;
@@ -372,6 +408,8 @@ namespace RPGClone.Inventory
 
         public bool TryMoveSlot(int sourceIndex, int targetIndex)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                return RPGClone.Multiplayer.MMORealmCommands.Send("inventory.move", index: sourceIndex, otherIndex: targetIndex);
             EnsureSlotList();
             if (sourceIndex < 0 || sourceIndex >= slots.Count || targetIndex < 0 || targetIndex >= slots.Count || sourceIndex == targetIndex)
             {
@@ -389,7 +427,7 @@ namespace RPGClone.Inventory
             {
                 slots[targetIndex] = source.Clone();
                 source.Clear();
-                Changed?.Invoke();
+                NotifyChanged();
                 return true;
             }
 
@@ -408,7 +446,7 @@ namespace RPGClone.Inventory
 
                 if (remaining != previousQuantity)
                 {
-                    Changed?.Invoke();
+                    NotifyChanged();
                     return true;
                 }
 
@@ -416,7 +454,7 @@ namespace RPGClone.Inventory
             }
 
             (slots[sourceIndex], slots[targetIndex]) = (target, source);
-            Changed?.Invoke();
+            NotifyChanged();
             return true;
         }
 
@@ -442,6 +480,7 @@ namespace RPGClone.Inventory
 
         public bool TryRemoveItem(MMOItemDefinition item, int quantity)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this)) return false;
             EnsureSlotList();
             int remaining = Mathf.Max(0, quantity);
             if (item == null || remaining <= 0 || CountItem(item) < remaining)
@@ -471,23 +510,25 @@ namespace RPGClone.Inventory
                 remaining -= removed;
             }
 
-            Changed?.Invoke();
+            NotifyChanged();
             return true;
         }
 
         public void Clear()
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this)) return;
             EnsureSlotList();
             for (int i = 0; i < slots.Count; i++)
             {
                 slots[i].Clear();
             }
 
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         public void SetSlot(int index, MMOItemDefinition item, int quantity)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this)) return;
             EnsureSlotList();
             if (index < 0 || index >= slots.Count)
             {
@@ -495,7 +536,7 @@ namespace RPGClone.Inventory
             }
 
             slots[index].Configure(item, quantity);
-            Changed?.Invoke();
+            NotifyChanged();
         }
 
         private void EnsureSlotList()

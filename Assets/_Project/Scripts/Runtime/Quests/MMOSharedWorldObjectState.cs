@@ -45,25 +45,27 @@ namespace RPGClone.Quests
 
         public static void Register(MMOQuestWorldInteractable interactable)
         {
-            if (interactable == null || string.IsNullOrWhiteSpace(interactable.WorldObjectId))
+            if (interactable == null || string.IsNullOrWhiteSpace(interactable.InstanceId))
             {
                 return;
             }
 
-            InteractablesById[interactable.WorldObjectId] = interactable;
+            if (InteractablesById.TryGetValue(interactable.InstanceId, out MMOQuestWorldInteractable existing) && existing != null && existing != interactable)
+                throw new InvalidOperationException($"Duplicate world instance identity: {interactable.InstanceId}");
+            InteractablesById[interactable.InstanceId] = interactable;
         }
 
         public static void Unregister(MMOQuestWorldInteractable interactable)
         {
-            if (interactable == null || string.IsNullOrWhiteSpace(interactable.WorldObjectId))
+            if (interactable == null || string.IsNullOrWhiteSpace(interactable.InstanceId))
             {
                 return;
             }
 
-            if (InteractablesById.TryGetValue(interactable.WorldObjectId, out MMOQuestWorldInteractable registered)
+            if (InteractablesById.TryGetValue(interactable.InstanceId, out MMOQuestWorldInteractable registered)
                 && registered == interactable)
             {
-                InteractablesById.Remove(interactable.WorldObjectId);
+                InteractablesById.Remove(interactable.InstanceId);
             }
         }
 

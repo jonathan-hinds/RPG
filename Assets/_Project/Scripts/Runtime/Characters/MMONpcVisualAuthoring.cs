@@ -129,6 +129,7 @@ namespace RPGClone.Characters
 
         public void ApplySelections()
         {
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) return;
             EnsureReferences();
 
             if (appearanceVisuals != null)

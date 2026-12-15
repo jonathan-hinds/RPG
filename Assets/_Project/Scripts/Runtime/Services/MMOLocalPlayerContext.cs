@@ -30,6 +30,7 @@ namespace RPGClone.Services
         {
             get
             {
+                if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) return null;
                 if (explicitPlayerObject != null)
                 {
                     return explicitPlayerObject;

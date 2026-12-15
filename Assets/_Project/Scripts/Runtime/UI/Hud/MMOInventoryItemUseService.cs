@@ -51,6 +51,8 @@ namespace RPGClone.UI
             }
 
             MMOConsumableEffectController consumables = context.ActorObject.GetComponent<MMOConsumableEffectController>();
+            if (stack.Item.IsConsumable && RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(inventory))
+                return RPGClone.Multiplayer.MMORealmCommands.Send("consumable.use", index: slotIndex);
             if (consumables != null && stack.Item.IsConsumable && consumables.TryConsume(stack.Item))
             {
                 inventory.TryRemoveItem(stack.Item, 1);

@@ -1,0 +1,34 @@
+[Unit]
+Description=RPG Clone dedicated Unity realm
+After=network-online.target rpg-realm-api.service
+Requires=rpg-realm-api.service
+PartOf=rpg-realm-api.service
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=rpg-server
+Group=rpg-server
+WorkingDirectory=/opt/rpg-clone/current/Game
+ExecStartPre=/usr/bin/test -f /etc/rpg-clone/simulation.secret
+ExecStart=/opt/rpg-clone/current/Game/RPGCloneServer.x86_64 -batchmode -nographics -realmServer -logFile -
+ExecStop=/opt/rpg-clone/current/Api/stop_realm.sh ${MAINPID}
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=40
+Environment=RPG_CONFIG=/etc/rpg-clone
+Environment=HOME=/var/lib/rpg-clone
+Environment=XDG_CONFIG_HOME=/var/lib/rpg-clone/config
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/rpg-clone
+MemoryMax=3G
+TasksMax=256
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

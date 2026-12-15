@@ -125,7 +125,8 @@ namespace RPGClone.Abilities
         public void ReplaceKnownAbilities(IEnumerable<MMOAbilityDefinition> abilities)
         {
             startingAbilities.Clear();
-            cooldownReadyTimes.Clear();
+            // Keep cooldowns for abilities that remain owned when a server
+            // snapshot refreshes the presentation's known-ability list.
             activeCast = null;
             activeCharge = null;
 
@@ -147,6 +148,9 @@ namespace RPGClone.Abilities
         {
             EnsureInitialized();
             failureReason = string.Empty;
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                return ability != null && RPGClone.Multiplayer.MMORealmCommands.Send("ability.use", ability.AbilityId,
+                    target: RPGClone.Multiplayer.MMORealmCommandRouter.TargetId(target));
             if (ability == null)
             {
                 return Fail(null, target, "No ability was provided.", out failureReason);
@@ -185,6 +189,11 @@ namespace RPGClone.Abilities
 
         public bool TryUseAbilityAtPosition(MMOAbilityDefinition ability, Vector3 targetPosition, out string failureReason)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+            {
+                failureReason = string.Empty;
+                return ability != null && RPGClone.Multiplayer.MMORealmCommands.Send("ability.use", ability.AbilityId, flag: true, position: targetPosition);
+            }
             EnsureInitialized();
             failureReason = string.Empty;
             if (ability == null)
@@ -412,7 +421,9 @@ namespace RPGClone.Abilities
                     return;
                 }
 
-                ApplyEffects(ability, targetCombatant);
+                if (ability.Projectile.Enabled)
+                    MMOProjectileSimulation.Launch(this, ability, resolvedTarget, () => ApplyEffects(ability, targetCombatant));
+                else ApplyEffects(ability, targetCombatant);
             }
 
             AbilityUsed?.Invoke(this, ability, resolvedTarget);
@@ -569,6 +580,7 @@ namespace RPGClone.Abilities
                 return;
             }
 
+            if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly) StartCooldown(ability);
             AbilityReleased?.Invoke(this, ability, target, targetPosition, hasGroundTarget);
             AbilityUsed?.Invoke(this, ability, target);
         }
@@ -621,6 +633,11 @@ namespace RPGClone.Abilities
 
         public void CancelActiveCast(string reason)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+            {
+                RPGClone.Multiplayer.MMORealmCommands.Send("ability.cancel");
+                return;
+            }
             if (activeCast != null)
             {
                 InterruptCast(string.IsNullOrWhiteSpace(reason) ? "Casting interrupted." : reason);
@@ -1464,6 +1481,7 @@ namespace RPGClone.Abilities
 
         private void EnsureVfxController()
         {
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) return;
             if (GetComponent<MMOAbilityVfxController>() == null)
             {
                 gameObject.AddComponent<MMOAbilityVfxController>();

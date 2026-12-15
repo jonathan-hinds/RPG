@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System;
+using System.Threading.Tasks;
 using RPGClone.Inventory;
 using RPGClone.Loot;
 using RPGClone.Services;
@@ -12,11 +13,12 @@ using UnityEngine.InputSystem;
 namespace RPGClone.Quests
 {
     [RequireComponent(typeof(Collider))]
-    public sealed class MMOQuestWorldInteractable : MonoBehaviour, IMMOLootSource
+    public sealed class MMOQuestWorldInteractable : MonoBehaviour, IMMOLootSource, IMMORemoteLootSource
     {
         private const float SparkleRefreshSeconds = 0.25f;
 
         [SerializeField] private string worldObjectId = "world_object";
+        [SerializeField] private string stableInstanceId;
         [SerializeField] private string displayName = "Quest Object";
         [SerializeField] private MMOItemDefinition lootItem;
         [SerializeField, Min(1)] private int lootQuantity = 1;
@@ -39,10 +41,20 @@ namespace RPGClone.Quests
         private float respawnEndTime;
         private Renderer[] cachedRenderers;
         private Collider[] cachedColliders;
+        private bool opening;
 
         public string WorldObjectId => string.IsNullOrWhiteSpace(worldObjectId) ? name : worldObjectId;
+        public string InstanceId => stableInstanceId;
+        public void ConfigureInstanceId(string id)
+        {
+            MMOSharedWorldObjectStateService.Unregister(this);
+            stableInstanceId = id;
+            if (Application.isPlaying && isActiveAndEnabled) MMOSharedWorldObjectStateService.Register(this);
+        }
         public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
         public MMOItemDefinition LootItem => lootItem;
+        public float InteractionCastSeconds => interactionCastSeconds;
+        public float InteractionDistance => interactionDistance;
         public IReadOnlyList<MMOItemStack> Loot => availableLoot;
         public bool HasLoot => availableLoot.Exists(stack => stack != null && !stack.IsEmpty);
         public bool IsSharedAvailable => sharedAvailable && !consumed;
@@ -118,6 +130,7 @@ namespace RPGClone.Quests
             bool newHideWhenConsumed)
         {
             worldObjectId = newWorldObjectId;
+            if (string.IsNullOrWhiteSpace(stableInstanceId)) stableInstanceId = Guid.NewGuid().ToString("N");
             displayName = newDisplayName;
             lootItem = newLootItem;
             lootQuantity = Mathf.Max(1, newLootQuantity);
@@ -127,6 +140,7 @@ namespace RPGClone.Quests
             availableLoot.Clear();
             consumed = false;
             sharedAvailable = true;
+            if (Application.isPlaying && isActiveAndEnabled) MMOSharedWorldObjectStateService.Register(this);
             SetAvailabilityPresentation(true);
             RefreshSparkle();
         }
@@ -149,6 +163,8 @@ namespace RPGClone.Quests
 
         public bool TryLootStackToInventory(int index, MMOInventoryContainer inventory)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(inventory))
+                return RPGClone.Multiplayer.MMORealmCommands.Send("world.loot", InstanceId);
             if (inventory == null || index < 0 || index >= availableLoot.Count)
             {
                 return false;
@@ -180,22 +196,42 @@ namespace RPGClone.Quests
             return remainingQuantity != originalQuantity;
         }
 
-        private void TryInteract(Vector2 screenPosition)
+        public async Task<bool> TryLootAsync(MMOInventoryContainer inventory, int? index)
         {
-            if (!CanInteract())
+            if (!RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(inventory))
+                return index.HasValue ? TryLootStackToInventory(index.Value, inventory) : TryLootToInventory(inventory);
+            bool accepted = await RPGClone.Multiplayer.MMORealmMessages.SendAndWaitAsync(new RPGClone.Multiplayer.MMORealmCommand { kind = "world.loot", id = InstanceId });
+            if (accepted && this != null) availableLoot.Clear();
+            return accepted;
+        }
+
+        private async void TryInteract(Vector2 screenPosition)
+        {
+            if (opening || !CanInteract())
             {
                 return;
             }
 
             MMOInteractionContext.TryCreateForLocalPlayer(out MMOInteractionContext context);
-            pendingScreenPosition = screenPosition;
-            if (context.InteractionCaster == null)
+            if (context.InteractionCaster != null && context.InteractionCaster.IsCasting) return;
+            opening = true;
+            try
             {
-                CompleteInteraction();
-                return;
-            }
+                if (context.ActorObject != null && RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(context.ActorObject.transform))
+                {
+                    bool accepted = await RPGClone.Multiplayer.MMORealmMessages.SendAndWaitAsync(new RPGClone.Multiplayer.MMORealmCommand { kind = "world.begin", id = InstanceId });
+                    if (!accepted || this == null || !isActiveAndEnabled || !IsSharedAvailable) return;
+                }
+                pendingScreenPosition = screenPosition;
+                if (context.InteractionCaster == null)
+                {
+                    CompleteInteraction();
+                    return;
+                }
 
-            context.InteractionCaster.TryBeginCast($"Opening {DisplayName}", interactionCastSeconds, CompleteInteraction, out _);
+                context.InteractionCaster.TryBeginCast($"Opening {DisplayName}", interactionCastSeconds, CompleteInteraction, out _);
+            }
+            finally { if (this != null) opening = false; }
         }
 
         private void CompleteInteraction()
@@ -213,9 +249,10 @@ namespace RPGClone.Quests
 
             if (questLog.CanUsePendingItemOnWorldObject(WorldObjectId))
             {
-                if (questLog.TryUsePendingItemOnWorldObject(WorldObjectId))
+                if (questLog.TryUsePendingItemOnWorldObject(WorldObjectId, InstanceId))
                 {
-                    CompleteSharedConsumption();
+                    // The realm commits quest credit and world depletion together.
+                    if (MMOGameplaySessionService.IsHostAuthority) CompleteSharedConsumption();
                 }
 
                 return;
@@ -255,16 +292,43 @@ namespace RPGClone.Quests
             return CompleteSharedConsumption();
         }
 
+        public bool TryRealmInteraction(GameObject actor, bool useItem) => TryRealmInteraction(actor, useItem, out _);
+
+        public bool TryRealmInteraction(GameObject actor, bool useItem, out string failure)
+        {
+            failure = null;
+            if (!MMOGameplaySessionService.IsHostAuthority || actor == null || !IsSharedAvailable
+                ) { failure = "This object is no longer available."; return false; }
+            if ((actor.transform.position - transform.position).sqrMagnitude > (interactionDistance + 0.5f) * (interactionDistance + 0.5f))
+            { failure = "Move closer to the object."; return false; }
+            MMOQuestLog log = actor.GetComponent<MMOQuestLog>();
+            RPGClone.Multiplayer.MMORealmActor realmActor = actor.GetComponent<RPGClone.Multiplayer.MMORealmActor>();
+            if (log == null || realmActor == null) return false;
+            if (!realmActor.CanCompleteWorldInteraction(InstanceId)) { failure = "Open the object again before looting it."; return false; }
+            if (!useItem && lootItem != null && !actor.GetComponent<MMOInventoryContainer>().CanAddItem(lootItem, lootQuantity))
+            { failure = "Your inventory is full."; return false; }
+            bool succeeded = useItem ? log.TryUsePendingItemOnWorldObject(WorldObjectId)
+                : lootItem != null && log.TryLootWorldItem(WorldObjectId, lootItem, lootQuantity);
+            if (succeeded)
+            {
+                realmActor.CompleteWorldInteraction();
+                CompleteSharedConsumption();
+            }
+            else failure = "You no longer need this object for an active quest.";
+            return succeeded;
+        }
+
         public void ApplySharedSnapshot(MMOSharedWorldObjectSnapshot snapshot)
         {
-            if (snapshot == null || snapshot.worldObjectId != WorldObjectId)
+            if (snapshot == null || snapshot.worldObjectId != InstanceId)
             {
                 return;
             }
 
+            bool availabilityChanged = sharedAvailable != snapshot.available;
             sharedAvailable = snapshot.available;
             consumed = !snapshot.available;
-            availableLoot.Clear();
+            if (!snapshot.available || availabilityChanged) availableLoot.Clear();
             SetAvailabilityPresentation(snapshot.available);
             RefreshSparkle();
         }
@@ -279,7 +343,7 @@ namespace RPGClone.Quests
             return new MMOSharedWorldObjectSnapshot
             {
                 sessionId = MMOGameplaySessionService.SessionId,
-                worldObjectId = WorldObjectId,
+                worldObjectId = InstanceId,
                 available = IsSharedAvailable,
                 respawnRemainingSeconds = remainingSeconds,
                 updatedUtcTicks = DateTime.UtcNow.Ticks
@@ -345,6 +409,7 @@ namespace RPGClone.Quests
 
         private void EnsureSparkle()
         {
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) return;
             if (sparkle != null)
             {
                 return;
@@ -384,6 +449,7 @@ namespace RPGClone.Quests
 
         private void RefreshSparkle()
         {
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) return;
             EnsureSparkle();
             bool shouldShowSparkle = CanInteract();
             if (shouldShowSparkle == sparkleVisible && sparkle.gameObject.activeSelf == shouldShowSparkle)
@@ -460,7 +526,7 @@ namespace RPGClone.Quests
             RPGClone.Multiplayer.MMOSharedSessionState.PublishWorldObjectInteractionRequest(
                 MMOSharedWorldObjectInteractionRequest.Create(
                     MMOGameplaySessionService.SessionId,
-                    WorldObjectId,
+                    InstanceId,
                     characterId));
         }
 

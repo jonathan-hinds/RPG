@@ -22,6 +22,7 @@ namespace RPGClone.Vfx
 
         public static void ApplyParticleMaterial(ParticleSystem particleSystem, Color color)
         {
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) return;
             if (particleSystem == null)
             {
                 return;
@@ -41,6 +42,7 @@ namespace RPGClone.Vfx
 
         private static Material GetMaterial(Color color, Dictionary<int, Material> cache, bool additive)
         {
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) return null;
             int key = ColorUtility.ToHtmlStringRGBA(color).GetHashCode() ^ (additive ? 17 : 31);
             if (cache.TryGetValue(key, out Material cached) && cached != null)
             {

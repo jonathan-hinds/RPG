@@ -55,6 +55,7 @@ namespace RPGClone.Multiplayer
         private string observedSessionId;
         private bool suppressParticipantRemoval;
         private bool hasSessionPeers;
+        private string ownerStateSignature;
 
         public void SuppressParticipantRemoval()
         {
@@ -96,6 +97,28 @@ namespace RPGClone.Multiplayer
 
         private void Update()
         {
+            if (MMORealmConfiguration.IsServerProcess)
+            {
+                MMORealmActor actor = GetComponent<MMORealmActor>();
+                if (actor != null)
+                {
+                    localCharacterId = actor.CharacterId;
+                    ApplyPendingRewardEvents();
+                    return;
+                }
+                if (!MMOGameplaySessionService.IsHostAuthority) return;
+                if (Time.unscaledTime >= nextEnemySnapshotPublishTime)
+                {
+                    nextEnemySnapshotPublishTime = Time.unscaledTime + enemySnapshotPublishSeconds;
+                    PublishEnemySnapshots();
+                }
+                if (Time.unscaledTime >= nextWorldObjectSnapshotPublishTime)
+                {
+                    nextWorldObjectSnapshotPublishTime = Time.unscaledTime + worldObjectSnapshotPublishSeconds;
+                    PublishWorldObjectSnapshots();
+                }
+                return;
+            }
             if (!MMOCharacterSession.HasSelectedCharacter || string.IsNullOrWhiteSpace(MMOGameplaySessionService.SessionId))
             {
                 return;
@@ -149,6 +172,7 @@ namespace RPGClone.Multiplayer
 
         private void PublishLocalCharacterSnapshot()
         {
+            if (MMONetcodeSessionService.IsClientOnly) return;
             MMOCharacterSaveData saveData = persistenceAgent.CaptureCurrentCharacterData();
             saveData.sceneName = SceneManager.GetActiveScene().name;
             saveData.position = new Vector3SaveData(transform.position);
@@ -170,6 +194,7 @@ namespace RPGClone.Multiplayer
 
         private void PublishLocalRuntimeSnapshot()
         {
+            if (MMONetcodeSessionService.IsClientOnly) return;
             if (string.IsNullOrWhiteSpace(localCharacterId))
             {
                 return;
@@ -195,6 +220,7 @@ namespace RPGClone.Multiplayer
 
         private void PollSession()
         {
+            if (MMONetcodeSessionService.IsClientOnly) ApplyParticipantRuntimeSnapshots();
             if (Time.unscaledTime >= nextParticipantRosterPollTime || !hasSessionPeers || remoteAvatarsByCharacterId.Count == 0)
             {
                 nextParticipantRosterPollTime = Time.unscaledTime + participantRosterPollSeconds;
@@ -232,6 +258,22 @@ namespace RPGClone.Multiplayer
             seenRemoteCharacters.Clear();
             foreach (MMOSessionParticipantSnapshot participant in participants)
             {
+                if (participant != null && participant.characterData != null && participant.characterId == localCharacterId)
+                {
+                    MMOCharacterSaveData projected = JsonUtility.FromJson<MMOCharacterSaveData>(JsonUtility.ToJson(participant.characterData));
+                    projected.position = default;
+                    projected.rotationEuler = default;
+                    projected.currentHealth = 0;
+                    projected.currentMana = 0;
+                    string signature = JsonUtility.ToJson(projected);
+                    if (signature != ownerStateSignature)
+                    {
+                        using (MMORealmCommands.Projection()) persistenceAgent.ApplyRealmState(participant.characterData, false);
+                        ownerStateSignature = signature;
+                    }
+                    identity.Health.SetCurrent(participant.characterData.currentHealth);
+                    identity.Mana.SetCurrent(participant.characterData.currentMana);
+                }
                 if (participant == null || participant.characterData == null || participant.characterId == localCharacterId)
                 {
                     continue;
@@ -259,6 +301,20 @@ namespace RPGClone.Multiplayer
             bool sawRemote = false;
             foreach (MMOSessionParticipantRuntimeSnapshot snapshot in snapshots)
             {
+                if (snapshot != null && snapshot.characterId == localCharacterId)
+                {
+                    identity.Health.SetCurrent(snapshot.currentHealth);
+                    identity.Mana.SetCurrent(snapshot.currentMana);
+                    Vector3 correction = snapshot.position.ToVector3() - transform.position;
+                    if (correction.sqrMagnitude > 0.64f)
+                    {
+                        CharacterController controller = GetComponent<CharacterController>();
+                        bool wasEnabled = controller != null && controller.enabled;
+                        if (wasEnabled) controller.enabled = false;
+                        transform.position = correction.sqrMagnitude > 64f ? snapshot.position.ToVector3() : transform.position + correction * 0.25f;
+                        if (wasEnabled) controller.enabled = true;
+                    }
+                }
                 if (snapshot == null || snapshot.characterId == localCharacterId)
                 {
                     continue;
@@ -585,7 +641,7 @@ namespace RPGClone.Multiplayer
 
         private bool HasKnownSessionPeers()
         {
-            return hasSessionPeers || remoteAvatarsByCharacterId.Count > 0;
+            return MMONetcodeSessionService.IsConnected || hasSessionPeers || remoteAvatarsByCharacterId.Count > 0;
         }
 
         private void ApplyPendingAbilityEvents()
@@ -626,6 +682,7 @@ namespace RPGClone.Multiplayer
 
         private void ApplyPendingRewardEvents()
         {
+            if (!MMORealmConfiguration.IsServerProcess) return;
             IReadOnlyList<MMOSharedRewardEvent> events = MMOSharedSessionState.GetPendingRewardEvents(MMOGameplaySessionService.SessionId, localCharacterId);
             foreach (MMOSharedRewardEvent rewardEvent in events)
             {
@@ -1260,7 +1317,7 @@ namespace RPGClone.Multiplayer
                 duration,
                 source.CurrentCastGroundTargetPosition,
                 source.CurrentCastHasGroundTarget,
-                sourceParticipant.CharacterId,
+                string.Empty,
                 targetEnemySpawnId);
         }
 
@@ -1286,7 +1343,7 @@ namespace RPGClone.Multiplayer
                 sourceParticipant.CharacterId,
                 targetCharacterId,
                 ability.AbilityId,
-                sourceParticipant.CharacterId,
+                string.Empty,
                 targetEnemySpawnId);
         }
 
@@ -1311,7 +1368,7 @@ namespace RPGClone.Multiplayer
                 sourceParticipant.CharacterId,
                 targetCharacterId,
                 ability.AbilityId,
-                sourceParticipant.CharacterId,
+                string.Empty,
                 targetEnemySpawnId);
         }
 
@@ -1340,7 +1397,7 @@ namespace RPGClone.Multiplayer
                 ability.AbilityId,
                 targetPosition,
                 hasGroundTarget,
-                sourceParticipant.CharacterId,
+                string.Empty,
                 targetEnemySpawnId);
         }
 
@@ -1365,7 +1422,7 @@ namespace RPGClone.Multiplayer
                 sourceParticipant.CharacterId,
                 targetCharacterId,
                 ability.AbilityId,
-                sourceParticipant.CharacterId,
+                string.Empty,
                 targetEnemySpawnId);
         }
 
@@ -1392,7 +1449,7 @@ namespace RPGClone.Multiplayer
                 targetCharacterId,
                 ability.AbilityId,
                 impactDelaySeconds,
-                sourceParticipant.CharacterId,
+                string.Empty,
                 targetEnemySpawnId);
         }
 
@@ -1417,7 +1474,7 @@ namespace RPGClone.Multiplayer
                 sourceParticipant.CharacterId,
                 targetCharacterId,
                 ability.AbilityId,
-                sourceParticipant.CharacterId,
+                string.Empty,
                 targetEnemySpawnId);
         }
 
@@ -1433,7 +1490,7 @@ namespace RPGClone.Multiplayer
                 || !ability.IsAutoAttack
                 || string.IsNullOrWhiteSpace(MMOGameplaySessionService.SessionId)
                 || !TryResolveParticipant(identity, out MMOPlayerParticipant sourceParticipant)
-                || !sourceParticipant.IsLocal)
+                || !MMOGameplaySessionService.IsHostAuthority)
             {
                 return;
             }
@@ -1458,7 +1515,7 @@ namespace RPGClone.Multiplayer
                 targetEnemySpawnId,
                 ability.AbilityId,
                 swingDurationSeconds,
-                sourceParticipant.CharacterId);
+                string.Empty);
         }
 
         private bool TryResolveSharedPlayerAbility(
@@ -1487,7 +1544,7 @@ namespace RPGClone.Multiplayer
                 || ability == null
                 || string.IsNullOrWhiteSpace(MMOGameplaySessionService.SessionId)
                 || !TryResolveParticipant(identity, out sourceParticipant)
-                || !sourceParticipant.IsLocal)
+                || !MMOGameplaySessionService.IsHostAuthority)
             {
                 return false;
             }
@@ -1625,6 +1682,8 @@ namespace RPGClone.Multiplayer
             {
                 return;
             }
+
+            if (MMORealmConfiguration.IsServerProcess && GetComponent<MMORealmActor>() != null) return;
 
             if (string.IsNullOrWhiteSpace(record.sessionId))
             {

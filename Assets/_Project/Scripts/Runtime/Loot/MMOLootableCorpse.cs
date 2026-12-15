@@ -11,7 +11,7 @@ using UnityEngine.InputSystem;
 
 namespace RPGClone.Loot
 {
-    public sealed class MMOLootableCorpse : MonoBehaviour, IMMOLootSource
+    public sealed class MMOLootableCorpse : MonoBehaviour, IMMOLootSource, IMMORemoteLootSource
     {
         [SerializeField] private List<MMOItemStack> loot = new();
         [SerializeField, Min(1f)] private float interactionDistance = 5f;
@@ -156,8 +156,29 @@ namespace RPGClone.Loot
             return changed;
         }
 
+        public async System.Threading.Tasks.Task<bool> TryLootAsync(MMOInventoryContainer inventory, int? index)
+        {
+            if (!RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(inventory))
+                return index.HasValue ? TryLootStackToInventory(index.Value, inventory) : TryLootToInventory(inventory);
+            if (corpseLootState == null) return false;
+            int last = index ?? loot.Count - 1;
+            int first = index ?? 0;
+            bool changed = false;
+            for (int slot = last; slot >= first; slot--)
+            {
+                if (!await RPGClone.Multiplayer.MMORealmMessages.SendAndWaitAsync(new RPGClone.Multiplayer.MMORealmCommand
+                    { kind = "corpse.loot", id = corpseLootState.enemySpawnId, index = slot })) break;
+                changed = true;
+                foreach (MMOCorpseLootState snapshot in RPGClone.Multiplayer.MMOSharedSessionState.GetCorpseLootSnapshots(MMOGameplaySessionService.SessionId))
+                    if (snapshot.enemySpawnId == corpseLootState.enemySpawnId) { ApplyPersonalLootSnapshot(snapshot); break; }
+            }
+            return changed;
+        }
+
         public bool TryLootStackToInventory(int index, MMOInventoryContainer inventory)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(inventory))
+                return corpseLootState != null && RPGClone.Multiplayer.MMORealmCommands.Send("corpse.loot", corpseLootState.enemySpawnId, index);
             RefreshVisibleLoot();
             if (inventory == null || index < 0 || index >= loot.Count)
             {
@@ -212,6 +233,30 @@ namespace RPGClone.Loot
             {
                 AllPersonalLootEmptied?.Invoke(this);
             }
+        }
+
+        public bool TryRealmLoot(GameObject actor, string characterId, int index) => TryRealmLoot(actor, characterId, index, out _);
+
+        public bool TryRealmLoot(GameObject actor, string characterId, int index, out string failure)
+        {
+            failure = null;
+            if (!MMOGameplaySessionService.IsHostAuthority || actor == null || corpseLootState == null
+                || (actor.transform.position - transform.position).sqrMagnitude > 36f) { failure = "Move closer to an available corpse."; return false; }
+            MMOPersonalLootState personal = corpseLootState.personalLoot.Find(entry => entry != null && entry.characterId == characterId);
+            MMOInventoryContainer inventory = actor.GetComponent<MMOInventoryContainer>();
+            if (personal == null || personal.looted || inventory == null || index < 0 || index >= personal.items.Count)
+            { failure = "This loot is no longer available to your character."; return false; }
+            MMOPersonalLootItemState entry = personal.items[index];
+            MMOItemDefinition item = MMOItemCatalog.FindLoadedById(entry.itemId);
+            if (item == null || entry.quantity <= 0) return false;
+            inventory.TryAddItem(item, entry.quantity, out int remaining);
+            if (remaining == entry.quantity) { failure = "Your inventory is full."; return false; }
+            if (remaining <= 0) personal.items.RemoveAt(index);
+            else entry.quantity = remaining;
+            personal.looted = personal.items.Count == 0;
+            MMOPersonalLootService.PublishCorpseLoot(corpseLootState);
+            if (!HasAnyPersonalLoot()) AllPersonalLootEmptied?.Invoke(this);
+            return true;
         }
 
         private void RefreshVisibleLoot()

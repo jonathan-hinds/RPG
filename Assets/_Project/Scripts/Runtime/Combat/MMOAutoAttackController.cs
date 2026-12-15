@@ -54,6 +54,7 @@ namespace RPGClone.Combat
         private void Update()
         {
             HandleRightClickAttack();
+            if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly) return;
             UpdateAutoAttack();
         }
 
@@ -95,6 +96,13 @@ namespace RPGClone.Combat
         public bool StartAutoAttack(MMOCharacterIdentity target)
         {
             EnsureInitialized();
+            if (combatant == null || !IsValidAttackTarget(combatant.Identity, target)) return false;
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+            {
+                if (!RPGClone.Multiplayer.MMORealmCommands.Send("attack.start", target: RPGClone.Multiplayer.MMORealmCommandRouter.TargetId(target))) return false;
+                currentTarget = target;
+                return true;
+            }
             if (abilitySystem == null || combatant == null || target == null || autoAttackAbility == null)
             {
                 abilitySystem?.TryUseAbility(autoAttackAbility, target, out _);
@@ -133,12 +141,21 @@ namespace RPGClone.Combat
 
         public void StopAutoAttack()
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                RPGClone.Multiplayer.MMORealmCommands.Send("attack.stop");
             MMOCombatant targetCombatant = currentTarget != null ? currentTarget.GetComponent<MMOCombatant>() : null;
             combatant?.DisengageCombatWith(targetCombatant);
             currentTarget = null;
             hasSwingTimer = false;
             nextSwingTime = 0f;
             swingWindupStarted = false;
+        }
+
+        public static bool IsValidAttackTarget(MMOCharacterIdentity source, MMOCharacterIdentity target)
+        {
+            MMOCombatant targetCombatant = target != null ? target.GetComponent<MMOCombatant>() : null;
+            return source != null && target != source && targetCombatant != null && targetCombatant.IsAlive
+                && MMOFactionRules.CanDamage(source, target);
         }
 
         public bool StopAutoAttackAgainst(MMOCharacterIdentity target)

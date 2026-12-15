@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RPGClone.Characters;
 using RPGClone.Inventory;
+using RPGClone.Multiplayer;
 using RPGClone.PlayerInteraction;
 using RPGClone.Quests;
 using RPGClone.Services;
@@ -24,6 +25,14 @@ namespace RPGClone.UI
         private MMOUnitFrameView targetFrame;
         private RectTransform contextMenu;
         private Text contextTitle;
+        private RectTransform groupRequestPopup;
+        private Text groupRequestText;
+        private Button groupAcceptButton;
+        private Button groupDeclineButton;
+        private string displayedGroupInvite;
+        private RectTransform realmNotice;
+        private Text realmNoticeText;
+        private float noticeUntil;
         private RectTransform duelRequestPopup;
         private Text duelRequestText;
         private Button duelAcceptButton;
@@ -53,12 +62,14 @@ namespace RPGClone.UI
 
         private void OnEnable()
         {
+            MMORealmMessages.CommandFailed += ShowRealmFailure;
             ResolveCanvas();
             ResolveTargetFrame();
         }
 
         private void OnDisable()
         {
+            MMORealmMessages.CommandFailed -= ShowRealmFailure;
             UnsubscribeTargetFrame();
         }
 
@@ -74,6 +85,8 @@ namespace RPGClone.UI
 
             RefreshDuelUi();
             RefreshTradeUi();
+            RefreshGroupUi();
+            if (realmNotice != null) realmNotice.gameObject.SetActive(Time.unscaledTime < noticeUntil);
         }
 
         private void ResolveCanvas()
@@ -153,6 +166,22 @@ namespace RPGClone.UI
                 MMOPlayerInteractionService.RequestDuel(participant.CharacterId);
                 HideContextMenu();
             });
+            string localId = MMOGameplaySessionService.LocalPlayer.CharacterId;
+            MMORealmGroup group = MMORealmGroups.Find(localId);
+            MMORealmGroup targetGroup = MMORealmGroups.Find(participant.CharacterId);
+            ConfigureGroupAction("Invite to Group", targetGroup == null && (group == null || group.leader == localId),
+                () => MMORealmCommands.Send("group.invite", target: participant.CharacterId));
+            ConfigureGroupAction("Leave Group", group != null, () => MMORealmCommands.Send("group.leave"));
+            bool canManage = group != null && group == targetGroup && group.leader == localId;
+            ConfigureGroupAction("Promote to Leader", canManage, () => MMORealmCommands.Send("group.promote", target: participant.CharacterId));
+            ConfigureGroupAction("Remove from Group", canManage, () => MMORealmCommands.Send("group.kick", target: participant.CharacterId));
+            float row = -58f;
+            foreach (Button button in contextMenu.GetComponentsInChildren<Button>())
+            {
+                Place(button.GetComponent<RectTransform>(), new Vector2(12f, row), new Vector2(166f, 24f), new Vector2(0f, 1f));
+                row -= 26f;
+            }
+            contextMenu.sizeDelta = new Vector2(190f, -row + 8f);
         }
 
         private void EnsureContextMenu()
@@ -176,6 +205,10 @@ namespace RPGClone.UI
             Place(section.rectTransform, new Vector2(12f, -34f), new Vector2(166f, 20f), new Vector2(0f, 1f));
             CreateContextButton("Trade", -58f);
             CreateContextButton("Duel", -84f);
+            CreateContextButton("Invite to Group", -110f);
+            CreateContextButton("Leave Group", -136f);
+            CreateContextButton("Promote to Leader", -162f);
+            CreateContextButton("Remove from Group", -188f);
             contextMenu.gameObject.SetActive(false);
         }
 
@@ -208,6 +241,70 @@ namespace RPGClone.UI
         private void HideContextMenu()
         {
             contextMenu?.gameObject.SetActive(false);
+        }
+
+        private void ConfigureGroupAction(string label, bool visible, Action action)
+        {
+            Transform button = contextMenu.Find(label);
+            if (button == null) return;
+            button.gameObject.SetActive(visible);
+            ConfigureContextAction(label, () => { action(); HideContextMenu(); });
+        }
+
+        private void ShowRealmFailure(string message)
+        {
+            if (canvas == null) return;
+            if (realmNotice == null)
+            {
+                realmNotice = CreateTooltipPanel("Realm Message", canvas.transform).rectTransform;
+                realmNotice.anchorMin = realmNotice.anchorMax = new Vector2(0.5f, 1f);
+                realmNotice.pivot = new Vector2(0.5f, 1f);
+                realmNotice.anchoredPosition = new Vector2(0f, -160f);
+                realmNotice.sizeDelta = new Vector2(440f, 48f);
+                realmNoticeText = MMOUiFactory.CreateText("Message", realmNotice, 14, FontStyle.Bold, TextAnchor.MiddleCenter);
+                realmNoticeText.color = new Color(1f, 0.65f, 0.35f);
+                MMOUiFactory.Stretch(realmNoticeText.rectTransform);
+            }
+            realmNoticeText.text = message;
+            noticeUntil = Time.unscaledTime + 5f;
+            realmNotice.gameObject.SetActive(true);
+        }
+
+        private void RefreshGroupUi()
+        {
+            MMORealmGroupInvite invite = MMORealmGroups.PendingFor(MMOGameplaySessionService.LocalPlayer.CharacterId);
+            if (invite == null)
+            {
+                groupRequestPopup?.gameObject.SetActive(false);
+                displayedGroupInvite = null;
+                return;
+            }
+            if (canvas == null) return;
+            if (groupRequestPopup == null)
+            {
+                Image panel = CreateTooltipPanel("Group Invitation", canvas.transform);
+                groupRequestPopup = panel.rectTransform;
+                groupRequestPopup.anchorMin = groupRequestPopup.anchorMax = new Vector2(0.5f, 0.5f);
+                groupRequestPopup.pivot = new Vector2(0.5f, 0.5f);
+                groupRequestPopup.anchoredPosition = new Vector2(0f, 130f);
+                groupRequestPopup.sizeDelta = new Vector2(380f, 148f);
+                groupRequestText = MMOUiFactory.CreateText("Invitation", groupRequestPopup, 15, FontStyle.Bold, TextAnchor.MiddleCenter);
+                Place(groupRequestText.rectTransform, new Vector2(16f, -14f), new Vector2(348f, 76f), new Vector2(0f, 1f));
+                groupAcceptButton = MMOStandardWindow.CreateQuestActionButton("Accept", groupRequestPopup, "Accept");
+                groupDeclineButton = MMOStandardWindow.CreateQuestActionButton("Decline", groupRequestPopup, "Decline");
+                Place(groupAcceptButton.GetComponent<RectTransform>(), new Vector2(34f, 16f), new Vector2(140f, 34f), Vector2.zero);
+                Place(groupDeclineButton.GetComponent<RectTransform>(), new Vector2(206f, 16f), new Vector2(140f, 34f), Vector2.zero);
+            }
+            if (displayedGroupInvite != invite.id)
+            {
+                displayedGroupInvite = invite.id;
+                groupRequestText.text = $"{MMOPlayerInteractionService.GetPlayerName(invite.sender)} invites you to join a group.";
+                groupAcceptButton.onClick.RemoveAllListeners();
+                groupDeclineButton.onClick.RemoveAllListeners();
+                groupAcceptButton.onClick.AddListener(() => MMORealmCommands.Send("group.respond", invite.id, flag: true));
+                groupDeclineButton.onClick.AddListener(() => MMORealmCommands.Send("group.respond", invite.id, flag: false));
+            }
+            groupRequestPopup.gameObject.SetActive(true);
         }
 
         private void RefreshDuelUi()

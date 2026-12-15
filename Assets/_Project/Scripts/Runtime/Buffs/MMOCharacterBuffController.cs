@@ -254,6 +254,7 @@ namespace RPGClone.Buffs
 
         private void TickPeriodicBuffs()
         {
+            if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly) return;
             foreach (MMOActiveBuff buff in activeBuffs)
             {
                 if (!buff.IsTickReady)

@@ -43,6 +43,7 @@ namespace RPGClone.CharacterSelection
                 await persistenceAgent.SaveCurrentCharacterAsync();
             }
 
+            await RPGClone.Multiplayer.MMONetcodeSessionService.DisconnectAsync();
             MMOCharacterSession.Clear();
             SceneManager.LoadScene(characterSelectionSceneName);
         }

@@ -35,6 +35,8 @@ namespace RPGClone.Inventory
 
         public static MMOItemDefinition FindLoadedById(string itemId)
         {
+            RPGClone.Multiplayer.MMORealmContent content = RPGClone.Multiplayer.MMORealmContent.Current;
+            if (content != null) return content.FindItem(itemId);
             if (string.IsNullOrWhiteSpace(itemId))
             {
                 return null;

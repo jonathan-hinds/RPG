@@ -23,6 +23,8 @@ namespace RPGClone.UI
         private MMOItemDefinition selectedReward;
         private bool selectedQuestTurnIn;
         private bool usesGeneratedFrame;
+        private bool actionPending;
+        private int dialogVersion;
 
         public static MMOQuestDialogPresenter Instance { get; private set; }
 
@@ -48,6 +50,8 @@ namespace RPGClone.UI
 
         public void OpenNpc(MMOQuestNpc newNpc, MMOQuestLog newQuestLog)
         {
+            dialogVersion++;
+            actionPending = false;
             npc = newNpc;
             questLog = newQuestLog;
             selectedQuest = null;
@@ -61,6 +65,8 @@ namespace RPGClone.UI
 
         public void Close()
         {
+            dialogVersion++;
+            actionPending = false;
             selectedQuest = null;
             selectedReward = null;
             selectedQuestTurnIn = false;
@@ -388,18 +394,25 @@ namespace RPGClone.UI
             ConfigureQuestActionButton(acceptButton, "Accept", true, CompleteOrAcceptSelectedQuest);
         }
 
-        private void CompleteOrAcceptSelectedQuest()
+        private async void CompleteOrAcceptSelectedQuest()
         {
-            if (selectedQuestTurnIn)
+            if (actionPending || questLog == null || selectedQuest == null) return;
+            actionPending = true;
+            int version = dialogVersion;
+            acceptButton.interactable = false;
+            completeButton.interactable = false;
+            try
             {
-                questLog?.TryComplete(selectedQuest, selectedReward);
+                bool succeeded;
+                if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(questLog))
+                    succeeded = await RPGClone.Multiplayer.MMORealmMessages.SendAndWaitAsync(new RPGClone.Multiplayer.MMORealmCommand
+                    { kind = selectedQuestTurnIn ? "quest.complete" : "quest.accept", id = selectedQuest.QuestId, choice = selectedReward != null ? selectedReward.ItemId : null });
+                else succeeded = selectedQuestTurnIn ? questLog.TryComplete(selectedQuest, selectedReward) : questLog.TryAccept(selectedQuest);
+                if (this == null || version != dialogVersion) return;
+                if (succeeded) Close();
+                else RefreshList();
             }
-            else
-            {
-                questLog?.TryAccept(selectedQuest);
-            }
-
-            RefreshList();
+            finally { if (this != null && version == dialogVersion) actionPending = false; }
         }
 
         private static bool HasChoiceRewards(MMOQuestRewardDefinition rewards)

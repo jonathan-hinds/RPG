@@ -57,6 +57,7 @@ namespace RPGClone.Characters
 
         public void AddExperience(int amount)
         {
+            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this)) return;
             EnsureReferences();
             if (amount <= 0 || identity == null || progression == null || IsAtMaxLevel)
             {

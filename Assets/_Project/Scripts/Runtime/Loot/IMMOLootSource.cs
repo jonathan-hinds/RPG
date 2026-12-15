@@ -3,6 +3,11 @@ using RPGClone.Inventory;
 
 namespace RPGClone.Loot
 {
+    public interface IMMORemoteLootSource
+    {
+        System.Threading.Tasks.Task<bool> TryLootAsync(MMOInventoryContainer inventory, int? index);
+    }
+
     public interface IMMOLootSource
     {
         string DisplayName { get; }

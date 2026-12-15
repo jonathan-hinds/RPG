@@ -49,7 +49,9 @@ namespace RPGClone.Vfx.Shaman
             sourcePosition = context.SourcePosition;
             targetPosition = ResolveTargetPosition(context.TargetPosition);
             float distance = Vector3.Distance(sourcePosition, targetPosition);
-            travelDuration = Mathf.Clamp(distance / Mathf.Max(1f, profile.ProjectileSpeed), 0.05f, 0.2f);
+            travelDuration = context.Ability != null && context.Ability.Projectile.Enabled
+                ? context.Ability.Projectile.TravelSeconds(distance)
+                : Mathf.Clamp(distance / Mathf.Max(1f, profile.ProjectileSpeed), 0.05f, 0.2f);
             startedAt = Time.time;
             initialized = true;
             hitRequested = false;
@@ -186,6 +188,8 @@ namespace RPGClone.Vfx.Shaman
 
         private Vector3 ResolveTargetPosition(Vector3 fallback)
         {
+            if (context.Ability != null && context.Ability.Projectile.Enabled && context.Target != null)
+                return context.Ability.Projectile.Target(context.Target.transform);
             if (target == null)
             {
                 return fallback;
