@@ -20,7 +20,7 @@ Deep teal shifts toward sage and warm gold at the margins. The reeds use olive, 
 - [Blizzard’s swimming controls](https://media.battle.net/documents/wow/WoW-BradyGAMES-enUS-Guide.pdf#page=65) and [Vanilla player notes](https://www.wowhead.com/classic/quest%3D125/the-lost-tools) inform the controls. The movement multiplier follows [normal swim speed](https://warcraft.wiki.gg/wiki/Swim) at 67.46% of run speed. [Classic players disagree on the speed benefit of jumping](https://us.forums.blizzard.com/en/wow/t/has-the-lack-of-water-jumping-been-addressed/181467). This version deliberately allows faster travel during a surface jump.
 - The [breath history](https://warcraft.wiki.gg/wiki/Breath) supports 60 seconds before the later expansion change and damage every second after exhaustion. The server checks the head at 1.78 m above the player's feet. Project tuning gives 10 seconds of air back per second above water and charges 20% of maximum health per full second without air. The meter hides at full breath.
 - [Land and water aggro](https://warcraft.wiki.gg/wiki/Swim) varies by creature. All current enemies are land-bound. A pursuer approaches the bank, stops attacking and waits five seconds before using its existing evade and return behavior. It can resume pursuit if the target returns to land. The five-second wait and twelve-second approach limit are project choices.
-- Set **Swim Idle**, **Swim Forward**, **Swim Backwards**, **Swim Up** and **Swim Down** on each existing `MMOPlayerLocomotionAnimationSet`. Use in-place, looping clips with the same rig as the existing set. The animator reuses its locomotion overrides and retains the land idle pose until swim clips are assigned.
+- The human animation set uses **Swim Idle**, **Swim Forward** and **Swim Backwards**. Pure vertical travel uses SwimIdle. Forward and reverse travel pitch in opposite directions around the hips, with the same directional yaw as land strafing. The animation never steers the capsule. Hold Space to rise, then release and press again to jump at the surface. The existing water speed multiplier and jump boost are retained.
 
 ## Authoring another zone
 
@@ -33,7 +33,7 @@ The water materials use the recording’s curved sheet, scrolling noise, UV warp
 
 ## Realm acceptance
 
-Use matching protocol 8 Highlands builds. Protocols 6 and 7 have smaller ponds and different navigation. Protocol 5 predates swimming. Do not mix versions. With two authenticated accounts on separate machines, check these cases in a matching realm.
+Use matching protocol 9 Highlands builds. Protocol 8 lacks the interaction pose in participant snapshots. Protocols 6 and 7 have smaller ponds and different navigation. Protocol 5 predates swimming. Do not mix versions. With two authenticated accounts on separate machines, check these cases in a matching realm.
 
 1. Compare local and remote transitions while wading, diving, hovering, reversing and jumping. Check for position corrections and lingering jump poses. Orbit the camera underwater with the player's head above water and confirm breath stays full.
 2. Remain submerged for 61 seconds. Check the owner's meter, first damage tick and replicated health. Surface for two seconds, dive again and verify the partial refill. Check death and re-entry.

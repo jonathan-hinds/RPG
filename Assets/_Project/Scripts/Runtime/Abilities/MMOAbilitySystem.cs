@@ -345,10 +345,7 @@ namespace RPGClone.Abilities
                 return Fail(ability, resolvedTarget, "Cannot attack that target.", out failureReason);
             }
 
-            float effectiveRange = ability.IsAutoAttack && identity.Stats != null
-                ? identity.Stats.MeleeRange
-                : ability.Range;
-            if (!IsInRange(resolvedTarget, effectiveRange))
+            if (!IsInAbilityRange(ability, resolvedTarget))
             {
                 return Fail(ability, resolvedTarget, "Target is too far away.", out failureReason);
             }
@@ -444,6 +441,38 @@ namespace RPGClone.Abilities
 
             ApplyAreaEffects(ability, targetPosition);
             AbilityUsed?.Invoke(this, ability, null);
+        }
+
+        public bool IsInAbilityRange(MMOAbilityDefinition ability, MMOCharacterIdentity target)
+        {
+            if (ability == null || target == null) return false;
+            if (!ability.IsAutoAttack) return IsInRange(target, ability.Range);
+
+            MMOCharacterIdentity source = Identity;
+            float reach = source.Stats != null ? source.Stats.MeleeRange : ability.Range;
+            bool withinReach = IsInRange(target, reach);
+            if (withinReach || source.Faction != MMOEntityFaction.Player) return withinReach;
+
+            // Measure the gap between the bodies, keeping the full height difference on slopes.
+            Vector3 offset = target.transform.position - transform.position;
+            float horizontal = new Vector2(offset.x, offset.z).magnitude;
+            float gap = Mathf.Max(0f, horizontal - BodyRadius(source) - BodyRadius(target));
+            return gap * gap + offset.y * offset.y <= reach * reach;
+        }
+
+        private static float BodyRadius(MMOCharacterIdentity character)
+        {
+            // Only root movement capsules count. Never derive reach from a visual or interaction trigger.
+            float radius;
+            if (character.TryGetComponent(out CharacterController controller))
+                radius = controller.radius;
+            else if (character.TryGetComponent(out CapsuleCollider capsule) && !capsule.isTrigger)
+                radius = capsule.radius;
+            else
+                return 0f;
+
+            Vector3 scale = character.transform.lossyScale;
+            return Mathf.Min(0.8f, radius * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z)));
         }
 
         public bool IsInRange(MMOCharacterIdentity target, float range)

@@ -23,6 +23,12 @@ MonoBehaviour:
   walkSpeed: 1.45
   runSpeed: 7.25
   movementDampSeconds: 0.12
+  npcWalk: {fileID: 7400000, guid: 8da14f4e734ed974f89dd9f6502a01df, type: 2}
+  swimIdle: {fileID: 7400000, guid: 1c481a7dc8e4fe741b3807bea1435eb4, type: 2}
+  swimForward: {fileID: 7400000, guid: e4d19cf2925950b46941e0b0e4af3f85, type: 2}
+  swimBackwards: {fileID: 7400000, guid: 456fd7459653b224a9bb538cbf31d012, type: 2}
+  swimUp: {fileID: 0}
+  swimDown: {fileID: 0}
   applyRootMotion: 0
   modelYawOffsetDegrees: 0
   movingLandingPlanarSpeedThreshold: 1.2

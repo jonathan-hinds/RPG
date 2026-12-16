@@ -35,6 +35,8 @@ namespace RPGClone.Multiplayer
         public float turn;
         public float yaw;
         public float pitch;
+        // Cosmetic intent only. Item transfers still require a validated loot command.
+        public bool lootWindowOpen;
         public bool ascend;
         public bool descend;
         public bool jump;
@@ -134,20 +136,22 @@ namespace RPGClone.Multiplayer
                 TryRead(reader, out BreathUpdate update)) BreathSeconds = update.seconds;
         }
 
-        public static void SendInput(MMOInputState input, float yaw, float pitch = 0)
+        public static uint SendInput(MMOInputState input, float yaw, float pitch = 0)
         {
             Initialize();
             jumpQueued |= input.JumpPressed;
             if (input.JumpPressed) jumpSequence++;
-            if (!MMONetcodeSessionService.IsConnected || Time.unscaledTime < nextInputTime) return;
+            if (!MMONetcodeSessionService.IsConnected || Time.unscaledTime < nextInputTime) return 0;
             nextInputTime = Time.unscaledTime + 0.05f;
             Send(InputMessage, NetworkManager.ServerClientId, new MMORealmInput
             {
                 sequence = ++sequence, forward = input.Forward, strafe = input.Strafe, turn = input.Turn,
+                lootWindowOpen = UI.MMOLootWindowPresenter.IsLooting,
                 ascend = input.Ascend, descend = input.Descend, pitch = pitch,
                 jump = jumpQueued, jumpSequence = jumpSequence, yaw = yaw, facingCamera = input.RightMouseHeld
             }, NetworkDelivery.UnreliableSequenced);
             jumpQueued = false;
+            return sequence;
         }
 
         private static void OnInput(ulong clientId, FastBufferReader reader)

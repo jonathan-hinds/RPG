@@ -224,6 +224,8 @@ namespace RPGClone.EditorTools
             }
 
             ConfigureUpperBodyLayer(controller, mask);
+            if (rig.ControllerPath == PlayerControllerPath)
+                MMOCharacterMotionImporter.ConfigureInteractions(controller);
             EditorUtility.SetDirty(controller);
             return controller;
         }

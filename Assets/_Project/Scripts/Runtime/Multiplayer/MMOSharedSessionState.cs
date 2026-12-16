@@ -82,6 +82,10 @@ namespace RPGClone.Multiplayer
     [Serializable]
     public sealed class MMOSessionParticipantRuntimeSnapshot
     {
+        // Only the live, authenticated runtime stream drives movement reconciliation.
+        [NonSerialized] public uint acknowledgedInput;
+        [NonSerialized] public Vector3 inputOrigin;
+        public Player.MMOGroundPose groundPose;
         public string sessionId;
         public string characterId;
         public Vector3SaveData position;
@@ -239,7 +243,9 @@ namespace RPGClone.Multiplayer
             Vector3 position,
             Vector3 rotationEuler,
             int currentHealth,
-            int currentMana)
+            int currentMana,
+            Player.MMOGroundPose groundPose = Player.MMOGroundPose.Standing,
+            uint acknowledgedInput = 0, Vector3 inputOrigin = default)
         {
             if (string.IsNullOrWhiteSpace(sessionId) || string.IsNullOrWhiteSpace(characterId))
             {
@@ -248,6 +254,9 @@ namespace RPGClone.Multiplayer
 
             MMOSessionParticipantRuntimeSnapshot runtimeSnapshot = new()
             {
+                acknowledgedInput = acknowledgedInput,
+                inputOrigin = inputOrigin,
+                groundPose = groundPose,
                 sessionId = sessionId,
                 characterId = characterId,
                 position = new Vector3SaveData(position),
@@ -263,7 +272,7 @@ namespace RPGClone.Multiplayer
 
             using (AcquireStateLease())
             {
-                UpsertParticipantRuntimeInLease(sessionId, characterId, position, rotationEuler, currentHealth, currentMana);
+                UpsertParticipantRuntimeInLease(sessionId, characterId, position, rotationEuler, currentHealth, currentMana, groundPose);
             }
         }
 
@@ -397,7 +406,8 @@ namespace RPGClone.Multiplayer
             Vector3 targetPosition,
             bool hasGroundTarget,
             string initiallyAppliedCharacterId,
-            string targetEnemySpawnId = "")
+            string targetEnemySpawnId = "",
+            float swingDurationSeconds = 0f)
         {
             PublishAbilityEvent(
                 sessionId,
@@ -409,7 +419,7 @@ namespace RPGClone.Multiplayer
                 0,
                 targetPosition,
                 hasGroundTarget,
-                0f,
+                swingDurationSeconds,
                 initiallyAppliedCharacterId);
         }
 
@@ -2152,7 +2162,8 @@ namespace RPGClone.Multiplayer
             Vector3 position,
             Vector3 rotationEuler,
             int currentHealth,
-            int currentMana)
+            int currentMana,
+            Player.MMOGroundPose? groundPose = null)
         {
             MMOSharedSessionRuntimeStore store = LoadRuntimeStore();
             if (Prune(store))
@@ -2171,7 +2182,8 @@ namespace RPGClone.Multiplayer
                 };
                 store.participants.Add(existing);
             }
-            else if (IsSameRuntimeSnapshot(existing, position, rotationEuler, currentHealth, currentMana))
+            else if ((!groundPose.HasValue || existing.groundPose == groundPose.Value)
+                && IsSameRuntimeSnapshot(existing, position, rotationEuler, currentHealth, currentMana))
             {
                 return;
             }
@@ -2180,6 +2192,7 @@ namespace RPGClone.Multiplayer
             existing.rotationEuler = new Vector3SaveData(rotationEuler);
             existing.currentHealth = currentHealth;
             existing.currentMana = currentMana;
+            if (groundPose.HasValue) existing.groundPose = groundPose.Value;
             existing.updatedUtcTicks = DateTime.UtcNow.Ticks;
             SaveRuntimeStore(store);
         }
@@ -2237,6 +2250,7 @@ namespace RPGClone.Multiplayer
                     rotationEuler = source.rotationEuler,
                     currentHealth = source.currentHealth,
                     currentMana = source.currentMana,
+                    groundPose = source.groundPose,
                     updatedUtcTicks = source.updatedUtcTicks
                 };
         }

@@ -17,11 +17,14 @@ namespace RPGClone.Multiplayer
         private Combat.MMOCombatant combatant;
         private float lastSentBreath = Water.MMOBreath.Capacity;
         public float AimPitch => Mathf.Clamp(controls?.pitch ?? 0, -89, 89);
+        private MMOPlayerMotor motor;
+        private Buffs.MMOCharacterBuffController buffs;
         private float nextPublish;
         private float nextRuntime;
         private readonly HashSet<string> commands = new();
         private readonly Queue<string> commandOrder = new();
         private uint inputSequence;
+        private Vector3 inputOrigin;
         private uint observedJumpSequence;
         private float inputAt;
         private MMORealmInput controls;
@@ -48,6 +51,7 @@ namespace RPGClone.Multiplayer
         {
             if (input.sequence <= inputSequence) return;
             inputSequence = input.sequence;
+            inputOrigin = transform.position;
             bool newJump = input.jumpSequence != observedJumpSequence;
             observedJumpSequence = input.jumpSequence;
             input.jump = newJump || controls != null && controls.jump;
@@ -97,6 +101,8 @@ namespace RPGClone.Multiplayer
             Admission = admission;
             identity = GetComponent<MMOCharacterIdentity>();
             combatant = GetComponent<Combat.MMOCombatant>();
+            motor = GetComponent<MMOPlayerMotor>();
+            buffs = GetComponent<Buffs.MMOCharacterBuffController>();
             persistence = GetComponent<MMOCharacterPersistenceAgent>();
             persistence.ApplyRealmState(admission.characterData, true);
             persistence.enabled = false;
@@ -126,6 +132,16 @@ namespace RPGClone.Multiplayer
             });
         }
 
+        private MMOGroundPose ResolveGroundPose()
+        {
+            if (!combatant.IsAlive || !motor || !motor.IsGrounded || motor.CurrentPlanarSpeed > .05f)
+                return MMOGroundPose.Standing;
+            if (!buffs) buffs = GetComponent<Buffs.MMOCharacterBuffController>();
+            if (buffs != null && buffs.IsEatingOrDrinking) return MMOGroundPose.Seated;
+            return controls != null && controls.lootWindowOpen && Time.unscaledTime - inputAt <= .3f
+                ? MMOGroundPose.Looting : MMOGroundPose.Standing;
+        }
+
         private void Update()
         {
             bool submerged = combatant.IsAlive && Water.MMOWaterBody.At(transform.position, Water.MMOWaterBody.BreathDepth);
@@ -147,7 +163,8 @@ namespace RPGClone.Multiplayer
             {
                 nextRuntime = Time.unscaledTime + 0.05f;
                 MMOSharedSessionState.UpsertParticipantRuntime(MMORealmConfiguration.RealmId, CharacterId,
-                    transform.position, transform.eulerAngles, identity.Health.CurrentValue, identity.Mana.CurrentValue);
+                    transform.position, transform.eulerAngles, identity.Health.CurrentValue, identity.Mana.CurrentValue, ResolveGroundPose(),
+                    inputSequence, inputOrigin);
             }
         }
     }

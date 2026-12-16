@@ -33,6 +33,9 @@ namespace RPGClone.Multiplayer
             {
                 case "ability.use":
                     MMOAbilityDefinition ability = actor.GetComponent<MMOCharacterPersistenceAgent>().FindAbilityById(command.id);
+                    // Even a generic ability request must respect the actor's weapon timer.
+                    if (ability != null && ability.IsAutoAttack)
+                        return !command.flag && actor.GetComponent<MMOAutoAttackController>().StartAutoAttack(ResolveTarget(command.target));
                     return command.flag
                         ? abilities.TryUseAbilityAtPosition(ability, command.position.ToVector3(), out failure)
                         : abilities.TryUseAbility(ability, ResolveTarget(command.target), out failure);
@@ -54,6 +57,13 @@ namespace RPGClone.Multiplayer
                         if (experience == null || experience.IsAtMaxLevel || !inventory.TryRemoveItem(item, 1)) return false;
                         experience.AddExperience(item.ExperienceRewardAmount);
                         return true;
+                    }
+                    if ((item.ConsumableType == MMOConsumableType.Food || item.ConsumableType == MMOConsumableType.Water)
+                        && actor.TryGetComponent(out Player.MMOPlayerMotor motor)
+                        && (!motor.IsGrounded || motor.CurrentPlanarSpeed > .05f))
+                    {
+                        failure = "Stand still on land to eat or drink.";
+                        return false;
                     }
                     if (!actor.GetComponent<MMOConsumableEffectController>().TryConsume(item)) return false;
                     return inventory.TryRemoveItem(item, 1);

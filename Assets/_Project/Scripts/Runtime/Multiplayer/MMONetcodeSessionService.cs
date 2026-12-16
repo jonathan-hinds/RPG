@@ -155,6 +155,9 @@ namespace RPGClone.Multiplayer
             manager.NetworkConfig ??= new NetworkConfig();
             manager.NetworkConfig.ProtocolVersion = MMORealmConfiguration.GameProtocolVersion;
             manager.NetworkConfig.NetworkTransport = manager.GetComponent<UnityTransport>() ?? manager.gameObject.AddComponent<UnityTransport>();
+            // Leave room for multiple viewers and fragmented reliable gameplay traffic.
+            UnityTransport transport = (UnityTransport)manager.NetworkConfig.NetworkTransport;
+            transport.MaxPacketQueueSize = Mathf.Max(transport.MaxPacketQueueSize, 512);
             manager.NetworkConfig.EnableSceneManagement = false;
             manager.NetworkConfig.ConnectionApproval = true;
             manager.NetworkConfig.ClientConnectionBufferTimeout = 25;

@@ -26,7 +26,7 @@ namespace RPGClone.Multiplayer
         private const int MaximumAbilityIdentifierLength = 128;
         private const int MaximumRememberedConsumableRequests = 4096;
         private const int MaximumJsonPayloadBytes = 2 * 1024 * 1024;
-        private const int RuntimeSnapshotWriterCapacity = (MaximumRuntimeIdentifierLength * 2) + 64;
+        private const int RuntimeSnapshotWriterCapacity = (MaximumRuntimeIdentifierLength * 2) + 80;
         private const NetworkDelivery SharedSessionDelivery = NetworkDelivery.ReliableFragmentedSequenced;
         private const NetworkDelivery RuntimeSnapshotDelivery = NetworkDelivery.UnreliableSequenced;
         private static NetworkManager registeredManager;
@@ -183,37 +183,15 @@ namespace RPGClone.Multiplayer
             return false;
         }
 
-        public static bool TryBroadcastEnemyRuntime(EnemySnapshot snapshot)
+        public static void SendEnemyRuntime(ulong clientId, EnemySnapshot snapshot)
         {
-            Initialize();
             NetworkManager manager = NetworkManager.Singleton;
-            if (manager?.CustomMessagingManager == null
-                || !manager.IsServer
-                || !manager.IsListening
-                || applyingRemoteEnemySnapshot
-                || !IsValidEnemyRuntimeSnapshot(snapshot))
-            {
-                return false;
-            }
+            if (manager?.CustomMessagingManager == null || !manager.IsServer || !manager.IsListening
+                || applyingRemoteEnemySnapshot || !IsValidEnemyRuntimeSnapshot(snapshot)) return;
 
-            bool sent = false;
             using FastBufferWriter writer = CreateEnemyRuntimeWriter(snapshot);
-            foreach (ulong clientId in manager.ConnectedClientsIds)
-            {
-                if (clientId == manager.LocalClientId)
-                {
-                    continue;
-                }
-
-                manager.CustomMessagingManager.SendNamedMessage(
-                    EnemyRuntimeMessageName,
-                    clientId,
-                    writer,
-                    NetworkDelivery.Unreliable);
-                sent = true;
-            }
-
-            return sent;
+            manager.CustomMessagingManager.SendNamedMessage(
+                EnemyRuntimeMessageName, clientId, writer, NetworkDelivery.Unreliable);
         }
 
         public static void BroadcastSnapshotIfHost(string snapshotJson)
@@ -431,6 +409,10 @@ namespace RPGClone.Multiplayer
             }
 
             ApplyParticipantRuntimeSnapshot(snapshot);
+            if (snapshot.acknowledgedInput != 0 && MMOCharacterSession.HasSelectedCharacter
+                && MMOCharacterSession.SelectedCharacter.characterId == snapshot.characterId
+                && MMOGameplaySessionService.LocalPlayer.TryGetComponent(out Player.MMOPlayerMotor motor))
+                motor.AcknowledgeMovement(snapshot.acknowledgedInput, snapshot.inputOrigin);
         }
 
         private static void OnEnemyRuntimeMessage(ulong senderClientId, FastBufferReader reader)
@@ -834,7 +816,8 @@ namespace RPGClone.Multiplayer
                     snapshot.position.ToVector3(),
                     snapshot.rotationEuler.ToVector3(),
                     snapshot.currentHealth,
-                    snapshot.currentMana);
+                    snapshot.currentMana,
+                    snapshot.groundPose);
             }
             catch (Exception exception)
             {
@@ -882,6 +865,9 @@ namespace RPGClone.Multiplayer
             writer.WriteValueSafe(rotationEuler);
             writer.WriteValueSafe(snapshot.currentHealth);
             writer.WriteValueSafe(snapshot.currentMana);
+            writer.WriteValueSafe((byte)snapshot.groundPose);
+            writer.WriteValueSafe(snapshot.acknowledgedInput);
+            writer.WriteValueSafe(snapshot.inputOrigin);
             writer.WriteValueSafe(snapshot.updatedUtcTicks);
             return writer;
         }
@@ -899,6 +885,11 @@ namespace RPGClone.Multiplayer
                 reader.ReadValueSafe(out Vector3 rotationEuler);
                 reader.ReadValueSafe(out int currentHealth);
                 reader.ReadValueSafe(out int currentMana);
+                reader.ReadValueSafe(out byte pose);
+                if (pose > (byte)Player.MMOGroundPose.Seated) return false;
+                reader.ReadValueSafe(out uint acknowledgedInput);
+                reader.ReadValueSafe(out Vector3 inputOrigin);
+                if (!IsFinite(inputOrigin)) return false;
                 reader.ReadValueSafe(out long updatedUtcTicks);
 
                 snapshot = new MMOSessionParticipantRuntimeSnapshot
@@ -909,6 +900,9 @@ namespace RPGClone.Multiplayer
                     rotationEuler = new Vector3SaveData(rotationEuler),
                     currentHealth = currentHealth,
                     currentMana = currentMana,
+                    groundPose = (Player.MMOGroundPose)pose,
+                    acknowledgedInput = acknowledgedInput,
+                    inputOrigin = inputOrigin,
                     updatedUtcTicks = updatedUtcTicks
                 };
                 return IsValidRuntimeSnapshot(snapshot);

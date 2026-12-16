@@ -27,6 +27,10 @@ namespace RPGClone.Player
         [SerializeField, Min(0.01f)] private float runSpeed = 7.25f;
         [SerializeField, Min(0f)] private float movementDampSeconds = 0.12f;
 
+        [Header("Human NPCs")]
+        [SerializeField] private AnimationClip npcWalk;
+        public AnimationClip NpcWalk => npcWalk ? npcWalk : Walk;
+
         [Header("Swimming (optional)")]
         [SerializeField] private AnimationClip swimIdle;
         [SerializeField] private AnimationClip swimForward;

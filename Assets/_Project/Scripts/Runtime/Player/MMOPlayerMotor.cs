@@ -70,14 +70,29 @@ namespace RPGClone.Player
             }
         }
 
+        private readonly MMOMovementReconciliation reconciliation = new();
+
+        public void AcknowledgeMovement(uint sequence, Vector3 origin)
+        {
+            if (!reconciliation.Acknowledge(sequence, origin, transform.position, out Vector3 warp)) return;
+            bool active = characterController.enabled;
+            if (active) characterController.enabled = false;
+            transform.position = warp;
+            if (active) characterController.enabled = true;
+        }
+
         private void Update()
         {
             RPGClone.Multiplayer.MMORealmActor realmActor = GetComponent<RPGClone.Multiplayer.MMORealmActor>();
             if (!RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess && !RPGClone.Multiplayer.MMONetcodeSessionService.IsConnected) return;
             MMOInputState input = realmActor != null ? realmActor.MovementInput : inputReader.Current;
             if (realmActor == null)
-                RPGClone.Multiplayer.MMORealmMessages.SendInput(input, cameraController != null ? cameraController.PlanarYaw : transform.eulerAngles.y,
+            {
+                uint sent = RPGClone.Multiplayer.MMORealmMessages.SendInput(input,
+                    cameraController != null ? cameraController.PlanarYaw : transform.eulerAngles.y,
                     cameraController != null ? cameraController.Pitch : 0);
+                reconciliation.Record(sent, transform.position);
+            }
             MMOPlayerMovementConfig config = movementConfig;
             if (config == null)
             {
@@ -119,7 +134,7 @@ namespace RPGClone.Player
 
             Vector3 motion = horizontalVelocity;
             motion.y = verticalVelocity;
-            CollisionFlags collisionFlags = characterController.Move(motion * Time.deltaTime);
+            CollisionFlags collisionFlags = characterController.Move(motion * Time.deltaTime + reconciliation.Step(Time.deltaTime));
             UpdateGrounding(collisionFlags, config, jumpedThisFrame);
         }
 
@@ -131,16 +146,23 @@ namespace RPGClone.Player
             return Vector3.ClampMagnitude(new Vector3(input.Strafe, vertical, forward), 1);
         }
 
+        public static bool CanSurfaceJump(float room, bool prevented, bool descending, bool pressed) =>
+            room <= .085f && !prevented && !descending && pressed;
+
         private void Swim(float level, MMOInputState input, float pitch, bool prevented, MMOPlayerMovementConfig config)
         {
             lastGroundedTime = float.NegativeInfinity;
-            hasGroundContact = isGrounded = false;
+            wasGrounded = hasGroundContact = isGrounded = false;
             float room = level - MMOWaterBody.FloatDepth - transform.position.y;
             bool landing = !IsSwimming && verticalVelocity < 0 && room < 1.2f;
-            bool breach = room <= .085f && !prevented && !input.Descend && Time.time <= jumpBufferedUntil;
+            bool breach = CanSurfaceJump(room, prevented, input.Descend, Time.time <= jumpBufferedUntil);
             jumpBufferedUntil = float.NegativeInfinity;
             IsSwimming = !breach;
-            Vector3 direction = prevented ? Vector3.zero : transform.TransformDirection(SwimDirection(input, pitch));
+            Vector3 local = SwimDirection(input, pitch);
+            // At the waterline Space launches a jump. Don't spend planar speed on a clamped ascent.
+            if (breach || (room <= .001f && input.Ascend && !input.Descend))
+                local = Vector3.ClampMagnitude(new Vector3(input.Strafe, 0f, input.Forward), 1f);
+            Vector3 direction = prevented ? Vector3.zero : transform.TransformDirection(local);
             float speed = (input.Forward < 0 ? config.backwardSpeed : config.forwardSpeed) * GetMovementSpeedMultiplier();
             Vector3 velocity = direction * (speed * .6746f);
             verticalVelocity = velocity.y;
@@ -156,7 +178,9 @@ namespace RPGClone.Player
             Vector3 move = horizontalVelocity * Time.deltaTime;
             move.y = breach ? verticalVelocity * Time.deltaTime : Mathf.Min(room, verticalVelocity * Time.deltaTime);
             if (landing && !breach && verticalVelocity >= 0) move.y = room;
-            var flags = characterController.Move(move);
+            Vector3 correction = reconciliation.Step(Time.deltaTime);
+            if (!breach) correction.y = Mathf.Min(room - move.y, correction.y);
+            var flags = characterController.Move(move + correction);
             if (!breach && (flags != CollisionFlags.None || move.y == 0))
                 verticalVelocity = characterController.velocity.y;
         }

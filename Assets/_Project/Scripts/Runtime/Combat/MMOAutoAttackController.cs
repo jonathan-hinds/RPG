@@ -53,9 +53,18 @@ namespace RPGClone.Combat
 
         private void Update()
         {
-            HandleRightClickAttack();
-            if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly) return;
-            UpdateAutoAttack();
+            if (MMOGameplaySessionService.IsHostAuthority)
+            {
+                if (currentTarget != null) UpdateAutoAttack();
+                return;
+            }
+
+            if ((handleRightClickInput || currentTarget != null) && MMOGameplaySessionService.LocalPlayer.PlayerObject == gameObject)
+            {
+                HandleRightClickAttack();
+                if (currentTarget != null && (!combatant.IsAlive || currentTarget.Health.CurrentValue <= 0))
+                    currentTarget = null;
+            }
         }
 
         public void SetAutoAttackAbility(MMOAbilityDefinition ability)
@@ -96,44 +105,40 @@ namespace RPGClone.Combat
         public bool StartAutoAttack(MMOCharacterIdentity target)
         {
             EnsureInitialized();
-            if (combatant == null || !IsValidAttackTarget(combatant.Identity, target)) return false;
+            if (combatant == null || !combatant.IsAlive || !IsValidAttackTarget(combatant.Identity, target)) return false;
             if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
             {
                 if (!RPGClone.Multiplayer.MMORealmCommands.Send("attack.start", target: RPGClone.Multiplayer.MMORealmCommandRouter.TargetId(target))) return false;
                 currentTarget = target;
+                hasSwingTimer = nextSwingTime > Time.time;
                 return true;
             }
-            if (abilitySystem == null || combatant == null || target == null || autoAttackAbility == null)
-            {
-                abilitySystem?.TryUseAbility(autoAttackAbility, target, out _);
-                return false;
-            }
+            if (abilitySystem == null || autoAttackAbility == null) return false;
 
             if (!abilitySystem.KnowsAbility(autoAttackAbility))
             {
                 abilitySystem.LearnAbility(autoAttackAbility);
             }
 
-            MMOCombatant targetCombatant = target.GetComponent<MMOCombatant>();
-            if (targetCombatant == null || !targetCombatant.IsAlive || !MMOFactionRules.CanDamage(combatant.Identity, target))
-            {
-                abilitySystem.TryUseAbility(autoAttackAbility, target, out _);
-                return false;
-            }
-
+            if (currentTarget == target) return true;
             currentTarget = target;
-            combatant.EngageCombatWith(targetCombatant);
-            if (!hasSwingTimer || nextSwingTime <= Time.time)
+            combatant.EngageCombatWith(target.GetComponent<MMOCombatant>());
+            swingWindupStarted = false;
+            if (combatant.Identity.Faction == MMOEntityFaction.Player)
             {
-                ScheduleNextSwing();
+                // A ready weapon can swing immediately. Retargeting never resets its recovery.
+                if (nextSwingTime <= Time.time)
+                {
+                    currentSwingDuration = GetSwingDuration();
+                    nextSwingTime = Time.time;
+                }
+                hasSwingTimer = true;
             }
-
-            float effectiveRange = GetEffectiveAttackRange();
-            if (!abilitySystem.IsInRange(target, effectiveRange))
+            else if (!hasSwingTimer || nextSwingTime <= Time.time)
             {
-                abilitySystem.TryUseAbility(autoAttackAbility, target, out _);
-                nextSwingTime = Time.time + failedAttemptRetrySeconds;
-                swingWindupStarted = false;
+                ScheduleNextSwing(GetSwingDuration());
+                if (!abilitySystem.IsInAbilityRange(autoAttackAbility, target))
+                    nextSwingTime = Time.time + failedAttemptRetrySeconds;
             }
 
             return true;
@@ -147,7 +152,9 @@ namespace RPGClone.Combat
             combatant?.DisengageCombatWith(targetCombatant);
             currentTarget = null;
             hasSwingTimer = false;
-            nextSwingTime = 0f;
+            // Keep the player's last weapon recovery even across stop/start or a killing blow.
+            if (combatant == null || combatant.Identity.Faction != MMOEntityFaction.Player)
+                nextSwingTime = 0f;
             swingWindupStarted = false;
         }
 
@@ -171,15 +178,12 @@ namespace RPGClone.Combat
 
         public float GetAutoAttackCooldownRemaining()
         {
-            return Mathf.Max(0f, nextSwingTime - Time.time);
+            return HasActiveSwingTimer ? Mathf.Max(0f, nextSwingTime - Time.time) : 0f;
         }
 
         public float GetAutoAttackCooldownNormalized()
         {
-            float swingDelay = combatant != null && combatant.Identity != null && combatant.Identity.Stats != null
-                ? MMOCombatResolver.GetAttackSpeed(combatant.Identity)
-                : 2f;
-            return Mathf.Clamp01(GetAutoAttackCooldownRemaining() / Mathf.Max(0.1f, swingDelay));
+            return Mathf.Clamp01(GetAutoAttackCooldownRemaining() / CurrentSwingDuration);
         }
 
         private void HandleRightClickAttack()
@@ -235,11 +239,14 @@ namespace RPGClone.Combat
                 return;
             }
 
-            if (abilitySystem.IsInRange(currentTarget, GetEffectiveAttackRange()))
+            if (!abilitySystem.IsInAbilityRange(autoAttackAbility, currentTarget))
             {
-                FaceCurrentTarget();
+                // A range miss is not a swing. Check again on the next server tick.
+                if (Time.time >= nextSwingTime) swingWindupStarted = false;
+                return;
             }
 
+            FaceCurrentTarget();
             TryStartSwingWindup();
 
             if (Time.time < nextSwingTime)
@@ -247,6 +254,8 @@ namespace RPGClone.Combat
                 return;
             }
 
+            // Sample once so the release event and the server's next swing use the same speed.
+            currentSwingDuration = GetSwingDuration();
             if (!abilitySystem.TryUseAbility(autoAttackAbility, currentTarget, out _))
             {
                 nextSwingTime = Time.time + failedAttemptRetrySeconds;
@@ -254,19 +263,17 @@ namespace RPGClone.Combat
                 return;
             }
 
-            currentSwingDuration = combatant.Identity.Stats != null ? MMOCombatResolver.GetAttackSpeed(combatant.Identity) : 2f;
-            currentSwingDuration = Mathf.Max(0.1f, currentSwingDuration);
-            nextSwingTime = Time.time + currentSwingDuration;
-            hasSwingTimer = true;
-            swingWindupStarted = false;
+            ScheduleNextSwing(currentSwingDuration);
         }
 
-        private void ScheduleNextSwing()
+        private float GetSwingDuration()
         {
-            currentSwingDuration = combatant != null && combatant.Identity != null && combatant.Identity.Stats != null
-                ? MMOCombatResolver.GetAttackSpeed(combatant.Identity)
-                : 2f;
-            currentSwingDuration = Mathf.Max(0.1f, currentSwingDuration);
+            return Mathf.Max(0.1f, MMOCombatResolver.GetAttackSpeed(combatant.Identity));
+        }
+
+        private void ScheduleNextSwing(float duration)
+        {
+            currentSwingDuration = duration;
             nextSwingTime = Time.time + currentSwingDuration;
             hasSwingTimer = true;
             swingWindupStarted = false;
@@ -275,11 +282,6 @@ namespace RPGClone.Combat
         private void TryStartSwingWindup()
         {
             if (swingWindupStarted || currentTarget == null || autoAttackAbility == null)
-            {
-                return;
-            }
-
-            if (abilitySystem == null || !abilitySystem.IsInRange(currentTarget, GetEffectiveAttackRange()))
             {
                 return;
             }
@@ -303,14 +305,10 @@ namespace RPGClone.Combat
             AutoAttackWindupStarted?.Invoke(this, autoAttackAbility, currentTarget, currentSwingDuration, nextSwingTime);
         }
 
-        private float GetEffectiveAttackRange()
+        // Called only for a replicated release. A windup alone doesn't spend the swing.
+        internal void ShowReplicatedSwing(float duration)
         {
-            if (combatant != null && combatant.Identity != null && combatant.Identity.Stats != null)
-            {
-                return combatant.Identity.Stats.MeleeRange;
-            }
-
-            return autoAttackAbility != null ? autoAttackAbility.Range : 0f;
+            ScheduleNextSwing(duration > 0f ? duration : GetSwingDuration());
         }
 
         private bool IsAutoAttackSuspendedByAbility()

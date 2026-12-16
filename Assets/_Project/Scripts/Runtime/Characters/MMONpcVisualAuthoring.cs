@@ -45,14 +45,32 @@ namespace RPGClone.Characters
         public MMOEquipmentVisualDefinition Pants => pants;
         public MMOEquipmentVisualDefinition Boots => boots;
 
-        public float CurrentPlanarSpeed => 0f;
-        public Vector3 CurrentPlanarVelocity => Vector3.zero;
-        public float VerticalVelocity => 0f;
-        public bool IsSwimming => false;
-        public bool IsGrounded => true;
+        private Vector3 previousPosition;
+        private Vector3 velocity;
+        public float CurrentPlanarSpeed => CurrentPlanarVelocity.magnitude;
+        public Vector3 CurrentPlanarVelocity => new(velocity.x, 0, velocity.z);
+        public float VerticalVelocity => velocity.y;
+        public bool IsSwimming { get; private set; }
+        public bool IsGrounded => !IsSwimming;
         public bool IsAirborne => false;
-        public bool HasGroundContact => true;
-        public Vector2 CurrentLocalPlanarVelocity => Vector2.zero;
+        public bool HasGroundContact => IsGrounded;
+        public Vector2 CurrentLocalPlanarVelocity
+        {
+            get
+            {
+                var local = transform.InverseTransformDirection(CurrentPlanarVelocity);
+                return new Vector2(local.x, local.z);
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (!Application.isPlaying || Multiplayer.MMORealmConfiguration.IsServerProcess) return;
+            Vector3 delta = transform.position - previousPosition;
+            previousPosition = transform.position;
+            velocity = Time.deltaTime > 0f && delta.sqrMagnitude < 9f ? delta / Time.deltaTime : Vector3.zero;
+            IsSwimming = Water.MMOWaterBody.At(previousPosition, Water.MMOWaterBody.FloatDepth - .035f);
+        }
 
         public event Action Jumped
         {
@@ -79,6 +97,8 @@ namespace RPGClone.Characters
 
         private void OnEnable()
         {
+            previousPosition = transform.position;
+            velocity = Vector3.zero;
             ApplySelections();
         }
 

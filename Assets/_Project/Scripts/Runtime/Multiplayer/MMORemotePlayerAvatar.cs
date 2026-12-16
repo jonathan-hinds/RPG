@@ -96,6 +96,8 @@ namespace RPGClone.Multiplayer
                 return;
             }
 
+            if (TryGetComponent(out MMOPlayerLocomotionAnimator motion))
+                motion.SetGroundPose(snapshot.groundPose);
             if (applyResources)
             {
                 identity.Health.SetCurrent(snapshot.currentHealth);

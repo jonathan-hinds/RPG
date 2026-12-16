@@ -22,6 +22,7 @@ namespace RPGClone.Buffs
         public event Action<MMOCharacterBuffController> BuffsUpdated;
         public event Action<MMOCharacterBuffController, int> DamageAbsorbedAsMana;
         public IReadOnlyList<MMOActiveBuff> ActiveBuffs => activeBuffs;
+        public bool IsEatingOrDrinking => FindBuff("consumable_food") != null || FindBuff("consumable_water") != null;
         public bool IsMovementPrevented
         {
             get
@@ -240,7 +241,9 @@ namespace RPGClone.Buffs
             for (int i = activeBuffs.Count - 1; i >= 0; i--)
             {
                 MMOActiveBuff buff = activeBuffs[i];
-                if (!buff.IsExpired && (!buff.BreakOnMovement || !moving))
+                bool leftGround = motor != null && !motor.IsGrounded
+                    && (buff.BuffId == "consumable_food" || buff.BuffId == "consumable_water");
+                if (!buff.IsExpired && !leftGround && (!buff.BreakOnMovement || !moving))
                 {
                     continue;
                 }

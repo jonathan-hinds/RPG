@@ -26,7 +26,6 @@ namespace RPGClone.Multiplayer
         [SerializeField, Min(0.25f)] private float participantRosterPollSeconds = 1f;
         [SerializeField, Min(0.05f)] private float enemySnapshotPublishSeconds = 0.1f;
         [SerializeField, Min(0.05f)] private float enemySnapshotPollSeconds = 0.1f;
-        [SerializeField, Min(0.5f)] private float fullEnemySnapshotPublishSeconds = 2f;
         [SerializeField, Min(0.1f)] private float worldObjectSnapshotPublishSeconds = 0.25f;
 
         private readonly Dictionary<string, MMORemotePlayerAvatar> remoteAvatarsByCharacterId = new();
@@ -34,8 +33,6 @@ namespace RPGClone.Multiplayer
         private readonly HashSet<string> seenRemoteCharacters = new();
         private readonly Dictionary<string, long> appliedEnemySnapshotTicks = new();
         private readonly Dictionary<string, long> appliedCorpseLootSnapshotTicks = new();
-        private readonly Dictionary<string, int> publishedEnemySnapshotSignatures = new();
-        private readonly List<EnemySnapshot> enemySnapshotBuffer = new();
         private readonly List<MMOSharedWorldObjectSnapshot> worldObjectSnapshotBuffer = new();
         private readonly List<string> missingRemoteCharacters = new();
         private MMOCharacterIdentity identity;
@@ -49,7 +46,6 @@ namespace RPGClone.Multiplayer
         private float nextParticipantRosterPollTime;
         private float nextEnemySnapshotPublishTime;
         private float nextEnemySnapshotPollTime;
-        private float nextFullEnemySnapshotPublishTime;
         private float nextWorldObjectSnapshotPublishTime;
         private string localCharacterId;
         private string observedSessionId;
@@ -130,7 +126,6 @@ namespace RPGClone.Multiplayer
                 ClearRemoteAvatars();
                 appliedEnemySnapshotTicks.Clear();
                 appliedCorpseLootSnapshotTicks.Clear();
-                publishedEnemySnapshotSignatures.Clear();
                 hasSessionPeers = false;
             }
 
@@ -220,15 +215,11 @@ namespace RPGClone.Multiplayer
 
         private void PollSession()
         {
-            if (MMONetcodeSessionService.IsClientOnly) ApplyParticipantRuntimeSnapshots();
+            ApplyParticipantRuntimeSnapshots();
             if (Time.unscaledTime >= nextParticipantRosterPollTime || !hasSessionPeers || remoteAvatarsByCharacterId.Count == 0)
             {
                 nextParticipantRosterPollTime = Time.unscaledTime + participantRosterPollSeconds;
                 PollParticipantRoster();
-            }
-            else
-            {
-                ApplyParticipantRuntimeSnapshots();
             }
 
             if (MMOGameplaySessionService.IsHostAuthority)
@@ -303,17 +294,10 @@ namespace RPGClone.Multiplayer
             {
                 if (snapshot != null && snapshot.characterId == localCharacterId)
                 {
+                    if (TryGetComponent(out Player.MMOPlayerLocomotionAnimator motion))
+                        motion.SetRealmSeated(snapshot.groundPose == Player.MMOGroundPose.Seated);
                     identity.Health.SetCurrent(snapshot.currentHealth);
                     identity.Mana.SetCurrent(snapshot.currentMana);
-                    Vector3 correction = snapshot.position.ToVector3() - transform.position;
-                    if (correction.sqrMagnitude > 0.64f)
-                    {
-                        CharacterController controller = GetComponent<CharacterController>();
-                        bool wasEnabled = controller != null && controller.enabled;
-                        if (wasEnabled) controller.enabled = false;
-                        transform.position = correction.sqrMagnitude > 64f ? snapshot.position.ToVector3() : transform.position + correction * 0.25f;
-                        if (wasEnabled) controller.enabled = true;
-                    }
                 }
                 if (snapshot == null || snapshot.characterId == localCharacterId)
                 {
@@ -463,41 +447,39 @@ namespace RPGClone.Multiplayer
             MMOSharedSessionState.PublishCombatEvent(record, localCharacterId);
         }
 
+        private readonly MMOEnemyReplicationBudget enemyBudget = new();
+        private readonly List<MMOEnemyController> enemyBatch = new();
+        private int backgroundStart;
+
         private void PublishEnemySnapshots()
         {
-            if (!MMONetcodeSharedSessionTransport.HasRemoteClients)
-            {
-                return;
-            }
+            if (!MMONetcodeSharedSessionTransport.HasRemoteClients) return;
 
-            bool forceFullSnapshot = Time.unscaledTime >= nextFullEnemySnapshotPublishTime;
-            if (forceFullSnapshot)
+            // Each enemy message is self-contained. Recent state is refreshed continuously,
+            // including for late joiners, without a second reliable full-world JSON stream.
+            enemyBatch.Clear();
+            enemyBatch.AddRange(MMOEnemyController.ActiveEnemies);
+            if (enemyBatch.Count == 0) return;
+            foreach (ulong clientId in Unity.Netcode.NetworkManager.Singleton.ConnectedClientsIds)
             {
-                nextFullEnemySnapshotPublishTime = Time.unscaledTime + fullEnemySnapshotPublishSeconds;
-            }
-
-            enemySnapshotBuffer.Clear();
-            foreach (MMOEnemyController enemy in MMOEnemyController.ActiveEnemies)
-            {
-                if (enemy != null)
+                if (!MMORealmServer.TryGetActor(clientId, out MMORealmActor viewer) || viewer == null) continue;
+                Vector3 origin = viewer.transform.position;
+                enemyBudget.Begin();
+                for (int i = 0; i < enemyBatch.Count; i++)
                 {
-                    EnemySnapshot snapshot = enemy.CreateSnapshot();
-                    MMONetcodeSharedSessionTransport.TryBroadcastEnemyRuntime(snapshot);
-                    int signature = CalculateEnemySnapshotSignature(snapshot);
-                    if (forceFullSnapshot
-                        || !publishedEnemySnapshotSignatures.TryGetValue(snapshot.spawnId, out int previousSignature)
-                        || previousSignature != signature)
-                    {
-                        enemySnapshotBuffer.Add(snapshot);
-                        publishedEnemySnapshotSignatures[snapshot.spawnId] = signature;
-                    }
+                    MMOEnemyController enemy = enemyBatch[i];
+                    if (enemy == null) continue;
+                    bool attackingViewer = enemy.CurrentTarget != null && enemy.CurrentTarget.transform == viewer.transform;
+                    enemyBudget.Consider(i, (enemy.transform.position - origin).sqrMagnitude, attackingViewer);
+                }
+                foreach (int index in enemyBudget.Select(enemyBatch.Count, backgroundStart))
+                {
+                    MMOEnemyController enemy = enemyBatch[index];
+                    if (enemy != null)
+                        MMONetcodeSharedSessionTransport.SendEnemyRuntime(clientId, enemy.CreateSnapshot());
                 }
             }
-
-            if (enemySnapshotBuffer.Count > 0)
-            {
-                MMOSharedSessionState.UpsertEnemySnapshots(enemySnapshotBuffer);
-            }
+            backgroundStart = (backgroundStart + MMOEnemyReplicationBudget.BackgroundCount) % enemyBatch.Count;
         }
 
         private void PublishWorldObjectSnapshots()
@@ -541,60 +523,6 @@ namespace RPGClone.Multiplayer
                     enemy.ApplySnapshot(snapshot);
                     appliedEnemySnapshotTicks[snapshot.spawnId] = snapshot.updatedUtcTicks;
                 }
-            }
-        }
-
-        private static int CalculateEnemySnapshotSignature(EnemySnapshot snapshot)
-        {
-            if (snapshot == null)
-            {
-                return 0;
-            }
-
-            unchecked
-            {
-                int hash = 17;
-                hash = hash * 31 + StableHash(snapshot.spawnId);
-                hash = hash * 31 + StableHash(snapshot.definitionId);
-                hash = hash * 31 + (int)snapshot.runtimeState;
-                hash = hash * 31 + snapshot.currentHealth;
-                hash = hash * 31 + snapshot.maxHealth;
-                hash = hash * 31 + snapshot.currentMana;
-                hash = hash * 31 + snapshot.maxMana;
-                hash = hash * 31 + StableHash(snapshot.currentTargetCharacterId);
-                hash = hash * 31 + (snapshot.inCombat ? 1 : 0);
-                hash = hash * 31 + (snapshot.leashing ? 1 : 0);
-                hash = hash * 31 + Quantize(snapshot.leashAnchorPosition.x, 0.1f);
-                hash = hash * 31 + Quantize(snapshot.leashAnchorPosition.y, 0.1f);
-                hash = hash * 31 + Quantize(snapshot.leashAnchorPosition.z, 0.1f);
-                hash = hash * 31 + StableHash(snapshot.castAbilityId);
-                hash = hash * 31 + StableHash(snapshot.castTargetCharacterId);
-                hash = hash * 31 + Quantize(snapshot.castDurationSeconds, 0.05f);
-                return hash;
-            }
-        }
-
-        private static int Quantize(float value, float step)
-        {
-            return Mathf.RoundToInt(value / Mathf.Max(0.0001f, step));
-        }
-
-        private static int StableHash(string value)
-        {
-            if (string.IsNullOrEmpty(value))
-            {
-                return 0;
-            }
-
-            unchecked
-            {
-                int hash = 23;
-                for (int i = 0; i < value.Length; i++)
-                {
-                    hash = hash * 31 + value[i];
-                }
-
-                return hash;
             }
         }
 
@@ -1092,6 +1020,8 @@ namespace RPGClone.Multiplayer
                         : targetIdentity != null
                             ? targetIdentity.transform.position
                             : sharedEvent.targetPosition.ToVector3();
+                    if (ability.IsAutoAttack && casterAbilitySystem == abilitySystem && autoAttackController != null)
+                        autoAttackController.ShowReplicatedSwing(sharedEvent.castDurationSeconds);
                     casterAbilitySystem.PlayReplicatedAbilityReleased(ability, targetIdentity, targetPosition, sharedEvent.hasGroundTarget);
                     return true;
 
@@ -1398,7 +1328,8 @@ namespace RPGClone.Multiplayer
                 targetPosition,
                 hasGroundTarget,
                 string.Empty,
-                targetEnemySpawnId);
+                targetEnemySpawnId,
+                ability.IsAutoAttack && autoAttackController != null ? autoAttackController.CurrentSwingDuration : 0f);
         }
 
         private void OnLocalChargeStarted(

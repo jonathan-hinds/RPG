@@ -146,7 +146,13 @@ namespace RPGClone.Player
         private readonly List<KeyValuePair<AnimationClip, AnimationClip>> clipOverrides = new();
         private AnimatorOverrideController overrideController;
         private bool swimming;
-        private int swimVertical;
+        private readonly MMOGroundInteraction interaction = new();
+        private bool realmSeated;
+        public void SetRealmSeated(bool value) => realmSeated = value;
+        private float swimPitch;
+        private Vector3 swimOffset;
+
+        public void SetGroundPose(MMOGroundPose pose) => interaction.Request(pose);
         private AnimationClip idleOverride;
         private AnimationClip combatIdleOverride;
         private MMOPlayerCombatAnimationSet combatAnimationOverrideSet;
@@ -177,13 +183,10 @@ namespace RPGClone.Player
                 return;
             }
 
-            int vertical = locomotionSource.IsSwimming && Mathf.Abs(locomotionSource.VerticalVelocity) > .5f
-                ? Math.Sign(locomotionSource.VerticalVelocity) : 0;
-            if (swimming != locomotionSource.IsSwimming || swimVertical != vertical)
+            if (swimming != locomotionSource.IsSwimming)
             {
                 bool entering = !swimming && locomotionSource.IsSwimming;
                 swimming = locomotionSource.IsSwimming;
-                swimVertical = vertical;
                 ApplyClipOverrides();
                 if (entering)
                 {
@@ -198,8 +201,8 @@ namespace RPGClone.Player
             bool movingBackward = moving && localVelocity.y < -movingSpeedThreshold;
 
             float normalizedMoveSpeed = animationSet.NormalizeMoveSpeed(planarSpeed, movingBackward);
-            if (swimming && (vertical != 0 || planarSpeed > movingSpeedThreshold))
-                normalizedMoveSpeed = movingBackward ? -.5f : 1f;
+            if (swimming)
+                normalizedMoveSpeed = planarSpeed <= movingSpeedThreshold ? 0f : movingBackward ? -.5f : 1f;
             if (moving)
             {
                 animator.SetFloat(
@@ -213,6 +216,10 @@ namespace RPGClone.Player
                 animator.SetFloat(MoveSpeedHash, normalizedMoveSpeed);
             }
 
+            if (locomotionSource is MMOPlayerMotor)
+                interaction.Request(realmSeated ? MMOGroundPose.Seated :
+                    UI.MMOLootWindowPresenter.IsLooting ? MMOGroundPose.Looting : MMOGroundPose.Standing);
+            interaction.Tick(animator, planarSpeed > movingSpeedThreshold, !locomotionSource.IsGrounded || swimming, Time.deltaTime);
             UpdateVisualYaw(planarSpeed);
             UpdateMovingLandingReturn();
         }
@@ -226,6 +233,10 @@ namespace RPGClone.Player
         {
             UnsubscribeFromMotor();
             ClearUpperBodyCounterYaw();
+            interaction.Reset();
+            if (visualRoot != null) visualRoot.localPosition -= swimOffset;
+            swimOffset = Vector3.zero;
+            swimPitch = 0f;
         }
 
         public void Configure(
@@ -308,7 +319,7 @@ namespace RPGClone.Player
         private void UpdateVisualYaw(float planarSpeed)
         {
             float targetVisualYaw = 0f;
-            if (enableDirectionalVisualYaw && planarSpeed > movingSpeedThreshold)
+            if ((enableDirectionalVisualYaw || swimming) && planarSpeed > movingSpeedThreshold)
             {
                 Vector2 localVelocity = locomotionSource.CurrentLocalPlanarVelocity;
                 targetVisualYaw = ResolveLowerBodyYaw(localVelocity);
@@ -321,8 +332,29 @@ namespace RPGClone.Player
 
             if (visualRoot != null)
             {
-                visualRoot.localRotation = Quaternion.Euler(0f, animationSet.ModelYawOffsetDegrees + currentVisualYaw, 0f);
+                float pitch = swimming ? SwimPitch(locomotionSource.CurrentLocalPlanarVelocity,
+                    locomotionSource.VerticalVelocity, movingSpeedThreshold) : 0f;
+                swimPitch = Mathf.Lerp(swimPitch, pitch, 1f - Mathf.Exp(-12f * Time.deltaTime));
+                if (Mathf.Abs(swimPitch) < .01f) swimPitch = 0f;
+                Quaternion facing = Quaternion.Euler(0f, animationSet.ModelYawOffsetDegrees + currentVisualYaw, 0f);
+                visualRoot.localRotation = facing * Quaternion.Euler(swimPitch, 0f, 0f);
+                // Pitch the mesh around the hips. Leave the capsule and gameplay facing upright.
+                if (swimPitch != 0f || swimOffset != Vector3.zero)
+                {
+                    Vector3 pivot = Vector3.up * (.49f * visualRoot.localScale.y);
+                    Vector3 offset = pivot - visualRoot.localRotation * pivot;
+                    visualRoot.localPosition += offset - swimOffset;
+                    swimOffset = offset;
+                }
             }
+        }
+
+        public static float SwimPitch(Vector2 localVelocity, float vertical, float threshold)
+        {
+            float speed = localVelocity.magnitude;
+            if (speed <= threshold || Mathf.Abs(vertical) < .1f) return 0;
+            float slope = Mathf.Atan2(vertical, speed) * Mathf.Rad2Deg;
+            return localVelocity.y < -threshold ? Mathf.Clamp(slope, -45, 45) : Mathf.Clamp(-slope, -80, 80);
         }
 
         private void ApplyUpperBodyCounterYaw()
@@ -522,6 +554,8 @@ namespace RPGClone.Player
 
             UnsubscribeFromMotor();
             locomotionSource = newLocomotionSource;
+            interaction.Reset();
+            ApplyClipOverrides();
             currentVisualYaw = 0f;
             movingLandingReturnTime = float.PositiveInfinity;
             SubscribeToMotor();
@@ -549,7 +583,7 @@ namespace RPGClone.Player
         {
             if (swimming && placeholder != null)
             {
-                var clip = animationSet.GetSwimClip(placeholder, swimVertical);
+                var clip = animationSet.GetSwimClip(placeholder, 0);
                 if (clip) return clip;
             }
             if (placeholder != null
@@ -574,6 +608,9 @@ namespace RPGClone.Player
                 return combatReplacement;
             }
 
+            if (locomotionSource is Characters.MMONpcVisualAuthoring && placeholder != null
+                && placeholder.name == RPGClone.Animation.MMOCreatureAnimationSet.WalkPlaceholderName)
+                return animationSet.NpcWalk;
             return animationSet.GetReplacementClip(placeholder);
         }
 

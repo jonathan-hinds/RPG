@@ -24,6 +24,16 @@ namespace RPGClone.UI
 
         public static MMOLootWindowPresenter Instance { get; private set; }
 
+        public static bool IsLooting => Instance != null && Instance.isActiveAndEnabled && Instance.lootSource != null;
+
+        private void Update()
+        {
+            if (lootSource == null) return;
+            if (MMOGameplaySessionService.LocalPlayer.TryGetComponent(out Player.MMOPlayerMotor motor)
+                && (motor.CurrentPlanarSpeed > .05f || motor.IsAirborne || (motor.IsSwimming && Mathf.Abs(motor.VerticalVelocity) > .05f)))
+                Close();
+        }
+
         private void Awake()
         {
             Instance = this;
