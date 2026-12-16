@@ -54,7 +54,9 @@ namespace RPGClone.Player
                 leftMouseHeld,
                 rightMouseHeld,
                 mouseDelta,
-                zoomDelta);
+                zoomDelta,
+                keyboard != null && keyboard.spaceKey.isPressed,
+                keyboard != null && keyboard.xKey.isPressed);
 
             UpdateCursor(Current.RightMouseHeld);
         }

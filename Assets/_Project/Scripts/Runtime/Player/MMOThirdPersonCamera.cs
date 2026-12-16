@@ -19,6 +19,7 @@ namespace RPGClone.Player
         private Vector3 smoothedPosition;
         private bool initialized;
 
+        public float Pitch => pitch;
         public float PlanarYaw => yaw;
 
         private void Start()
@@ -97,6 +98,14 @@ namespace RPGClone.Player
             Vector3 pivot = target.position + Vector3.up * cameraConfig.targetHeight;
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
             Vector3 desiredOffset = rotation * new Vector3(0f, 0f, -distance);
+            // Keep a submerged target in view through the same water as the camera.
+            var water = Water.MMOWaterBody.At(pivot, .3f);
+            if (water && desiredOffset.y > .01f)
+            {
+                float room = water.Level - pivot.y;
+                float submergedDistance = Mathf.Max(cameraConfig.minDistance, (room - .1f) * distance / desiredOffset.y);
+                desiredOffset = Vector3.ClampMagnitude(desiredOffset, submergedDistance);
+            }
             Vector3 desiredPosition = pivot + desiredOffset;
             Vector3 correctedPosition = ResolveCollision(pivot, desiredPosition, input.IsMouseLooking);
 

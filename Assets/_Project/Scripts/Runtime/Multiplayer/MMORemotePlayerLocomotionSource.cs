@@ -20,6 +20,8 @@ namespace RPGClone.Multiplayer
         private MMOPlayerMovementConfig movementConfig;
         private Vector3 planarVelocity;
         private float verticalVelocity;
+        private Water.WaterTrail trail;
+        public bool IsSwimming { get; private set; }
         private bool hasSnapshot;
         private bool isGrounded = true;
         private bool hadGroundContact = true;
@@ -33,7 +35,7 @@ namespace RPGClone.Multiplayer
         public Vector3 CurrentPlanarVelocity => planarVelocity;
         public float VerticalVelocity => verticalVelocity;
         public bool IsGrounded => isGrounded;
-        public bool IsAirborne => !isGrounded;
+        public bool IsAirborne => !isGrounded && !IsSwimming;
         public bool HasGroundContact => hadGroundContact;
         public Vector2 CurrentLocalPlanarVelocity
         {
@@ -87,6 +89,16 @@ namespace RPGClone.Multiplayer
 
             planarVelocity = new Vector3(velocity.x, 0f, velocity.z);
             verticalVelocity = velocity.y;
+            trail.Update(position, CurrentPlanarSpeed);
+            bool wasSwimming = IsSwimming;
+            IsSwimming = Water.MMOWaterBody.At(position, Water.MMOWaterBody.FloatDepth - .05f);
+            if (IsSwimming)
+            {
+                hadGroundContact = isGrounded = false;
+                unsupportedSince = float.PositiveInfinity;
+                return;
+            }
+            if (wasSwimming && verticalVelocity > jumpStartYVelocityThreshold) Jumped?.Invoke();
             UpdateGroundedState();
         }
 

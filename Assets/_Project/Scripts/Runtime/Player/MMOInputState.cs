@@ -12,7 +12,9 @@ namespace RPGClone.Player
             bool leftMouseHeld,
             bool rightMouseHeld,
             Vector2 mouseDelta,
-            float zoomDelta)
+            float zoomDelta,
+            bool ascend = false,
+            bool descend = false)
         {
             Forward = Mathf.Clamp(forward, -1f, 1f);
             Strafe = Mathf.Clamp(strafe, -1f, 1f);
@@ -22,11 +24,15 @@ namespace RPGClone.Player
             RightMouseHeld = rightMouseHeld;
             MouseDelta = mouseDelta;
             ZoomDelta = zoomDelta;
+            Ascend = ascend;
+            Descend = descend;
         }
 
         public float Forward { get; }
         public float Strafe { get; }
         public float Turn { get; }
+        public bool Ascend { get; }
+        public bool Descend { get; }
         public bool JumpPressed { get; }
         public bool LeftMouseHeld { get; }
         public bool RightMouseHeld { get; }

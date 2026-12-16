@@ -34,6 +34,9 @@ namespace RPGClone.Multiplayer
         public float strafe;
         public float turn;
         public float yaw;
+        public float pitch;
+        public bool ascend;
+        public bool descend;
         public bool jump;
         public bool facingCamera;
         public uint jumpSequence;
@@ -42,6 +45,8 @@ namespace RPGClone.Multiplayer
     public static class MMORealmMessages
     {
         private const string CommandMessage = "realm_command_v1";
+        private const string BreathMessage = "realm_breath_v1";
+        public static float BreathSeconds { get; private set; } = Water.MMOBreath.Capacity;
         private const string InputMessage = "realm_input_v1";
         private const string ResultMessage = "realm_result_v1";
         private const string GroupMessage = "realm_groups_v1";
@@ -63,6 +68,7 @@ namespace RPGClone.Multiplayer
             manager.CustomMessagingManager.RegisterNamedMessageHandler(InputMessage, OnInput);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(ResultMessage, OnResult);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(GroupMessage, OnGroups);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(BreathMessage, OnBreath);
             manager.OnClientDisconnectCallback += OnDisconnected;
         }
 
@@ -74,9 +80,11 @@ namespace RPGClone.Multiplayer
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(InputMessage);
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(ResultMessage);
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(GroupMessage);
+                registered.CustomMessagingManager.UnregisterNamedMessageHandler(BreathMessage);
                 registered.OnClientDisconnectCallback -= OnDisconnected;
             }
             registered = null;
+            BreathSeconds = Water.MMOBreath.Capacity;
             foreach (TaskCompletionSource<bool> completion in PendingResults.Values) completion.TrySetResult(false);
             PendingResults.Clear();
             Limits.Clear();
@@ -115,7 +123,18 @@ namespace RPGClone.Multiplayer
             finally { PendingResults.Remove(command.requestId); }
         }
 
-        public static void SendInput(MMOInputState input, float yaw)
+        [Serializable] private sealed class BreathUpdate { public float seconds; }
+
+        public static void SendBreath(ulong owner, float seconds) =>
+            Send(BreathMessage, owner, new BreathUpdate { seconds = seconds }, NetworkDelivery.ReliableSequenced);
+
+        private static void OnBreath(ulong sender, FastBufferReader reader)
+        {
+            if (!NetworkManager.Singleton.IsServer && sender == NetworkManager.ServerClientId &&
+                TryRead(reader, out BreathUpdate update)) BreathSeconds = update.seconds;
+        }
+
+        public static void SendInput(MMOInputState input, float yaw, float pitch = 0)
         {
             Initialize();
             jumpQueued |= input.JumpPressed;
@@ -125,6 +144,7 @@ namespace RPGClone.Multiplayer
             Send(InputMessage, NetworkManager.ServerClientId, new MMORealmInput
             {
                 sequence = ++sequence, forward = input.Forward, strafe = input.Strafe, turn = input.Turn,
+                ascend = input.Ascend, descend = input.Descend, pitch = pitch,
                 jump = jumpQueued, jumpSequence = jumpSequence, yaw = yaw, facingCamera = input.RightMouseHeld
             }, NetworkDelivery.UnreliableSequenced);
             jumpQueued = false;
@@ -134,7 +154,7 @@ namespace RPGClone.Multiplayer
         {
             if (!NetworkManager.Singleton.IsServer || !MMORealmServer.TryGetActor(clientId, out MMORealmActor actor)
                 || !Allow(clientId, true) || !TryRead(reader, out MMORealmInput input)) return;
-            if (!Finite(input.forward) || !Finite(input.strafe) || !Finite(input.turn) || !Finite(input.yaw)) return;
+            if (!Finite(input.forward) || !Finite(input.strafe) || !Finite(input.turn) || !Finite(input.yaw) || !Finite(input.pitch)) return;
             actor.ReceiveInput(input);
         }
 

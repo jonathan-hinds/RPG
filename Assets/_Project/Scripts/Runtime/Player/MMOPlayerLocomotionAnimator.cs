@@ -145,6 +145,8 @@ namespace RPGClone.Player
 
         private readonly List<KeyValuePair<AnimationClip, AnimationClip>> clipOverrides = new();
         private AnimatorOverrideController overrideController;
+        private bool swimming;
+        private int swimVertical;
         private AnimationClip idleOverride;
         private AnimationClip combatIdleOverride;
         private MMOPlayerCombatAnimationSet combatAnimationOverrideSet;
@@ -175,12 +177,30 @@ namespace RPGClone.Player
                 return;
             }
 
-            float planarSpeed = locomotionSource.IsGrounded ? locomotionSource.CurrentPlanarSpeed : 0f;
+            int vertical = locomotionSource.IsSwimming && Mathf.Abs(locomotionSource.VerticalVelocity) > .5f
+                ? Math.Sign(locomotionSource.VerticalVelocity) : 0;
+            if (swimming != locomotionSource.IsSwimming || swimVertical != vertical)
+            {
+                bool entering = !swimming && locomotionSource.IsSwimming;
+                swimming = locomotionSource.IsSwimming;
+                swimVertical = vertical;
+                ApplyClipOverrides();
+                if (entering)
+                {
+                    movingLandingReturnTime = float.PositiveInfinity;
+                    ResetJumpTriggers();
+                    animator.CrossFadeInFixedTime(LocomotionStateHash, .12f, 0);
+                }
+            }
+            bool moving = swimming || locomotionSource.IsGrounded;
+            float planarSpeed = moving ? locomotionSource.CurrentPlanarSpeed : 0f;
             Vector2 localVelocity = locomotionSource.CurrentLocalPlanarVelocity;
-            bool movingBackward = locomotionSource.IsGrounded && localVelocity.y < -movingSpeedThreshold;
+            bool movingBackward = moving && localVelocity.y < -movingSpeedThreshold;
 
             float normalizedMoveSpeed = animationSet.NormalizeMoveSpeed(planarSpeed, movingBackward);
-            if (locomotionSource.IsGrounded)
+            if (swimming && (vertical != 0 || planarSpeed > movingSpeedThreshold))
+                normalizedMoveSpeed = movingBackward ? -.5f : 1f;
+            if (moving)
             {
                 animator.SetFloat(
                     MoveSpeedHash,
@@ -527,6 +547,11 @@ namespace RPGClone.Player
 
         private AnimationClip GetReplacementClip(AnimationClip placeholder)
         {
+            if (swimming && placeholder != null)
+            {
+                var clip = animationSet.GetSwimClip(placeholder, swimVertical);
+                if (clip) return clip;
+            }
             if (placeholder != null
                 && placeholder.name == RPGClone.Animation.MMOCreatureAnimationSet.IdlePlaceholderName
                 && idleOverride != null)

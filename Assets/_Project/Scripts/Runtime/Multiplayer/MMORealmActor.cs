@@ -13,6 +13,10 @@ namespace RPGClone.Multiplayer
     {
         private MMOCharacterPersistenceAgent persistence;
         private MMOCharacterIdentity identity;
+        private readonly Water.MMOBreath breath = new();
+        private Combat.MMOCombatant combatant;
+        private float lastSentBreath = Water.MMOBreath.Capacity;
+        public float AimPitch => Mathf.Clamp(controls?.pitch ?? 0, -89, 89);
         private float nextPublish;
         private float nextRuntime;
         private readonly HashSet<string> commands = new();
@@ -36,7 +40,7 @@ namespace RPGClone.Multiplayer
                 if (controls == null || Time.unscaledTime - inputAt > 0.3f) return default;
                 bool jump = controls.jump;
                 controls.jump = false;
-                return new MMOInputState(controls.forward, controls.strafe, controls.turn, jump, false, controls.facingCamera, Vector2.zero, 0);
+                return new MMOInputState(controls.forward, controls.strafe, controls.turn, jump, false, controls.facingCamera, Vector2.zero, 0, controls.ascend, controls.descend);
             }
         }
 
@@ -92,6 +96,7 @@ namespace RPGClone.Multiplayer
             ClientId = clientId;
             Admission = admission;
             identity = GetComponent<MMOCharacterIdentity>();
+            combatant = GetComponent<Combat.MMOCombatant>();
             persistence = GetComponent<MMOCharacterPersistenceAgent>();
             persistence.ApplyRealmState(admission.characterData, true);
             persistence.enabled = false;
@@ -123,6 +128,16 @@ namespace RPGClone.Multiplayer
 
         private void Update()
         {
+            bool submerged = combatant.IsAlive && Water.MMOWaterBody.At(transform.position, Water.MMOWaterBody.BreathDepth);
+            int damage = breath.Advance(submerged, Time.deltaTime, identity.Health.MaxValue);
+            if (damage > 0) combatant.ApplyResolvedDamage(null, null, damage);
+            if (lastSentBreath != breath.Seconds && (Mathf.Abs(lastSentBreath - breath.Seconds) >= .24f ||
+                breath.Seconds == 0 || breath.Seconds == Water.MMOBreath.Capacity))
+            {
+                lastSentBreath = breath.Seconds;
+                MMORealmMessages.SendBreath(ClientId, lastSentBreath);
+            }
+
             if (Time.unscaledTime >= nextPublish)
             {
                 nextPublish = Time.unscaledTime + 0.5f;

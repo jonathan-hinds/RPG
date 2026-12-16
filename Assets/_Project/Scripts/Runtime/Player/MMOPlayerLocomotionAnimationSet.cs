@@ -27,6 +27,27 @@ namespace RPGClone.Player
         [SerializeField, Min(0.01f)] private float runSpeed = 7.25f;
         [SerializeField, Min(0f)] private float movementDampSeconds = 0.12f;
 
+        [Header("Swimming (optional)")]
+        [SerializeField] private AnimationClip swimIdle;
+        [SerializeField] private AnimationClip swimForward;
+        [SerializeField] private AnimationClip swimBackwards;
+        [SerializeField] private AnimationClip swimUp;
+        [SerializeField] private AnimationClip swimDown;
+
+        public AnimationClip GetSwimClip(AnimationClip placeholder, int vertical)
+        {
+            AnimationClip idlePose = swimIdle ? swimIdle : Idle;
+            AnimationClip stroke = vertical > 0 && swimUp ? swimUp :
+                vertical < 0 && swimDown ? swimDown : swimForward ? swimForward : idlePose;
+            return placeholder.name switch
+            {
+                MMOCreatureAnimationSet.IdlePlaceholderName => idlePose,
+                MMOCreatureAnimationSet.WalkBackwardsPlaceholderName => swimBackwards ? swimBackwards : stroke,
+                MMOCreatureAnimationSet.WalkPlaceholderName or MMOCreatureAnimationSet.RunPlaceholderName => stroke,
+                _ => null
+            };
+        }
+
         [Header("Presentation")]
         [SerializeField] private bool applyRootMotion;
         [SerializeField] private float modelYawOffsetDegrees;

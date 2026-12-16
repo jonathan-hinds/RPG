@@ -1,4 +1,5 @@
 using RPGClone.Buffs;
+using RPGClone.Water;
 using RPGClone.Characters;
 using RPGClone.Services;
 using System;
@@ -20,6 +21,8 @@ namespace RPGClone.Player
         private readonly RaycastHit[] groundProbeHits = new RaycastHit[8];
         private Vector3 horizontalVelocity;
         private float verticalVelocity;
+        private WaterTrail trail;
+        public bool IsSwimming { get; private set; }
         private bool isGrounded;
         private bool hasGroundContact;
         private bool wasGrounded;
@@ -33,7 +36,7 @@ namespace RPGClone.Player
         public Vector3 CurrentPlanarVelocity => horizontalVelocity;
         public float VerticalVelocity => verticalVelocity;
         public bool IsGrounded => isGrounded;
-        public bool IsAirborne => !isGrounded;
+        public bool IsAirborne => !isGrounded && !IsSwimming;
         public bool HasGroundContact => hasGroundContact;
         public event Action Jumped;
         public event Action BecameAirborne;
@@ -73,7 +76,8 @@ namespace RPGClone.Player
             if (!RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess && !RPGClone.Multiplayer.MMONetcodeSessionService.IsConnected) return;
             MMOInputState input = realmActor != null ? realmActor.MovementInput : inputReader.Current;
             if (realmActor == null)
-                RPGClone.Multiplayer.MMORealmMessages.SendInput(input, cameraController != null ? cameraController.PlanarYaw : transform.eulerAngles.y);
+                RPGClone.Multiplayer.MMORealmMessages.SendInput(input, cameraController != null ? cameraController.PlanarYaw : transform.eulerAngles.y,
+                    cameraController != null ? cameraController.Pitch : 0);
             MMOPlayerMovementConfig config = movementConfig;
             if (config == null)
             {
@@ -91,6 +95,17 @@ namespace RPGClone.Player
                 jumpBufferedUntil = float.NegativeInfinity;
             }
 
+            UpdateFacing(input, config);
+            var water = MMOWaterBody.At(transform.position, MMOWaterBody.FloatDepth - .035f);
+            if (realmActor == null) trail.Update(transform.position, CurrentPlanarSpeed);
+            if (water && (IsSwimming || verticalVelocity <= 0))
+            {
+                float pitch = realmActor != null ? realmActor.AimPitch : cameraController != null ? cameraController.Pitch : 0;
+                Swim(water.Level, input, pitch, movementPrevented, config);
+                return;
+            }
+
+            IsSwimming = false;
             bool canUseContactForMovement = Time.time >= ignoreGroundingUntil && verticalVelocity <= 0f;
             bool groundedForMovement = isGrounded
                 || (canUseContactForMovement && (hasGroundContact || characterController.isGrounded));
@@ -99,7 +114,6 @@ namespace RPGClone.Player
                 lastGroundedTime = Time.time;
             }
 
-            UpdateFacing(input, config);
             UpdateHorizontalVelocity(input, config, groundedForMovement, movementPrevented);
             bool jumpedThisFrame = UpdateVerticalVelocity(config, groundedForMovement, movementPrevented);
 
@@ -107,6 +121,44 @@ namespace RPGClone.Player
             motion.y = verticalVelocity;
             CollisionFlags collisionFlags = characterController.Move(motion * Time.deltaTime);
             UpdateGrounding(collisionFlags, config, jumpedThisFrame);
+        }
+
+        public static Vector3 SwimDirection(MMOInputState input, float pitch)
+        {
+            float angle = input.RightMouseHeld ? Mathf.Clamp(pitch, -89, 89) * Mathf.Deg2Rad : 0;
+            float vertical = input.Descend ? -1 : input.Ascend ? 1 : -Mathf.Sin(angle) * input.Forward;
+            float forward = input.Descend || input.Ascend ? input.Forward : Mathf.Cos(angle) * input.Forward;
+            return Vector3.ClampMagnitude(new Vector3(input.Strafe, vertical, forward), 1);
+        }
+
+        private void Swim(float level, MMOInputState input, float pitch, bool prevented, MMOPlayerMovementConfig config)
+        {
+            lastGroundedTime = float.NegativeInfinity;
+            hasGroundContact = isGrounded = false;
+            float room = level - MMOWaterBody.FloatDepth - transform.position.y;
+            bool landing = !IsSwimming && verticalVelocity < 0 && room < 1.2f;
+            bool breach = room <= .085f && !prevented && !input.Descend && Time.time <= jumpBufferedUntil;
+            jumpBufferedUntil = float.NegativeInfinity;
+            IsSwimming = !breach;
+            Vector3 direction = prevented ? Vector3.zero : transform.TransformDirection(SwimDirection(input, pitch));
+            float speed = (input.Forward < 0 ? config.backwardSpeed : config.forwardSpeed) * GetMovementSpeedMultiplier();
+            Vector3 velocity = direction * (speed * .6746f);
+            verticalVelocity = velocity.y;
+            velocity.y = 0;
+            horizontalVelocity = velocity;
+            if (breach)
+            {
+                horizontalVelocity *= 1.15f;
+                verticalVelocity = Mathf.Sqrt(2 * config.gravity * config.jumpHeight);
+                ignoreGroundingUntil = Time.time + config.jumpGroundingLockSeconds;
+                Jumped?.Invoke();
+            }
+            Vector3 move = horizontalVelocity * Time.deltaTime;
+            move.y = breach ? verticalVelocity * Time.deltaTime : Mathf.Min(room, verticalVelocity * Time.deltaTime);
+            if (landing && !breach && verticalVelocity >= 0) move.y = room;
+            var flags = characterController.Move(move);
+            if (!breach && (flags != CollisionFlags.None || move.y == 0))
+                verticalVelocity = characterController.velocity.y;
         }
 
         private void UpdateFacing(MMOInputState input, MMOPlayerMovementConfig config)

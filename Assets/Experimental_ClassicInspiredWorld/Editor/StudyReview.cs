@@ -55,7 +55,11 @@ public static partial class Atlas {
         ("Garden",2087,447,3.2f,59,-4),
         ("East den grazing grounds",2314,604,2.2f,316,10),
         ("Redwater hunting grounds",1224,1466,2.3f,351,8),
-        ("Sunscale near the pickets",1386,2207,2.2f,315,10)
+        ("Sunscale near the pickets",1386,2207,2.2f,315,10),
+        ("Oathfire Spring",2115,394,3.7f,181.6f,10),
+        ("Copperstep Falls",1607,506,3.8f,-56.7f,-4),
+        ("Reedmere",879,1252,3.6f,-114,8),
+        ("Cloudbreak Falls",1700,1600,4,-35.1f,-9)
     };
     static void View(int i){
         CheckScene();var v=SceneView.lastActiveSceneView;var a=Stops[i];

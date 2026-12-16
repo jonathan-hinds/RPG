@@ -59,6 +59,9 @@ namespace RPGClone.Enemies
         private bool configured;
         private bool corpseActive;
         private float nextChaseRepathTime;
+        [SerializeField, Min(0)] private float shoreWaitSeconds = 5;
+        private float shoreArrival = -1;
+        private float shoreApproach = -1;
         private float nextReturnRepathTime;
         private Vector3 lastChaseTargetPosition;
         private Coroutine despawnRoutine;
@@ -94,7 +97,7 @@ namespace RPGClone.Enemies
             && !respawning
             && combatant != null
             && combatant.IsAlive
-            && !leashState.IsReturningHome;
+            && shoreArrival < 0 && !leashState.IsReturningHome;
         public bool IsAuthorityOwner => MMOGameplaySessionService.IsHostAuthority;
         public float CurrentWorldSpeed => IsAuthorityOwner ? GetAuthoritativeWorldSpeed() : proxyWorldSpeed;
 
@@ -347,12 +350,59 @@ namespace RPGClone.Enemies
             configured = true;
         }
 
+        private void ApproachShore(Water.MMOWaterBody water)
+        {
+            if (shoreApproach < 0)
+            {
+                shoreApproach = Time.time;
+                nextChaseRepathTime = 0;
+                autoAttackController.StopAutoAttack();
+                abilitySystem.CancelActiveCast("Target entered water.");
+            }
+            if (shoreArrival >= 0)
+            {
+                FaceCurrentTarget();
+                if (Time.time - shoreArrival >= shoreWaitSeconds) BeginReturnHome();
+                return;
+            }
+            if (Time.time - shoreApproach > 12)
+            {
+                BeginReturnHome();
+                return;
+            }
+            if (!CanMoveOnNavMesh() || agent.pathPending || Time.time < nextChaseRepathTime) return;
+            nextChaseRepathTime = Time.time + .35f;
+            Vector3 shore = water.Shore(transform.position, currentTarget.transform.position);
+            if (NavMesh.SamplePosition(shore, out var hit, 6, agent.areaMask) &&
+                (hit.position - transform.position).sqrMagnitude > 2.25f)
+            {
+                agent.speed = definition.ChaseSpeed * GetMovementSpeedMultiplier();
+                agent.stoppingDistance = .6f;
+                agent.isStopped = false;
+                if (agent.SetDestination(hit.position)) return;
+            }
+            StopMoving();
+            shoreArrival = Time.time;
+        }
+
         private void UpdateCombat()
         {
             if (!IsValidTarget(currentTarget))
             {
                 BeginReturnHome();
                 return;
+            }
+
+            var water = Water.MMOWaterBody.At(currentTarget.transform.position);
+            if (water)
+            {
+                ApproachShore(water);
+                return;
+            }
+            if (shoreApproach >= 0)
+            {
+                shoreArrival = shoreApproach = -1;
+                nextChaseRepathTime = 0;
             }
 
             if (leashState.ShouldReturnHome(
@@ -586,7 +636,7 @@ namespace RPGClone.Enemies
             for (int i = 0; i < hitCount; i++)
             {
                 MMOCharacterIdentity candidate = detectionBuffer[i].GetComponentInParent<MMOCharacterIdentity>();
-                if (!IsValidTarget(candidate))
+                if (!IsValidTarget(candidate) || Water.MMOWaterBody.At(candidate.transform.position))
                 {
                     continue;
                 }
@@ -641,6 +691,7 @@ namespace RPGClone.Enemies
 
         private void ClearCombat(bool evading)
         {
+            shoreArrival = shoreApproach = -1;
             abilitySystem.CancelActiveCast(evading ? "Casting interrupted by evading." : "Casting interrupted.");
             currentTarget = null;
             autoAttackController.StopAutoAttack();

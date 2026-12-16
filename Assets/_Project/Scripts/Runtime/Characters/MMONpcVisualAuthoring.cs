@@ -48,6 +48,7 @@ namespace RPGClone.Characters
         public float CurrentPlanarSpeed => 0f;
         public Vector3 CurrentPlanarVelocity => Vector3.zero;
         public float VerticalVelocity => 0f;
+        public bool IsSwimming => false;
         public bool IsGrounded => true;
         public bool IsAirborne => false;
         public bool HasGroundContact => true;
