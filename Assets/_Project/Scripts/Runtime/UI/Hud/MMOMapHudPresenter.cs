@@ -63,6 +63,7 @@ namespace RPGClone.UI
         private readonly List<MMOMapMarkerData> markerScratch = new();
         private readonly List<MapMarkerView> minimapMarkerViews = new();
         private readonly List<MapMarkerView> largeMapMarkerViews = new();
+        private readonly Dictionary<(string quest, string objective), (int index, float distance)> nearestCreature = new();
 
         private void Awake()
         {
@@ -685,7 +686,7 @@ namespace RPGClone.UI
                     new Vector3(player.position.x, cameraHeight, player.position.z),
                     Quaternion.Euler(90f, 0f, 0f));
                 minimapCamera.orthographicSize = Mathf.Clamp(minimapZoom, MinimapMinZoom, MinimapMaxZoom);
-                minimapCamera.Render();
+                RenderMap(minimapCamera);
             }
 
             if (largeMapCamera != null)
@@ -697,8 +698,23 @@ namespace RPGClone.UI
 
                 if (largeMapRoot == null || largeMapRoot.gameObject.activeInHierarchy)
                 {
-                    largeMapCamera.Render();
+                    RenderMap(largeMapCamera);
                 }
+            }
+        }
+
+        // The overhead cameras sit above most of the zone's fog range.
+        private static void RenderMap(Camera map)
+        {
+            bool fog = RenderSettings.fog;
+            try
+            {
+                RenderSettings.fog = false;
+                map.Render();
+            }
+            finally
+            {
+                RenderSettings.fog = fog;
             }
         }
 
@@ -947,9 +963,23 @@ namespace RPGClone.UI
             }
 
             float half = MinimapDiameter * 0.5f;
+            // A shared loot table can produce hundreds of targets. Keep all local
+            // targets, but only one direction per distant creature objective.
+            nearestCreature.Clear();
+            Vector3 here = player.position;
             for (int i = 0; i < minimapMarkerViews.Count; i++)
             {
-                UpdateMinimapMarkerPosition(minimapMarkerViews[i], half);
+                var marker = minimapMarkerViews[i].Marker;
+                if (marker.MarkerType != MMOMapMarkerType.QuestCreatureArea) continue;
+                var key = (marker.Detail, marker.Label);
+                var delta = marker.WorldPosition - here;
+                float distance = delta.x * delta.x + delta.z * delta.z;
+                if (!nearestCreature.TryGetValue(key, out var best) || distance < best.distance)
+                    nearestCreature[key] = (i, distance);
+            }
+            for (int i = 0; i < minimapMarkerViews.Count; i++)
+            {
+                UpdateMinimapMarkerPosition(minimapMarkerViews[i], half, i);
             }
 
             Bounds mapBounds = ResolveMapBounds();
@@ -959,7 +989,7 @@ namespace RPGClone.UI
             }
         }
 
-        private void UpdateMinimapMarkerPosition(MapMarkerView markerView, float halfSize)
+        private void UpdateMinimapMarkerPosition(MapMarkerView markerView, float halfSize, int index)
         {
             if (markerView.Icon == null)
             {
@@ -967,6 +997,15 @@ namespace RPGClone.UI
             }
 
             Vector2 local = WorldToMinimapPosition(markerView.Marker.WorldPosition, halfSize, out bool clamped);
+            var marker = markerView.Marker;
+            bool visible = !clamped || marker.MarkerType != MMOMapMarkerType.QuestCreatureArea ||
+                nearestCreature[(marker.Detail, marker.Label)].index == index;
+            if (markerView.Icon.gameObject.activeSelf != visible) markerView.Icon.gameObject.SetActive(visible);
+            if (!visible)
+            {
+                if (markerView.Area != null) markerView.Area.gameObject.SetActive(false);
+                return;
+            }
             markerView.Icon.anchoredPosition = local;
             markerView.Icon.localRotation = ResolveMarkerRotation(markerView.Marker);
             Image iconImage = markerView.Icon.GetComponent<Image>();
@@ -1063,6 +1102,9 @@ namespace RPGClone.UI
             {
                 return CreateIcon(objectName, parent, triangleSprite, color, minimap ? new Vector2(16f, 20f) : new Vector2(20f, 25f));
             }
+
+            if (marker.MarkerType == MMOMapMarkerType.QuestCreatureArea)
+                return CreateIcon(objectName, parent, diamondSprite, color, Vector2.one * (minimap ? 12f : 8f));
 
             return CreateIcon(objectName, parent, diamondSprite, color, minimap ? new Vector2(15f, 15f) : new Vector2(18f, 18f));
         }

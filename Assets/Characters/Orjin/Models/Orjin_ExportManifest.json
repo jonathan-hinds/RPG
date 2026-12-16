@@ -1,0 +1,72 @@
+{
+  "source": "wowcreaturething.blend",
+  "exporter": "Auto-Rig Pro Universal / Unity",
+  "settings": {
+    "arp_export_rig_type": "UNIVERSAL",
+    "arp_engine_type": "UNITY",
+    "arp_export_rig_name": "root",
+    "arp_bake_anim": true,
+    "arp_bake_type": "ACTIONS",
+    "arp_bake_only_active": false,
+    "arp_bake_only_active_slot": true,
+    "arp_frame_range_type": "FULL",
+    "arp_ge_bake_sample": 0.5,
+    "arp_simplify_fac": 0.0,
+    "arp_ge_sel_only": true,
+    "arp_ge_sel_bones_only": false,
+    "arp_export_use_actlist": false,
+    "arp_export_separate_fbx": false,
+    "arp_export_name_string": "",
+    "arp_export_tex": false,
+    "arp_ue_root_motion": false,
+    "arp_export_bake_axis_convert": false,
+    "arp_ge_reset_transforms": true,
+    "arp_retro_action_prefix": false,
+    "arp_export_noparent": false
+  },
+  "actions": {
+    "Stand": [
+      1.0,
+      97.0
+    ],
+    "Walk": [
+      1.0,
+      31.0
+    ],
+    "Run": [
+      1.0,
+      17.0
+    ],
+    "AttackUnarmed_0": [
+      1.0,
+      45.0
+    ],
+    "AttackUnarmed_1": [
+      1.0,
+      51.0
+    ],
+    "CombatCritical": [
+      1.0,
+      37.0
+    ],
+    "Death": [
+      1.0,
+      61.0
+    ]
+  },
+  "textures": {
+    "BaseColor": "Assets/Characters/Orjin/textures/Orjin_BaseColor.jpg",
+    "Normal": "Assets/Characters/Orjin/textures/Orjin_Normal.jpg",
+    "SunscaleBaseColor": "Assets/Characters/SunscaleOrjin/textures/SunscaleOrjin_BaseColor.png"
+  },
+  "model": "Assets/Characters/Orjin/Models/Orjin.fbx",
+  "source_to_unity_roles": {
+    "Stand": "Idle",
+    "Walk": "Walk",
+    "Run": "Run",
+    "AttackUnarmed_0": "Attack1",
+    "AttackUnarmed_1": "Attack2",
+    "CombatCritical": "Damage",
+    "Death": "Death"
+  }
+}

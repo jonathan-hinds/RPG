@@ -1,0 +1,406 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &525453928939418367
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6934081354139939600}
+  m_Layer: 0
+  m_Name: Spell Cast Origin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6934081354139939600
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 525453928939418367}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.023, z: 0.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2061257590320273451}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7437532170476188228
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2061257590320273451}
+  - component: {fileID: 2384088925210635658}
+  - component: {fileID: 4086533994309763449}
+  - component: {fileID: 4296082094438413859}
+  - component: {fileID: 3899667384333928160}
+  - component: {fileID: 8055080100656958616}
+  - component: {fileID: 4689384288919016814}
+  - component: {fileID: 8077266734380202203}
+  - component: {fileID: 6587553435690919252}
+  - component: {fileID: 4094055080282521542}
+  - component: {fileID: 8788138020802109144}
+  - component: {fileID: 6334701442989610258}
+  m_Layer: 0
+  m_Name: OrjinEnemy
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2061257590320273451
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6934081354139939600}
+  - {fileID: 920803637075297299}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &2384088925210635658
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2.2
+  m_Direction: 2
+  m_Center: {x: 0, y: 0.98, z: 0.06}
+--- !u!195 &4086533994309763449
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 1.65
+  m_Acceleration: 16
+  avoidancePriority: 50
+  m_AngularSpeed: 720
+  m_StoppingDistance: 2.2
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.65
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &4296082094438413859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 128e16bc98014ea4ca60ac815afc53e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Characters.MMOCharacterIdentity
+  profile: {fileID: 11400000, guid: 25e3900169eb91b4695ab4c18a202de5, type: 2}
+  displayName: Orjin
+  level: 4
+  portrait: {fileID: 0}
+  portraitTint: {r: 0.35, g: 0.55, b: 0.17, a: 1}
+  faction: 3
+  selectable: 1
+  stats:
+    stamina: 12
+    strength: 15
+    agility: 15
+    intellect: 3
+    spirit: 6
+    armor: 12
+    attackPower: 17
+    spellPower: 0
+    meleeMinDamage: 5.5
+    meleeMaxDamage: 9.5
+    meleeAttackSpeed: 2.3
+    meleeRange: 3.1
+  health:
+    currentValue: 140
+    maxValue: 140
+  mana:
+    currentValue: 0
+    maxValue: 0
+--- !u!114 &3899667384333928160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 435fe087e6bff5749a08c97991818a52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Combat.MMOCombatant
+  combatDropDelaySeconds: 5
+--- !u!114 &8055080100656958616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbd1ef234955ff94581217c98b9d6f06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Abilities.MMOAbilitySystem
+  startingAbilities:
+  - {fileID: 11400000, guid: 3c1aade4e9bf68c4c9c6ac4e85e35f96, type: 2}
+  castKnockbackSeconds: 0.5
+  maxCastKnockbackSeconds: 2
+--- !u!114 &4689384288919016814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba4da20881c39594382695b3fa3590f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Characters.MMOCharacterRegeneration
+  outOfCombatDelaySeconds: 5
+  tickSeconds: 1
+--- !u!114 &8077266734380202203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77cf9a6fa07c49d4f91b042f4521a182, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Loot.MMOLootableCorpse
+  loot: []
+  interactionDistance: 5
+  interactionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &6587553435690919252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d4c92cc2856a564498c45ef301929ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Vfx.MMOAbilityVfxAnchors
+  autoResolveHandAnchors: 0
+  castingAnchor: {fileID: 6934081354139939600}
+  leftHandAnchor: {fileID: 0}
+  rightHandAnchor: {fileID: 0}
+  castOriginAnchor: {fileID: 6934081354139939600}
+  hitAnchor: {fileID: 0}
+  centerAnchor: {fileID: 6934081354139939600}
+--- !u!114 &4094055080282521542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36843d1ce910e804f840f567cd102b6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Combat.MMOAutoAttackController
+  autoAttackAbility: {fileID: 11400000, guid: 3c1aade4e9bf68c4c9c6ac4e85e35f96, type: 2}
+  targetSelectionController: {fileID: 0}
+  interactionCamera: {fileID: 0}
+  handleRightClickInput: 0
+  interactionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  maxInteractionDistance: 250
+  selectRightClickedTarget: 1
+  ignorePointerOverUi: 1
+  faceTargetWhileAttacking: 1
+  facingDegreesPerSecond: 720
+  failedAttemptRetrySeconds: 0.5
+--- !u!114 &8788138020802109144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a4e166f90a09c4ba42d316228cedd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Enemies.MMOEnemyController
+  definition: {fileID: 11400000, guid: 11c7f4cf96f4a6440b95d3bbc01cd409, type: 2}
+  stableSpawnId: 
+  displayNameOverride: 
+  aggroMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  resetResourcesOnLeash: 1
+  drawDebugGizmos: 1
+  chaseRepathInterval: 0.2
+  chaseRepathDistance: 0.35
+  engagementRangeFraction: 0.85
+  engagementStoppingDistanceFraction: 0.05
+  proxyInterpolationSeconds: 0.18
+  proxySnapDistance: 8
+  rewardEligibility:
+    partyCreditRadius: 80
+    partyLootRadius: 80
+    partyExperienceRadius: 80
+    requireAlive: 1
+--- !u!114 &6334701442989610258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7437532170476188228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c65118628d2d6d49ab49c66681665c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Animation.MMOCreatureAnimator
+  animationSet: {fileID: 11400000, guid: 344d9a580e008ce4d9e47ebd27698c74, type: 2}
+  animator: {fileID: 6496291640322236009}
+  visualRoot: {fileID: 920803637075297299}
+  agent: {fileID: 4086533994309763449}
+  locomotionSourceBehaviour: {fileID: 8788138020802109144}
+  abilitySystem: {fileID: 8055080100656958616}
+  combatant: {fileID: 3899667384333928160}
+  visualYawOffsetDegrees: 0
+--- !u!1001 &814557220774585336
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2061257590320273451}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.1421865
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1421865
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.1421865
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.09249295
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_Name
+      value: Orjin Visual
+      objectReference: {fileID: 0}
+    - target: {fileID: 2664098864995057252, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2664098864995057252, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2390318551300e0458022e921ccdcd28, type: 2}
+    - target: {fileID: 5866666021909216657, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d0f263a104335fe44a667c2fc4b3a4f4, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+--- !u!4 &920803637075297299 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+  m_PrefabInstance: {fileID: 814557220774585336}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &6496291640322236009 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+  m_PrefabInstance: {fileID: 814557220774585336}
+  m_PrefabAsset: {fileID: 0}

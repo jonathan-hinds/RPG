@@ -202,7 +202,7 @@ namespace RPGClone.CharacterSelection
             }
 
             Vector3 savedPosition = saveData.position.ToVector3();
-            if (savedPosition != Vector3.zero)
+            if (saveData.sceneName == MMORealmConfiguration.WorldScene && savedPosition != Vector3.zero)
             {
                 transform.SetPositionAndRotation(savedPosition, Quaternion.Euler(saveData.rotationEuler.ToVector3()));
             }

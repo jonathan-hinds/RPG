@@ -67,6 +67,11 @@ namespace RPGClone.EditorTests
                 MMOLayeredAnimationInstaller.BoarControllerPath,
                 "Assets/Characters/Boar/Animations/Controllers/Boar_UpperBody.mask",
                 "root/root.x",
+                "root/root.x/spine_01.x"),
+            new ControllerExpectation(
+                MMOLayeredAnimationInstaller.OrjinControllerPath,
+                "Assets/Characters/Orjin/Animations/Controllers/Orjin_UpperBody.mask",
+                "root/root.x",
                 "root/root.x/spine_01.x")
         };
 
@@ -143,6 +148,10 @@ namespace RPGClone.EditorTests
             AssertController<MMOCreatureAnimationSet>(
                 MMOBoarAuthoringInstaller.AnimationSetPath,
                 MMOLayeredAnimationInstaller.BoarControllerPath,
+                set => set.BaseController);
+            AssertController<MMOCreatureAnimationSet>(
+                MMOOrjinAuthoringInstaller.AnimationSetPath,
+                MMOLayeredAnimationInstaller.OrjinControllerPath,
                 set => set.BaseController);
         }
 

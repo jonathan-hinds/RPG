@@ -31,8 +31,7 @@ namespace RPGClone.EditorTools
         private const string SceneFolder = "Assets/Scenes";
         private const string CharacterSelectionScenePath = SceneFolder + "/CharacterSelection.unity";
         private const string CharacterSelectionSceneName = "CharacterSelection";
-        private const string GameplaySceneName = "OrcishStarterValley";
-        private const string GameplayScenePath = SceneFolder + "/" + GameplaySceneName + ".unity";
+        private const string GameplayScenePath = RPGClone.Multiplayer.MMORealmConfiguration.WorldScenePath;
 
         [MenuItem("Tools/RPG Clone/Build Character Selection")]
         public static void BuildCharacterSelection()
@@ -607,7 +606,7 @@ namespace RPGClone.EditorTools
 
             GameObject controllerObject = new("Character Selection Controller");
             MMOCharacterSelectionController controller = controllerObject.AddComponent<MMOCharacterSelectionController>();
-            controller.Configure(catalog, itemCatalog, appearanceCatalog, playerVisualPrefab, GameplaySceneName);
+            controller.Configure(catalog, itemCatalog, appearanceCatalog, playerVisualPrefab);
             SetObjectReference(controller, "previewRoot", previewRoot.transform);
             SetObjectReference(controller, "previewCamera", camera);
 

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec76b4c3da7c5745bc508990c32e1e4, type: 3}
+  m_Name: SunscaleOrjin_Visual
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Animation.MMOCreatureVisualDefinition
+  creatureId: SunscaleOrjin
+  displayName: Sunscale Orjin
+  modelPrefab: {fileID: 919132149155446097, guid: f5f6ac81adc3a574eb501d64b60fcd66, type: 3}
+  diffuseTexture: {fileID: 2800000, guid: d7dc1531e67e56a47b1e90a5f3659cd7, type: 3}
+  normalTexture: {fileID: 2800000, guid: 0f43a5f4b2f1c294f9bedef7e7ba73db, type: 3}
+  animationSet: {fileID: 11400000, guid: 344d9a580e008ce4d9e47ebd27698c74, type: 2}
+  defaultEnemyDefinition: {fileID: 11400000, guid: 0e1bf3a7bc8f2c540a61c22f49cfc094, type: 2}
+  matchingEnemyDefinitions:
+  - {fileID: 11400000, guid: 0e1bf3a7bc8f2c540a61c22f49cfc094, type: 2}
+  - {fileID: 11400000, guid: 5ae36935ffeda7941b4e3b23c52d8c09, type: 2}
+  sceneNamePrefixes:
+  - Sunscale Orjin
+  bodyType: 1
+  targetHeight: 1.65
+  colliderRadius: 0.5
+  colliderLength: 2.2
+  colliderCenter: {x: 0, y: 0.98, z: 0.06}
+  visualLocalOffset: {x: 0, y: 0.011700339, z: 0}
+  visualLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelYawOffsetDegrees: 0
+  smoothness: 0.25
+  metallic: 0

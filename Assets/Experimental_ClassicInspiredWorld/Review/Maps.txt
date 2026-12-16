@@ -1,0 +1,41 @@
+Razorcrag Highlands bounds Center: (1536.00, 200.00, 1536.00), Extents: (1536.00, 200.00, 1536.00), player (2070.00, 49.45, 445.00), zoom 72, quests 19
+razorcrag_supplies_01 objective 0: 108 in starting valley of 391 QuestCreatureArea
+razorcrag_supplies_01 turn-in: 1 in starting valley of 1 QuestTurnIn
+razorcrag_supplies_02 objective 0: 22 in starting valley of 31 QuestCreatureArea
+razorcrag_supplies_02 turn-in: 1 in starting valley of 1 QuestTurnIn
+razorcrag_supplies_03 objective 0: 22 in starting valley of 31 QuestCreatureArea
+razorcrag_supplies_03 turn-in: 1 in starting valley of 1 QuestTurnIn
+ancestral_watch_01 objective 0: 4 in starting valley of 4 QuestWorldObject
+ancestral_watch_01 turn-in: 1 in starting valley of 1 QuestTurnIn
+ancestral_watch_02 objective 0: 5 in starting valley of 5 QuestWorldObject
+ancestral_watch_02 turn-in: 1 in starting valley of 1 QuestTurnIn
+ancestral_watch_03 objective 0: 1 in starting valley of 1 QuestNpc
+ancestral_watch_03 turn-in: 1 in starting valley of 1 QuestTurnIn
+ember_watch_01 objective 0: 1 in starting valley of 1 QuestNpc
+ember_watch_01 turn-in: 1 in starting valley of 1 QuestTurnIn
+ember_watch_02 objective 0: 11 in starting valley of 17 QuestCreatureArea
+ember_watch_02 turn-in: 1 in starting valley of 1 QuestTurnIn
+ember_watch_03 objective 0: 3 in starting valley of 3 QuestWorldObject
+ember_watch_03 turn-in: 1 in starting valley of 1 QuestTurnIn
+warchiefs_mandate_01 objective 0: 11 in starting valley of 17 QuestCreatureArea
+warchiefs_mandate_01 turn-in: 1 in starting valley of 1 QuestTurnIn
+warchiefs_mandate_02 objective 0: 22 in starting valley of 178 QuestCreatureArea
+warchiefs_mandate_02 turn-in: 1 in starting valley of 1 QuestTurnIn
+warchiefs_mandate_03 objective 0: 1 in starting valley of 1 QuestNpc
+warchiefs_mandate_03 turn-in: 1 in starting valley of 1 QuestTurnIn
+weapon_training_hunt objective 0: 36 in starting valley of 147 QuestCreatureArea
+weapon_training_hunt turn-in: 1 in starting valley of 1 QuestTurnIn
+windmill_repair_weapons objective 0: 4 in starting valley of 4 QuestWorldObject
+windmill_repair_weapons turn-in: 1 in starting valley of 1 QuestTurnIn
+bristleback_battle_plans objective 0: 5 in starting valley of 5 QuestWorldObject
+bristleback_battle_plans turn-in: 1 in starting valley of 1 QuestTurnIn
+bristleback_encroachment_01 objective 0: 36 in starting valley of 147 QuestCreatureArea
+bristleback_encroachment_01 turn-in: 1 in starting valley of 1 QuestTurnIn
+bristleback_encroachment_02 objective 0: 24 in starting valley of 46 QuestCreatureArea
+bristleback_encroachment_02 turn-in: 1 in starting valley of 1 QuestTurnIn
+bristleback_encroachment_03 objective 0: 24 in starting valley of 46 QuestCreatureArea
+bristleback_encroachment_03 turn-in: 1 in starting valley of 1 QuestTurnIn
+bristleback_encroachment_04 objective 0: 1 in starting valley of 1 QuestWorldObject
+bristleback_encroachment_04 turn-in: 1 in starting valley of 1 QuestTurnIn
+Projections on both maps 1095, failures 0
+Fog restored True, scene dirty False

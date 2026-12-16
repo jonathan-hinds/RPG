@@ -33,7 +33,7 @@ namespace RPGClone.CharacterSelection
         public int totalExperienceEarned;
         public int currentHealth;
         public int currentMana;
-        public string sceneName = "OrcishStarterValley";
+        public string sceneName = RPGClone.Multiplayer.MMORealmConfiguration.WorldScene;
         public Vector3SaveData position;
         public Vector3SaveData rotationEuler;
         public int copper;

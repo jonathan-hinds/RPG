@@ -1,0 +1,190 @@
+Highlands scene and review files, including Unity metadata
+See Server/RAZORCRAG.md for the starting-zone switch and build tools.
+
+Assets/Experimental_ClassicInspiredWorld.meta
+Assets/Experimental_ClassicInspiredWorld/Creatures.csv
+Assets/Experimental_ClassicInspiredWorld/Creatures.csv.meta
+Assets/Experimental_ClassicInspiredWorld/Editor.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/atlas.py
+Assets/Experimental_ClassicInspiredWorld/Editor/atlas.py.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/inventory.py
+Assets/Experimental_ClassicInspiredWorld/Editor/inventory.py.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/landscape.py
+Assets/Experimental_ClassicInspiredWorld/Editor/landscape.py.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyBuilder.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyBuilder.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyChapter.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyChapter.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyEncounters.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyEncounters.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyFinish.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyFinish.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyFoliage.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyFoliage.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyGrade.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyGrade.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyGroundCover.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyGroundCover.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyGroves.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyGroves.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyHomes.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyHomes.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyLens.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyLens.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyMapAudit.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyMapAudit.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyPrompts.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyPrompts.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyReview.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudyReview.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Editor/StudySurvey.cs
+Assets/Experimental_ClassicInspiredWorld/Editor/StudySurvey.cs.meta
+Assets/Experimental_ClassicInspiredWorld/Experimental_ClassicInspiredWorld.unity
+Assets/Experimental_ClassicInspiredWorld/Experimental_ClassicInspiredWorld.unity.meta
+Assets/Experimental_ClassicInspiredWorld/Files.txt
+Assets/Experimental_ClassicInspiredWorld/Files.txt.meta
+Assets/Experimental_ClassicInspiredWorld/Highland navigation.asset
+Assets/Experimental_ClassicInspiredWorld/Highland navigation.asset.meta
+Assets/Experimental_ClassicInspiredWorld/Highland.asset
+Assets/Experimental_ClassicInspiredWorld/Highland.asset.meta
+Assets/Experimental_ClassicInspiredWorld/Highland.mat
+Assets/Experimental_ClassicInspiredWorld/Highland.mat.meta
+Assets/Experimental_ClassicInspiredWorld/Highland.shader
+Assets/Experimental_ClassicInspiredWorld/Highland.shader.meta
+Assets/Experimental_ClassicInspiredWorld/Highlands zone.asset
+Assets/Experimental_ClassicInspiredWorld/Highlands zone.asset.meta
+Assets/Experimental_ClassicInspiredWorld/Inventory.csv
+Assets/Experimental_ClassicInspiredWorld/Inventory.csv.meta
+Assets/Experimental_ClassicInspiredWorld/Ochre shelf.mat
+Assets/Experimental_ClassicInspiredWorld/Ochre shelf.mat.meta
+Assets/Experimental_ClassicInspiredWorld/Quests.csv
+Assets/Experimental_ClassicInspiredWorld/Quests.csv.meta
+Assets/Experimental_ClassicInspiredWorld/README.md
+Assets/Experimental_ClassicInspiredWorld/README.md.meta
+Assets/Experimental_ClassicInspiredWorld/Review.meta
+Assets/Experimental_ClassicInspiredWorld/Review/01 Oathfire.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/01 Oathfire.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/02 Outer line.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/02 Outer line.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/03 Hide meadows.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/03 Hide meadows.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/04 Raider spur.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/04 Raider spur.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/05 The pass.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/05 The pass.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/06 Redwater.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/06 Redwater.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/07 Hunt.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/07 Hunt.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/08 Furnace.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/08 Furnace.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/09 Den.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/09 Den.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/10 Western probes.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/10 Western probes.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/11 Sailwatch.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/11 Sailwatch.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/12 Market.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/12 Market.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/13 East mill.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/13 East mill.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/14 Horn sentries.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/14 Horn sentries.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/15 Vault.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/15 Vault.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/16 Command cache.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/16 Command cache.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/17 Breach.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/17 Breach.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/18 Oathfire aerial.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/18 Oathfire aerial.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/19 Sailwatch aerial.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/19 Sailwatch aerial.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/20 Highlands.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/20 Highlands.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/21 Scout.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/21 Scout.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/22 Hall.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/22 Hall.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/23 West yard.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/23 West yard.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/24 Workshop.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/24 Workshop.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/25 School.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/25 School.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/26 Rune mill.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/26 Rune mill.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/27 Pass mill.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/27 Pass mill.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/28 High mill.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/28 High mill.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/29 Meadow mill.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/29 Meadow mill.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/30 Ash cut.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/30 Ash cut.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/31 East pickets.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/31 East pickets.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/32 Scout post.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/32 Scout post.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/33 Outrider.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/33 Outrider.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/34 Smithy patio.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/34 Smithy patio.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/35 Armoury interior.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/35 Armoury interior.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/36 Council interior.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/36 Council interior.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/37 Tailor interior.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/37 Tailor interior.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/38 School interior.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/38 School interior.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/39 Armoury door.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/39 Armoury door.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/40 Garden.jpg
+Assets/Experimental_ClassicInspiredWorld/Review/40 Garden.jpg.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Atlas.png
+Assets/Experimental_ClassicInspiredWorld/Review/Atlas.png.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Audit.txt
+Assets/Experimental_ClassicInspiredWorld/Review/Audit.txt.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Centerlines.tsv
+Assets/Experimental_ClassicInspiredWorld/Review/Centerlines.tsv.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Circuit.txt
+Assets/Experimental_ClassicInspiredWorld/Review/Circuit.txt.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Encounters.tsv
+Assets/Experimental_ClassicInspiredWorld/Review/Encounters.tsv.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Foliage.txt
+Assets/Experimental_ClassicInspiredWorld/Review/Foliage.txt.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Gallery.html
+Assets/Experimental_ClassicInspiredWorld/Review/Gallery.html.meta
+Assets/Experimental_ClassicInspiredWorld/Review/GroundCover.txt
+Assets/Experimental_ClassicInspiredWorld/Review/GroundCover.txt.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Homes.txt
+Assets/Experimental_ClassicInspiredWorld/Review/Homes.txt.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Maps.txt
+Assets/Experimental_ClassicInspiredWorld/Review/Maps.txt.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Pulls.png
+Assets/Experimental_ClassicInspiredWorld/Review/Pulls.png.meta
+Assets/Experimental_ClassicInspiredWorld/Review/ScenicTrees.tsv
+Assets/Experimental_ClassicInspiredWorld/Review/ScenicTrees.tsv.meta
+Assets/Experimental_ClassicInspiredWorld/Review/SourceSurvey.txt
+Assets/Experimental_ClassicInspiredWorld/Review/SourceSurvey.txt.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Valley.png
+Assets/Experimental_ClassicInspiredWorld/Review/Valley.png.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Walks.tsv
+Assets/Experimental_ClassicInspiredWorld/Review/Walks.tsv.meta
+Assets/Experimental_ClassicInspiredWorld/Review/Wildlife.png
+Assets/Experimental_ClassicInspiredWorld/Review/Wildlife.png.meta
+Assets/Experimental_ClassicInspiredWorld/Routes.csv
+Assets/Experimental_ClassicInspiredWorld/Routes.csv.meta
+Assets/Experimental_ClassicInspiredWorld/Shelf 0.asset
+Assets/Experimental_ClassicInspiredWorld/Shelf 0.asset.meta
+Assets/Experimental_ClassicInspiredWorld/Shelf 1.asset
+Assets/Experimental_ClassicInspiredWorld/Shelf 1.asset.meta
+Assets/Experimental_ClassicInspiredWorld/Shelf 2.asset
+Assets/Experimental_ClassicInspiredWorld/Shelf 2.asset.meta
+Assets/Experimental_ClassicInspiredWorld/Shelf 3.asset
+Assets/Experimental_ClassicInspiredWorld/Shelf 3.asset.meta
+Assets/Experimental_ClassicInspiredWorld/Shelf 4.asset
+Assets/Experimental_ClassicInspiredWorld/Shelf 4.asset.meta
+Assets/Experimental_ClassicInspiredWorld/Shelf 5.asset
+Assets/Experimental_ClassicInspiredWorld/Shelf 5.asset.meta

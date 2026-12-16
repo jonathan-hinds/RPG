@@ -39,8 +39,9 @@ namespace RPGClone.EditorTools
                 for (int i = 0; i < SceneManager.sceneCount; i++)
                     if (SceneManager.GetSceneAt(i).isDirty) throw new InvalidOperationException("Review unsaved scenes before building.");
                 MMODedicatedBuilds.PrepareContent();
-                string[] scenes = request.server ? new[] { "Assets/Scenes/OrcishStarterValley.unity" }
-                    : new[] { "Assets/Scenes/CharacterSelection.unity", "Assets/Scenes/OrcishStarterValley.unity" };
+                const string world = RPGClone.Multiplayer.MMORealmConfiguration.WorldScenePath;
+                string[] scenes = request.server ? new[] { world }
+                    : new[] { "Assets/Scenes/CharacterSelection.unity", world };
                 ServerBuildInProgress = request.server;
                 BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {

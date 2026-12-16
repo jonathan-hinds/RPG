@@ -20,7 +20,6 @@ namespace RPGClone.CharacterSelection
         [SerializeField] private MMOItemCatalog itemCatalog;
         [SerializeField] private MMOCharacterAppearanceCatalog appearanceCatalog;
         [SerializeField] private GameObject playerVisualPrefab;
-        [SerializeField] private string gameplaySceneName = "OrcishStarterValley";
         [SerializeField] private Transform previewRoot;
         [SerializeField] private Camera previewCamera;
         [SerializeField, Min(0.01f)] private float previewScaleMultiplier = MMOCharacterPreviewActor.DefaultScaleMultiplier;
@@ -95,14 +94,12 @@ namespace RPGClone.CharacterSelection
             MMOCharacterArchetypeCatalog catalog,
             MMOItemCatalog items,
             MMOCharacterAppearanceCatalog appearances,
-            GameObject previewPrefab,
-            string worldSceneName)
+            GameObject previewPrefab)
         {
             archetypeCatalog = catalog;
             itemCatalog = items;
             appearanceCatalog = appearances;
             playerVisualPrefab = previewPrefab;
-            gameplaySceneName = string.IsNullOrWhiteSpace(worldSceneName) ? gameplaySceneName : worldSceneName;
             selectedHeadStyleId = appearanceCatalog != null
                 ? appearanceCatalog.DefaultHeadStyleId
                 : selectedHeadStyleId;
@@ -800,7 +797,7 @@ namespace RPGClone.CharacterSelection
                     ? appearanceCatalog.NormalizeHairColorId(selectedHairColorId)
                     : selectedHairColorId,
                 level = 1,
-                sceneName = gameplaySceneName,
+                sceneName = MMORealmConfiguration.WorldScene,
                 position = new Vector3SaveData(Vector3.zero),
                 rotationEuler = new Vector3SaveData(Vector3.zero)
             };
@@ -1077,8 +1074,7 @@ namespace RPGClone.CharacterSelection
                 return;
             }
 
-            string sceneName = string.IsNullOrWhiteSpace(selectedCharacter.sceneName) ? gameplaySceneName : selectedCharacter.sceneName;
-            SceneManager.LoadScene(sceneName);
+            SceneManager.LoadScene(MMORealmConfiguration.WorldScene);
         }
 
         private async Task<bool> SaveRosterAsync()

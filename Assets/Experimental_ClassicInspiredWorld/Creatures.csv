@@ -1,0 +1,17 @@
+﻿Definition,Level,HP,Disposition,Aggro,Roam,Leash,Respawn,XP,Drops
+Ash_Canyon_Aggressive,5,125,1,15,7,36,300,90,Ash Canyon Quest Loot
+AshGeneral_Aggressive,7,170,1,16,6,40,300,135,AshGeneral Trash Loot
+Boar_Aggressive,2,90,1,13,6.5,34,300,45,Boar Trash Loot
+Boar_Level4_Aggressive,4,130,1,13,6.5,34,300,75,Boar Trash Loot
+Boar_Level5_Aggressive,5,150,1,13,6.5,34,300,90,Boar Trash Loot
+Bristleback_Aggressive,3,90,1,14,6,34,300,60,Bristleback Trash Loot
+Bristleback_Docile,3,90,0,0,5,30,300,50,Bristleback Trash Loot
+Bristleback_Invader_Aggressive,4,130,1,14,5,36,300,75,Bristleback Invader Quest Loot
+Ogre_Aggressive,5,200,1,14,5,38,300,90,Ogre Trash Loot
+Orjin_Aggressive,4,140,1,13,6.5,34,300,75,Orjin Trash Loot
+Orjin_Level5_Aggressive,5,165,1,13,6.5,34,300,90,Orjin Trash Loot
+SunscaleOrjin_Aggressive,7,220,1,13,6.5,34,300,125,SunscaleOrjin Trash Loot
+SunscaleOrjin_Level8_Aggressive,8,255,1,13,6.5,34,300,145,SunscaleOrjin Trash Loot
+Training_Dummy_Docile,1,180,0,0,0,12,10,0,
+Trog_Caster_Aggressive,5,130,1,16,5,38,300,90,Trog Trash Loot
+Wolf_Aggressive,2,80,1,13,6.5,34,300,45,Wolf Trash Loot

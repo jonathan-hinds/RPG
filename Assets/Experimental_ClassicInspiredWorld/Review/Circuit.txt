@@ -1,0 +1,5 @@
+Quest Giver - Millwright to Windmill Repair Line 1  276 m
+Windmill Repair Line 1 to Windmill Repair Line 2  261 m
+Windmill Repair Line 2 to Windmill Repair Line 3  234 m
+Windmill Repair Line 3 to Windmill Repair Line 4  344 m
+Windmill Repair Line 4 to Quest Giver - Millwright  290 m

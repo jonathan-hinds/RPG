@@ -1,0 +1,25 @@
+Starter valley wind strength 0.25, amount 0.25, speed 0.5, tint RGBA(0.700, 0.600, 0.500, 0.000), mode InstanceCountMode
+Classic_Grass_01_Clump height 0.62-1 width 0.68-1 ground alignment 0 jitter 0.9 mode Grass
+Classic_Grass_02_Clump height 0.67-1.26 width 0.71-1.12 ground alignment 0 jitter 0.9 mode Grass
+Classic_Grass_03_Clump height 0.72-1.34 width 0.74-1.16 ground alignment 0 jitter 0.9 mode Grass
+Classic_Grass_04_Clump height 0.77-1.42 width 0.77-1.2 ground alignment 0 jitter 0.9 mode Grass
+Classic_Bush_01_Clump height 2-4 width 2-4 ground alignment 0 jitter 0.9 mode Grass
+Classic_Bush_02_Clump height 1.2-1.8 width 1.2-2 ground alignment 0 jitter 0.9 mode Grass
+Classic_Bush_03_Clump height 2-4 width 2-4 ground alignment 0 jitter 0.9 mode Grass
+Study before wind strength 0.25, amount 0.25, speed 0.5, tint RGBA(0.700, 0.600, 0.500, 0.000), mode InstanceCountMode
+Classic_Grass_01_Clump height 0.62-1 width 0.68-1 ground alignment 0 jitter 0.9 mode Grass
+Classic_Grass_02_Clump height 0.67-1.26 width 0.71-1.12 ground alignment 0 jitter 0.9 mode Grass
+Classic_Grass_03_Clump height 0.72-1.34 width 0.74-1.16 ground alignment 0 jitter 0.9 mode Grass
+Classic_Grass_04_Clump height 0.77-1.42 width 0.77-1.2 ground alignment 0 jitter 0.9 mode Grass
+Classic_Bush_01_Clump height 2-4 width 2-4 ground alignment 0 jitter 0.9 mode Grass
+Classic_Bush_02_Clump height 1.2-1.8 width 1.2-2 ground alignment 0 jitter 0.9 mode Grass
+Classic_Bush_03_Clump height 2-4 width 2-4 ground alignment 0 jitter 0.9 mode Grass
+Before density 0.36, distance 220
+Study after wind strength 0.25, amount 0.25, speed 0.5, tint RGBA(0.700, 0.600, 0.500, 0.000), mode InstanceCountMode
+Classic_Grass_01_Clump height 0.62-1 width 0.68-1 ground alignment 0 jitter 0.9 mode Grass
+Classic_Bush_01_Clump height 2-4 width 2-4 ground alignment 0 jitter 0.9 mode Grass
+Classic_Bush_03_Clump height 2-4 width 2-4 ground alignment 0 jitter 0.9 mode Grass
+After density 0.36, distance 220
+scenictree_Optimized.prefab count 417, depth at lowest bark vertex 16.28 to 17.24 units below local terrain.
+scenictree3_Optimized.prefab count 193, depth at lowest bark vertex 9.71 to 12.60 units below local terrain.
+scenictree2_Optimized.prefab count 88, depth at lowest bark vertex 17.62 to 18.35 units below local terrain.

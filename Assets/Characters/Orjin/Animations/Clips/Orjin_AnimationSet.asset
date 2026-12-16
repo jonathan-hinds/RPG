@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7be62599e92490e46baca1994a8fdda7, type: 3}
+  m_Name: Orjin_AnimationSet
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Animation.MMOCreatureAnimationSet
+  baseController: {fileID: 9100000, guid: d0f263a104335fe44a667c2fc4b3a4f4, type: 2}
+  idle: {fileID: 7400000, guid: deeffb6455558654abca14c8ea20afa3, type: 2}
+  walk: {fileID: 7400000, guid: 470941bc939f5e6439bedb1bbbcfb46c, type: 2}
+  run: {fileID: 7400000, guid: 918fff17686d6894389bb14fed2daa56, type: 2}
+  walkSpeed: 1.65
+  runSpeed: 8.7
+  movementDampSeconds: 0.1
+  attack1: {fileID: 7400000, guid: fee5808354a7c4847b5d8d300a1c8eb9, type: 2}
+  attack2: {fileID: 7400000, guid: b8fdf8246c9544f4f9f4d9afba76d254, type: 2}
+  damage: {fileID: 7400000, guid: 0e0b5cd4fb8b21c40837b5a013d01f76, type: 2}
+  death: {fileID: 7400000, guid: 8ac53362ca0f10543bdf15a3bbcfce97, type: 2}
+  casting: {fileID: 0}
+  cast: {fileID: 0}
+  alternateAttacks: 1
+  attackPrioritySeconds: 0.75
+  damageReactionCooldownSeconds: 0.35
+  stationarySpeedThreshold: 0.025
+  layeredMovementStopSpeedThreshold: 0.01
+  layeredMovementHoldSeconds: 0.2
+  applyRootMotion: 0
+  modelYawOffsetDegrees: 0

@@ -1,0 +1,58 @@
+OATHFIRE     /     SAVED SCENE CHECKS
+
+Terrain detail clearance
+Classic_Grass_01_Clump at 0.36 density, 969 instances within 12 m, nearest 0.95 m, within floor buffer 0, ungrounded 0, max Y error 0.00000 m, over slope limit 0
+Classic_Bush_01_Clump at 0.36 density, 83 instances within 12 m, nearest 3.18 m, within floor buffer 0, ungrounded 0, max Y error 0.00000 m, over slope limit 0
+Classic_Bush_03_Clump at 0.36 density, 32 instances within 12 m, nearest 4.69 m, within floor buffer 0, ungrounded 0, max Y error 0.00000 m, over slope limit 0
+Classic_Grass_01_Clump at 1 density, 2714 instances within 12 m, nearest 0.95 m, within floor buffer 0, ungrounded 0, max Y error 0.00000 m, over slope limit 0
+Classic_Bush_01_Clump at 1 density, 230 instances within 12 m, nearest 3.18 m, within floor buffer 0, ungrounded 0, max Y error 0.00000 m, over slope limit 0
+Classic_Bush_03_Clump at 1 density, 81 instances within 12 m, nearest 3.82 m, within floor buffer 0, ungrounded 0, max Y error 0.00000 m, over slope limit 0
+
+Doorways
+Player radius 0.36, height 2, step 0.42, skin 0.08
+Hall floor samples 61/61, max step 0.240, capsule obstacles 0 , near navigation 61/61
+Tailor floor samples 61/61, max step 0.214, capsule obstacles 0 , near navigation 54/61
+School floor samples 61/61, max step 0.310, capsule obstacles 0 , near navigation 61/61
+Smithy floor samples 61/61, max step 0.363, capsule obstacles 0 , near navigation 54/61
+Armoury floor samples 61/61, max step 0.363, capsule obstacles 0 , near navigation 54/61
+Side door floor samples 61/61, max step 0.000, capsule obstacles 0 , near navigation 61/61
+
+Room geometry and routes
+Council hall at (2103.81, 49.14, 462.24) colliders 331
+Balcony deck Center: (2096.96, 55.57, 458.99), Extents: (1.33, 0.18, 2.38)
+Ground floor deck Center: (2103.81, 50.00, 462.24), Extents: (4.90, 0.10, 5.40)
+Side wing floor deck Center: (2105.26, 50.00, 454.29), Extents: (3.10, 0.10, 2.45)
+Upper floor joist deck Center: (2103.81, 55.59, 462.24), Extents: (5.45, 0.16, 5.95)
+Cloth and hides at (2034.28, 49.17, 459.01) colliders 331
+Balcony deck Center: (2040.38, 54.89, 461.90), Extents: (1.18, 0.16, 2.11)
+Ground floor deck Center: (2034.28, 49.94, 459.01), Extents: (4.36, 0.09, 4.81)
+Side wing floor deck Center: (2032.99, 49.94, 466.08), Extents: (2.76, 0.09, 2.18)
+Upper floor joist deck Center: (2034.28, 54.91, 459.01), Extents: (4.85, 0.14, 5.30)
+Apprentices at (2070.94, 48.98, 412.00) colliders 59
+StoneArchway Center: (2070.91, 51.51, 418.22), Extents: (1.73, 2.53, 0.35)
+StoneArchway.001 Center: (2070.91, 51.51, 417.57), Extents: (1.73, 2.53, 0.35)
+StoneFoundation Center: (2070.91, 49.61, 412.53), Extents: (6.61, 0.62, 7.13)
+Armoury at (2111.00, 49.14, 437.00) colliders 78
+Cube.004 Center: (2099.08, 56.03, 434.97), Extents: (5.41, 0.26, 3.04)
+StoneArchway Center: (2110.97, 51.50, 442.07), Extents: (1.62, 2.37, 0.33)
+StoneArchway.001 Center: (2105.21, 51.55, 435.04), Extents: (0.33, 2.37, 1.62)
+StoneArchway.002 Center: (2110.97, 51.50, 442.79), Extents: (1.62, 2.37, 0.33)
+StoneFoundation Center: (2105.18, 49.69, 437.60), Extents: (11.98, 0.55, 6.76)
+Meshy_AI_Infernal_Forge_0724172140_texture Center: (2096.94, 51.66, 430.19), Extents: (2.92, 2.50, 3.05)
+HouseTest3 Center: (2103.27, 55.56, 437.03), Extents: (14.31, 6.43, 9.03)
+Meshy_AI_Ropebound_Armory_0611045400_texture Center: (2113.70, 51.91, 433.10), Extents: (2.24, 1.70, 0.50)
+Stores Center: (2105.20, 51.11, 436.63), Extents: (10.89, 0.90, 4.63)
+Quest Giver - Scout at (2076.000, 49.393, 453.000) standing on Razorcrag Highlands gap 0.000 route True (2070.0, 49.4, 445.0) (2074.9, 49.4, 452.8)
+Quest Giver - Seer at (2063.000, 49.393, 441.000) standing on Razorcrag Highlands gap 0.000 route True (2070.0, 49.4, 445.0) (2063.9, 49.4, 441.0)
+Vendor - Quartermaster at (2078.000, 49.393, 457.000) standing on Razorcrag Highlands gap 0.000 route True (2070.0, 49.4, 445.0) (2074.7, 49.4, 454.0) (2076.9, 49.4, 457.3)
+Trainer - Warrior at (2110.000, 50.242, 437.450) standing on StoneFoundation gap 0.012 route True (2080.4, 49.4, 443.9) (2083.0, 49.4, 441.7) (2098.4, 49.4, 441.0) (2102.4, 50.3, 436.7) (2104.2, 50.3, 435.2) (2106.0, 50.3, 435.2) (2109.2, 50.3, 437.5)
+Quest Giver - Warchief at (2103.450, 50.150, 461.800) standing on Main stone sill gap 0.012 route True (2098.1, 50.2, 464.4) (2099.5, 50.2, 464.4) (2102.4, 50.2, 460.8) (2102.8, 50.2, 460.4) (2104.2, 50.2, 460.4) (2104.6, 50.2, 460.8) (2104.4, 50.2, 462.0)
+Vendor - Blacksmith at (2099.100, 50.242, 435.250) standing on StoneFoundation gap 0.012 route True (2070.0, 49.4, 445.0) (2079.4, 49.4, 438.8) (2098.1, 50.3, 435.3)
+Vendor - Tailor at (2034.150, 50.068, 459.600) standing on Main stone sill gap 0.012 route True (2070.0, 49.4, 445.0) (2065.3, 49.4, 453.2) (2062.8, 49.4, 454.7) (2038.0, 50.2, 456.8) (2036.9, 50.2, 458.3) (2035.1, 50.2, 459.6)
+Vendor - Huntsman at (2046.000, 49.393, 448.000) standing on Razorcrag Highlands gap 0.000 route True (2070.0, 49.4, 445.0) (2045.2, 49.4, 446.8) (2045.2, 49.4, 448.0)
+Trainer - Mage at (2071.950, 50.244, 411.000) standing on StoneFoundation gap 0.012 route True (2070.0, 49.4, 445.0) (2071.1, 50.3, 411.0)
+Trainer - Shaman at (2061.000, 49.393, 425.000) standing on Razorcrag Highlands gap 0.000 route True (2070.0, 49.4, 445.0) (2061.9, 49.4, 425.2)
+Quest Giver - Huntmaster at (2056.000, 49.393, 448.000) standing on Razorcrag Highlands gap 0.000 route True (2070.0, 49.4, 445.0) (2055.2, 49.4, 446.8) (2055.1, 49.4, 447.8)
+Quest Giver - Beastwarden at (2053.000, 49.393, 465.000) standing on Razorcrag Highlands gap 0.000 route True (2070.0, 49.4, 445.0) (2065.3, 49.4, 453.2) (2054.0, 49.4, 464.8)
+Quest Giver - Millwright at (2084.000, 49.393, 445.000) standing on Razorcrag Highlands gap 0.000 route True (2070.0, 49.4, 445.0) (2083.3, 49.4, 446.4) (2084.8, 49.4, 446.4) (2085.0, 49.4, 445.3)
+Quest Giver - Shieldguard at (2076.000, 49.393, 475.000) standing on Razorcrag Highlands gap 0.000 route True (2070.0, 49.4, 445.0) (2077.2, 49.4, 474.1) (2077.2, 49.4, 474.5) (2077.1, 49.4, 475.2)

@@ -87,6 +87,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4ea4c09a90b35294d8fc1cbd4217d439, type: 2}
   - {fileID: 11400000, guid: 3c9fdb45d073dd94aa1d69a1a8c3b983, type: 2}
   - {fileID: 11400000, guid: 6080b0eb30481dd408c83fe130d9b26b, type: 2}
+  - {fileID: 11400000, guid: 5f6ef9ef7658a4843aa1aa9cff1b6ad4, type: 2}
+  - {fileID: 11400000, guid: 065ba77202c5d8f46bec52d4fa72ca26, type: 2}
   abilities:
   - {fileID: 11400000, guid: 3c1aade4e9bf68c4c9c6ac4e85e35f96, type: 2}
   - {fileID: 11400000, guid: ea494da7d331a7e408b67092265eef98, type: 2}

@@ -1,0 +1,22 @@
+OrcishStarterValleyTerrain painted Classic_Grass_01_Clump=96427, Classic_Bush_01_Clump=4569, Classic_Bush_03_Clump=543
+TerrainData_-260.00, 0.00, 780.00 painted 
+TerrainData_1f86d96b-8dec-4d16-a1c6-d4e76a2966f7 painted Classic_Grass_01_Clump=8477, Classic_Grass_02_Clump=9102, Classic_Grass_03_Clump=9717, Classic_Grass_04_Clump=10226, Classic_Bush_01_Clump=12463, Classic_Bush_02_Clump=13058, Classic_Bush_03_Clump=11748
+TerrainData_6a60f3ea-d6f1-4f58-ab85-e1f36f143bbd painted Classic_Grass_01_Clump=1982, Classic_Bush_01_Clump=57, Classic_Bush_03_Clump=11, Classic_Bush_01_Clump=16, Classic_Bush_03_Clump=24
+TerrainData_242b69fc-9e7b-4379-ba83-fd73b2ace7f2 painted Classic_Grass_01_Clump=9330, Classic_Grass_02_Clump=9959, Classic_Grass_03_Clump=10540, Classic_Grass_04_Clump=11083, Classic_Bush_01_Clump=13515, Classic_Bush_02_Clump=14451, Classic_Bush_03_Clump=13038
+TerrainData_b408e6a1-b4f8-45fc-9048-4641032d85c2 painted 
+TerrainData_d75b9add-57cd-4fce-9b58-51478eebc5b4 painted Classic_Grass_01_Clump=27165, Classic_Bush_01_Clump=1277, Classic_Bush_02_Clump=58, Classic_Bush_03_Clump=8, Classic_Bush_01_Clump=391, Classic_Bush_03_Clump=315, Classic_Grass_01_Clump=818
+OrcishStarterValleyTerrain height 257, height spacing 2.03125, detail 192 patch 16, detail spacing 2.708333, mode InstanceCountMode
+0 Classic_Grass_01_Clump 34748 above 0, below 0 range 0.0000..0.0000 worst (406.17, 2.81, 257.72) >30deg 631 max 67.7 size 0.68-1 x 0.62-1 jitter 0.9 align 0 noise 13 density 0.2 scale True mode Grass
+1 Classic_Grass_02_Clump unused
+2 Classic_Grass_03_Clump unused
+3 Classic_Grass_04_Clump unused
+4 Classic_Bush_01_Clump 1618 above 0, below 0 range 0.0000..0.0000 worst (79.27, 12.42, 257.35) >30deg 45 max 44.0 size 2-4 x 2-4 jitter 0.9 align 0 noise 13 density 0.2 scale True mode Grass
+5 Classic_Bush_02_Clump unused
+6 Classic_Bush_03_Clump 185 above 0, below 0 range 0.0000..0.0000 worst (256.54, 2.44, 91.34) >30deg 2 max 36.0 size 2-4 x 2-4 jitter 0.9 align 0 noise 13 density 0.2 scale True mode Grass
+7 Classic_Grass_01_Clump unused
+Highland height 2049, height spacing 1.5, detail 1136 patch 16, detail spacing 2.704225, mode InstanceCountMode
+0 Classic_Grass_01_Clump 439655 above 0, below 0 range -0.0002..0.0003 worst (2821.75, 209.05, 2625.07) >30deg 0 max 30.0 size 0.68-1 x 0.62-1 jitter 0.9 align 0 noise 13 density 0.2 scale True mode Grass
+1 Classic_Bush_01_Clump 22457 above 0, below 0 range -0.0001..0.0001 worst (2225.88, 119.54, 2088.73) >30deg 0 max 30.0 size 2-4 x 2-4 jitter 0.9 align 0 noise 13 density 0.2 scale True mode Grass
+2 Classic_Bush_03_Clump 11227 above 0, below 0 range -0.0001..0.0001 worst (2728.05, 183.86, 684.53) >30deg 0 max 29.8 size 2-4 x 2-4 jitter 0.9 align 0 noise 13 density 0.2 scale True mode Grass
+Terrain density 0.36, distance 220, pixel error 5, slope limit 30
+Standalone grass/bush meshes 0

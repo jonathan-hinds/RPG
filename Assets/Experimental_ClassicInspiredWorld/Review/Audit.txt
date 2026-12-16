@@ -1,0 +1,36 @@
+Scene Assets/Experimental_ClassicInspiredWorld/Experimental_ClassicInspiredWorld.unity roots 19, transforms 98741, terrain (3072.00, 400.00, 3072.00), tree instances 0, tree GameObjects 698
+Creatures 670, unique IDs 670, NPCs 16, world objects 22, unique IDs 22
+Bristleback_Aggressive 31
+Bristleback_Invader_Aggressive 46
+Training_Dummy_Docile 6
+Ash_Canyon_Aggressive 17
+Boar_Aggressive 22
+Wolf_Aggressive 147
+Bristleback_Docile 4
+Boar_Level4_Aggressive 38
+Boar_Level5_Aggressive 103
+Ogre_Aggressive 15
+Trog_Caster_Aggressive 11
+AshGeneral_Aggressive 1
+Orjin_Aggressive 40
+SunscaleOrjin_Aggressive 81
+Orjin_Level5_Aggressive 72
+SunscaleOrjin_Level8_Aggressive 36
+Tree model Assets/Scenic Trees/WithFoliage/Prefabs/scenictree_Optimized.prefab count 417
+Tree model Assets/Scenic Trees/WithFoliage/Prefabs/scenictree3_Optimized.prefab count 193
+Tree model Assets/Scenic Trees/WithFoliage/Prefabs/scenictree2_Optimized.prefab count 88
+Unapproved tree models 0, non-unit root scales 0
+Broken references 0
+Road weight on centerline RGBA(0.000, 0.000, 0.000, 1.000) adjacent terrain RGBA(0.769, 0.161, 0.067, 0.000)
+Hut / old terrain / original scene dependencies 
+Collider data match True
+Connected route anchors 155 isolated 0
+Complete paths from player spawn 708/708 (269 single query, 434 via connected road anchors, 5 via verified local paths)
+Chamber 2540 720 connected True nav samples 72/72 min overhead 10.2
+Chamber 360 1320 connected True nav samples 72/72 min overhead 12.4
+Chamber 1320 2700 connected True nav samples 72/72 min overhead 11.7
+Road samples 891 gaps 0
+Build list includes study True
+Surface coverage AshGrass 16.00%, DryClay 32.26%, DarkRock 50.15%, RockGroundPath 1.60% unnormalized texels 0
+Static overlaps at interaction centers 0, empty mesh colliders 0
+Audit finished

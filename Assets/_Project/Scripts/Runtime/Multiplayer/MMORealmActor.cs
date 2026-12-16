@@ -95,14 +95,15 @@ namespace RPGClone.Multiplayer
             persistence = GetComponent<MMOCharacterPersistenceAgent>();
             persistence.ApplyRealmState(admission.characterData, true);
             persistence.enabled = false;
-            Vector3 position = admission.characterData.position.ToVector3();
+            bool sameWorld = admission.characterData.sceneName == MMORealmConfiguration.WorldScene;
+            Vector3 position = sameWorld ? admission.characterData.position.ToVector3() : spawn;
             if (position == Vector3.zero || admission.characterData.currentHealth <= 0)
             {
                 position = spawn;
                 identity.Health.SetCurrent(identity.Health.MaxValue);
                 identity.Mana.SetCurrent(identity.Mana.MaxValue);
             }
-            transform.SetPositionAndRotation(position, Quaternion.Euler(admission.characterData.rotationEuler.ToVector3()));
+            transform.SetPositionAndRotation(position, sameWorld ? Quaternion.Euler(admission.characterData.rotationEuler.ToVector3()) : transform.rotation);
             MMOGameplaySessionService.RegisterPlayerCharacter(identity, admission.characterData.accountId, CharacterId, false, true);
             if (!TryGetComponent(out MMOSharedSessionReplicator _)) gameObject.AddComponent<MMOSharedSessionReplicator>();
         }
