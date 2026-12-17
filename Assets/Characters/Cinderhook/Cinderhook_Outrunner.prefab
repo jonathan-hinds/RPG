@@ -1,0 +1,578 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6531856529131437548
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9166971908168436951}
+  - component: {fileID: 5227431578861591347}
+  - component: {fileID: 7764982890004152471}
+  - component: {fileID: 3006732712017700031}
+  - component: {fileID: 6914651170210041419}
+  - component: {fileID: 7143786251837897272}
+  - component: {fileID: 6173635980688415839}
+  - component: {fileID: 7801162523751002225}
+  - component: {fileID: 1989695206268175415}
+  - component: {fileID: 8827929117128587995}
+  - component: {fileID: 409486536118517099}
+  - component: {fileID: 2815165483036068876}
+  - component: {fileID: 2007972879335222212}
+  - component: {fileID: 4830662543804334012}
+  - component: {fileID: 3175148111058338031}
+  - component: {fileID: 7514317086496056633}
+  m_Layer: 0
+  m_Name: Cinderhook_Outrunner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9166971908168436951
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6959176758414287544}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5227431578861591347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 128e16bc98014ea4ca60ac815afc53e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Characters.MMOCharacterIdentity
+  profile: {fileID: 11400000, guid: c539510db743d5e47a4b88857b9375e2, type: 2}
+  displayName: Cinderhook Outrunner
+  level: 4
+  portrait: {fileID: 0}
+  portraitTint: {r: 0.65, g: 0.24, b: 0.13, a: 1}
+  faction: 3
+  selectable: 1
+  stats:
+    stamina: 11
+    strength: 12
+    agility: 13
+    intellect: 5
+    spirit: 6
+    armor: 8
+    attackPower: 16
+    spellPower: 0
+    meleeMinDamage: 3
+    meleeMaxDamage: 6
+    meleeAttackSpeed: 2.1
+    meleeRange: 3
+  health:
+    currentValue: 130
+    maxValue: 130
+  mana:
+    currentValue: 0
+    maxValue: 0
+--- !u!114 &7764982890004152471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 435fe087e6bff5749a08c97991818a52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Combat.MMOCombatant
+  combatDropDelaySeconds: 5
+--- !u!114 &3006732712017700031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbd1ef234955ff94581217c98b9d6f06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Abilities.MMOAbilitySystem
+  startingAbilities: []
+  castKnockbackSeconds: 0.5
+  maxCastKnockbackSeconds: 2
+--- !u!114 &6914651170210041419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36843d1ce910e804f840f567cd102b6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Combat.MMOAutoAttackController
+  autoAttackAbility: {fileID: 0}
+  targetSelectionController: {fileID: 0}
+  interactionCamera: {fileID: 0}
+  handleRightClickInput: 1
+  interactionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  maxInteractionDistance: 250
+  selectRightClickedTarget: 1
+  ignorePointerOverUi: 1
+  faceTargetWhileAttacking: 1
+  facingDegreesPerSecond: 720
+  failedAttemptRetrySeconds: 0.5
+--- !u!195 &7143786251837897272
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.36
+  m_Speed: 3.5
+  m_Acceleration: 28
+  avoidancePriority: 50
+  m_AngularSpeed: 480
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &6173635980688415839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a4e166f90a09c4ba42d316228cedd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Enemies.MMOEnemyController
+  definition: {fileID: 11400000, guid: 2e85db0700d19a14f95ff43178f11372, type: 2}
+  stableSpawnId: 
+  displayNameOverride: 
+  aggroMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  resetResourcesOnLeash: 1
+  drawDebugGizmos: 0
+  chaseRepathInterval: 0.2
+  chaseRepathDistance: 0.35
+  engagementRangeFraction: 0.85
+  engagementStoppingDistanceFraction: 0.05
+  proxyInterpolationSeconds: 0.18
+  proxySnapDistance: 8
+  rewardEligibility:
+    partyCreditRadius: 80
+    partyLootRadius: 80
+    partyExperienceRadius: 80
+    requireAlive: 1
+  shoreWaitSeconds: 5
+--- !u!114 &7801162523751002225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77cf9a6fa07c49d4f91b042f4521a182, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Loot.MMOLootableCorpse
+  loot: []
+  interactionDistance: 5
+  interactionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1989695206268175415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45384afa3c75a41428fb3661dc2cd675, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Inventory.MMOCharacterEquipment
+  equipmentSlots: 000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f000000100000001100000012000000
+  equippedItems:
+  - slotType: 16
+    item: {fileID: 11400000, guid: 05d3201fd3bfebd4fb9e69c7e536eae2, type: 2}
+--- !u!136 &8827929117128587995
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &409486536118517099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dc66a325ee3fce40923b47605cbe716, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Player.MMOPlayerLocomotionAnimator
+  animationSet: {fileID: 11400000, guid: 87e9eee4206a1b9499350bcafdf990da, type: 2}
+  animator: {fileID: 3923720181813999810}
+  visualRoot: {fileID: 6959176758414287544}
+  motor: {fileID: 0}
+  enableDirectionalVisualYaw: 0
+  visualYawSharpness: 0
+  maxVisualYawDegrees: 0
+  movingSpeedThreshold: 0.05
+  enableUpperBodyCounterYaw: 0
+  upperBodyCounterYawWeight: 0
+  maxUpperBodyCounterYawDegrees: 0
+  upperBodyCounterYawBones: []
+--- !u!114 &2815165483036068876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83a403e46b662bd44933c41a613b58d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Characters.MMOCharacterAppearanceVisuals
+  appearanceCatalog: {fileID: 11400000, guid: c55c5046912efdc45a2e06d91e2d6451, type: 2}
+  headStyleId: head_1
+  faceId: face_1
+  hairstyleId: hair_2
+  hairColorId: hair_raven_black
+--- !u!114 &2007972879335222212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85b949f760d4fc448b3bb5058dea3479, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Player.MMOPlayerEquipmentVisuals
+  equipment: {fileID: 1989695206268175415}
+  combatant: {fileID: 7764982890004152471}
+  bodyPartSlots:
+  - bodyPart: 4
+    anchor: {fileID: 4790834643073056229}
+    renderers:
+    - {fileID: 6591614291415096272}
+  - bodyPart: 1
+    anchor: {fileID: 9080162132821552437}
+    renderers:
+    - {fileID: 1534831721145865044}
+  - bodyPart: 0
+    anchor: {fileID: 7085517984410159288}
+    renderers:
+    - {fileID: 4341766122987173959}
+  - bodyPart: 3
+    anchor: {fileID: 4474476568478029905}
+    renderers:
+    - {fileID: 8754383463438908758}
+  - bodyPart: 2
+    anchor: {fileID: 7992136165643050032}
+    renderers:
+    - {fileID: 3384456513901906213}
+  attachmentMovementSpeedThreshold: 0.05
+--- !u!114 &4830662543804334012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a962e144e8061b4d8a9f0aa7db4d95c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Characters.MMONpcVisualAuthoring
+  appearanceCatalog: {fileID: 11400000, guid: c55c5046912efdc45a2e06d91e2d6451, type: 2}
+  hairstyleId: hair_2
+  hairColorId: hair_raven_black
+  faceId: face_1
+  chestArmor: {fileID: 11400000, guid: e1c17b9c982057c40bfb907323f3f515, type: 2}
+  gloves: {fileID: 11400000, guid: a07e245acefc30642806e452e1dafe7e, type: 2}
+  pants: {fileID: 11400000, guid: d38935bb53a1ec84280007ee05bdad18, type: 2}
+  boots: {fileID: 11400000, guid: 390f9d53f99c14c4fb3512ef0bbd3f16, type: 2}
+  appearanceVisuals: {fileID: 2815165483036068876}
+  equipmentVisuals: {fileID: 2007972879335222212}
+  locomotionAnimator: {fileID: 409486536118517099}
+--- !u!114 &3175148111058338031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c44121f5ac944f040b0c4ff70e96d2e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Player.MMOPlayerCombatAnimator
+  animationSet: {fileID: 11400000, guid: 566892d86e149f04b9c74fde923ff48d, type: 2}
+  animator: {fileID: 3923720181813999810}
+  locomotionAnimator: {fileID: 409486536118517099}
+  motor: {fileID: 0}
+  combatant: {fileID: 7764982890004152471}
+  abilitySystem: {fileID: 3006732712017700031}
+  autoAttackController: {fileID: 6914651170210041419}
+--- !u!114 &7514317086496056633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6531856529131437548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 423cd6bd9718b8e42b6d1e34cf6cfbdf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Enemies.MMOHumanBandit
+--- !u!1001 &7429056052887110995
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 9166971908168436951}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.9258538
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.9258538
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.9258538
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.13
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7033322453554612219, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7033322453554612219, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7033322453554612219, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: -2641288237696090860, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2641288237696090860, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2641288237696090860, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: -984706881368107513, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -984706881368107513, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -984706881368107513, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_Name
+      value: Character Visual
+      objectReference: {fileID: 0}
+    - target: {fileID: 4351411106470829699, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4351411106470829699, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4351411106470829699, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5323622383052655734, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5323622383052655734, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5323622383052655734, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: ac1f833f1f49a144d8b4bec449338227, type: 2}
+    - target: {fileID: 5866666021909216657, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+--- !u!137 &1534831721145865044 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -984706881368107513, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &3384456513901906213 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5323622383052655734, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &3923720181813999810 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &4341766122987173959 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2641288237696090860, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4474476568478029905 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6413626860050865410, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4790834643073056229 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2694623341990148278, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &6591614291415096272 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4351411106470829699, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6959176758414287544 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7085517984410159288 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8841236708769559061, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7992136165643050032 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8507147546526115485, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &8754383463438908758 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7033322453554612219, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &9080162132821552437 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1808890448107104358, guid: a1cc853df0d7c91479b12f576b1c7729, type: 3}
+  m_PrefabInstance: {fileID: 7429056052887110995}
+  m_PrefabAsset: {fileID: 0}

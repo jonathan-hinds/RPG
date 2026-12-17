@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec76b4c3da7c5745bc508990c32e1e4, type: 3}
+  m_Name: Cinderhook_Outrunner_Visual
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Animation.MMOCreatureVisualDefinition
+  creatureId: cinderhook_outrunner
+  displayName: Cinderhook Outrunner
+  modelPrefab: {fileID: 6531856529131437548, guid: a08c2988a7ab952458e4fea33913eb43, type: 3}
+  diffuseTexture: {fileID: 0}
+  normalTexture: {fileID: 0}
+  animationSet: {fileID: 11400000, guid: 3fb90cc9b835b6148b911ff900fc801b, type: 2}
+  defaultEnemyDefinition: {fileID: 11400000, guid: 2e85db0700d19a14f95ff43178f11372, type: 2}
+  matchingEnemyDefinitions: []
+  sceneNamePrefixes: []
+  bodyType: 0
+  targetHeight: 2
+  colliderRadius: 0.36
+  colliderLength: 2
+  colliderCenter: {x: 0, y: 1, z: 0}
+  visualLocalOffset: {x: 0, y: 0, z: 0}
+  visualLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelYawOffsetDegrees: 0
+  smoothness: 0.35
+  metallic: 0

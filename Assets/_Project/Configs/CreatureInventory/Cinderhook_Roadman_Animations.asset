@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7be62599e92490e46baca1994a8fdda7, type: 3}
+  m_Name: Cinderhook_Roadman_Animations
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Animation.MMOCreatureAnimationSet
+  baseController: {fileID: 9100000, guid: ac1f833f1f49a144d8b4bec449338227, type: 2}
+  idle: {fileID: 7400000, guid: 028def45a350fae43bca21223ca45ee4, type: 2}
+  walk: {fileID: 7400000, guid: 8da14f4e734ed974f89dd9f6502a01df, type: 2}
+  run: {fileID: 7400000, guid: bb867cc553ab11848ab9ac10038c50d1, type: 2}
+  walkSpeed: 1.45
+  runSpeed: 7.25
+  movementDampSeconds: 0.12
+  attack1: {fileID: 7400000, guid: b57ecfc92fba1924597139ab1d8ba9cc, type: 2}
+  attack2: {fileID: 0}
+  damage: {fileID: 7400000, guid: aca35cc9722422c4ca5590724dd7525b, type: 2}
+  death: {fileID: 0}
+  casting: {fileID: 0}
+  cast: {fileID: 0}
+  alternateAttacks: 1
+  attackPrioritySeconds: 0.8
+  damageReactionCooldownSeconds: 0.45
+  stationarySpeedThreshold: 0.025
+  layeredMovementStopSpeedThreshold: 0.01
+  layeredMovementHoldSeconds: 0.2
+  applyRootMotion: 0
+  modelYawOffsetDegrees: 0

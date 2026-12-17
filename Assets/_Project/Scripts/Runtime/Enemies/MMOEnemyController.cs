@@ -47,6 +47,7 @@ namespace RPGClone.Enemies
         private MMOAbilitySystem abilitySystem;
         private MMOAutoAttackController autoAttackController;
         private MMOCreatureAnimator creatureAnimator;
+        private MMOHumanBandit bandit;
         private MMOCharacterBuffController buffController;
         private NavMeshAgent agent;
         private MMOLootableCorpse lootableCorpse;
@@ -116,6 +117,7 @@ namespace RPGClone.Enemies
 
         private void Awake()
         {
+            bandit = GetComponent<MMOHumanBandit>();
             EnsureReferences();
             EnsureSpawnId();
             homePosition = transform.position;
@@ -236,6 +238,9 @@ namespace RPGClone.Enemies
                 position = new Vector3SaveData(transform.position),
                 rotationEuler = new Vector3SaveData(transform.eulerAngles),
                 worldSpeed = runtimeState == EnemyRuntimeState.Alive ? GetAuthoritativeWorldSpeed() : 0f,
+                appearanceSeed = bandit ? bandit.AppearanceSeed : 0,
+                swingSequence = bandit ? bandit.SwingSequence : 0,
+                swingDuration = bandit ? bandit.SwingDuration : 0f,
                 currentTargetCharacterId = currentTargetCharacterId,
                 inCombat = IsInCombat,
                 leashing = leashState.IsReturningHome,
@@ -304,6 +309,7 @@ namespace RPGClone.Enemies
             }
 
             SetPresentationActive(snapshot.runtimeState != EnemyRuntimeState.Respawning);
+            if (bandit) bandit.ApplyRemote(snapshot, currentTarget);
             identity.SetSelectable(snapshot.runtimeState == EnemyRuntimeState.Alive);
             if (agent != null)
             {
@@ -394,7 +400,7 @@ namespace RPGClone.Enemies
             }
 
             var water = Water.MMOWaterBody.At(currentTarget.transform.position);
-            if (water)
+            if (water && !bandit)
             {
                 ApproachShore(water);
                 return;
@@ -451,7 +457,20 @@ namespace RPGClone.Enemies
             float attackRange = GetAttackRange();
             bool inAttackRange = sqrDistance <= attackRange * attackRange;
 
-            ChaseTarget(attackRange, inAttackRange);
+            if (bandit && (water || bandit.Pursuit.Crossing))
+            {
+                float speed = IsMovementPrevented() ? 0 : definition.ChaseSpeed * GetMovementSpeedMultiplier();
+                if (!bandit.Pursuit.Chase(agent, water, currentTarget.transform.position, speed, inAttackRange))
+                {
+                    BeginReturnHome();
+                    return;
+                }
+            }
+            else
+            {
+                ChaseTarget(attackRange, inAttackRange);
+            }
+            if (bandit && inAttackRange) FaceCurrentTarget();
 
             if (autoAttackController.CurrentTarget != currentTarget)
             {
@@ -636,7 +655,7 @@ namespace RPGClone.Enemies
             for (int i = 0; i < hitCount; i++)
             {
                 MMOCharacterIdentity candidate = detectionBuffer[i].GetComponentInParent<MMOCharacterIdentity>();
-                if (!IsValidTarget(candidate) || Water.MMOWaterBody.At(candidate.transform.position))
+                if (!IsValidTarget(candidate) || (!bandit && Water.MMOWaterBody.At(candidate.transform.position)))
                 {
                     continue;
                 }
@@ -716,6 +735,12 @@ namespace RPGClone.Enemies
 
         private void UpdateReturnHome()
         {
+            if (bandit && bandit.Pursuit.Crossing)
+            {
+                bandit.Pursuit.Return(agent, IsMovementPrevented() ? 0 :
+                    definition.ChaseSpeed * GetMovementSpeedMultiplier() * .6746f);
+                return;
+            }
             if (!CanMoveOnNavMesh())
             {
                 return;
@@ -826,6 +851,7 @@ namespace RPGClone.Enemies
         {
             corpseActive = true;
             creatureAnimator?.SetDeadState(true);
+            if (bandit) bandit.SetDead(true);
             identity.SetSelectable(false);
             if (agent != null)
             {
@@ -916,6 +942,11 @@ namespace RPGClone.Enemies
             corpseActive = false;
             respawning = false;
             creatureAnimator?.SetDeadState(false);
+            if (bandit)
+            {
+                bandit.SetDead(false);
+                bandit.RollSpawn();
+            }
             corpseDespawnEndTime = 0f;
             respawnEndTime = 0f;
             lastDamageSource = null;
@@ -994,6 +1025,7 @@ namespace RPGClone.Enemies
 
         private float GetAuthoritativeWorldSpeed()
         {
+            if (bandit && bandit.Pursuit.Crossing) return bandit.Pursuit.Speed;
             if (corpseActive || respawning || combatant == null || !combatant.IsAlive || !CanMoveOnNavMesh())
             {
                 return 0f;
@@ -1160,6 +1192,7 @@ namespace RPGClone.Enemies
                 return;
             }
 
+            if (bandit && bandit.AppearanceSeed == 0) bandit.RollSpawn();
             proxyHasSnapshot = false;
             proxyWorldSpeed = 0f;
             lastAppliedSnapshotUtcTicks = 0;
@@ -1252,11 +1285,15 @@ namespace RPGClone.Enemies
             renderers ??= GetComponentsInChildren<Renderer>(true);
             colliders ??= GetComponentsInChildren<Collider>(true);
 
-            foreach (Renderer cachedRenderer in renderers)
+            if (bandit)
             {
-                if (cachedRenderer != null)
+                bandit.SetVisible(active);
+            }
+            else
+            {
+                foreach (Renderer cachedRenderer in renderers)
                 {
-                    cachedRenderer.enabled = active;
+                    if (cachedRenderer != null) cachedRenderer.enabled = active;
                 }
             }
 

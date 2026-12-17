@@ -629,7 +629,9 @@ namespace RPGClone.Player
             MMOLayeredMovementPolicy policy = animationSet != null
                 ? animationSet.LayeredMovementPolicy
                 : MMOLayeredMovementPolicy.Default;
-            return layeredMovementState.Evaluate(speed, Time.time, policy);
+            // Treading water also needs the legs, even with zero planar speed.
+            return (motor == null && locomotionAnimator != null && locomotionAnimator.IsSwimming)
+                || layeredMovementState.Evaluate(speed, Time.time, policy);
         }
 
         private void ConfigureLayeredActionPlayer()

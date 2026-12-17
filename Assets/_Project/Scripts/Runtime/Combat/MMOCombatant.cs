@@ -352,6 +352,13 @@ namespace RPGClone.Combat
             SetInCombat(false);
         }
 
+        internal void ApplyEnemyPresentationState(bool engaged)
+        {
+            if (MMOGameplaySessionService.IsHostAuthority) return;
+            lastCombatActivityTime = Time.time;
+            SetInCombat(engaged);
+        }
+
         private void SetInCombat(bool value)
         {
             if (inCombat == value)

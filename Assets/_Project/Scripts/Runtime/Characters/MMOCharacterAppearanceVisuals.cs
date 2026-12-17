@@ -114,7 +114,9 @@ namespace RPGClone.Characters
             ClearGeneratedVisuals();
             headStyleBound = false;
 
-            if (!isActiveAndEnabled)
+            // NPC authoring can configure the rig before this component's OnEnable.
+            // Check the requested state even while Unity is activating the prefab.
+            if (!enabled || !gameObject.activeInHierarchy)
             {
                 RefreshBaseHeadVisibility();
                 return;

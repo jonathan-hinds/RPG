@@ -2451,6 +2451,9 @@ namespace RPGClone.Multiplayer
             destination.position = source.position;
             destination.rotationEuler = source.rotationEuler;
             destination.worldSpeed = source.worldSpeed;
+            destination.appearanceSeed = source.appearanceSeed;
+            destination.swingSequence = source.swingSequence;
+            destination.swingDuration = source.swingDuration;
             destination.currentTargetCharacterId = source.currentTargetCharacterId;
             destination.inCombat = source.inCombat;
             destination.leashing = source.leashing;

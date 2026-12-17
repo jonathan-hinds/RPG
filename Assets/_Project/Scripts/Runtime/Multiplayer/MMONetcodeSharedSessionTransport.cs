@@ -959,6 +959,13 @@ namespace RPGClone.Multiplayer
             writer.WriteValueSafe(snapshot.corpseRemainingSeconds);
             writer.WriteValueSafe(snapshot.respawnRemainingSeconds);
             writer.WriteValueSafe(snapshot.updatedUtcTicks);
+            // Only human spawns need this extension to the normal enemy message.
+            if (snapshot.appearanceSeed != 0)
+            {
+                writer.WriteValueSafe(snapshot.appearanceSeed);
+                writer.WriteValueSafe(snapshot.swingSequence);
+                writer.WriteValueSafe(snapshot.swingDuration);
+            }
             return writer;
         }
 
@@ -1013,6 +1020,13 @@ namespace RPGClone.Multiplayer
                     respawnRemainingSeconds = respawnRemainingSeconds,
                     updatedUtcTicks = updatedUtcTicks
                 };
+                if (reader.Position < reader.Length)
+                {
+                    reader.ReadValueSafe(out snapshot.appearanceSeed);
+                    reader.ReadValueSafe(out snapshot.swingSequence);
+                    reader.ReadValueSafe(out snapshot.swingDuration);
+                    if (!IsFinite(snapshot.swingDuration) || snapshot.swingDuration < 0f) return false;
+                }
                 return IsValidEnemyRuntimeSnapshot(snapshot);
             }
             catch (Exception exception)

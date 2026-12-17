@@ -191,6 +191,9 @@ namespace RPGClone.Combat
         public Vector3SaveData position;
         public Vector3SaveData rotationEuler;
         public float worldSpeed;
+        public int appearanceSeed;
+        public int swingSequence;
+        public float swingDuration;
         public string currentTargetCharacterId;
         public bool inCombat;
         public bool leashing;

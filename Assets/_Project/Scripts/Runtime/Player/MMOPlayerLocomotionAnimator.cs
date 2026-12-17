@@ -160,6 +160,7 @@ namespace RPGClone.Player
         private float currentVisualYaw;
         private float movingLandingReturnTime = float.PositiveInfinity;
 
+        public bool IsSwimming => locomotionSource != null && locomotionSource.IsSwimming;
         public float CurrentPlanarSpeed => locomotionSource != null
             ? Mathf.Max(0f, locomotionSource.CurrentPlanarSpeed)
             : motor != null ? Mathf.Max(0f, motor.CurrentPlanarSpeed) : 0f;
