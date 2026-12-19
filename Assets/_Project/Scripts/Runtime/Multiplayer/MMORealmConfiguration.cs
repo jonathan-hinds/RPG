@@ -15,7 +15,7 @@ namespace RPGClone.Multiplayer
         public const string WorldScenePath = (UseHighlands ? "Assets/Experimental_ClassicInspiredWorld/" : "Assets/Scenes/") + WorldScene + ".unity";
         public const int MaximumPlayers = 5;
         // Clients with the other terrain and spawn IDs must not join this world.
-        public const ushort GameProtocolVersion = UseHighlands ? (ushort)13 : (ushort)3;
+        public const ushort GameProtocolVersion = UseHighlands ? (ushort)14 : (ushort)3;
         public const string CertificateFingerprint = "0957c78876f7ad0e79aa845543de77c2533fafb0aa14030eedc855f1820b6ccf";
         public static bool IsServerProcess { get; } = Array.Exists(Environment.GetCommandLineArgs(), argument => argument == "-realmServer");
         public static string ApiUrl => IsServerProcess ? "https://127.0.0.1:8443" : $"https://{Address}:8443";

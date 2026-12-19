@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using RPGClone.Characters;
+using RPGClone.Multiplayer;
 using RPGClone.Inventory;
 using RPGClone.Quests;
 using UnityEngine;
@@ -25,6 +27,8 @@ namespace RPGClone.UI
         private bool usesGeneratedFrame;
         private bool actionPending;
         private int dialogVersion;
+        private byte talkingTo;
+        private float nextRenewal;
 
         public static MMOQuestDialogPresenter Instance { get; private set; }
 
@@ -48,8 +52,48 @@ namespace RPGClone.UI
             ResolvePrefabPresenter()?.OpenNpc(npc, questLog);
         }
 
+        public static void OpenGreeting(MMOHighlandPatrols.Walker walker, Transform visual, Transform player)
+        {
+            var dialog = ResolvePrefabPresenter();
+            if (dialog == null) return;
+            dialog.BeginDialog(null, null);
+            dialog.talkingTo = walker.Id;
+            dialog.RenewGreeting();
+            dialog.TrackDistance(visual, player, MMOPatrolWorld.CloseRange);
+            dialog.RefreshList(walker);
+        }
+
+        private void Update()
+        {
+            if (talkingTo != 0 && Time.unscaledTime >= nextRenewal) RenewGreeting();
+        }
+
+        private void RenewGreeting()
+        {
+            MMORealmMessages.RequestPatrol(talkingTo, true);
+            nextRenewal = Time.unscaledTime + 5f;
+        }
+
+        private void OnDisable() => EndGreeting();
+
+        private void EndGreeting()
+        {
+            if (talkingTo == 0) return;
+            MMORealmMessages.RequestPatrol(talkingTo, false);
+            talkingTo = 0;
+        }
+
         public void OpenNpc(MMOQuestNpc newNpc, MMOQuestLog newQuestLog)
         {
+            BeginDialog(newNpc, newQuestLog);
+            if (npc != null && questLog != null)
+                TrackDistance(npc.transform, questLog.transform, npc.InteractionDistance + .75f);
+            RefreshList();
+        }
+
+        private void BeginDialog(MMOQuestNpc newNpc, MMOQuestLog newQuestLog)
+        {
+            EndGreeting();
             dialogVersion++;
             actionPending = false;
             npc = newNpc;
@@ -59,8 +103,6 @@ namespace RPGClone.UI
             selectedQuestTurnIn = false;
             gameObject.SetActive(true);
             transform.SetAsLastSibling();
-            TrackNpcDistance();
-            RefreshList();
         }
 
         public void Close()
@@ -73,20 +115,15 @@ namespace RPGClone.UI
             gameObject.SetActive(false);
         }
 
-        private void TrackNpcDistance()
+        private void TrackDistance(Transform target, Transform player, float distance)
         {
-            if (npc == null || questLog == null)
-            {
-                return;
-            }
-
             MMONpcPanelDistanceCloser closer = gameObject.GetComponent<MMONpcPanelDistanceCloser>();
             if (closer == null)
             {
                 closer = gameObject.AddComponent<MMONpcPanelDistanceCloser>();
             }
 
-            closer.Track(npc.transform, questLog.transform, npc.InteractionDistance + 0.75f, Close);
+            closer.Track(target, player, distance, Close);
         }
 
         private void BuildFrame()
@@ -161,12 +198,14 @@ namespace RPGClone.UI
             return presenters.Length > 0 ? presenters[0] : null;
         }
 
-        private void RefreshList()
+        private void RefreshList() => RefreshList(null);
+
+        private void RefreshList(MMOHighlandPatrols.Walker walker)
         {
             MMOUiFactory.DestroyChildren(dynamicRoot);
             HideActionButtons();
 
-            Text title = CreateText("Title", npc != null ? npc.DisplayName : "Quest Giver", 20, FontStyle.Bold, TextAnchor.MiddleLeft, 0f, 0f, 40f);
+            Text title = CreateText("Title", npc != null ? npc.DisplayName : walker?.Name ?? "Quest Giver", 20, FontStyle.Bold, TextAnchor.MiddleLeft, 0f, 0f, 40f);
             title.color = MMONpcWindowFrame.TitleColor;
 
             float y = 52f;
@@ -191,7 +230,7 @@ namespace RPGClone.UI
 
             if (y <= 52f)
             {
-                Text empty = CreateText("Empty", "I have no work for you right now.", 14, FontStyle.Normal, TextAnchor.UpperLeft, 0f, y, 80f);
+                Text empty = CreateText("Empty", walker?.Greeting ?? "I have no work for you right now.", 14, FontStyle.Normal, TextAnchor.UpperLeft, 0f, y, 120f);
                 empty.color = MMONpcWindowFrame.BodyColor;
             }
 

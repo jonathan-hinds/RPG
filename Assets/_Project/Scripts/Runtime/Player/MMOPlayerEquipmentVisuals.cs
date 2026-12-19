@@ -531,7 +531,9 @@ namespace RPGClone.Player
                     {
                         renderer.sharedMaterials = materials;
                     }
-                    ApplyCharacterSurface(renderer);
+                    // NPC authoring also rebuilds in Edit Mode. A transient unlit variant saved
+                    // on the base model becomes an empty material override in the prefab.
+                    if (Application.isPlaying) ApplyCharacterSurface(renderer);
                 }
             }
         }
@@ -741,7 +743,7 @@ namespace RPGClone.Player
                     if (renderer != null)
                     {
                         originalMaterials[renderer] = renderer.sharedMaterials;
-                        ApplyCharacterSurface(renderer);
+                        if (Application.isPlaying) ApplyCharacterSurface(renderer);
                     }
                 }
             }

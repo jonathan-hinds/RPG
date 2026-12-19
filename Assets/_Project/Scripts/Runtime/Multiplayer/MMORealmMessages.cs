@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using RPGClone.CharacterSelection;
+using RPGClone.Characters;
 using RPGClone.Player;
 using RPGClone.Services;
 using Unity.Collections;
@@ -52,6 +53,7 @@ namespace RPGClone.Multiplayer
         private const string InputMessage = "realm_input_v1";
         private const string ResultMessage = "realm_result_v1";
         private const string GroupMessage = "realm_groups_v1";
+        private const string PatrolMessage = "realm_patrol_v1";
         private static NetworkManager registered;
         private static uint sequence;
         private static uint jumpSequence;
@@ -70,6 +72,7 @@ namespace RPGClone.Multiplayer
             manager.CustomMessagingManager.RegisterNamedMessageHandler(InputMessage, OnInput);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(ResultMessage, OnResult);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(GroupMessage, OnGroups);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(PatrolMessage, OnPatrol);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(BreathMessage, OnBreath);
             manager.OnClientDisconnectCallback += OnDisconnected;
         }
@@ -82,6 +85,7 @@ namespace RPGClone.Multiplayer
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(InputMessage);
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(ResultMessage);
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(GroupMessage);
+                registered.CustomMessagingManager.UnregisterNamedMessageHandler(PatrolMessage);
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(BreathMessage);
                 registered.OnClientDisconnectCallback -= OnDisconnected;
             }
@@ -199,6 +203,45 @@ namespace RPGClone.Multiplayer
             }
         }
 
+        // Route zero requests the current clocks after the client has loaded the world.
+        public static void RequestPatrol(byte id, bool talking)
+        {
+            if (!MMONetcodeSessionService.IsConnected || !MMONetcodeSessionService.IsClientOnly) return;
+            using FastBufferWriter writer = new(2, Allocator.Temp);
+            writer.WriteValueSafe(id);
+            writer.WriteValueSafe((byte)(talking ? 1 : 0));
+            NetworkManager.Singleton.CustomMessagingManager.SendNamedMessage(
+                PatrolMessage, NetworkManager.ServerClientId, writer, NetworkDelivery.ReliableSequenced);
+        }
+
+        private static void OnPatrol(ulong sender, FastBufferReader reader)
+        {
+            if (MMOPatrolWorld.Instance == null) return;
+            if (NetworkManager.Singleton.IsServer)
+            {
+                if (reader.Length - reader.Position != 2 || !MMORealmServer.TryGetActor(sender, out var actor)
+                    || !Allow(sender, false)) return;
+                reader.ReadValueSafe(out byte id);
+                reader.ReadValueSafe(out byte talking);
+                if (id == 0)
+                {
+                    var limit = Limits[sender];
+                    if (Time.unscaledTime < limit.nextPatrolSync) return;
+                    limit.nextPatrolSync = Time.unscaledTime + 2f;
+                }
+                MMOPatrolWorld.Instance.HandleRequest(actor, id, talking == 1);
+            }
+            else if (sender == NetworkManager.ServerClientId && TryRead(reader, out PatrolUpdate update))
+            {
+                MMOPatrolWorld.Instance.Apply(update.schedule);
+            }
+        }
+
+        [Serializable] private sealed class PatrolUpdate { public MMOPatrolSchedule schedule; }
+
+        internal static void SendPatrol(ulong client, MMOPatrolSchedule schedule) =>
+            Send(PatrolMessage, client, new PatrolUpdate { schedule = schedule }, NetworkDelivery.ReliableSequenced);
+
         public static void BroadcastGroups()
         {
             if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer) return;
@@ -243,7 +286,7 @@ namespace RPGClone.Multiplayer
             return input ? ++limit.inputs <= 50 : ++limit.commands <= 30;
         }
         private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
-        private sealed class RateLimit { public float window; public int inputs; public int commands; }
+        private sealed class RateLimit { public float window; public int inputs; public int commands; public float nextPatrolSync; }
         [Serializable] private sealed class CommandResult { public string requestId; public string error; }
     }
 

@@ -163,6 +163,7 @@ namespace RPGClone.Multiplayer
                 foreach (UnityEngine.AI.NavMeshAgent agent in agents) if (agent.enabled && agent.isOnNavMesh) onMesh++;
                 HealthReport report = new() { ready = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening,
                     connectedPlayers = actors.Count, enemies = MMOEnemyController.ActiveEnemies.Count,
+                    patrols = MMOPatrolWorld.Instance != null ? MMOPatrolWorld.Instance.Count : 0,
                     worldObjects = MMOSharedWorldObjectStateService.ActiveInteractables.Count, gameProtocol = MMORealmConfiguration.GameProtocolVersion,
                     navigationAgents = agents.Length, agentsOnNavMesh = onMesh, updatedUtc = DateTime.UtcNow.ToString("O") };
                 File.WriteAllText("/var/lib/rpg-clone/realm-health.json", JsonUtility.ToJson(report));
@@ -243,7 +244,7 @@ namespace RPGClone.Multiplayer
         [Serializable] private sealed class OkResponse { public bool ok; }
         [Serializable] private sealed class Checkpoint { public string checkpointId; public List<ActorCheckpoint> actors = new(); }
         [Serializable] private sealed class ActorCheckpoint { public string lease; public long revision; public MMOCharacterSaveData characterData; }
-        [Serializable] private sealed class HealthReport { public bool ready; public int connectedPlayers; public int enemies; public int worldObjects; public int gameProtocol; public int navigationAgents; public int agentsOnNavMesh; public string updatedUtc; }
+        [Serializable] private sealed class HealthReport { public bool ready; public int connectedPlayers; public int enemies; public int worldObjects; public int gameProtocol; public int patrols; public int navigationAgents; public int agentsOnNavMesh; public string updatedUtc; }
     }
 
 }
