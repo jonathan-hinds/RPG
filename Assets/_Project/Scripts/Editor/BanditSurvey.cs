@@ -37,7 +37,8 @@ namespace ClassicStudy
             log.WriteLine($"{enemies.Length} new, {prior.Length} prior, {all.Select(e=>e.SpawnId).Distinct().Count()} distinct spawns, {quests.Length} objectives");
             log.WriteLine($"Closest prior enemy {enemies.Min(e=>prior.Min(a=>Vector3.Distance(a.transform.position,e.transform.position))):F2}, nearest objective {enemies.Min(e=>quests.Min(a=>Vector3.Distance(a.transform.position,e.transform.position))):F2}");
             var path=new NavMeshPath();
-            NavMesh.SamplePosition(Ground(2070,445),out var start,2,-1);
+            NavMesh.SamplePosition(Ground(1060,1120),out var start,2,-1);
+            log.WriteLine("Routes measured from Redwater crossroads");
             void Probe(string label,Vector3 dest)
             {
                 bool valid=NavMesh.SamplePosition(dest,out var end,1,-1) && NavMesh.CalculatePath(start.position,end.position,-1,path) && path.status==NavMeshPathStatus.PathComplete;
@@ -56,13 +57,19 @@ namespace ClassicStudy
             }
             foreach(var t in camp.GetComponentsInChildren<Transform>().Where(t=>t.name=="Ledger shelf"||t.name=="Strongbox"))
                 Probe(t.name,t.position);
-            foreach(var (x,y,z,dx,dz) in new[]{(2559f,73.4f,603f,0,-1),(2571.89f,79.1f,640.64f,1,0)})
+            foreach(var house in camp.GetComponentsInChildren<Transform>()
+                .Where(t => t.name == "HouseTest" || t.name == "HouseTwoStory"))
             {
+                bool lodge = house.name == "HouseTwoStory";
+                var entry = house.TransformPoint(lodge
+                    ? new Vector3(2.64f, .25f, 9.11f)
+                    : new Vector3(-8.41f, .38f, 0f));
+                var inward = house.TransformDirection(lodge ? Vector3.back : Vector3.right);
                 float step=0,last=-1; int count=0;
                 var hits=new System.Collections.Generic.HashSet<string>();
                 for(int i=0;i<=60;i++)
                 {
-                    var p=new Vector3(x+dx*i*.1f,y+1.15f,z+dz*i*.1f);
+                    var p=entry + inward * (i * .1f) + Vector3.up * 1.15f;
                     var floor=Physics.RaycastAll(p,Vector3.down,2,~0,QueryTriggerInteraction.Ignore)
                         .Where(h=>h.normal.y>.68f && (h.collider is MeshCollider || h.collider is TerrainCollider))
                         .OrderBy(h=>h.distance).FirstOrDefault();
@@ -73,7 +80,7 @@ namespace ClassicStudy
                     foreach(var c in Physics.OverlapCapsule(floor.point+Vector3.up*.78f,floor.point+Vector3.up*1.64f,.36f,~0,QueryTriggerInteraction.Ignore))
                         if(!(c is TerrainCollider)&& !c.GetComponentInParent<MMOEnemyController>())hits.Add(c.name);
                 }
-                log.WriteLine($"Door {x} samples {count}/61 max step {step:F3} obstacles {string.Join(",",hits)}");
+                log.WriteLine($"Door {house.parent.name} samples {count}/61 max step {step:F3} obstacles {string.Join(",",hits)}");
             }
             Debug.Log($"Surveyed {enemies.Length} bandits. See Library/cinderhook.txt.");
             EditorApplication.delayCall += RenderBandits;
@@ -99,9 +106,12 @@ namespace ClassicStudy
                 }
                 var p=guard.transform.position;
                 Render("outrunner",p+guard.transform.forward*3.6f+Vector3.up*1.6f,p+Vector3.up*1.1f);
-                Render("camp",new Vector3(2500,132,643),new Vector3(2555,74,623));
-                Render("lodge",Ground(2545,631)+Vector3.up*5,Ground(2581,638)+Vector3.up*6);
-                Render("stores",Ground(2549,613)+Vector3.up*3,Ground(2559,594)+Vector3.up*5);
+                var lodge=root.transform.Find("06 Roadmen's lodge/HouseTwoStory");
+                var stores=root.transform.Find("03 Counting house/HouseTest");
+                var center=(p+lodge.position+stores.position)/3f;
+                Render("camp",center+new Vector3(30,79,-55),center);
+                Render("lodge",lodge.TransformPoint(7,5,36),lodge.position+Vector3.up*6);
+                Render("stores",stores.TransformPoint(-18,3,-9),stores.position+Vector3.up*5);
             }
             finally {Object.DestroyImmediate(cameraObject);}
         }

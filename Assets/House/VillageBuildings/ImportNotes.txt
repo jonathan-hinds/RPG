@@ -1,0 +1,13 @@
+VILLAGE BUILDINGS - RPG CLONE
+
+Ready-to-use prefabs (native scale):
+  Prefabs/CrossroadsTradingHall.prefab
+  Prefabs/WayfarersLodge.prefab
+
+Both prefabs share the same six URP/Lit materials and seven maps under Materials and SharedTextures. UV tiling is already baked into the models: leave material tiling at (1,1). RoofNormal is an imported tangent-space normal map; the six color maps use sRGB.
+
+Each mesh part has its own enabled, non-convex, non-trigger MeshCollider, matching its MeshFilter: 290 parts for the trading hall and 331 for the lodge. These are stationary building assets and have no Rigidbody. Keep native scale for the authored doorway and stair clearance. No instances were added to a game scene.
+
+The scoped Editor importer preserves per-part colliders on model reimport. Materials are explicitly remapped on both FBX importers; textures are referenced as Unity assets rather than external Blender paths. Models stay readable for collision cooking when used with transformed instances.
+
+To rebuild or validate the prefabs: Tools > RPG Clone > Village Buildings > Prepare Assets. This uses disposable preview scenes and leaves loaded game scenes untouched. The report is saved to Library/VillageBuildingsSetupReport.json. Optional isolated Unity renders: Render Asset Previews in the same menu.
