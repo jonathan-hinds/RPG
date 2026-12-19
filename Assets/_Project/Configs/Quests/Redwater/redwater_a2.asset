@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_a2
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_a2
+  displayName: Loose Reins
+  questLevel: 7
+  minimumLevel: 7
+  offeredByNpcId: rw_kanruk
+  turnedInToNpcId: rw_kanruk
+  prerequisiteQuests: []
+  offerText: Our drivers found bridles and cut reins on the pass. Clear the Orjins
+    out before another team bolts.
+  progressText: Slay 3 Orjins in the east pass.
+  completionText: "These gloves will serve you better than the last driver\u2019s
+    pair."
+  objectiveSummary: Slay 3 Orjins in the east pass.
+  objectives:
+  - objectiveId: pass_orjin
+    objectiveType: 2
+    summary: Pass Orjins
+    requiredCount: 3
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - 79681fd40c644f89904c7f347055398a
+    - 4ff61a1e5abc44a9b2ee1aff6c1559dd
+    - 763d7af0220d4dfcbee2923b1afff66c
+    - 393b54ff46674edda49dc9bfb3603b95
+    - abe58629fcbe469eaf10b2c5a7257451
+    - d5adc9f82f88449faae556acd27ec96f
+    - fdd46f7ea7a842a2a9b81514e12494f1
+    - 0703856d3302426bb78311e5deba2ba2
+    - d270dc47eacb4cd295f1bec3e7e2b6e1
+  startItems: []
+  rewards:
+    experience: 425
+    moneyCopper: 85
+    guaranteedItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: cd62d5c4abcf08845a2dbd28322500d6, type: 2}
+    - {fileID: 11400000, guid: 8a009a7a39e74ea45a89d2e1d82c5a82, type: 2}
+    - {fileID: 11400000, guid: 15fd24d1f2425464f9e750a1f3c35eaf, type: 2}

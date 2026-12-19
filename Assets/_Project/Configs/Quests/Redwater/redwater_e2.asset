@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_e2
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_e2
+  displayName: Blind the Lookouts
+  questLevel: 9
+  minimumLevel: 7
+  offeredByNpcId: rw_kanruk
+  turnedInToNpcId: rw_kanruk
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 760dd57e6415443419e2e1f8861e47b2, type: 2}
+  - {fileID: 11400000, guid: acadab3306364b944accd72c259ac07b, type: 2}
+  - {fileID: 11400000, guid: 3a0680554d0935d4a93e5e790cfb78b3, type: 2}
+  offerText: "The lookouts raise flags over the spear racks to alert the canyon.
+    Cut both lines so tonight\u2019s wagon can leave unseen."
+  progressText: Cut the west and east signal lines at the Spear line. Nearby party
+    members can help.
+  completionText: We have a blind spot. Now we need to find out who lit the other
+    end.
+  objectiveSummary: Cut the west and east signal lines at the Spear line. Nearby
+    party members can help.
+  objectives:
+  - objectiveId: flags
+    objectiveType: 5
+    summary: Signal lines cut
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: rw_flags
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: flags_0
+      label: West signal
+      instanceId: 169a822f203b414a90af427d3c95b8dc
+      position: {x: 655, y: 54.89837, z: 1672}
+      radius: 6
+      heightTolerance: 3
+    - key: flags_1
+      label: East signal
+      instanceId: 47056af52eec414e85b7cb33efebc5a8
+      position: {x: 704, y: 54.89837, z: 1669}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 575
+    moneyCopper: 115
+    guaranteedItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: 93c67f3210a82c94397443be9aca5023, type: 2}
+    - {fileID: 11400000, guid: 10adcc5cdbfdfed4cb9ff389812e826e, type: 2}
+    - {fileID: 11400000, guid: 22bf2d9b2ee492d45b09e83c71ef36e3, type: 2}

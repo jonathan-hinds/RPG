@@ -21,6 +21,7 @@ namespace RPGClone.EditorTools
         public const string OgreControllerPath = "Assets/Characters/Ogre/Animations/Controllers/Ogre_Layered.controller";
         public const string WolfControllerPath = "Assets/Characters/Wolf/Animations/Controllers/Wolf_Layered.controller";
         public const string BoarControllerPath = "Assets/Characters/Boar/Animations/Controllers/Boar_Layered.controller";
+        public const string EmbercrestControllerPath = "Assets/Characters/Embercrest/Animations/Controllers/Embercrest_Layered.controller";
         public const string OrjinControllerPath = "Assets/Characters/Orjin/Animations/Controllers/Orjin_Layered.controller";
 
         private const string EmptyClipPath = "Assets/_Project/Animations/Creatures/MMO_UpperBodyEmpty.anim";
@@ -110,7 +111,14 @@ namespace RPGClone.EditorTools
                 "Assets/Characters/Orjin/Animations/Controllers/Orjin_UpperBody.mask",
                 OrjinControllerPath,
                 new[] { "root/root.x/spine_01.x" },
-                new[] { MMOOrjinAuthoringInstaller.AnimationSetPath })
+                new[] { MMOOrjinAuthoringInstaller.AnimationSetPath }),
+            new RigDefinition(
+                "Embercrest",
+                MMOEmbercrestAuthoringInstaller.ModelPath,
+                "Assets/Characters/Embercrest/Animations/Controllers/Embercrest_UpperBody.mask",
+                EmbercrestControllerPath,
+                new[] { "root/root.x/spine_01.x" },
+                new[] { MMOEmbercrestAuthoringInstaller.AnimationSetPath })
         };
 
         public static AnimatorController RebuildRigController(string displayName)

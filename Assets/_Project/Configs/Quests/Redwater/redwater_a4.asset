@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_a4
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_a4
+  displayName: "A Tanner\u2019s Bet"
+  questLevel: 7
+  minimumLevel: 7
+  offeredByNpcId: rw_mava
+  turnedInToNpcId: rw_mava
+  prerequisiteQuests: []
+  offerText: My awls break on hide, but an Embercrest scale makes a fine guard for
+    the palm. I can use a few more if you have any.
+  progressText: Bring Mava 3 Embercrest Scales. Scales already in your pack count.
+  completionText: Thin as bark and harder than horn. That will save a few hands.
+  objectiveSummary: Bring Mava 3 Embercrest Scales. Scales already in your pack count.
+  objectives:
+  - objectiveId: scales
+    objectiveType: 1
+    summary: Embercrest Scales
+    requiredCount: 3
+    requiredItem: {fileID: 11400000, guid: a8c7757801140214ebd24ef02a9bdb44, type: 2}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 450
+    moneyCopper: 90
+    guaranteedItems: []
+    choiceItems: []

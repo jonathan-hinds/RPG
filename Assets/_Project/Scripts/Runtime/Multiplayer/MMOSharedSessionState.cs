@@ -2689,6 +2689,9 @@ namespace RPGClone.Multiplayer
                     {
                         questId = quest.questId,
                         tracked = quest.tracked,
+                        objectiveIds = quest.objectiveIds == null ? new() : new(quest.objectiveIds),
+                        creditedTargets = quest.creditedTargets == null ? new() : new(quest.creditedTargets),
+                        legacyCounters = quest.legacyCounters == null ? new() : new(quest.legacyCounters),
                         objectiveProgress = quest.objectiveProgress != null ? new List<int>(quest.objectiveProgress) : new List<int>()
                     });
             }

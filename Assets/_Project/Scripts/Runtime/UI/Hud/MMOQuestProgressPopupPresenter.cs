@@ -193,6 +193,9 @@ namespace RPGClone.UI
             string completedSuffix = progressEvent.CompletedThisUpdate ? " (Completed)" : string.Empty;
             int current = Mathf.Min(progressEvent.CurrentProgress, progressEvent.RequiredCount);
 
+            if (!string.IsNullOrWhiteSpace(progressEvent.TargetLabel))
+                return $"{progressEvent.TargetLabel}  {current}/{progressEvent.RequiredCount}{completedSuffix}";
+
             return objective.ObjectiveType switch
             {
                 MMOQuestObjectiveType.SpeakToNpc => $"{FormatSpeakObjective(summary, objective.RequiredNpcId)}{completedSuffix}",

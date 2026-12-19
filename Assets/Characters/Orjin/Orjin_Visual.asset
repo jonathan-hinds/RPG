@@ -22,6 +22,9 @@ MonoBehaviour:
   matchingEnemyDefinitions:
   - {fileID: 11400000, guid: 11c7f4cf96f4a6440b95d3bbc01cd409, type: 2}
   - {fileID: 11400000, guid: 274ff1bf2f271a6428edeb5c96d04d17, type: 2}
+  - {fileID: 11400000, guid: 030b871cc5c78b54f8f523563bddf575, type: 2}
+  - {fileID: 11400000, guid: 9dd46040100018846b29922486096904, type: 2}
+  - {fileID: 11400000, guid: c9452862ce0b0ef45b6597fe3dd0fcba, type: 2}
   sceneNamePrefixes:
   - Orjin
   bodyType: 1

@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_d3
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_d3
+  displayName: Leave the Cargo
+  questLevel: 8
+  minimumLevel: 7
+  offeredByNpcId: rw_sorra
+  turnedInToNpcId: rw_sorra
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 03d9e4e494a4b2f49a31f564a27bc02f, type: 2}
+  - {fileID: 11400000, guid: ce3d5d75c6e09694897cbe3bd392e377, type: 2}
+  - {fileID: 11400000, guid: 4e68a4a64fc7f154caef34fa13cea3a4, type: 2}
+  offerText: "Don\u2019t carry the crates back. Mark three different ones in the
+    seized freight yard so my team can find our stock."
+  progressText: Mark any 3 of the 6 freight crates in Cinderhook.
+  completionText: Three clear marks. We can move the goods while their eyes are on
+    the ridge.
+  objectiveSummary: Mark any 3 of the 6 freight crates in Cinderhook.
+  objectives:
+  - objectiveId: freight
+    objectiveType: 5
+    summary: Different crates marked
+    requiredCount: 3
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: rw_freight
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 1
+    targets:
+    - key: freight_0
+      label: Crate I
+      instanceId: 81da4a1dc97f4666864791e0f800786b
+      position: {x: 480, y: 50.3408, z: 941}
+      radius: 6
+      heightTolerance: 3
+    - key: freight_1
+      label: Crate II
+      instanceId: f7970ff6aab844e19736e4741df1630d
+      position: {x: 477, y: 50.405907, z: 939}
+      radius: 6
+      heightTolerance: 3
+    - key: freight_2
+      label: Crate III
+      instanceId: 570e8b0e2fb241ce88a978c92f99abf4
+      position: {x: 474, y: 50.8576, z: 937}
+      radius: 6
+      heightTolerance: 3
+    - key: freight_3
+      label: Crate IV
+      instanceId: 11a680804cd743058c31a0e2de386d91
+      position: {x: 470.0303, y: 51.216393, z: 934.6549}
+      radius: 6
+      heightTolerance: 3
+    - key: freight_4
+      label: Crate V
+      instanceId: e74cab2346af4a249b6c9ba61b0b0e1f
+      position: {x: 467, y: 52.03768, z: 939}
+      radius: 6
+      heightTolerance: 3
+    - key: freight_5
+      label: Crate VI
+      instanceId: b8234a6a154b4102816df135e6d142f8
+      position: {x: 464, y: 52.17603, z: 937}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 600
+    moneyCopper: 120
+    guaranteedItems: []
+    choiceItems: []

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_b3
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_b3
+  displayName: "A Driver\u2019s Last Delivery"
+  questLevel: 7
+  minimumLevel: 7
+  offeredByNpcId: rw_sorra
+  turnedInToNpcId: rw_sorra
+  prerequisiteQuests: []
+  offerText: Every driver carries a receipt pouch. Look for the overturned barrow
+    near the southern end of the Supply Trail and bring me what you find.
+  progressText: "Recover the driver\u2019s satchel at the Supply Trail wreck."
+  completionText: "A toll receipt with my seal? We\u2019ve never charged for this
+    road. Try the wash west of town."
+  objectiveSummary: "Recover the driver\u2019s satchel at the Supply Trail wreck."
+  objectives:
+  - objectiveId: satchel
+    objectiveType: 5
+    summary: "Driver\u2019s satchel recovered"
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: rw_satchel
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: satchel_0
+      label: "Driver\u2019s satchel"
+      instanceId: a79d43db03ed4bedaee9740cba049247
+      position: {x: 1160, y: 52.13941, z: 1398}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 550
+    moneyCopper: 110
+    guaranteedItems:
+    - item: {fileID: 11400000, guid: 8cd35ccd954df2246a964425152d14ee, type: 2}
+      quantity: 1
+    choiceItems: []

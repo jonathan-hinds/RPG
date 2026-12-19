@@ -256,7 +256,7 @@ namespace RPGClone.Services
                 if (recipient.IsLocal)
                 {
                     MMOQuestLog questLog = recipient.GameObject != null ? recipient.GameObject.GetComponent<MMOQuestLog>() : null;
-                    if (questLog == null || !questLog.RecordCreatureKilled(enemyDefinition, creatureId, isPartyCredit))
+                    if (questLog == null || !questLog.RecordCreatureKilled(enemyDefinition, creatureId, isPartyCredit, enemySpawnId))
                     {
                         continue;
                     }

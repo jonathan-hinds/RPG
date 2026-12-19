@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_e3
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_e3
+  displayName: High Ground
+  questLevel: 9
+  minimumLevel: 7
+  offeredByNpcId: rw_mava
+  turnedInToNpcId: rw_mava
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 760dd57e6415443419e2e1f8861e47b2, type: 2}
+  - {fileID: 11400000, guid: acadab3306364b944accd72c259ac07b, type: 2}
+  - {fileID: 11400000, guid: 3a0680554d0935d4a93e5e790cfb78b3, type: 2}
+  offerText: Climb past the Spear line to Dry Falls ridge. I want a clear view of
+    the valley and a safe place to keep watch.
+  progressText: Find the ridge lookout and defeat 3 local wolves, Orjins or Sunscales.
+  completionText: "You can see both roads from there. We\u2019ll keep our own watch
+    from now on."
+  objectiveSummary: Find the ridge lookout and defeat 3 local wolves, Orjins or Sunscales.
+  objectives:
+  - objectiveId: ridge
+    objectiveType: 2
+    summary: Ridge predators
+    requiredCount: 3
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - 76ef33fa07bd4f709a6aa208edf6b0ac
+    - e9801273df8e4dcb898b3354b3ff524e
+    - 7664def397ff4b9094f53e02c70a27d7
+    - 282f75e9e8ae4a408e68c7ca2c4c1793
+    - a9c129dbe8084d4c87aa7243675867ec
+    - 1590fee861384d3498a4d919c49719fe
+    - e88a15d945cd4897bd864445bdc5cf9a
+    - f3fb37b142c844c7b085eeb37846984b
+    - 52e641f416614b7da0ac7b63e576b7ac
+  - objectiveId: lookout
+    objectiveType: 6
+    summary: Lookout found
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: lookout0
+      label: Dry Falls lookout
+      instanceId: lookout0
+      position: {x: 784, y: 69.05532, z: 1761}
+      radius: 8
+      heightTolerance: 4
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 850
+    moneyCopper: 170
+    guaranteedItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: fa1a0e30086194540818a7cc188e46be, type: 2}
+    - {fileID: 11400000, guid: c558ef2a4af163147a25b6caa96e0ad1, type: 2}
+    - {fileID: 11400000, guid: 3cc7994a24a9ef943b685565176ca64d, type: 2}

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0449a1f1d46998f4cb914f3bf2406fb6, type: 3}
+  m_Name: Boar_Level9_Aggressive
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Enemies.MMOEnemyDefinition
+  characterProfile: {fileID: 11400000, guid: c46201344da10d748855c7fd5471720b, type: 2}
+  disposition: 1
+  autoAttackAbility: {fileID: 11400000, guid: 3c1aade4e9bf68c4c9c6ac4e85e35f96, type: 2}
+  abilities:
+  - {fileID: 11400000, guid: 3c1aade4e9bf68c4c9c6ac4e85e35f96, type: 2}
+  aggroRadius: 13
+  leashRadius: 34
+  leashGraceSeconds: 15
+  aggroScanInterval: 0.25
+  leashReturnSpeedMultiplier: 1.5
+  leashReturnArrivalDistance: 0.35
+  canRoam: 1
+  roamRadius: 6.5
+  minRoamIdleSeconds: 2
+  maxRoamIdleSeconds: 5
+  walkSpeed: 1.65
+  chaseSpeed: 8.7
+  stoppingDistance: 2.2
+  experienceReward: 160
+  lootTable: {fileID: 11400000, guid: 22071554fc9f84d459a30d39ca397bde, type: 2}
+  lootedCorpseDespawnSeconds: 2.5
+  emptyCorpseDespawnSeconds: 6
+  unlootedCorpseDespawnSeconds: 120
+  respawnSeconds: 300

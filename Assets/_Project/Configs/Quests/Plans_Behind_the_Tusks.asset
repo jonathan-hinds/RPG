@@ -21,15 +21,16 @@ MonoBehaviour:
   prerequisiteQuests: []
   offerText: The bristlebacks are moving with purpose. Bring me their battle plans,
     and I will fit you with a shield worthy of the line.
-  progressText: The bristlebacks do not leave their plans on warriors. Search their
-    camps, crates, and tables.
+  progressText: Copy all five different orders, one from each Bristleback camp. Look
+    on crates and tables.
   completionText: These plans show every weak post they meant to strike. Take a shield
     and stand where they expected us to break.
-  objectiveSummary: Collect 5 Bristleback Battle Plans.
+  objectiveSummary: Copy all five different orders, one from each Bristleback camp.
+    Look on crates and tables.
   objectives:
   - objectiveId: collect_bristleback_battle_plans
-    objectiveType: 0
-    summary: Collect 5 Bristleback Battle Plans from bristleback camps.
+    objectiveType: 5
+    summary: Field orders copied
     requiredCount: 5
     requiredItem: {fileID: 11400000, guid: c987c6fceb3e68a4eb67dead6ca9210c, type: 2}
     usableItem: {fileID: 0}
@@ -37,8 +38,42 @@ MonoBehaviour:
     requiredCreatureId: 
     requiredWorldObjectId: bristleback_battle_plans
     requiredNpcId: 
-    consumeRequiredItemsOnTurnIn: 1
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 0
     mapHints: []
+    targetRule: 2
+    targets:
+    - key: a94aa60484c44279b4aa74979f58e26a
+      label: Scouts
+      instanceId: a94aa60484c44279b4aa74979f58e26a
+      position: {x: 2345, y: 59.675808, z: 740}
+      radius: 6
+      heightTolerance: 3
+    - key: ac91ccb1e1d247bcbc94006180cb1e1d
+      label: Supply
+      instanceId: ac91ccb1e1d247bcbc94006180cb1e1d
+      position: {x: 2389, y: 60.75009, z: 728}
+      radius: 6
+      heightTolerance: 3
+    - key: d9f407e7b5c84c6690feb650e9417eaa
+      label: Patrol
+      instanceId: d9f407e7b5c84c6690feb650e9417eaa
+      position: {x: 2394, y: 67.93641, z: 666}
+      radius: 6
+      heightTolerance: 3
+    - key: e0cd3274a39c44bc9861235542e62fba
+      label: Reserves
+      instanceId: e0cd3274a39c44bc9861235542e62fba
+      position: {x: 2441, y: 61.84066, z: 699}
+      radius: 6
+      heightTolerance: 3
+    - key: 177a959acb50450db9947c95f8aaa295
+      label: Command
+      instanceId: 177a959acb50450db9947c95f8aaa295
+      position: {x: 2496, y: 71.44004, z: 708}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
   startItems: []
   rewards:
     experience: 280
@@ -48,4 +83,4 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a8ccb217099ae4f45ae9856340744d7a, type: 2}
     - {fileID: 11400000, guid: 2ef9b84e589d9af41a7810b91af86db9, type: 2}
     - {fileID: 11400000, guid: a9a7833735da15d47a2dd6f6e57d2d8e, type: 2}
-
+    - {fileID: 0}

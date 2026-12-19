@@ -21,6 +21,9 @@ MonoBehaviour:
   defaultEnemyDefinition: {fileID: 11400000, guid: 773c66a658830684e997faeb51c21d0e, type: 2}
   matchingEnemyDefinitions:
   - {fileID: 11400000, guid: 773c66a658830684e997faeb51c21d0e, type: 2}
+  - {fileID: 11400000, guid: 926c7dafc13371c4e966d4cd084d7053, type: 2}
+  - {fileID: 11400000, guid: 2d15c48c162a2b04588d2c4b864964c1, type: 2}
+  - {fileID: 11400000, guid: c1488fadda5fe644c85ef5998317dcb9, type: 2}
   sceneNamePrefixes:
   - Wolf
   bodyType: 1

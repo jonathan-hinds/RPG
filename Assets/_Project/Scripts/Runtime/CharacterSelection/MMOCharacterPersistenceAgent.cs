@@ -669,7 +669,10 @@ namespace RPGClone.CharacterSelection
                 {
                     questId = state.Quest.QuestId,
                     tracked = state.Tracked,
-                    objectiveProgress = new System.Collections.Generic.List<int>(state.ObjectiveProgress)
+                    objectiveProgress = new System.Collections.Generic.List<int>(state.ObjectiveProgress),
+                    objectiveIds = new System.Collections.Generic.List<string>(System.Linq.Enumerable.Select(state.Quest.Objectives, o => o.ObjectiveId)),
+                    creditedTargets = new System.Collections.Generic.List<string>(state.CreditedTargets),
+                    legacyCounters = new System.Collections.Generic.List<string>(state.LegacyCounters)
                 });
             }
 
@@ -939,12 +942,8 @@ namespace RPGClone.CharacterSelection
 
                 MMOQuestRuntimeState runtimeState = new(quest);
                 runtimeState.SetTracked(savedState.tracked);
-                System.Collections.Generic.List<int> progress = savedState.objectiveProgress ?? new System.Collections.Generic.List<int>();
-                for (int i = 0; i < progress.Count; i++)
-                {
-                    runtimeState.SetProgress(i, progress[i]);
-                }
-
+                runtimeState.RestoreProgress(savedState.objectiveIds, savedState.objectiveProgress,
+                    savedState.creditedTargets, savedState.legacyCounters);
                 restoredActive.Add(runtimeState);
             }
 

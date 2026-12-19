@@ -12,6 +12,7 @@ namespace RPGClone.UI
         [SerializeField] private MMOQuestLog questLog;
 
         private RectTransform rowsRoot;
+        private readonly System.Collections.Generic.HashSet<MMOQuestDefinition> collapsed = new();
 
         private void Awake()
         {
@@ -111,6 +112,21 @@ namespace RPGClone.UI
                 rowsRoot.offsetMin = new Vector2(18f, 18f);
                 rowsRoot.offsetMax = new Vector2(-18f, -18f);
             }
+
+            RectTransform viewport = rowsRoot;
+            MMOUiFactory.DestroyChildren(viewport);
+            if (!viewport.GetComponent<RectMask2D>()) viewport.gameObject.AddComponent<RectMask2D>();
+            ScrollRect scroll = viewport.GetComponent<ScrollRect>() ?? viewport.gameObject.AddComponent<ScrollRect>();
+            rowsRoot = MMOUiFactory.CreateRect("Quest List", viewport);
+            rowsRoot.anchorMin = rowsRoot.pivot = Vector2.up;
+            rowsRoot.anchorMax = Vector2.one;
+            rowsRoot.anchoredPosition = Vector2.zero;
+            rowsRoot.sizeDelta = Vector2.zero;
+            scroll.viewport = viewport;
+            scroll.content = rowsRoot;
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 32f;
         }
 
         private void Refresh()
@@ -119,6 +135,7 @@ namespace RPGClone.UI
             MMOUiFactory.DestroyChildren(rowsRoot);
             if (questLog == null || questLog.ActiveQuests.Count == 0)
             {
+                rowsRoot.sizeDelta = new Vector2(0f, 60f);
                 Text empty = MMOUiFactory.CreateText("Empty", rowsRoot, 14, FontStyle.Normal, TextAnchor.UpperLeft);
                 empty.text = "No active quests.";
                 empty.color = new Color(0.82f, 0.76f, 0.66f, 1f);
@@ -129,12 +146,19 @@ namespace RPGClone.UI
             float y = 0f;
             foreach (MMOQuestRuntimeState state in questLog.ActiveQuests)
             {
-                CreateQuestRow(state, y);
-                y += 112f;
+                if (!state.Quest) continue;
+                int sites = 0;
+                foreach (var objective in state.Quest.Objectives)
+                    if (state.UsesChecklist(objective) && objective.TargetRule == MMOQuestTargetRule.AllNamed)
+                        sites += objective.Targets.Count;
+                float height = 104f + (collapsed.Contains(state.Quest) ? 0 : sites * 18f);
+                CreateQuestRow(state, y, height, sites > 0);
+                y += height + 8f;
             }
+            rowsRoot.sizeDelta = new Vector2(0f, y);
         }
 
-        private void CreateQuestRow(MMOQuestRuntimeState state, float y)
+        private void CreateQuestRow(MMOQuestRuntimeState state, float y, float height, bool checklist)
         {
             MMOQuestDefinition quest = state.Quest;
             if (quest == null)
@@ -148,7 +172,7 @@ namespace RPGClone.UI
             rect.anchorMax = new Vector2(1f, 1f);
             rect.pivot = new Vector2(0f, 1f);
             rect.anchoredPosition = new Vector2(0f, -y);
-            rect.sizeDelta = new Vector2(0f, 104f);
+            rect.sizeDelta = new Vector2(0f, height);
 
             Text name = MMOUiFactory.CreateText("Name", rect, 14, FontStyle.Bold, TextAnchor.UpperLeft);
             name.text = questLog.IsReadyToTurnIn(state)
@@ -162,11 +186,26 @@ namespace RPGClone.UI
             name.rectTransform.sizeDelta = new Vector2(-128f, 22f);
 
             Text objectives = MMOUiFactory.CreateText("Objectives", rect, 12, FontStyle.Normal, TextAnchor.UpperLeft);
-            objectives.text = FormatObjectives(state);
+            bool expanded = !collapsed.Contains(quest);
+            objectives.text = FormatObjectives(state, expanded);
+            if (checklist)
+            {
+                Button toggle = MMOUiFactory.CreateTextButton("Sites", rect, expanded ? "Hide sites" : "Show sites",
+                    new Vector2(100f, 26f), new Color(0.11f, 0.08f, 0.052f, 1f));
+                var button = toggle.GetComponent<RectTransform>();
+                button.anchorMin = button.anchorMax = button.pivot = Vector2.right;
+                button.anchoredPosition = new Vector2(-8f, 8f);
+                toggle.onClick.AddListener(() =>
+                {
+                    if (expanded) collapsed.Add(quest);
+                    else collapsed.Remove(quest);
+                    Refresh();
+                });
+            }
             objectives.color = Color.white;
             objectives.rectTransform.anchorMin = new Vector2(0f, 0f);
             objectives.rectTransform.anchorMax = new Vector2(1f, 1f);
-            objectives.rectTransform.offsetMin = new Vector2(10f, 8f);
+            objectives.rectTransform.offsetMin = new Vector2(10f, checklist ? 36f : 8f);
             objectives.rectTransform.offsetMax = new Vector2(-10f, -34f);
 
             Button track = MMOUiFactory.CreateTextButton("Track", rect, state.Tracked ? "Untrack" : "Track", new Vector2(88f, 28f), new Color(0.11f, 0.08f, 0.052f, 1f));
@@ -178,7 +217,7 @@ namespace RPGClone.UI
             trackRect.anchoredPosition = new Vector2(-8f, -8f);
         }
 
-        private static string FormatObjectives(MMOQuestRuntimeState state)
+        private static string FormatObjectives(MMOQuestRuntimeState state, bool expanded)
         {
             StringBuilder builder = new();
             for (int i = 0; i < state.Quest.Objectives.Count; i++)
@@ -189,6 +228,16 @@ namespace RPGClone.UI
                 builder.Append(state.GetProgress(i));
                 builder.Append("/");
                 builder.Append(objective.RequiredCount);
+                if (expanded && state.UsesChecklist(objective) && objective.TargetRule == MMOQuestTargetRule.AllNamed)
+                {
+                    foreach (var site in objective.Targets)
+                    {
+                        builder.AppendLine();
+                        bool done = state.HasTarget(objective, site.key);
+                        builder.Append(done ? "<color=#88D895>[x] " : "<color=#E6C682>[ ] ");
+                        builder.Append(site.label).Append("</color>  ");
+                    }
+                }
                 if (i < state.Quest.Objectives.Count - 1)
                 {
                     builder.AppendLine();

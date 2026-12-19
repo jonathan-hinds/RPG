@@ -61,27 +61,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Characters.MMOCharacterIdentity
   profile: {fileID: 11400000, guid: 566e44f4b38f84d44befcc243d9bb456, type: 2}
   displayName: Cinderhook Mystic
-  level: 5
+  level: 9
   portrait: {fileID: 0}
   portraitTint: {r: 0.65, g: 0.24, b: 0.13, a: 1}
   faction: 3
   selectable: 1
   stats:
-    stamina: 13
-    strength: 14
-    agility: 13
+    stamina: 23
+    strength: 26
+    agility: 22
     intellect: 5
     spirit: 6
-    armor: 12
-    attackPower: 19
+    armor: 24
+    attackPower: 36
     spellPower: 0
     meleeMinDamage: 5
     meleeMaxDamage: 8
     meleeAttackSpeed: 2.9
     meleeRange: 3
   health:
-    currentValue: 158
-    maxValue: 158
+    currentValue: 265
+    maxValue: 265
   mana:
     currentValue: 0
     maxValue: 0

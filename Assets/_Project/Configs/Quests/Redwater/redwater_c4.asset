@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_c4
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_c4
+  displayName: The Long Patrol
+  questLevel: 8
+  minimumLevel: 7
+  offeredByNpcId: rw_kanruk
+  turnedInToNpcId: rw_kanruk
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 5be52fac9a048c84f89bd7df2f157775, type: 2}
+  - {fileID: 11400000, guid: 2b47f52ecd2d39547b19e1fec88dfb7c, type: 2}
+  - {fileID: 11400000, guid: 5cb5bf1a736674f40ad1ebdf6eae058a, type: 2}
+  - {fileID: 11400000, guid: 3948f957a52aa0645827d71c613782d0, type: 2}
+  - {fileID: 11400000, guid: bc3d745be7c65ae489e7f5af881d79cd, type: 2}
+  - {fileID: 11400000, guid: b20a27842a0b2cc428345878ac17b8f5, type: 2}
+  offerText: The last patrol never finished its circuit. Head north beyond the first
+    pack and look for their abandoned camp above the trail.
+  progressText: Slay 4 middle or upper Supply Trail wolves and find the patrol camp.
+  completionText: "An empty camp and a cold fire. I\u2019ll send riders up at first
+    light."
+  objectiveSummary: Slay 4 middle or upper Supply Trail wolves and find the patrol
+    camp.
+  objectives:
+  - objectiveId: upper
+    objectiveType: 2
+    summary: Upper trail wolves
+    requiredCount: 4
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - 21e31f125ca64aebbe868e34958384d6
+    - 1e375c1ecb4140309b9084777f1224c4
+    - 3887f19f7f464e499879a7decaa4672f
+    - e7f2a4f895d44d13b79d2165074372d7
+    - 908f2c71d99e4165a04079378a501912
+    - 079f3284ece246839c5cf1dc9a20dfe8
+    - 534d5510fb3841d6a36b61b603b55cc6
+    - f387cc7c70924d05b4d65056e6916300
+    - d0a148df49584b50b297846e07663cb9
+    - c0b4155af7b648d29c1db78623043b0d
+    - f7b151b19eaf405d8e3716bf2e8bec69
+    - 913a94875fc34145bd4c3eccb6cfe189
+    - 87f999737a5f4d6cb331d77e3309cb88
+    - a684727fe69a4a8d8f4a538474cd8015
+    - fe23c1a858e546b9aeaf43e82072547a
+    - 19fb3e06dc2341509d3245c8ff1bae9a
+  - objectiveId: patrol
+    objectiveType: 6
+    summary: Patrol camp found
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: patrol0
+      label: Patrol camp
+      instanceId: patrol0
+      position: {x: 1281, y: 65.897575, z: 1599}
+      radius: 8
+      heightTolerance: 4
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 800
+    moneyCopper: 160
+    guaranteedItems: []
+    choiceItems: []

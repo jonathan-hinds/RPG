@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_a3
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_a3
+  displayName: A Crooked Mile
+  questLevel: 7
+  minimumLevel: 7
+  offeredByNpcId: rw_sorra
+  turnedInToNpcId: rw_sorra
+  prerequisiteQuests: []
+  offerText: The new drivers swear they took the right fork. Mark both signs with
+    this chalk so I can compare their alignment against the survey.
+  progressText: "Use the Surveyor\u2019s Chalk at the fork sign and pass marker."
+  completionText: The fork sign was turned. Someone wanted our wagons headed west.
+  objectiveSummary: "Use the Surveyor\u2019s Chalk at the fork sign and pass marker."
+  objectives:
+  - objectiveId: signs
+    objectiveType: 3
+    summary: Road signs marked
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 11400000, guid: 175173b375e02cc4c869cbcc2a502e52, type: 2}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: rw_signs
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: signs_0
+      label: Fork sign
+      instanceId: bce913eb08174bae91eede7b7b221740
+      position: {x: 1240, y: 44.452583, z: 1016}
+      radius: 6
+      heightTolerance: 3
+    - key: signs_1
+      label: Pass marker
+      instanceId: f7d7fb8674184f82acfcd05c1d4cfb29
+      position: {x: 1450, y: 42.519688, z: 1001}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
+  startItems:
+  - item: {fileID: 11400000, guid: 175173b375e02cc4c869cbcc2a502e52, type: 2}
+    quantity: 1
+  rewards:
+    experience: 500
+    moneyCopper: 100
+    guaranteedItems: []
+    choiceItems: []

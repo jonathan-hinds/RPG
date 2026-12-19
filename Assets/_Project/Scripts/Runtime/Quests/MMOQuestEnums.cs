@@ -15,7 +15,16 @@ namespace RPGClone.Quests
         CollectItem,
         KillCreature,
         UseItemOnWorldObject,
-        SpeakToNpc
+        SpeakToNpc,
+        Interact,
+        Discover
+    }
+
+    public enum MMOQuestTargetRule
+    {
+        Any,
+        Different,
+        AllNamed
     }
 
     public enum MMOQuestPartyCreditBehavior

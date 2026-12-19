@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_g1
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_g1
+  displayName: The Men Behind the Toll
+  questLevel: 9
+  minimumLevel: 7
+  offeredByNpcId: rw_kanruk
+  turnedInToNpcId: rw_kanruk
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 2d5d75f6081506a408776e6d8c57fb64, type: 2}
+  - {fileID: 11400000, guid: 402f9d4514c73c8498b0ebaa8cf37147, type: 2}
+  - {fileID: 11400000, guid: e94a8b427f927464883565df23bcdaa1, type: 2}
+  - {fileID: 11400000, guid: be90d6d8deb276944b2f94a7102baa5a, type: 2}
+  offerText: "You\u2019ve been to the toll cut. This time go deeper. Take down the
+    Mystics who send the signals and a Roadman who guards the lodge."
+  progressText: Defeat 2 Cinderhook Mystics and 1 Roadman.
+  completionText: The lodge is open. Let Sorra know the next crew can move.
+  objectiveSummary: Defeat 2 Cinderhook Mystics and 1 Roadman.
+  objectives:
+  - objectiveId: casters
+    objectiveType: 2
+    summary: Mystics
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - d9e23d83457049aab44645562355562a
+    - 2876c9fc36ec40349cf79d8432481932
+    - b0c3f3d04b7e4d57a8af777dcddf781f
+    - 7b95e8913140438f9433ced7946404a0
+    - 376422ecf92f4e20a2cc281dc6b9cef2
+    - f9ecc125bf934b34ae67b99b735a37c9
+  - objectiveId: guard
+    objectiveType: 2
+    summary: Roadman
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - 3c6dd4b3565d4fa89b2eeb49a56104ad
+    - 9b54f635b1ec4646a2f5f3aee4066150
+    - dfe7357fb0ac4395930980167528c4b6
+    - 77d266075cec4db1aed789179d1bb0e4
+  startItems: []
+  rewards:
+    experience: 600
+    moneyCopper: 120
+    guaranteedItems: []
+    choiceItems: []

@@ -22,9 +22,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b0cb2116b73dfb94fadd278b54016980, type: 2}
   offerText: The vents are feeding the beasts. Take this gourd and smother the worst
     of them before the canyon spills fire down the trail.
-  progressText: Use the gourd from your pack at the smoking vents.
+  progressText: Use the Cooled Water Gourd at the east, middle and west vents.
   completionText: The canyon still burns, but it no longer screams.
-  objectiveSummary: Use the Cooled Water Gourd on 3 smoldering vents.
+  objectiveSummary: Use the Cooled Water Gourd at the east, middle and west vents.
   objectives:
   - objectiveId: cool_vents
     objectiveType: 3
@@ -36,7 +36,30 @@ MonoBehaviour:
     requiredCreatureId: 
     requiredWorldObjectId: smoldering_vent
     requiredNpcId: 
+    partyCreditBehavior: 0
     consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: c46b40d213704f989349e924faf65731
+      label: East
+      instanceId: c46b40d213704f989349e924faf65731
+      position: {x: 1910, y: 48.99146, z: 777}
+      radius: 6
+      heightTolerance: 3
+    - key: 7e07c38111ad4987b6136d8636aaf067
+      label: Middle
+      instanceId: 7e07c38111ad4987b6136d8636aaf067
+      position: {x: 1864, y: 47.184708, z: 783}
+      radius: 6
+      heightTolerance: 3
+    - key: eaba6e714b314be199061f975bc1a161
+      label: West
+      instanceId: eaba6e714b314be199061f975bc1a161
+      position: {x: 1790, y: 58.6356, z: 796}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
   startItems:
   - item: {fileID: 11400000, guid: 3f79c4000cb3f99498c9a3d630ee603b, type: 2}
     quantity: 1
@@ -48,4 +71,4 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 59e3098987740d44c85edce444e450f8, type: 2}
     - {fileID: 11400000, guid: 3d377abd44eaf11448105138510afa0f, type: 2}
     - {fileID: 11400000, guid: 6300c8f1e8e79344ab3f24b34fde5c0e, type: 2}
-
+    - {fileID: 0}

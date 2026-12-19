@@ -7,6 +7,23 @@ using UnityEngine;
 namespace RPGClone.Quests
 {
     [Serializable]
+    public sealed class MMOQuestTarget
+    {
+        public string key;
+        public string label;
+        public string instanceId;
+        public Vector3 position;
+        [Min(1f)] public float radius = 6f;
+        [Min(1f)] public float heightTolerance = 3f;
+
+        public bool Contains(Vector3 point)
+        {
+            Vector3 delta = point - position;
+            return Mathf.Abs(delta.y) <= heightTolerance && delta.x * delta.x + delta.z * delta.z <= radius * radius;
+        }
+    }
+
+    [Serializable]
     public sealed class MMOQuestObjectiveDefinition
     {
         [SerializeField] private string objectiveId = "objective";
@@ -22,6 +39,36 @@ namespace RPGClone.Quests
         [SerializeField] private MMOQuestPartyCreditBehavior partyCreditBehavior = MMOQuestPartyCreditBehavior.ActorOnly;
         [SerializeField] private bool consumeRequiredItemsOnTurnIn = true;
         [SerializeField] private List<MMOQuestObjectiveMapHint> mapHints = new();
+
+        [SerializeField] private MMOQuestTargetRule targetRule;
+        [SerializeField] private List<MMOQuestTarget> targets = new();
+        [SerializeField] private List<string> eligibleSpawnIds = new();
+
+        public MMOQuestTargetRule TargetRule => targetRule;
+        public IReadOnlyList<MMOQuestTarget> Targets => targets;
+        public IReadOnlyList<string> EligibleSpawnIds => eligibleSpawnIds;
+        public bool IsScopedKill => eligibleSpawnIds != null && eligibleSpawnIds.Count > 0;
+        public bool IncludesSpawn(string spawnId) => IsScopedKill && eligibleSpawnIds.Contains(spawnId);
+
+        public void ConfigureTargets(MMOQuestTargetRule rule, IEnumerable<MMOQuestTarget> sites,
+            MMOQuestPartyCreditBehavior party = MMOQuestPartyCreditBehavior.ActorOnly)
+        {
+            targetRule = rule;
+            targets = new List<MMOQuestTarget>(sites);
+            partyCreditBehavior = party;
+            if (rule == MMOQuestTargetRule.AllNamed)
+            {
+                var keys = new HashSet<string>();
+                foreach (var site in targets) keys.Add(site.key);
+                requiredCount = keys.Count;
+            }
+        }
+
+        public void ConfigureSpawnPool(IEnumerable<string> spawnIds)
+        {
+            eligibleSpawnIds = new List<string>(spawnIds);
+            partyCreditBehavior = MMOQuestPartyCreditBehavior.EligibleParty;
+        }
 
         public string ObjectiveId => string.IsNullOrWhiteSpace(objectiveId) ? summary : objectiveId;
         public MMOQuestObjectiveType ObjectiveType => objectiveType;

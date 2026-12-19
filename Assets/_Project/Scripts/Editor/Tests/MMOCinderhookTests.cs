@@ -20,9 +20,9 @@ namespace RPGClone.EditorTests
     {
         private const string Root = "Assets/Characters/Cinderhook/Cinderhook_";
 
-        [TestCase("Outrunner", 4, MMOWeaponType.OneHandSword, 2.1f, "Cinderweave")]
-        [TestCase("Mystic", 5, MMOWeaponType.Staff, 2.9f, "Tribal")]
-        [TestCase("Roadman", 6, MMOWeaponType.TwoHandSword, 3.3f, "Wolfpelt")]
+        [TestCase("Outrunner", 8, MMOWeaponType.OneHandSword, 2.1f, "Cinderweave")]
+        [TestCase("Mystic", 9, MMOWeaponType.Staff, 2.9f, "Tribal")]
+        [TestCase("Roadman", 10, MMOWeaponType.TwoHandSword, 3.3f, "Wolfpelt")]
         public void LoadoutMatchesAttackAndPreview(string role, int level, MMOWeaponType type, float speed, string set)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Root + role + ".prefab");
@@ -33,6 +33,10 @@ namespace RPGClone.EditorTests
             var rig = prefab.transform.Find("Character Visual").GetComponent<Animator>();
             Assert.IsNotNull(prefab.GetComponent<MMOHumanBandit>());
             Assert.AreEqual(level, def.Level);
+            var identity = prefab.GetComponent<MMOCharacterIdentity>();
+            Assert.AreEqual(def.CharacterProfile, identity.Profile);
+            Assert.AreEqual(level, identity.Level);
+            Assert.AreEqual(def.CharacterProfile.MaxHealth, identity.Health.MaxValue);
             Assert.AreEqual(MMOEntityFaction.Hostile, def.CharacterProfile.Faction);
             Assert.IsTrue(def.AutoAttackAbility.IsAutoAttack && def.CanRoam && def.ChaseSpeed > def.WalkSpeed);
             Assert.AreEqual(type, weapon.WeaponType);

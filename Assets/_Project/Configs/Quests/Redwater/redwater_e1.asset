@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_e1
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_e1
+  displayName: Eyes on the Road
+  questLevel: 9
+  minimumLevel: 7
+  offeredByNpcId: rw_kanruk
+  turnedInToNpcId: rw_kanruk
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 760dd57e6415443419e2e1f8861e47b2, type: 2}
+  - {fileID: 11400000, guid: acadab3306364b944accd72c259ac07b, type: 2}
+  - {fileID: 11400000, guid: 3a0680554d0935d4a93e5e790cfb78b3, type: 2}
+  offerText: A watcher on the northern ridge can see every wheel that leaves town.
+    Start at the western probes and push on to the Spear line.
+  progressText: Defeat 3 Bristleback Invaders at Western probes or Spear line.
+  completionText: Tracks from both posts lead back to the same signal station.
+  objectiveSummary: Defeat 3 Bristleback Invaders at Western probes or Spear line.
+  objectives:
+  - objectiveId: invaders
+    objectiveType: 2
+    summary: Ridge Invaders
+    requiredCount: 3
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - 260cfdb58a934793b309b690d1ee4482
+    - 68b4154837654a5d98d9948f2495dd26
+    - 4861b6c699c846f9845aafcf3a81f6fc
+    - 8d19bad691f645cc8f58faa6d6617a00
+    - 4c0c48ef1d6c46bd949aaf49fe6fae46
+  startItems: []
+  rewards:
+    experience: 550
+    moneyCopper: 110
+    guaranteedItems: []
+    choiceItems: []

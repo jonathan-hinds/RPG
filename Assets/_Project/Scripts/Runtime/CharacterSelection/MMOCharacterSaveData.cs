@@ -81,6 +81,9 @@ namespace RPGClone.CharacterSelection
         public string questId;
         public bool tracked = true;
         public List<int> objectiveProgress = new();
+        public List<string> objectiveIds = new();
+        public List<string> creditedTargets = new();
+        public List<string> legacyCounters = new();
     }
 
     [Serializable]

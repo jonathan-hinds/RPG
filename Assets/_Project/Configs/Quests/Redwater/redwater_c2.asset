@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_c2
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_c2
+  displayName: Iron in the Dust
+  questLevel: 8
+  minimumLevel: 7
+  offeredByNpcId: rw_sorra
+  turnedInToNpcId: rw_sorra
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 5be52fac9a048c84f89bd7df2f157775, type: 2}
+  - {fileID: 11400000, guid: 2b47f52ecd2d39547b19e1fec88dfb7c, type: 2}
+  - {fileID: 11400000, guid: 5cb5bf1a736674f40ad1ebdf6eae058a, type: 2}
+  - {fileID: 11400000, guid: 3948f957a52aa0645827d71c613782d0, type: 2}
+  - {fileID: 11400000, guid: bc3d745be7c65ae489e7f5af881d79cd, type: 2}
+  - {fileID: 11400000, guid: b20a27842a0b2cc428345878ac17b8f5, type: 2}
+  offerText: Someone took the wheels off a whole caravan. Sift the salvage buckets
+    along Dry wash for iron axle pins.
+  progressText: Recover 4 iron pins from any salvage buckets in Dry wash.
+  completionText: Every pin was pulled clean. That takes a crew, not a pack of beasts.
+  objectiveSummary: Recover 4 iron pins from any salvage buckets in Dry wash.
+  objectives:
+  - objectiveId: pins
+    objectiveType: 5
+    summary: Axle pins salvaged
+    requiredCount: 4
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: rw_pins
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets:
+    - key: pins_0
+      label: Salvage bucket
+      instanceId: 3b1241d1e2884a04919c899416813969
+      position: {x: 734, y: 39.88688, z: 1117}
+      radius: 6
+      heightTolerance: 3
+    - key: pins_1
+      label: Salvage bucket
+      instanceId: 22cce261307447308c2f7a7213052236
+      position: {x: 703, y: 46.194218, z: 1130}
+      radius: 6
+      heightTolerance: 3
+    - key: pins_2
+      label: Salvage bucket
+      instanceId: c3dc5439b5744c68b4400a2f719cef6d
+      position: {x: 660, y: 43.655006, z: 1116}
+      radius: 6
+      heightTolerance: 3
+    - key: pins_3
+      label: Salvage bucket
+      instanceId: b50c2637bb9b4f7ab825be1af115d5b4
+      position: {x: 620, y: 49.750755, z: 1110}
+      radius: 6
+      heightTolerance: 3
+    - key: pins_4
+      label: Salvage bucket
+      instanceId: 23266baf021d40ae925234defcf3b8f1
+      position: {x: 576, y: 59.350136, z: 1136}
+      radius: 6
+      heightTolerance: 3
+    - key: pins_5
+      label: Salvage bucket
+      instanceId: 386e870546f24f138b550f6a2c97b881
+      position: {x: 634, y: 57.92998, z: 1156}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 500
+    moneyCopper: 100
+    guaranteedItems: []
+    choiceItems: []

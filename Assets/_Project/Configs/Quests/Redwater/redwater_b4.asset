@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_b4
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_b4
+  displayName: Flash of Gold
+  questLevel: 7
+  minimumLevel: 7
+  offeredByNpcId: rw_mava
+  turnedInToNpcId: rw_mava
+  prerequisiteQuests: []
+  offerText: The Sunscales keep their nests on the banks above Reedmere. I need to
+    know which banks to keep the pack animals away from.
+  progressText: Survey both nesting banks and defeat 2 Sunscale Orjins near Reedmere.
+  completionText: "Both banks occupied already? We\u2019ll water the teams at the
+    well."
+  objectiveSummary: Survey both nesting banks and defeat 2 Sunscale Orjins near Reedmere.
+  objectives:
+  - objectiveId: sun
+    objectiveType: 2
+    summary: Reedmere Sunscales
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - 5965c1aebd884c2ab514b99392d46952
+    - 0fb32c99d28247c6b6193b7affc7e4c5
+    - 872781fae0114511ac1fafd2f4ab628c
+    - 13f257dbeaee4670aabd7733a015c576
+  - objectiveId: nests
+    objectiveType: 6
+    summary: Nesting banks
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: nests0
+      label: Reed nest
+      instanceId: nests0
+      position: {x: 933, y: 57.071354, z: 1330}
+      radius: 8
+      heightTolerance: 4
+    - key: nests1
+      label: Hill nest
+      instanceId: nests1
+      position: {x: 984, y: 52.18825, z: 1384}
+      radius: 8
+      heightTolerance: 4
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 750
+    moneyCopper: 150
+    guaranteedItems: []
+    choiceItems: []

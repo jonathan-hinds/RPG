@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_d1
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_d1
+  displayName: An Unlawful Toll
+  questLevel: 8
+  minimumLevel: 7
+  offeredByNpcId: rw_kanruk
+  turnedInToNpcId: rw_kanruk
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 03d9e4e494a4b2f49a31f564a27bc02f, type: 2}
+  - {fileID: 11400000, guid: ce3d5d75c6e09694897cbe3bd392e377, type: 2}
+  - {fileID: 11400000, guid: 4e68a4a64fc7f154caef34fa13cea3a4, type: 2}
+  offerText: Cinderhook has a toll cut east of the houses. Take out the collectors
+    and one of their Mystics. Leave the lodge alone for now.
+  progressText: Defeat 3 Cinderhook Outrunners and 1 Mystic.
+  completionText: Good. The yard should be open long enough to count our crates.
+  objectiveSummary: Defeat 3 Cinderhook Outrunners and 1 Mystic.
+  objectives:
+  - objectiveId: runners
+    objectiveType: 2
+    summary: Outrunners
+    requiredCount: 3
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - 96fd9659fb204008b314681662186e7f
+    - 3a61f0dbe26847299760561cd7111e46
+    - e883f661c9d049aaad5c1d0b0bb8ac24
+    - 609382dcb1d8483e9f538bac322c9857
+    - b5569e856f304e7eb3f9caeb5e1f09ad
+    - f14f2642ed234762beded522b57385da
+    - dabeacdd856f4ec1ac14bc46059d0d08
+    - 8613e17dd18b4468aa1aa01935faabd8
+  - objectiveId: mystic
+    objectiveType: 2
+    summary: Mystic
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - d9e23d83457049aab44645562355562a
+    - 2876c9fc36ec40349cf79d8432481932
+    - b0c3f3d04b7e4d57a8af777dcddf781f
+    - 7b95e8913140438f9433ced7946404a0
+    - 376422ecf92f4e20a2cc281dc6b9cef2
+    - f9ecc125bf934b34ae67b99b735a37c9
+  startItems: []
+  rewards:
+    experience: 550
+    moneyCopper: 110
+    guaranteedItems: []
+    choiceItems: []

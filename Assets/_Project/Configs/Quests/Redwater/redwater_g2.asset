@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_g2
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_g2
+  displayName: The Next Three Wagons
+  questLevel: 9
+  minimumLevel: 7
+  offeredByNpcId: rw_sorra
+  turnedInToNpcId: rw_sorra
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 2d5d75f6081506a408776e6d8c57fb64, type: 2}
+  - {fileID: 11400000, guid: 402f9d4514c73c8498b0ebaa8cf37147, type: 2}
+  - {fileID: 11400000, guid: e94a8b427f927464883565df23bcdaa1, type: 2}
+  - {fileID: 11400000, guid: be90d6d8deb276944b2f94a7102baa5a, type: 2}
+  offerText: "Three wagons leave tomorrow. Copy the departure list at the counting
+    house and take the forged seal from the Roadmen\u2019s lodge. We\u2019ll change
+    the route before dawn."
+  progressText: Search the counting house ledger shelf and the lodge strongbox. Return
+    both pieces of evidence to Sorra.
+  completionText: "Three fresh routes, three safe wagons. The first is bound for
+    Oathfire. Take your pick from the guard\u2019s stores."
+  objectiveSummary: Search the counting house ledger shelf and the lodge strongbox.
+    Return both pieces of evidence to Sorra.
+  objectives:
+  - objectiveId: proof
+    objectiveType: 5
+    summary: Evidence secured
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: rw_proof
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: proof_0
+      label: Departure list
+      instanceId: fe36f1841da0498e9993988e2a429ec8
+      position: {x: 472.67767, y: 54.72071, z: 974.7487}
+      radius: 6
+      heightTolerance: 3
+    - key: proof_1
+      label: Counterseal
+      instanceId: 7a4b2f2358f34c86b4db5724582bd69c
+      position: {x: 426.0086, y: 60.309536, z: 957.7782}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 750
+    moneyCopper: 150
+    guaranteedItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: 2af242716a7e32741bee993743331010, type: 2}
+    - {fileID: 11400000, guid: 14cce4776d6b9294f96d41a844eae668, type: 2}
+    - {fileID: 11400000, guid: 7a9c6a147e68e124eae72246a73f88d7, type: 2}

@@ -210,13 +210,17 @@ namespace RPGClone.UI
                 for (int i = 0; i < quest.Objectives.Count; i++)
                 {
                     MMOQuestObjectiveDefinition objective = quest.Objectives[i];
-                    if (objective.RequiredWorldObjectId != worldObject.WorldObjectId || state.GetProgress(i) >= objective.RequiredCount)
+                    if (objective.RequiredWorldObjectId != worldObject.WorldObjectId || !state.NeedsTarget(i, worldObject.InstanceId))
                     {
                         continue;
                     }
 
                     int remaining = objective.RequiredCount - state.GetProgress(i);
-                    if (objective.ObjectiveType == MMOQuestObjectiveType.CollectQuestItem && objective.RequiredItem == worldObject.LootItem)
+                    if (objective.ObjectiveType == MMOQuestObjectiveType.Interact)
+                    {
+                        AppendQuestLine(builder, quest, $"{objective.Summary} · {remaining} remaining");
+                    }
+                    else if (objective.ObjectiveType == MMOQuestObjectiveType.CollectQuestItem && objective.RequiredItem == worldObject.LootItem)
                     {
                         AppendQuestLine(builder, quest, $"Loot {objective.RequiredItem.DisplayName}: {remaining} remaining");
                     }
@@ -279,7 +283,8 @@ namespace RPGClone.UI
                         continue;
                     }
 
-                    bool matchesCreature = objective.RequiredCreature != null && objective.RequiredCreature == enemy.Definition;
+                    bool matchesCreature = objective.IsScopedKill ? objective.IncludesSpawn(enemy.SpawnId)
+                        : objective.RequiredCreature != null && objective.RequiredCreature == enemy.Definition;
                     if (matchesCreature && objective.ObjectiveType == MMOQuestObjectiveType.KillCreature)
                     {
                         int remaining = objective.RequiredCount - state.GetProgress(i);

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_f1
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_f1
+  displayName: Glass in the Ash
+  questLevel: 9
+  minimumLevel: 7
+  offeredByNpcId: rw_sorra
+  turnedInToNpcId: rw_sorra
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 760dd57e6415443419e2e1f8861e47b2, type: 2}
+  - {fileID: 11400000, guid: acadab3306364b944accd72c259ac07b, type: 2}
+  - {fileID: 11400000, guid: 3a0680554d0935d4a93e5e790cfb78b3, type: 2}
+  offerText: "There\u2019s a glow in the western canyon each time a caravan departs.
+    Clear a path through the Furnace to its source."
+  progressText: Defeat 4 Ash Canyon creatures at the Furnace or inner chamber.
+  completionText: The ash is full of ground glass. Someone is focusing the light.
+  objectiveSummary: Defeat 4 Ash Canyon creatures at the Furnace or inner chamber.
+  objectives:
+  - objectiveId: ash
+    objectiveType: 2
+    summary: Furnace creatures
+    requiredCount: 4
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - aa7d49e0ddd64fb098347d1243893ad0
+    - f6ee9c3018d54119b35669c3a107cf0c
+    - 25895c54adc64fe483b240253f1d17a6
+    - 1f049d48af3b444aa8be7d44afef9882
+    - 1a06d2e750074a2f89971c9529657215
+    - 3de32e987e1346f5bac8d37160188812
+  startItems: []
+  rewards:
+    experience: 550
+    moneyCopper: 110
+    guaranteedItems: []
+    choiceItems: []

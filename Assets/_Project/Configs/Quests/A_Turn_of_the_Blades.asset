@@ -21,10 +21,12 @@ MonoBehaviour:
   prerequisiteQuests: []
   offerText: The mills keep our stores dry and our scouts fed, but the sail lines
     are fraying. Take this hammer and pin a repair line at each windmill.
-  progressText: Each mill needs one good repair line.
+  progressText: Use the Windmill Repair Hammer at each of the four mills. One repair
+    per mill.
   completionText: The sails will turn through another ash storm. Choose a weapon
     from the spare rack.
-  objectiveSummary: Repair 4 windmill lines.
+  objectiveSummary: Use the Windmill Repair Hammer at each of the four mills. One
+    repair per mill.
   objectives:
   - objectiveId: windmill_lines
     objectiveType: 3
@@ -36,8 +38,36 @@ MonoBehaviour:
     requiredCreatureId: 
     requiredWorldObjectId: windmill_repair_line
     requiredNpcId: 
+    partyCreditBehavior: 0
     consumeRequiredItemsOnTurnIn: 1
     mapHints: []
+    targetRule: 2
+    targets:
+    - key: 42624c74f5694a65ada285f9fba39c86
+      label: Rune Road
+      instanceId: 42624c74f5694a65ada285f9fba39c86
+      position: {x: 1818, y: 71.865105, z: 477}
+      radius: 6
+      heightTolerance: 3
+    - key: 3d6791e667224255b62c5f97b5dbf8f3
+      label: Raider Road
+      instanceId: 3d6791e667224255b62c5f97b5dbf8f3
+      position: {x: 1949, y: 46.163662, z: 701}
+      radius: 6
+      heightTolerance: 3
+    - key: b1780798edc84ec5a057cb76cd1506b1
+      label: Wolf Run
+      instanceId: b1780798edc84ec5a057cb76cd1506b1
+      position: {x: 2176, y: 48.088417, z: 757}
+      radius: 6
+      heightTolerance: 3
+    - key: 0700955088794da294101732905f7f0d
+      label: East Meadow
+      instanceId: 0700955088794da294101732905f7f0d
+      position: {x: 2370, y: 61.451866, z: 483}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
   startItems:
   - item: {fileID: 11400000, guid: 3e56f08fcc4053d4ca7b967c4985d9b7, type: 2}
     quantity: 1
@@ -49,4 +79,4 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 05d3201fd3bfebd4fb9e69c7e536eae2, type: 2}
     - {fileID: 11400000, guid: e0dce1f3300d42541bb5571a226732d3, type: 2}
     - {fileID: 11400000, guid: 95764ea0c88bc6a428641fba0366df45, type: 2}
-
+    - {fileID: 0}

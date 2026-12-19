@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_b2
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_b2
+  displayName: Between the Packs
+  questLevel: 7
+  minimumLevel: 7
+  offeredByNpcId: rw_kanruk
+  turnedInToNpcId: rw_kanruk
+  prerequisiteQuests: []
+  offerText: Our search party can hear the pack from the south end of the trail.
+    Open a path while there is still daylight.
+  progressText: Slay 4 wolves along the Supply Trail north of Redwater.
+  completionText: "Keep those boots. Tomorrow we\u2019ll be following tracks farther
+    afield."
+  objectiveSummary: Slay 4 wolves along the Supply Trail north of Redwater.
+  objectives:
+  - objectiveId: trail
+    objectiveType: 2
+    summary: Supply Trail wolves
+    requiredCount: 4
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - 4417b12ae7da4d00b1a63d2ea036561c
+    - 21e31f125ca64aebbe868e34958384d6
+    - 1e375c1ecb4140309b9084777f1224c4
+    - 3887f19f7f464e499879a7decaa4672f
+    - 3f0f757d958b42a79f247ab9c5faff03
+    - e7f2a4f895d44d13b79d2165074372d7
+    - 908f2c71d99e4165a04079378a501912
+    - df9b0bfa735746ad875ed9ebd6c4ba76
+    - 079f3284ece246839c5cf1dc9a20dfe8
+    - 1958a9e99cac47be9d8ad1a9aeb85a98
+    - 0456eb544c7e4551869b07a34bca981e
+    - 534d5510fb3841d6a36b61b603b55cc6
+    - f387cc7c70924d05b4d65056e6916300
+    - d0a148df49584b50b297846e07663cb9
+    - c0b4155af7b648d29c1db78623043b0d
+    - f7b151b19eaf405d8e3716bf2e8bec69
+    - 913a94875fc34145bd4c3eccb6cfe189
+    - 87f999737a5f4d6cb331d77e3309cb88
+    - a684727fe69a4a8d8f4a538474cd8015
+    - fe23c1a858e546b9aeaf43e82072547a
+    - 19fb3e06dc2341509d3245c8ff1bae9a
+  startItems: []
+  rewards:
+    experience: 475
+    moneyCopper: 95
+    guaranteedItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: 3a61fd5bb33aad74eaad20821a040ff4, type: 2}
+    - {fileID: 11400000, guid: 13df5822ea7472447bb82abfee723ea7, type: 2}
+    - {fileID: 11400000, guid: a24d031bd72b65445b60ed29553f8ae4, type: 2}

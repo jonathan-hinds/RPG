@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_f3
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_f3
+  displayName: A Better Lens
+  questLevel: 9
+  minimumLevel: 7
+  offeredByNpcId: rw_sorra
+  turnedInToNpcId: rw_sorra
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 760dd57e6415443419e2e1f8861e47b2, type: 2}
+  - {fileID: 11400000, guid: acadab3306364b944accd72c259ac07b, type: 2}
+  - {fileID: 11400000, guid: 3a0680554d0935d4a93e5e790cfb78b3, type: 2}
+  offerText: Find the castings used to make the signal lenses. Check the quarry path
+    as well as the outer Furnace. Watch for Sunscales in the scrub.
+  progressText: Compare both lens molds and defeat 2 level 9 Sunscale Orjins in the
+    Furnace scrub.
+  completionText: "Two identical molds. I\u2019ll send the pattern to every watch
+    post."
+  objectiveSummary: Compare both lens molds and defeat 2 level 9 Sunscale Orjins
+    in the Furnace scrub.
+  objectives:
+  - objectiveId: scrub
+    objectiveType: 2
+    summary: Mature scrub Sunscales
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - 2df266d9ccef4016bd049440f52a6c10
+    - 11698568186f47c9b37e3b25c8c39c08
+    - e7e3f9e099d9452288758110d8b81fb4
+    - 063a61ddaec24e50a884389f163fe6ab
+    - 8735dc75fae145659cf0bf15207c50cb
+    - 113ae95a21cb4647b1283ca4692519ee
+    - 4a7991bf49d64c44badf834ff0e3538e
+  - objectiveId: lenses
+    objectiveType: 5
+    summary: Molds compared
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: rw_lenses
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: lenses_0
+      label: Outer mold
+      instanceId: e13cdb481d0341fd9b32e5fede1b08d2
+      position: {x: 486, y: 59.447803, z: 1318}
+      radius: 6
+      heightTolerance: 3
+    - key: lenses_1
+      label: Quarry mold
+      instanceId: f113841e64024fdfa6b54fee1fb847e9
+      position: {x: 491, y: 57.734642, z: 1457}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 950
+    moneyCopper: 190
+    guaranteedItems: []
+    choiceItems: []

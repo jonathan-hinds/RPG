@@ -670,7 +670,7 @@ namespace RPGClone.Multiplayer
                     questLog.RecordCreatureKilled(
                         enemyDefinition,
                         rewardEvent.creatureId,
-                        rewardEvent.isPartyCredit);
+                        rewardEvent.isPartyCredit, rewardEvent.enemySpawnId);
                     return true;
 
                 default:

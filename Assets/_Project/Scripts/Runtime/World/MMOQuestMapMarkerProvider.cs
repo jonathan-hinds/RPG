@@ -47,18 +47,29 @@ namespace RPGClone.World
                         continue;
                     }
 
-                    AddObjectiveMarkers(markers, sources, quest, objective, i);
+                    AddObjectiveMarkers(markers, sources, state, objective, i);
                 }
             }
 
             return markers;
         }
 
-        private static void AddObjectiveMarkers(List<MMOMapMarkerData> markers, SceneQuestMarkerSources sources, MMOQuestDefinition quest, MMOQuestObjectiveDefinition objective, int objectiveIndex)
+        private static void AddObjectiveMarkers(List<MMOMapMarkerData> markers, SceneQuestMarkerSources sources, MMOQuestRuntimeState state, MMOQuestObjectiveDefinition objective, int objectiveIndex)
         {
+            var quest = state.Quest;
             int added = 0;
             switch (objective.ObjectiveType)
             {
+                case MMOQuestObjectiveType.Discover:
+                    foreach (var site in objective.Targets)
+                    {
+                        if (!state.NeedsTarget(objectiveIndex, site.instanceId)) continue;
+                        markers.Add(new MMOMapMarkerData($"{quest.QuestId}_{objective.ObjectiveId}_{site.key}",
+                            site.label, quest.DisplayName, site.position, site.radius,
+                            MMOMapMarkerType.QuestCreatureArea, WorldObjectColor, false));
+                        added++;
+                    }
+                    break;
                 case MMOQuestObjectiveType.SpeakToNpc:
                     added += AddNpcMarker(markers, sources, objective.RequiredNpcId, $"{quest.QuestId}_{objective.ObjectiveId}_{objectiveIndex}_npc", quest.DisplayName, objective.Summary, MMOMapMarkerType.QuestNpc, NpcColor);
                     break;
@@ -68,7 +79,7 @@ namespace RPGClone.World
                 case MMOQuestObjectiveType.CollectQuestItem:
                     if (!string.IsNullOrWhiteSpace(objective.RequiredWorldObjectId))
                     {
-                        added += AddWorldObjectMarkers(markers, sources, quest, objective, objectiveIndex);
+                        added += AddWorldObjectMarkers(markers, sources, state, objective, objectiveIndex);
                     }
                     else if (objective.RequiredCreature != null || !string.IsNullOrWhiteSpace(objective.RequiredCreatureId))
                     {
@@ -79,8 +90,9 @@ namespace RPGClone.World
                         added += AddLootSourceMarkers(markers, sources, quest, objective, objectiveIndex);
                     }
                     break;
+                case MMOQuestObjectiveType.Interact:
                 case MMOQuestObjectiveType.UseItemOnWorldObject:
-                    added += AddWorldObjectMarkers(markers, sources, quest, objective, objectiveIndex);
+                    added += AddWorldObjectMarkers(markers, sources, state, objective, objectiveIndex);
                     break;
                 case MMOQuestObjectiveType.CollectItem:
                     if (objective.RequiredCreature != null || !string.IsNullOrWhiteSpace(objective.RequiredCreatureId))
@@ -167,8 +179,9 @@ namespace RPGClone.World
             return added;
         }
 
-        private static int AddWorldObjectMarkers(List<MMOMapMarkerData> markers, SceneQuestMarkerSources sources, MMOQuestDefinition quest, MMOQuestObjectiveDefinition objective, int objectiveIndex)
+        private static int AddWorldObjectMarkers(List<MMOMapMarkerData> markers, SceneQuestMarkerSources sources, MMOQuestRuntimeState state, MMOQuestObjectiveDefinition objective, int objectiveIndex)
         {
+            var quest = state.Quest;
             if (string.IsNullOrWhiteSpace(objective.RequiredWorldObjectId))
             {
                 return 0;
@@ -177,11 +190,12 @@ namespace RPGClone.World
             int added = 0;
             foreach (MMOQuestWorldInteractable interactable in sources.WorldInteractables)
             {
-                if (interactable != null && interactable.isActiveAndEnabled && interactable.WorldObjectId == objective.RequiredWorldObjectId)
+                if (interactable != null && interactable.isActiveAndEnabled && interactable.WorldObjectId == objective.RequiredWorldObjectId
+                    && state.NeedsTarget(objectiveIndex, interactable.InstanceId))
                 {
                     markers.Add(new MMOMapMarkerData(
                         $"{quest.QuestId}_{objective.ObjectiveId}_{objectiveIndex}_object_{MarkerObjectId(interactable)}",
-                        objective.Summary,
+                        state.UsesChecklist(objective) ? interactable.DisplayName : objective.Summary,
                         quest.DisplayName,
                         interactable.transform.position,
                         0f,
@@ -264,6 +278,7 @@ namespace RPGClone.World
 
         private static bool MatchesCreature(MMOEnemyController enemy, MMOQuestObjectiveDefinition objective)
         {
+            if (objective.IsScopedKill) return objective.IncludesSpawn(enemy.SpawnId);
             if (objective.RequiredCreature != null && enemy.Definition == objective.RequiredCreature)
             {
                 return true;

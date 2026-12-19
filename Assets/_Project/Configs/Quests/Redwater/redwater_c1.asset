@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_c1
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_c1
+  displayName: Rooted in the Ruts
+  questLevel: 8
+  minimumLevel: 7
+  offeredByNpcId: rw_mava
+  turnedInToNpcId: rw_mava
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 5be52fac9a048c84f89bd7df2f157775, type: 2}
+  - {fileID: 11400000, guid: 2b47f52ecd2d39547b19e1fec88dfb7c, type: 2}
+  - {fileID: 11400000, guid: 5cb5bf1a736674f40ad1ebdf6eae058a, type: 2}
+  - {fileID: 11400000, guid: 3948f957a52aa0645827d71c613782d0, type: 2}
+  - {fileID: 11400000, guid: bc3d745be7c65ae489e7f5af881d79cd, type: 2}
+  - {fileID: 11400000, guid: b20a27842a0b2cc428345878ac17b8f5, type: 2}
+  offerText: The boars follow spilled grain. Find the deepest ruts on the western
+    flats and clear them before the next team comes through.
+  progressText: Slay 5 boars in Tusk flats or Dry wash.
+  completionText: The grain trail stops where the old cart road disappears into the
+    wash.
+  objectiveSummary: Slay 5 boars in Tusk flats or Dry wash.
+  objectives:
+  - objectiveId: tusks
+    objectiveType: 2
+    summary: Flats and wash boars
+    requiredCount: 5
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds:
+    - 70104aaff8d446bfb06ac6c42f3f884e
+    - e9a7f25207ac450da26a18feb1aae209
+    - 2f8176cbb96d475f8e0511cd992fcd2d
+    - 417a63aaeca84f7c924ddc45794407ce
+    - 7481ab74d28544a1a1aef5096c5f61a7
+    - fdee107368e344c18ff493be5039bc41
+    - 04336a7b1b0645a48f263281dd09cea6
+    - 30b0d2f6ed354b10918519fdf66167ee
+    - 87d8237c72f04321af19fbb6185b672a
+    - 7cf9be01d4814a23919388106ab8d2df
+    - 69528250214e415f887ebfa65fc39a64
+    - c80f9aeec35f4a1c92bd88ab20554c5d
+    - 02f1e6a33cd64d569b58b5c9b4594229
+    - 3aa7a5a321da4196942593aa2ead0644
+    - 1c89a25ebfe74d3f8bb3869a30cca18c
+    - 7a734d880b7c4ef78df75e92afe299e8
+    - 29d6b0114c874cbf830e5bbb67dbe491
+    - 4154a101f486456ea00fab0c6b3bb79d
+    - f38f47ef24e2441c9b433641db509823
+  startItems: []
+  rewards:
+    experience: 500
+    moneyCopper: 100
+    guaranteedItems: []
+    choiceItems: []

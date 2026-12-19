@@ -61,27 +61,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Characters.MMOCharacterIdentity
   profile: {fileID: 11400000, guid: 10071dbd26016584aa9135b63d607c17, type: 2}
   displayName: Cinderhook Roadman
-  level: 6
+  level: 10
   portrait: {fileID: 0}
   portraitTint: {r: 0.65, g: 0.24, b: 0.13, a: 1}
   faction: 3
   selectable: 1
   stats:
-    stamina: 15
-    strength: 16
-    agility: 13
+    stamina: 27
+    strength: 31
+    agility: 23
     intellect: 5
     spirit: 6
-    armor: 16
-    attackPower: 22
+    armor: 34
+    attackPower: 42
     spellPower: 0
     meleeMinDamage: 6
     meleeMaxDamage: 9
     meleeAttackSpeed: 3.3
     meleeRange: 3
   health:
-    currentValue: 186
-    maxValue: 186
+    currentValue: 320
+    maxValue: 320
   mana:
     currentValue: 0
     maxValue: 0

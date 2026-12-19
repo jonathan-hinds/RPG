@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec76b4c3da7c5745bc508990c32e1e4, type: 3}
+  m_Name: Embercrest_Visual
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Animation.MMOCreatureVisualDefinition
+  creatureId: Embercrest
+  displayName: Embercrest
+  modelPrefab: {fileID: 919132149155446097, guid: fbbd6b8e6b000ac44a1aabc198574126, type: 3}
+  diffuseTexture: {fileID: 2800000, guid: bcaa9e76f78f2ff428bce35e67c164b6, type: 3}
+  normalTexture: {fileID: 0}
+  animationSet: {fileID: 11400000, guid: 8da4a93e051e5144986d15c648846af7, type: 2}
+  defaultEnemyDefinition: {fileID: 11400000, guid: 8637d309c2d380749b94135a98830dc1, type: 2}
+  matchingEnemyDefinitions:
+  - {fileID: 11400000, guid: 8637d309c2d380749b94135a98830dc1, type: 2}
+  - {fileID: 11400000, guid: 2881b4b2677d9144dbdaaa27a1c2ff29, type: 2}
+  sceneNamePrefixes:
+  - Embercrest
+  bodyType: 0
+  targetHeight: 2.15
+  colliderRadius: 0.53
+  colliderLength: 2.15
+  colliderCenter: {x: 0, y: 1.075, z: 0}
+  visualLocalOffset: {x: 0, y: -0.27443317, z: 0}
+  visualLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelYawOffsetDegrees: 0
+  smoothness: 0.3
+  metallic: 0

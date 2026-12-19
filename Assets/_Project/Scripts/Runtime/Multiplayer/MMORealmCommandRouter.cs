@@ -77,8 +77,8 @@ namespace RPGClone.Multiplayer
                     if (!NearQuestNpc(actor, npcId)) { failure = "Move closer to the quest giver."; return false; }
                     if (command.kind == "quest.accept" && (quests.GetQuestState(quest) == MMOQuestState.Accepted || quests.GetQuestState(quest) == MMOQuestState.ReadyToTurnIn || quests.GetQuestState(quest) == MMOQuestState.Completed)) return true;
                     if (command.kind == "quest.complete" && quests.GetQuestState(quest) == MMOQuestState.Completed) return true;
-                    return command.kind == "quest.accept" ? quests.TryAccept(quest)
-                        : quests.TryComplete(quest, MMOItemCatalog.FindLoadedById(command.choice));
+                    return command.kind == "quest.accept" ? quests.TryAccept(quest, out failure)
+                        : quests.TryComplete(quest, MMOItemCatalog.FindLoadedById(command.choice), out failure);
                 case "quest.speak":
                     if (!NearQuestNpc(actor, command.id)) { failure = "Move closer to speak to that NPC."; return false; }
                     quests.RecordSpeakToNpc(command.id);
@@ -91,7 +91,7 @@ namespace RPGClone.Multiplayer
                     { failure = "This object could not be found. Update your client and reconnect."; return false; }
                     if (!beginning.IsSharedAvailable) { failure = "This object is no longer available."; return false; }
                     if (!Near(actor, beginning, beginning.InteractionDistance)) { failure = "Move closer to the object."; return false; }
-                    if (!quests.CanUsePendingItemOnWorldObject(beginning.WorldObjectId)
+                    if (!quests.CanUsePendingItemOnWorldObject(beginning.WorldObjectId, beginning.InstanceId)
                         && (beginning.LootItem == null || !quests.NeedsWorldItem(beginning.WorldObjectId, beginning.LootItem)))
                     { failure = "You do not need this object for an active quest."; return false; }
                     actor.BeginWorldInteraction(command.id, beginning.InteractionCastSeconds);

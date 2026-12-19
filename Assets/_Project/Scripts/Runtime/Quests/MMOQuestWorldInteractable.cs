@@ -247,7 +247,7 @@ namespace RPGClone.Quests
                 return;
             }
 
-            if (questLog.CanUsePendingItemOnWorldObject(WorldObjectId))
+            if (questLog.CanUsePendingItemOnWorldObject(WorldObjectId, InstanceId))
             {
                 if (questLog.TryUsePendingItemOnWorldObject(WorldObjectId, InstanceId))
                 {
@@ -279,7 +279,7 @@ namespace RPGClone.Quests
             MMOQuestLog questLog = ResolvePlayerQuestLog();
             return questLog != null
                 && ((lootItem != null && questLog.NeedsWorldItem(WorldObjectId, lootItem))
-                    || questLog.CanUsePendingItemOnWorldObject(WorldObjectId));
+                    || questLog.CanUsePendingItemOnWorldObject(WorldObjectId, InstanceId));
         }
 
         public bool TryAuthorityConsumeFromRequest(string actorCharacterId)
@@ -307,11 +307,20 @@ namespace RPGClone.Quests
             if (!realmActor.CanCompleteWorldInteraction(InstanceId)) { failure = "Open the object again before looting it."; return false; }
             if (!useItem && lootItem != null && !actor.GetComponent<MMOInventoryContainer>().CanAddItem(lootItem, lootQuantity))
             { failure = "Your inventory is full."; return false; }
-            bool succeeded = useItem ? log.TryUsePendingItemOnWorldObject(WorldObjectId)
+            bool shareCredit = false;
+            bool succeeded = useItem ? log.TryRecordAction(WorldObjectId, InstanceId, false, out shareCredit)
                 : lootItem != null && log.TryLootWorldItem(WorldObjectId, lootItem, lootQuantity);
             if (succeeded)
             {
                 realmActor.CompleteWorldInteraction();
+                if (shareCredit && MMOGameplaySessionService.Players.TryGetParticipant(
+                    actor.GetComponent<RPGClone.Characters.MMOCharacterIdentity>(), out var source))
+                {
+                    foreach (var member in MMORewardEligibilityService.GetEligiblePartyMembers(source, transform.position, 30f))
+                        if (member.CharacterId != source.CharacterId && member.GameObject &&
+                            member.GameObject.TryGetComponent(out MMOQuestLog partner))
+                            partner.TryRecordAction(WorldObjectId, InstanceId, true, out _);
+                }
                 CompleteSharedConsumption();
             }
             else failure = "You no longer need this object for an active quest.";
@@ -488,6 +497,11 @@ namespace RPGClone.Quests
                 return true;
             }
 
+            if (!consumeOnSuccessfulInteraction && !hideWhenConsumed)
+            {
+                RefreshSparkle();
+                return true;
+            }
             if (consumeOnSuccessfulInteraction)
             {
                 consumed = true;

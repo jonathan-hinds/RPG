@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3362857068322731553
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3346742016029255446, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: m_Name
+      value: Embercrest_Level8Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4037269563331266094, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 2881b4b2677d9144dbdaaa27a1c2ff29, type: 2}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: level
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: profile
+      value: 
+      objectReference: {fileID: 11400000, guid: 50cacbff42b12964f824c63805398eec, type: 2}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: stats.armor
+      value: 26
+      objectReference: {fileID: 0}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: stats.spirit
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: stats.agility
+      value: 21
+      objectReference: {fileID: 0}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: stats.stamina
+      value: 21
+      objectReference: {fileID: 0}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: stats.strength
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: health.maxValue
+      value: 255
+      objectReference: {fileID: 0}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: stats.attackPower
+      value: 33
+      objectReference: {fileID: 0}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: health.currentValue
+      value: 255
+      objectReference: {fileID: 0}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: stats.meleeMaxDamage
+      value: 16.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4199971355441721970, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: stats.meleeMinDamage
+      value: 10.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971919165385621133, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971919165385621133, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971919165385621133, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971919165385621133, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971919165385621133, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971919165385621133, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971919165385621133, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971919165385621133, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971919165385621133, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971919165385621133, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f4a270be012af46419294e4a1e4ce8e2, type: 3}

@@ -21,6 +21,8 @@ MonoBehaviour:
   defaultEnemyDefinition: {fileID: 11400000, guid: b19f1f59ac5e76545b995dd41bbe9274, type: 2}
   matchingEnemyDefinitions:
   - {fileID: 11400000, guid: b19f1f59ac5e76545b995dd41bbe9274, type: 2}
+  - {fileID: 11400000, guid: 09b872f634f585747b99f5e4b416eb05, type: 2}
+  - {fileID: 11400000, guid: 10dbf3993a15d2f40ba91a9bbed774dd, type: 2}
   sceneNamePrefixes:
   - Bristleback Invader
   bodyType: 0

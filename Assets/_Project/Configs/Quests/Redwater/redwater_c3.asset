@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_c3
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_c3
+  displayName: The Other Road
+  questLevel: 8
+  minimumLevel: 7
+  offeredByNpcId: rw_kanruk
+  turnedInToNpcId: rw_kanruk
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 5be52fac9a048c84f89bd7df2f157775, type: 2}
+  - {fileID: 11400000, guid: 2b47f52ecd2d39547b19e1fec88dfb7c, type: 2}
+  - {fileID: 11400000, guid: 5cb5bf1a736674f40ad1ebdf6eae058a, type: 2}
+  - {fileID: 11400000, guid: 3948f957a52aa0645827d71c613782d0, type: 2}
+  - {fileID: 11400000, guid: bc3d745be7c65ae489e7f5af881d79cd, type: 2}
+  - {fileID: 11400000, guid: b20a27842a0b2cc428345878ac17b8f5, type: 2}
+  offerText: Old hands cut a mark into the road timbers when they move freight. Make
+    a rubbing of each mark along the westbound route.
+  progressText: Copy the marks at the split boulder, wash bend and western exit.
+  completionText: Three hooked brands. That road ends at Cinderhook Hollow.
+  objectiveSummary: Copy the marks at the split boulder, wash bend and western exit.
+  objectives:
+  - objectiveId: marks
+    objectiveType: 5
+    summary: Route marks copied
+    requiredCount: 3
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: rw_marks
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: marks_0
+      label: Split boulder
+      instanceId: db2e24f0628f49abb1b8f9947da59cd0
+      position: {x: 808, y: 40.289726, z: 1000}
+      radius: 6
+      heightTolerance: 3
+    - key: marks_1
+      label: Wash bend
+      instanceId: e03431236a8d4368976c9c7f345d8db0
+      position: {x: 667, y: 39.691547, z: 1051}
+      radius: 6
+      heightTolerance: 3
+    - key: marks_2
+      label: West exit
+      instanceId: 41070d739f4b4c578c48fc292a7a0783
+      position: {x: 556, y: 54.129276, z: 1067}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 525
+    moneyCopper: 105
+    guaranteedItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: cf6a0bdb8aacb1243950fdc85b35c839, type: 2}
+    - {fileID: 11400000, guid: b10a51b801671ec4bb3cb048092ceb5d, type: 2}
+    - {fileID: 11400000, guid: 0a3a815394c363549ba4683897f77bd0, type: 2}

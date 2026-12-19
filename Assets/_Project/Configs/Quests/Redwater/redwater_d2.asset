@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_d2
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_d2
+  displayName: Paid Twice
+  questLevel: 8
+  minimumLevel: 7
+  offeredByNpcId: rw_sorra
+  turnedInToNpcId: rw_sorra
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 03d9e4e494a4b2f49a31f564a27bc02f, type: 2}
+  - {fileID: 11400000, guid: ce3d5d75c6e09694897cbe3bd392e377, type: 2}
+  - {fileID: 11400000, guid: 4e68a4a64fc7f154caef34fa13cea3a4, type: 2}
+  offerText: The toll roll records what they charge. The manifest records what they
+    keep. I want a copy of each.
+  progressText: Copy the toll roll at the cut and the manifest in the freight yard.
+  completionText: The same wagons paid twice. These little marks beside the dates
+    look like signals.
+  objectiveSummary: Copy the toll roll at the cut and the manifest in the freight
+    yard.
+  objectives:
+  - objectiveId: records
+    objectiveType: 5
+    summary: Documents copied
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: rw_records
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: records_0
+      label: Toll roll
+      instanceId: 0188c488c8fa4ac69c463944912ea5c5
+      position: {x: 498, y: 53.933956, z: 952}
+      radius: 6
+      heightTolerance: 3
+    - key: records_1
+      label: Manifest
+      instanceId: 791c691cc3f54c9783216676149197bb
+      position: {x: 471, y: 51.891193, z: 940}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
+  startItems: []
+  rewards:
+    experience: 575
+    moneyCopper: 115
+    guaranteedItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: ccbd126cd16972f45a820a688276e247, type: 2}
+    - {fileID: 11400000, guid: 7c6f29563dd84ae45bf1896a21820899, type: 2}
+    - {fileID: 11400000, guid: b0a4ed8936956cd4ea002c9eee715cc9, type: 2}

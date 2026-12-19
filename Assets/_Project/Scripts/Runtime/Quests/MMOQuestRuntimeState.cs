@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,6 +12,74 @@ namespace RPGClone.Quests
         [SerializeField] private bool completed;
         [SerializeField] private bool tracked = true;
         [SerializeField] private List<int> objectiveProgress = new();
+
+        // Never infer visited locations from an old numeric save. A partially
+        // completed legacy objective keeps its counter until this attempt ends.
+        [SerializeField] private List<string> creditedTargets = new();
+        [SerializeField] private List<string> legacyCounters = new();
+        public IReadOnlyList<string> CreditedTargets => creditedTargets;
+        public IReadOnlyList<string> LegacyCounters => legacyCounters;
+
+        public void RestoreProgress(List<string> ids, List<int> counts, List<string> credits, List<string> legacy)
+        {
+            creditedTargets = credits == null ? new List<string>() : new List<string>(credits);
+            legacyCounters = legacy == null ? new List<string>() : new List<string>(legacy);
+            bool oldFormat = ids == null || ids.Count == 0;
+            for (int i = 0; i < quest.Objectives.Count; ++i)
+            {
+                var o = quest.Objectives[i];
+                int slot = oldFormat ? i : ids.IndexOf(o.ObjectiveId);
+                int value = counts != null && slot >= 0 && slot < counts.Count ? counts[slot] : 0;
+                if (oldFormat && value > 0 && o.TargetRule != MMOQuestTargetRule.Any)
+                    legacyCounters.Add(o.ObjectiveId);
+                if (UsesChecklist(o))
+                {
+                    var seen = new HashSet<string>();
+                    foreach (var site in o.Targets)
+                        if (HasTarget(o, site.key)) seen.Add(site.key);
+                    value = seen.Count;
+                }
+                SetProgress(i, value);
+            }
+        }
+
+        public bool UsesChecklist(MMOQuestObjectiveDefinition o) =>
+            o.TargetRule != MMOQuestTargetRule.Any && !legacyCounters.Contains(o.ObjectiveId);
+
+        public bool HasTarget(MMOQuestObjectiveDefinition o, string key) =>
+            creditedTargets.Contains(o.ObjectiveId + "/" + key);
+
+        public string LastTargetLabel(int index)
+        {
+            var objective = quest.Objectives[index];
+            if (!UsesChecklist(objective) || objective.TargetRule != MMOQuestTargetRule.AllNamed) return null;
+            for (int i = creditedTargets.Count - 1; i >= 0; i--)
+                foreach (var target in objective.Targets)
+                    if (creditedTargets[i] == objective.ObjectiveId + "/" + target.key) return target.label;
+            return null;
+        }
+
+        public bool NeedsTarget(int index, string instanceId)
+        {
+            var o = quest.Objectives[index];
+            if (GetProgress(index) >= o.RequiredCount) return false;
+            if (!UsesChecklist(o)) return true;
+            foreach (var site in o.Targets)
+                if (site.instanceId == instanceId) return !HasTarget(o, site.key);
+            return false;
+        }
+
+        internal bool TryMarkTarget(int index, string instanceId)
+        {
+            var o = quest.Objectives[index];
+            if (!NeedsTarget(index, instanceId)) return false;
+            if (UsesChecklist(o))
+            {
+                var site = o.Targets.First(t => t.instanceId == instanceId);
+                creditedTargets.Add(o.ObjectiveId + "/" + site.key);
+            }
+            return true;
+        }
 
         public MMOQuestDefinition Quest => quest;
         public bool Completed => completed;
@@ -83,8 +152,9 @@ namespace RPGClone.Quests
             int objectiveIndex,
             int previousProgress,
             int currentProgress,
-            int requiredCount)
+            int requiredCount, string targetLabel = null)
         {
+            TargetLabel = targetLabel;
             Quest = quest;
             Objective = objective;
             ObjectiveIndex = objectiveIndex;
@@ -99,6 +169,7 @@ namespace RPGClone.Quests
         public int PreviousProgress { get; }
         public int CurrentProgress { get; }
         public int RequiredCount { get; }
+        public string TargetLabel { get; }
         public bool CompletedThisUpdate => PreviousProgress < RequiredCount && CurrentProgress >= RequiredCount;
     }
 }

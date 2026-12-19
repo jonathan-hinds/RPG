@@ -144,6 +144,8 @@ namespace RPGClone.Multiplayer
 
         private void Update()
         {
+            if (interactionWorldId != null && (!combatant.IsAlive || (transform.position - interactionOrigin).sqrMagnitude > .25f))
+                CompleteWorldInteraction();
             bool submerged = combatant.IsAlive && Water.MMOWaterBody.At(transform.position, Water.MMOWaterBody.BreathDepth);
             int damage = breath.Advance(submerged, Time.deltaTime, identity.Health.MaxValue);
             if (damage > 0) combatant.ApplyResolvedDamage(null, null, damage);
@@ -157,6 +159,8 @@ namespace RPGClone.Multiplayer
             if (Time.unscaledTime >= nextPublish)
             {
                 nextPublish = Time.unscaledTime + 0.5f;
+                if (combatant.IsAlive && TryGetComponent(out RPGClone.Quests.MMOQuestLog quests))
+                    quests.CheckDiscoveries(transform.position);
                 PublishCharacter();
             }
             if (Time.unscaledTime >= nextRuntime)

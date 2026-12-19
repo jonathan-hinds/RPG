@@ -13,20 +13,20 @@ MonoBehaviour:
   m_Name: Cinderhook_Outrunner
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Characters.MMOCharacterProfile
   displayName: Cinderhook Outrunner
-  level: 4
+  level: 8
   portrait: {fileID: 0}
   portraitTint: {r: 0.65, g: 0.24, b: 0.13, a: 1}
-  maxHealth: 130
+  maxHealth: 235
   maxMana: 0
   faction: 3
   baseStats:
-    stamina: 11
-    strength: 12
-    agility: 13
+    stamina: 20
+    strength: 23
+    agility: 22
     intellect: 5
     spirit: 6
-    armor: 8
-    attackPower: 16
+    armor: 20
+    attackPower: 30
     spellPower: 0
     meleeMinDamage: 3
     meleeMaxDamage: 6

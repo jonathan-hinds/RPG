@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: redwater_f2
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: redwater_f2
+  displayName: Douse the Signal
+  questLevel: 9
+  minimumLevel: 7
+  offeredByNpcId: rw_kanruk
+  turnedInToNpcId: rw_kanruk
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 760dd57e6415443419e2e1f8861e47b2, type: 2}
+  - {fileID: 11400000, guid: acadab3306364b944accd72c259ac07b, type: 2}
+  - {fileID: 11400000, guid: 3a0680554d0935d4a93e5e790cfb78b3, type: 2}
+  offerText: Carry this flask to the innermost chamber. Pour it into the beacon at
+    the back. The lamps outside are decoys.
+  progressText: Use the Furnace Quenching Flask on the inner beacon. Nearby party
+    members with a flask can help.
+  completionText: "The lens carries the mark of Cinderhook\u2019s counting house.
+    We have enough to go back."
+  objectiveSummary: Use the Furnace Quenching Flask on the inner beacon. Nearby party
+    members with a flask can help.
+  objectives:
+  - objectiveId: beacon
+    objectiveType: 3
+    summary: Beacon quenched
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 11400000, guid: 25868a62657d98348b6bc768c37848f4, type: 2}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: rw_beacon
+    requiredNpcId: 
+    partyCreditBehavior: 1
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: beacon_0
+      label: Inner beacon
+      instanceId: 01b727232da04c3cb4a36da62320e907
+      position: {x: 361, y: 64.01758, z: 1325}
+      radius: 6
+      heightTolerance: 3
+    eligibleSpawnIds: []
+  startItems:
+  - item: {fileID: 11400000, guid: 25868a62657d98348b6bc768c37848f4, type: 2}
+    quantity: 1
+  rewards:
+    experience: 625
+    moneyCopper: 125
+    guaranteedItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: e949dfc5e6cac3e40a8503c3170d146f, type: 2}
+    - {fileID: 11400000, guid: cb5125f81cd48b240b8f43b282eea89b, type: 2}
+    - {fileID: 11400000, guid: 2890737a6c9077246b6929f5bf1cfc64, type: 2}
