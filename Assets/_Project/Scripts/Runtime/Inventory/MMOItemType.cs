@@ -7,6 +7,7 @@ namespace RPGClone.Inventory
         Consumable,
         Equipment,
         Quest,
-        Container
+        Container,
+        Tool
     }
 }

@@ -81,6 +81,7 @@ namespace RPGClone.Enemies
         private bool lastAuthorityMode;
         private long lastAppliedSnapshotUtcTicks;
 
+        public bool IsCorpse => corpseActive && !respawning;
         public MMOEnemyDefinition Definition => definition;
         public string SpawnId
         {
@@ -870,18 +871,18 @@ namespace RPGClone.Enemies
                     sourceParticipant,
                     transform.position,
                     rewardEligibility.PartyLootRadius);
-                lootableCorpse.SetPersonalLoot(corpseLoot);
                 MMOPersonalLootService.PublishCorpseLoot(corpseLoot);
+                lootableCorpse.SetPersonalLoot(corpseLoot);
             }
             else
             {
                 lootableCorpse.ClearLoot();
             }
 
-            if (corpseLoot != null && corpseLoot.HasAnyUnlootedItems())
+            if (corpseLoot != null && (corpseLoot.HasSkin || corpseLoot.HasAnyUnlootedItems()))
             {
                 lootableCorpse.AllPersonalLootEmptied += OnAllPersonalLooted;
-                BeginDespawn(definition.UnlootedCorpseDespawnSeconds);
+                BeginDespawn(corpseLoot.HasAnyUnlootedItems() ? definition.UnlootedCorpseDespawnSeconds : 20f);
             }
             else
             {
@@ -897,6 +898,11 @@ namespace RPGClone.Enemies
 
         private void OnAllPersonalLooted(MMOLootableCorpse corpse)
         {
+            if (corpse.HasSkin)
+            {
+                BeginDespawn(20f);
+                return;
+            }
             lootableCorpse.LootEmptied -= OnCorpseLooted;
             lootableCorpse.AllPersonalLootEmptied -= OnAllPersonalLooted;
             BeginDespawn(definition != null ? definition.LootedCorpseDespawnSeconds : 2.5f);

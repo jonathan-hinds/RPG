@@ -41,11 +41,12 @@ namespace RPGClone.Characters
         [NonSerialized] private float runtimeMovementSpeedMultiplier = 1f;
         [NonSerialized] private MMOPlayableClass derivedStatClass = MMOPlayableClass.Warrior;
 
-        public int Stamina => stamina;
+        [NonSerialized] internal int wellFed;
+        public int Stamina => stamina + wellFed;
         public int Strength => strength;
         public int Agility => agility;
         public int Intellect => intellect;
-        public int Spirit => spirit;
+        public int Spirit => spirit + wellFed;
         public int BaseArmor => armor;
         public int BaseAttackPower => attackPower;
         public int BaseSpellPower => spellPower;

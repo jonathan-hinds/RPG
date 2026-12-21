@@ -7,11 +7,28 @@ namespace RPGClone.EditorTests
 {
     public class MMORedwaterTests
     {
+        [TestCase("Spiralhorn")]
+        [TestCase("RustmaneSpiralhorn")]
+        public void SpiralhornsRoamAndOnlyRetaliate(string creature)
+        {
+            var visual = AssetDatabase.LoadAssetAtPath<MMOCreatureVisualDefinition>(
+                $"Assets/Characters/{creature}/{creature}_Visual.asset");
+            foreach (var variant in visual.MatchingEnemyDefinitions)
+            {
+                Assert.AreEqual(RPGClone.Enemies.MMOEnemyDisposition.Docile, variant.Disposition);
+                Assert.IsTrue(variant.CanRoam);
+                Assert.IsNotNull(variant.AutoAttackAbility);
+                Assert.Contains(variant, RPGClone.Crafting.MMOSkinningTable.Current.wildlife);
+            }
+        }
+
         [TestCase("Boar", 7, 9)]
         [TestCase("Wolf", 7, 9)]
         [TestCase("Orjin", 7, 9)]
         [TestCase("SunscaleOrjin", 7, 9)]
         [TestCase("Embercrest", 7, 8)]
+        [TestCase("Spiralhorn", 7, 8)]
+        [TestCase("RustmaneSpiralhorn", 7, 9)]
         [TestCase("AshCanyonCreature", 9, 10)]
         [TestCase("BristlebackInvader", 9, 10)]
         public void InventoryIncludesStrongerRedwaterVariants(string creature, int first, int last)

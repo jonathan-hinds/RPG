@@ -33,6 +33,17 @@ namespace RPGClone.Trainers
         public string TrainerId => string.IsNullOrWhiteSpace(trainerId) ? name : trainerId;
         public string DisplayName => string.IsNullOrWhiteSpace(displayNameOverride) ? name : displayNameOverride;
         public string Title => string.IsNullOrWhiteSpace(titleOverride) ? $"{trainerClass} Trainer" : titleOverride;
+        public Crafting.MMOProfession Profession { get; private set; }
+
+        public void ConfigureProfession(string id, string npcName, Crafting.MMOProfession job)
+        {
+            Profession = job;
+            var lessons = new List<MMOTrainerOfferEntry> { new(job) };
+            foreach (var recipe in job.recipes)
+                if (recipe.required > 1 || recipe.trainingCopper > 0) lessons.Add(new(job, recipe));
+            Configure(id, npcName, job.displayName + " Trainer", default, lessons);
+        }
+
         public MMOPlayableClass TrainerClass => trainerClass;
         public IReadOnlyList<MMOTrainerOfferEntry> Offers
         {
@@ -100,12 +111,16 @@ namespace RPGClone.Trainers
             if (player != null && RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(player.transform))
             {
                 result = "Training request sent to the realm.";
-                return offer != null && offer.Ability != null && RPGClone.Multiplayer.MMORealmCommands.Send("trainer.learn", TrainerId, choice: offer.Ability.AbilityId);
+                return offer != null && offer.IsValid && RPGClone.Multiplayer.MMORealmCommands.Send("trainer.learn", TrainerId, choice: offer.Id);
             }
             if (!CanTrain(offer, player, out result))
             {
                 return false;
             }
+
+            if (offer.Profession)
+                return MMOGameplaySessionService.IsHostAuthority &&
+                    player.GetComponent<Crafting.MMOCrafting>().Learn(offer.Profession, offer.Recipe, out result);
 
             MMOAbilitySystem abilitySystem = player.GetComponent<MMOAbilitySystem>();
             MMOCurrencyWallet wallet = player.GetComponent<MMOCurrencyWallet>();
@@ -128,6 +143,13 @@ namespace RPGClone.Trainers
             {
                 result = "That lesson is unavailable.";
                 return false;
+            }
+
+            if (offer.Profession)
+            {
+                result = "Training is unavailable.";
+                return Profession == offer.Profession && player.TryGetComponent(out Crafting.MMOCrafting crafting) &&
+                    crafting.CanLearn(Profession, offer.Recipe, out result);
             }
 
             MMOCharacterIdentity identity = player.GetComponent<MMOCharacterIdentity>();
@@ -238,7 +260,7 @@ namespace RPGClone.Trainers
                 }
             }
 
-            MMOTrainerOfferCatalog.AppendOffersForClass(trainerClass, resolvedOffers);
+            if (!Profession) MMOTrainerOfferCatalog.AppendOffersForClass(trainerClass, resolvedOffers);
             offersDirty = false;
         }
 

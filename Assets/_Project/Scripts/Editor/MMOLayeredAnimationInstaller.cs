@@ -113,6 +113,13 @@ namespace RPGClone.EditorTools
                 new[] { "root/root.x/spine_01.x" },
                 new[] { MMOOrjinAuthoringInstaller.AnimationSetPath }),
             new RigDefinition(
+                "Spiralhorn",
+                MMOSpiralhornAuthoringInstaller.ModelPath,
+                "Assets/Characters/Spiralhorn/Animations/Controllers/Spiralhorn_UpperBody.mask",
+                "Assets/Characters/Spiralhorn/Animations/Controllers/Spiralhorn_Layered.controller",
+                new[] { "root/root.x/spine_01.x" },
+                new[] { MMOSpiralhornAuthoringInstaller.AnimationSetPath }),
+            new RigDefinition(
                 "Embercrest",
                 MMOEmbercrestAuthoringInstaller.ModelPath,
                 "Assets/Characters/Embercrest/Animations/Controllers/Embercrest_UpperBody.mask",

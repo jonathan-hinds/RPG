@@ -96,13 +96,44 @@ namespace RPGClone.UI
             emptyText.text = "No known abilities";
         }
 
+        private readonly System.Collections.Generic.List<(string id, int skill)> shown = new();
+        private Crafting.MMOCrafting professions;
+        private Crafting.MMOProfession shownTracking;
+        private int shownAbilities;
+
+        private void Update()
+        {
+            if (!abilitySystem) return;
+            if (!professions) professions = abilitySystem.GetComponent<Crafting.MMOCrafting>();
+            if (!professions) return;
+            if (shownTracking != professions.Tracked || shownAbilities != abilitySystem.KnownAbilities.Count ||
+                shown.Count != professions.Progress.Count) { Refresh(); return; }
+            for (int i = 0; i < shown.Count; ++i)
+            {
+                var entry = professions.Progress[i];
+                if (shown[i] != (entry.id, entry.skill)) { Refresh(); return; }
+            }
+        }
+
         private void Refresh()
         {
             BuildIfNeeded();
             MMOUiFactory.DestroyChildren(abilityGrid);
 
             int abilityCount = abilitySystem != null ? abilitySystem.KnownAbilities.Count : 0;
-            emptyText.gameObject.SetActive(abilityCount == 0);
+            professions = abilitySystem ? abilitySystem.GetComponent<Crafting.MMOCrafting>() : null;
+            shown.Clear();
+            shownTracking = professions ? professions.Tracked : null;
+            shownAbilities = abilityCount;
+            int next = abilityCount;
+            if (professions)
+                foreach (var entry in professions.Progress)
+                {
+                    shown.Add((entry.id, entry.skill));
+                    var job = Crafting.MMOProfession.FindProfession(entry.id);
+                    if (job && entry.skill > 0) CreateAbilityButton(null, next++, job, entry.skill);
+                }
+            emptyText.gameObject.SetActive(next == 0);
             for (int i = 0; i < abilityCount; i++)
             {
                 MMOAbilityDefinition ability = abilitySystem.KnownAbilities[i];
@@ -115,7 +146,7 @@ namespace RPGClone.UI
             }
         }
 
-        private void CreateAbilityButton(MMOAbilityDefinition ability, int index)
+        private void CreateAbilityButton(MMOAbilityDefinition ability, int index, Crafting.MMOProfession job = null, int skill = 0)
         {
             GameObject buttonObject = new($"Ability {index + 1}", typeof(RectTransform));
             buttonObject.transform.SetParent(abilityGrid, false);
@@ -142,15 +173,30 @@ namespace RPGClone.UI
             icon.anchoredPosition = new Vector2(5f, 0f);
             icon.sizeDelta = new Vector2(38f, 38f);
             MMOSlotView sharedSlotView = MMOSlotView.Attach(icon.gameObject);
-            sharedSlotView.Present(MMOAbilitySlotAdapter.Present(ability));
+            var tracker = Crafting.MMOProfession.Tracker(ability);
+            bool active = tracker && tracker == shownTracking;
+            sharedSlotView.Present(ability ? MMOAbilitySlotAdapter.Present(ability, active: active) : new MMOSlotPresentation(icon: job.icon));
 
             Text label = MMOUiFactory.CreateText("Name", buttonObject.transform, 12, FontStyle.Bold, TextAnchor.MiddleLeft);
-            label.text = ability.DisplayName;
+            label.text = ability ? ability.DisplayName + (active ? "\nTracking" : "") : $"{job.displayName}\nApprentice  {skill}/{job.cap}";
             label.rectTransform.anchorMin = Vector2.zero;
             label.rectTransform.anchorMax = Vector2.one;
             label.rectTransform.offsetMin = new Vector2(50f, 5f);
             label.rectTransform.offsetMax = new Vector2(-8f, -5f);
 
+            if (!ability)
+            {
+                buttonObject.AddComponent<MMOProfessionTooltipTrigger>().Configure(job, professions);
+                if (job.gathering) return;
+                button.onClick.AddListener(() =>
+                {
+                    MMOCraftingPresenter.Open(transform.parent, professions, job);
+                    gameObject.SetActive(false);
+                });
+                return;
+            }
+
+            if (tracker) button.onClick.AddListener(() => abilitySystem.TryUseAbility(ability, null, out _));
             MMOSpellBookAbilityView dragView = buttonObject.AddComponent<MMOSpellBookAbilityView>();
             dragView.Configure(ability, sharedSlotView);
 

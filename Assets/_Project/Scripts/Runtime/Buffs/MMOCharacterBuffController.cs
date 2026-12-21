@@ -48,6 +48,15 @@ namespace RPGClone.Buffs
         {
             EnsureReferences();
             bool changed = RemoveExpiredOrBrokenBuffs();
+            if (Services.MMOGameplaySessionService.IsHostAuthority)
+            {
+                var food = FindBuff("consumable_food");
+                if (food != null && food.CanGrantWellFed(food.DurationSeconds - food.RemainingSeconds))
+                {
+                    food.Served = true;
+                    ApplyBuff(WellFed(food.Meal, 900f));
+                }
+            }
             TickPeriodicBuffs();
             if (changed)
             {
@@ -243,7 +252,9 @@ namespace RPGClone.Buffs
                 MMOActiveBuff buff = activeBuffs[i];
                 bool leftGround = motor != null && !motor.IsGrounded
                     && (buff.BuffId == "consumable_food" || buff.BuffId == "consumable_water");
-                if (!buff.IsExpired && !leftGround && (!buff.BreakOnMovement || !moving))
+                bool interrupted = buff.Meal && combatant &&
+                    (!combatant.IsAlive || buff.BuffId == "consumable_food" && combatant.IsInCombat);
+                if (!buff.IsExpired && !interrupted && !leftGround && (!buff.BreakOnMovement || !moving))
                 {
                     continue;
                 }
@@ -253,6 +264,49 @@ namespace RPGClone.Buffs
             }
 
             return changed;
+        }
+
+        private static MMOBuffApplication WellFed(Inventory.MMOItemDefinition meal, float duration) => new()
+        {
+            BuffId = "well_fed", DisplayName = "Well Fed", Meal = meal, Icon = meal.Icon,
+            Description = $"Stamina and Spirit increased by {meal.WellFedBonus}.",
+            DurationSeconds = duration
+        };
+
+        public void CaptureMeals(Crafting.MMOActivitySnapshot state)
+        {
+            var food = FindBuff("consumable_food");
+            var bonus = FindBuff("well_fed");
+            state.food = food?.Meal?.ItemId;
+            state.eatingSeconds = food?.RemainingSeconds ?? 0;
+            state.wellFed = bonus?.Meal?.ItemId;
+            state.wellFedSeconds = bonus?.RemainingSeconds ?? 0;
+        }
+
+        public void ProjectMeals(Crafting.MMOActivitySnapshot state)
+        {
+            ProjectMeal("consumable_food", state.food, state.eatingSeconds);
+            ProjectMeal("well_fed", state.wellFed, state.wellFedSeconds);
+        }
+
+        private void ProjectMeal(string key, string itemId, float seconds)
+        {
+            var current = FindBuff(key);
+            if (seconds <= 0 || string.IsNullOrEmpty(itemId))
+            {
+                if (current != null) RemoveBuff(key);
+                return;
+            }
+            if (current?.Meal?.ItemId == itemId && Mathf.Abs(current.RemainingSeconds - seconds) < 1f) return;
+            var item = Inventory.MMOItemCatalog.FindLoadedById(itemId);
+            if (!item) return;
+            // Replicate the icon and timer. Healing ticks run on the realm only.
+            ApplyBuff(key == "well_fed" ? WellFed(item, seconds) : new MMOBuffApplication
+            {
+                BuffId = key, DisplayName = item.DisplayName, Meal = item, Icon = item.Icon,
+                Description = $"Eating. Restores {item.RestoreHealthAmount} health over {item.ConsumeDurationSeconds:0} sec." + item.WellFedText,
+                DurationSeconds = seconds
+            });
         }
 
         private void TickPeriodicBuffs()
@@ -311,6 +365,7 @@ namespace RPGClone.Buffs
                 movementSpeedMultiplier *= buff.MovementSpeedMultiplier;
             }
 
+            identity.SetWellFed(FindBuff("well_fed")?.Meal?.WellFedBonus ?? 0);
             identity.Stats.SetRuntimeModifiers(attackPowerBonus, attackPowerMultiplier, attackSpeedMultiplier, healthRegenMultiplier, manaRegenMultiplier, movementSpeedMultiplier);
         }
 

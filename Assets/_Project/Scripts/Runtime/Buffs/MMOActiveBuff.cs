@@ -13,6 +13,10 @@ namespace RPGClone.Buffs
         private int appliedPeriodicDamage;
         private readonly int periodicDamagePerStackTotal;
 
+        public Inventory.MMOItemDefinition Meal { get; }
+        public bool Served { get; internal set; }
+        public bool CanGrantWellFed(float elapsed) => BuffId == "consumable_food" &&
+            !Served && Meal && Meal.WellFedBonus > 0 && elapsed >= 10f;
         public string BuffId { get; }
         public string DisplayName { get; }
         public string Description { get; }
@@ -47,6 +51,7 @@ namespace RPGClone.Buffs
 
         public MMOActiveBuff(MMOBuffApplication application)
         {
+            Meal = application.Meal;
             BuffId = string.IsNullOrWhiteSpace(application.BuffId) ? "buff" : application.BuffId;
             DisplayName = string.IsNullOrWhiteSpace(application.DisplayName) ? BuffId : application.DisplayName;
             Description = application.Description;

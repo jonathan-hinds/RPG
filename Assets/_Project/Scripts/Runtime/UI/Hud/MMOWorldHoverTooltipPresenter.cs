@@ -83,6 +83,18 @@ namespace RPGClone.UI
             }
         }
 
+        private Crafting.MMOGatheringView hoveredResource;
+
+        private void SetResource(Crafting.MMOGatheringView view)
+        {
+            if (hoveredResource == view) return;
+            if (hoveredResource) hoveredResource.Highlight(false);
+            hoveredResource = view;
+            if (view) view.Highlight(true);
+        }
+
+        private void OnDisable() => SetResource(null);
+
         private void RefreshHover()
         {
             Mouse mouse = Mouse.current;
@@ -102,6 +114,18 @@ namespace RPGClone.UI
             if (!Physics.Raycast(ray, out RaycastHit hit, maxHoverDistance, hoverMask, QueryTriggerInteraction.Collide))
             {
                 SetVisible(false);
+                return;
+            }
+
+            SetResource(hit.collider.GetComponent<Crafting.MMOGatheringView>());
+            if (hoveredResource)
+            {
+                ApplyTooltip(new HoverTooltipData
+                {
+                    Name = hoveredResource.Resource.item.DisplayName,
+                    Title = hoveredResource.Requirement()
+                });
+                if (mouse.rightButton.wasPressedThisFrame) hoveredResource.Gather();
                 return;
             }
 
@@ -156,6 +180,12 @@ namespace RPGClone.UI
                 QuestContext = BuildCharacterQuestContext(identity)
             };
 
+            if (identity.Health.CurrentValue <= 0 && identity.TryGetComponent(out MMOLootableCorpse corpse))
+            {
+                string hint = corpse.SkinningHint();
+                if (!string.IsNullOrEmpty(hint)) tooltipData.QuestContext = string.IsNullOrEmpty(tooltipData.QuestContext)
+                    ? hint : hint + "\n" + tooltipData.QuestContext;
+            }
             return tooltipData;
         }
 
@@ -502,6 +532,7 @@ namespace RPGClone.UI
 
         private void SetVisible(bool visible)
         {
+            if (!visible) SetResource(null);
             BuildIfNeeded();
             canvasGroup.alpha = visible ? 1f : 0f;
             background.enabled = visible;

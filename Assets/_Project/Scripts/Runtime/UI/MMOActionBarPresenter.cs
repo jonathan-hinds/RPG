@@ -31,6 +31,9 @@ namespace RPGClone.UI
         private readonly List<MMOActionBarSlotView> slotViews = new();
         private readonly List<MMOAbilityTooltipTrigger> tooltipTriggers = new();
         private bool displayedAutoAttack;
+        private MMOAbilityDefinition shownTracking;
+        private MMOAbilityDefinition Tracking => abilitySystem &&
+            abilitySystem.TryGetComponent(out Crafting.MMOCrafting crafting) ? crafting.Tracked?.trackingAbility : null;
         private bool displayedOutOfReach;
 
         private bool AutoAttackOutOfReach => autoAttackController != null && autoAttackController.IsAutoAttacking
@@ -61,7 +64,7 @@ namespace RPGClone.UI
                 }
             }
 
-            if (displayedAutoAttack != (autoAttackController != null && autoAttackController.IsAutoAttacking)
+            if (shownTracking != Tracking || displayedAutoAttack != (autoAttackController != null && autoAttackController.IsAutoAttacking)
                 || displayedOutOfReach != AutoAttackOutOfReach)
                 Refresh();
             else
@@ -414,6 +417,7 @@ namespace RPGClone.UI
         private void Refresh()
         {
             BuildIfNeeded();
+            shownTracking = Tracking;
             displayedAutoAttack = autoAttackController != null && autoAttackController.IsAutoAttacking;
             displayedOutOfReach = AutoAttackOutOfReach;
             for (int i = 0; i < slots.Count; i++)
@@ -424,9 +428,7 @@ namespace RPGClone.UI
                 bool hasAbility = slot.bindingType == MMOActionBarSlotBindingType.Ability && ability != null;
                 bool hasItem = slot.bindingType == MMOActionBarSlotBindingType.Item && item != null;
                 string keybinding = slots[i].key == Key.None ? string.Empty : GetKeyLabel(slots[i].key);
-                bool active = hasAbility
-                    && ability.IsAutoAttack
-                    && displayedAutoAttack;
+                bool active = hasAbility && (ability == shownTracking || ability.IsAutoAttack && displayedAutoAttack);
                 MMOSlotPresentation presentation;
                 if (hasItem)
                 {
@@ -435,7 +437,7 @@ namespace RPGClone.UI
                 }
                 else if (hasAbility)
                 {
-                    presentation = MMOAbilitySlotAdapter.Present(ability, keybinding, active, inRange: !active || !displayedOutOfReach);
+                    presentation = MMOAbilitySlotAdapter.Present(ability, keybinding, active, inRange: !ability.IsAutoAttack || !active || !displayedOutOfReach);
                 }
                 else
                 {

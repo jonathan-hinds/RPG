@@ -19,6 +19,9 @@ namespace RPGClone.Multiplayer
         public float AimPitch => Mathf.Clamp(controls?.pitch ?? 0, -89, 89);
         private MMOPlayerMotor motor;
         private Buffs.MMOCharacterBuffController buffs;
+        private Crafting.MMOCrafting crafting;
+        private static long activitySequence;
+        public bool IsInteracting => interactionWorldId != null && Time.unscaledTime < interactionReadyAt;
         private float nextPublish;
         private float nextRuntime;
         private readonly HashSet<string> commands = new();
@@ -105,6 +108,7 @@ namespace RPGClone.Multiplayer
             buffs = GetComponent<Buffs.MMOCharacterBuffController>();
             persistence = GetComponent<MMOCharacterPersistenceAgent>();
             persistence.ApplyRealmState(admission.characterData, true);
+            crafting = GetComponent<Crafting.MMOCrafting>();
             persistence.enabled = false;
             bool sameWorld = admission.characterData.sceneName == MMORealmConfiguration.WorldScene;
             Vector3 position = sameWorld ? admission.characterData.position.ToVector3() : spawn;
@@ -124,10 +128,13 @@ namespace RPGClone.Multiplayer
         public void PublishCharacter()
         {
             MMOCharacterSaveData state = Capture();
+            var activity = new Crafting.MMOActivitySnapshot { sequence = ++activitySequence };
+            crafting.Capture(activity);
+            if (buffs) buffs.CaptureMeals(activity);
             MMOSharedSessionState.UpsertParticipant(new MMOSessionParticipantSnapshot
             {
                 participantId = state.accountId, accountId = state.accountId, characterId = CharacterId,
-                characterData = state, sceneName = MMORealmConfiguration.WorldScene,
+                activity = activity, characterData = state, sceneName = MMORealmConfiguration.WorldScene,
                 sessionId = MMORealmConfiguration.RealmId, isHost = false
             });
         }
@@ -144,6 +151,7 @@ namespace RPGClone.Multiplayer
 
         private void Update()
         {
+            crafting.Tick(this);
             if (interactionWorldId != null && (!combatant.IsAlive || (transform.position - interactionOrigin).sqrMagnitude > .25f))
                 CompleteWorldInteraction();
             bool submerged = combatant.IsAlive && Water.MMOWaterBody.At(transform.position, Water.MMOWaterBody.BreathDepth);

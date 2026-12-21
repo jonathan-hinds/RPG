@@ -37,3 +37,9 @@ MonoBehaviour:
     maxQuantity: 1
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 488fc6d13d3bbca4eace7534bb458af7, type: 2}
+    dropChance: 0.75
+    minQuantity: 1
+    maxQuantity: 2
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0

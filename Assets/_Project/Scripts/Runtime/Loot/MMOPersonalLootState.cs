@@ -60,6 +60,17 @@ namespace RPGClone.Loot
         public string enemySpawnId;
         public List<MMOPersonalLootState> personalLoot = new();
         public long updatedUtcTicks;
+        public long revision;
+        public int skinningLevel;
+        public bool skinned;
+        public bool HasSkin => skinningLevel > 0 && !skinned;
+        public bool CanSkin(string characterId, string killId)
+        {
+            if (!HasSkin || string.IsNullOrEmpty(killId) || killId != corpseId || string.IsNullOrEmpty(characterId))
+                return false;
+            var personal = personalLoot.Find(p => p != null && p.characterId == characterId);
+            return personal != null && !personal.HasLoot;
+        }
 
         public bool HasAnyUnlootedItems()
         {

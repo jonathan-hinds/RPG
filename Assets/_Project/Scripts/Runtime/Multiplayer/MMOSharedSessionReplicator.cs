@@ -32,7 +32,7 @@ namespace RPGClone.Multiplayer
         private readonly HashSet<string> appliedEventIds = new();
         private readonly HashSet<string> seenRemoteCharacters = new();
         private readonly Dictionary<string, long> appliedEnemySnapshotTicks = new();
-        private readonly Dictionary<string, long> appliedCorpseLootSnapshotTicks = new();
+        private readonly Dictionary<string, long> appliedCorpseRevisions = new();
         private readonly List<MMOSharedWorldObjectSnapshot> worldObjectSnapshotBuffer = new();
         private readonly List<string> missingRemoteCharacters = new();
         private MMOCharacterIdentity identity;
@@ -125,7 +125,7 @@ namespace RPGClone.Multiplayer
                 observedSessionId = MMOGameplaySessionService.SessionId;
                 ClearRemoteAvatars();
                 appliedEnemySnapshotTicks.Clear();
-                appliedCorpseLootSnapshotTicks.Clear();
+                appliedCorpseRevisions.Clear();
                 hasSessionPeers = false;
             }
 
@@ -262,6 +262,7 @@ namespace RPGClone.Multiplayer
                         using (MMORealmCommands.Projection()) persistenceAgent.ApplyRealmState(participant.characterData, false);
                         ownerStateSignature = signature;
                     }
+                    if (identity.TryGetComponent(out Crafting.MMOCrafting crafting)) crafting.Project(participant.activity);
                     identity.Health.SetCurrent(participant.characterData.currentHealth);
                     identity.Mana.SetCurrent(participant.characterData.currentMana);
                 }
@@ -683,10 +684,10 @@ namespace RPGClone.Multiplayer
             IReadOnlyList<MMOCorpseLootState> snapshots = MMOSharedSessionState.GetCorpseLootSnapshots(MMOGameplaySessionService.SessionId);
             foreach (MMOCorpseLootState snapshot in snapshots)
             {
-                if (snapshot == null
-                    || string.IsNullOrWhiteSpace(snapshot.enemySpawnId)
-                    || (appliedCorpseLootSnapshotTicks.TryGetValue(snapshot.enemySpawnId, out long appliedTicks)
-                        && snapshot.updatedUtcTicks <= appliedTicks)
+                if (snapshot == null || string.IsNullOrWhiteSpace(snapshot.enemySpawnId)) continue;
+                long revision = snapshot.revision > 0 ? snapshot.revision : snapshot.updatedUtcTicks;
+                if ((appliedCorpseRevisions.TryGetValue(snapshot.enemySpawnId, out long appliedRevision)
+                        && revision <= appliedRevision)
                     || !MMOEnemyController.TryGetEnemy(snapshot.enemySpawnId, out MMOEnemyController enemy)
                     || enemy == null
                     || !enemy.TryGetComponent(out MMOLootableCorpse corpse))
@@ -695,7 +696,7 @@ namespace RPGClone.Multiplayer
                 }
 
                 corpse.ApplyPersonalLootSnapshot(snapshot);
-                appliedCorpseLootSnapshotTicks[snapshot.enemySpawnId] = snapshot.updatedUtcTicks;
+                appliedCorpseRevisions[snapshot.enemySpawnId] = revision;
             }
         }
 

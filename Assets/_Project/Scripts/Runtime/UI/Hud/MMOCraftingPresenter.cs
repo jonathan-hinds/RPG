@@ -1,0 +1,179 @@
+using RPGClone.Crafting;
+using RPGClone.Inventory;
+using RPGClone.Multiplayer;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace RPGClone.UI
+{
+    public sealed class MMOCraftingPresenter : MonoBehaviour
+    {
+        private static MMOCraftingPresenter window;
+        private MMOProfession job;
+        private MMOCrafting owner;
+        private MMOInventoryContainer bags;
+        private MMORecipe selection;
+        private RectTransform content;
+        private int quantity = 1;
+        private bool dirty;
+        private int skill, known, queued;
+        private string error;
+
+        public static void Open(Transform parent, MMOCrafting player, MMOProfession profession)
+        {
+            if (!player || player.Get(profession) == null) return;
+            if (!window)
+            {
+                var panel = MMOWindowPrefabResolver.Instantiate(MMOWindowPrefabId.Generic, parent, "Crafting Window");
+                window = panel.AddComponent<MMOCraftingPresenter>();
+                MMOStandardWindow.ApplyDefaultPlacement((RectTransform)panel.transform);
+                window.content = MMOStandardWindow.Ensure(panel, profession.displayName, window.Close).ContentRoot;
+            }
+            window.Close();
+            window.owner = player;
+            window.job = profession;
+            window.bags = player.GetComponent<MMOInventoryContainer>();
+            window.selection = profession.recipes.Find(r => player.Get(profession).recipes.Contains(r.Id));
+            window.quantity = 1;
+            window.error = null;
+            window.GetComponent<MMOStandardWindow>().SetTitle(profession.displayName);
+            window.gameObject.SetActive(true);
+            window.transform.SetAsLastSibling();
+            window.bags.Changed += window.MarkDirty;
+            MMORealmMessages.CommandFailed += window.OnError;
+            window.dirty = true;
+        }
+
+        private void MarkDirty() => dirty = true;
+        private void OnError(string message) { error = message; dirty = true; }
+        private void Close() => gameObject.SetActive(false);
+        private void OnDisable()
+        {
+            if (bags) bags.Changed -= MarkDirty;
+            MMORealmMessages.CommandFailed -= OnError;
+        }
+
+        private void LateUpdate() => Refresh();
+
+        public void Refresh()
+        {
+            var progress = owner ? owner.Get(job) : null;
+            if (progress == null || selection == null) { Close(); return; }
+            int left = owner.Activity?.crafts ?? 0;
+            if (!dirty && skill == progress.skill && known == progress.recipes.Count && queued == left) return;
+            skill = progress.skill;
+            known = progress.recipes.Count;
+            queued = left;
+            dirty = false;
+            Draw(progress);
+        }
+
+        private void Draw(MMOProfessionProgress progress)
+        {
+            MMOUiFactory.DestroyChildren(content);
+            var track = MMOUiFactory.CreateImage("Skill", content, MMONpcWindowFrame.PanelColor);
+            Place(track.rectTransform, 4, 1, 398, 23);
+            var fill = MMOUiFactory.CreateImage("Progress", track.transform, new Color(.18f, .35f, .55f), false);
+            Place(fill.rectTransform, 1, 1, 396 * Mathf.Clamp01((float)skill / job.cap), 21);
+            Label(track.transform, $"Apprentice {job.displayName}     {skill} / {job.cap}", 0, 0, 398, 23,
+                Color.white, TextAnchor.MiddleCenter);
+
+            int row = 0;
+            foreach (var recipe in job.recipes)
+            {
+                if (!progress.recipes.Contains(recipe.Id)) continue;
+                int count = recipe.Available(bags);
+                float chance = recipe.Chance(skill, job.cap);
+                Color color = chance == 1 ? new Color(1, .53f, .12f) : chance > .5f ? Color.yellow :
+                    chance > 0 ? new Color(.26f, .94f, .32f) : Color.gray;
+                var button = MMOUiFactory.CreateTextButton(recipe.Id, content, "", Vector2.zero,
+                    selection == recipe ? new Color(.31f,.2f,.085f) : MMONpcWindowFrame.PanelColor);
+                Place((RectTransform)button.transform, 4, 30 + 23 * row++, 398, 22);
+                button.onClick.AddListener(() => { selection = recipe; quantity = 1; error = null; dirty = true; });
+                var icon = MMOUiFactory.CreateImage("Icon", button.transform, Color.white, false);
+                icon.sprite = recipe.output.Icon;
+                Place(icon.rectTransform, 2, 1, 20, 20);
+                Label(button.transform, recipe.output.DisplayName, 30, 0, 278, 22, color);
+                Label(button.transform, $"[{count}]", 308, 0, 80, 22, count > 0 ? Color.white : Color.gray, TextAnchor.MiddleRight);
+                MMOItemTooltipTrigger.Bind(button.gameObject, recipe.output);
+            }
+
+            var item = selection.output;
+            Icon(item, 6, 268, 42);
+            Label(content, $"{item.DisplayName}   •   {selection.seconds:0.#} sec", 56, 266, 344, 22, MMONpcWindowFrame.TitleColor);
+            Label(content, $"{item.RestoreHealthAmount} health   •   Well Fed   +{item.WellFedBonus} Stamina and Spirit",
+                56, 288, 348, 21, MMONpcWindowFrame.BodyColor);
+            Label(content, "Reagents", 5, 315, 130, 18, MMONpcWindowFrame.TitleColor);
+            Label(content, $"Skill gain  {selection.Chance(skill, job.cap) * 100:0}%", 140, 315, 258, 18,
+                MMONpcWindowFrame.BodyColor, TextAnchor.MiddleRight);
+            int i = 0;
+            foreach (var part in selection.ingredients)
+            {
+                int x = 6 + 201 * (i % 2), y = 338 + 32 * (i / 2);
+                int have = bags.CountItem(part.item);
+                Icon(part.item, x, y, 29);
+                Label(content, $"{part.item.DisplayName}  {have}/{part.quantity}", x+35, y, 163, 29,
+                    have >= part.quantity ? Color.white : new Color(1, .38f, .28f));
+                i++;
+            }
+
+            int available = selection.Available(bags);
+            quantity = Mathf.Clamp(quantity, 1, Mathf.Max(1, available));
+            bool canMake = selection.TryMake(bags, false, out string reason);
+            string status = error ?? (owner.Activity?.profession == job.id ? owner.Activity.status : null);
+            if (queued > 0) status = owner.Activity?.profession == job.id ? $"{queued} remaining.  " + status :
+                $"{MMOProfession.FindProfession(owner.Activity?.profession)?.displayName} in progress.";
+            else if (string.IsNullOrEmpty(status)) status = reason ?? "Stand still while crafting.";
+            Label(content, status, 5, 436, 396, 38, MMONpcWindowFrame.BodyColor);
+            if (queued > 0)
+            {
+                Action("Cancel", 250, 149, true, () => MMORealmCommands.Send("craft.cancel"));
+                return;
+            }
+            Action("-", 4, 34, quantity > 1, () => { quantity--; dirty = true; });
+            Label(content, quantity.ToString(), 38, 479, 49, 29, Color.white, TextAnchor.MiddleCenter);
+            Action("+", 87, 34, quantity < available, () => { quantity++; dirty = true; });
+            Action("Create All", 135, 126, canMake, () => StartBatch(available));
+            Action("Create", 272, 127, canMake, () => StartBatch(quantity));
+        }
+
+        private void StartBatch(int count)
+        {
+            error = null;
+            if (!MMORealmCommands.Send("craft.start", job.id, count, choice: selection.Id))
+                OnError("Waiting for the realm.");
+        }
+
+        private void Action(string caption, int x, int width, bool enabled, UnityEngine.Events.UnityAction click)
+        {
+            var button = MMOStandardWindow.CreateQuestActionButton(caption, content, caption);
+            Place((RectTransform)button.transform, x, 479, width, 29);
+            button.interactable = enabled;
+            button.onClick.AddListener(click);
+        }
+
+        private void Icon(MMOItemDefinition item, int x, int y, int size)
+        {
+            var rect = MMOUiFactory.CreateImage(item.DisplayName, content, Color.clear).rectTransform;
+            Place(rect, x, y, size, size);
+            MMOSlotView.Attach(rect.gameObject).Present(MMOItemSlotAdapter.Present(item));
+            MMOItemTooltipTrigger.Bind(rect.gameObject, item);
+        }
+
+        private static void Label(Transform parent, string value, int x, int y, int width, int height,
+            Color color, TextAnchor anchor = TextAnchor.MiddleLeft)
+        {
+            var label = MMOUiFactory.CreateText("Label", parent, 12, FontStyle.Bold, anchor);
+            label.color = color;
+            label.text = value;
+            Place(label.rectTransform, x, y, width, height);
+        }
+
+        private static void Place(RectTransform rect, float x, float y, float width, float height)
+        {
+            rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.up;
+            rect.anchoredPosition = new Vector2(x, -y);
+            rect.sizeDelta = new Vector2(width, height);
+        }
+    }
+}

@@ -53,6 +53,7 @@ namespace RPGClone.Multiplayer
         private const string InputMessage = "realm_input_v1";
         private const string ResultMessage = "realm_result_v1";
         private const string GroupMessage = "realm_groups_v1";
+        private const string ResourceMessage = "realm_resources_v1";
         private const string PatrolMessage = "realm_patrol_v1";
         private static NetworkManager registered;
         private static uint sequence;
@@ -73,6 +74,7 @@ namespace RPGClone.Multiplayer
             manager.CustomMessagingManager.RegisterNamedMessageHandler(ResultMessage, OnResult);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(GroupMessage, OnGroups);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(PatrolMessage, OnPatrol);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(ResourceMessage, OnResources);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(BreathMessage, OnBreath);
             manager.OnClientDisconnectCallback += OnDisconnected;
         }
@@ -86,6 +88,7 @@ namespace RPGClone.Multiplayer
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(ResultMessage);
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(GroupMessage);
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(PatrolMessage);
+                registered.CustomMessagingManager.UnregisterNamedMessageHandler(ResourceMessage);
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(BreathMessage);
                 registered.OnClientDisconnectCallback -= OnDisconnected;
             }
@@ -175,6 +178,16 @@ namespace RPGClone.Multiplayer
             {
                 if (string.IsNullOrWhiteSpace(command.requestId) || command.requestId.Length != 32
                     || !actor.RememberCommand(command.requestId)) return;
+                if (command.kind == "resources.sync")
+                {
+                    var limit = Limits[clientId];
+                    if (Time.unscaledTime >= limit.nextResourceSync && Crafting.MMOGatheringWorld.Instance)
+                    {
+                        limit.nextResourceSync = Time.unscaledTime + 2;
+                        Send(ResourceMessage, clientId, Crafting.MMOGatheringWorld.Instance.Capture(), NetworkDelivery.ReliableFragmentedSequenced);
+                    }
+                    return;
+                }
                 if (!MMORealmCommandRouter.Execute(actor, command, out failure))
                     failure ??= "That action is not available.";
                 else
@@ -242,6 +255,22 @@ namespace RPGClone.Multiplayer
         internal static void SendPatrol(ulong client, MMOPatrolSchedule schedule) =>
             Send(PatrolMessage, client, new PatrolUpdate { schedule = schedule }, NetworkDelivery.ReliableSequenced);
 
+        internal static void BroadcastResources()
+        {
+            var manager = NetworkManager.Singleton;
+            if (!manager || !manager.IsServer) return;
+            var state = Crafting.MMOGatheringWorld.Instance.Capture();
+            foreach (ulong client in manager.ConnectedClientsIds)
+                Send(ResourceMessage, client, state, NetworkDelivery.ReliableFragmentedSequenced);
+        }
+
+        private static void OnResources(ulong sender, FastBufferReader reader)
+        {
+            if (NetworkManager.Singleton.IsServer || sender != NetworkManager.ServerClientId ||
+                !Crafting.MMOGatheringWorld.Instance || !TryRead(reader, out Crafting.MMOGatheringSnapshot state)) return;
+            Crafting.MMOGatheringWorld.Instance.Apply(state);
+        }
+
         public static void BroadcastGroups()
         {
             if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer) return;
@@ -286,7 +315,7 @@ namespace RPGClone.Multiplayer
             return input ? ++limit.inputs <= 50 : ++limit.commands <= 30;
         }
         private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
-        private sealed class RateLimit { public float window; public int inputs; public int commands; public float nextPatrolSync; }
+        private sealed class RateLimit { public float window; public int inputs; public int commands; public float nextPatrolSync, nextResourceSync; }
         [Serializable] private sealed class CommandResult { public string requestId; public string error; }
     }
 

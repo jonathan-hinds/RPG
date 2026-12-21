@@ -24,6 +24,18 @@ Distances are one-way Unity navigation paths from X 1060, Z 1120 to spawn positi
 | 9 | Western probes and Spear line | 9–10 | 547–706 m | Track the scouts to the Bristleback line. |
 | 9 | Furnace and chamber | 9–10 | 655–743 m | Work through the canyon guards before entering the chamber. |
 
+**Spiralhorn grazing areas**
+
+Both varieties roam and retaliate when attacked. Their meat works in Spiralhorn Jerky and Sage-Roasted Spiralhorn. Each can be skinned. They are optional hunts and do not count toward other wildlife objectives.
+
+| Area | Spiralhorn | Rustmane Spiralhorn | Route from town |
+|---|---|---|---|
+| East pass and southern plains | 6 at level 7 | — | 163–312 m |
+| Redwater range | 2 at level 7 | 1 at level 7 and 2 at level 8 | 183–403 m |
+| Supply Trail | 2 at level 8 | — | 291–315 m |
+| Tusk flats and Dry wash | 4 at level 8 | 3 at level 8 | 281–470 m |
+| Furnace scrub and Dry Falls ridge | — | 4 at level 9 | 426–674 m |
+
 The four Embercrest groups each have five enemies. The east pass and foothills are level 7. Reedmere has three level 7 and two level 8. The Tusk approach has two level 7 and three level 8. All 20 start more than 28 m from mapped road centerlines. Their base aggro plus roam radius is 19.5 m.
 
 For future kill objectives, use the enemy definition in the encounter report. Some scene object names retain their original level. A quest tied to a shared definition can count kills elsewhere. Use a local interaction or another location requirement when the trip itself matters.
@@ -50,6 +62,6 @@ That leaves 9,915 XP for turn-ins, or about 496 each across 20 quests. Level 10 
 
 ## Verification and playtest
 
-With the world open in Edit Mode, run **Tools → Classic Study → Redwater → Validate encounters**. The check validates profiles and paths and writes `Library/ClassicStudy/RedwaterEncounters.tsv`. The current map covers 58 level 7, 72 level 8, 77 level 9 and 10 level 10 enemies. It stops at the near edges of Dry Falls ridge and Orchard steppe.
+With the world open in Edit Mode, run **Tools → Classic Study → Redwater → Validate encounters**. The check validates profiles and paths and writes `Library/ClassicStudy/RedwaterEncounters.tsv`. The scene contains 67 level 7, 83 level 8, 81 level 9 and 10 level 10 enemies. The encounter image predates the Spiralhorns. It stops at the near edges of Dry Falls ridge and Orchard steppe.
 
 Before fixing rewards, test a fresh level 7 character in typical Oathfire gear, then a level 9 return to the lodge. Measure kills per trip, time spent recovering, and how often a pull brings a second enemy. Repeat with a party to check shared XP and respawn availability. The lodge is the tightest cluster. If players cannot pull its guards separately, adjust local spacing or aggro before weakening the entire region.

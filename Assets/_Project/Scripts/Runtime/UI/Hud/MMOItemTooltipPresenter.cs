@@ -337,7 +337,7 @@ namespace RPGClone.UI
             }
 
             string stationary = item.RequiresStationary ? " Must remain stationary." : string.Empty;
-            return $"Use: Restores {string.Join(" and ", effects)} over {item.ConsumeDurationSeconds:0.#} sec.{stationary}";
+            return $"Use: Restores {string.Join(" and ", effects)} over {item.ConsumeDurationSeconds:0.#} sec.{stationary}{item.WellFedText}";
         }
 
         private static IEnumerable<string> BuildQuestLines(MMOItemDefinition item)

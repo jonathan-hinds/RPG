@@ -74,7 +74,7 @@ namespace RPGClone.Quests
         public bool TryBeginCast(string label, float durationSeconds, Action onCompleted, out string failureReason)
         {
             failureReason = string.Empty;
-            if (activeCast != null)
+            if (activeCast != null || GetComponent<Crafting.MMOCrafting>()?.Activity?.crafts > 0)
             {
                 failureReason = "Another action is in progress.";
                 return false;

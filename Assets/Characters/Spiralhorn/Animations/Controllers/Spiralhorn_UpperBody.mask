@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Spiralhorn_UpperBody
+  m_Mask: 00000000010000000100000000000000000000000100000001000000010000000100000000000000000000000000000000000000
+  m_Elements:
+  - m_Path: 
+    m_Weight: 0
+  - m_Path: Mesh_0
+    m_Weight: 0
+  - m_Path: root
+    m_Weight: 0
+  - m_Path: root/root.x
+    m_Weight: 0
+  - m_Path: root/root.x/c_tail_00.x
+    m_Weight: 0
+  - m_Path: root/root.x/c_tail_00.x/c_tail_01.x
+    m_Weight: 0
+  - m_Path: root/root.x/c_tail_00.x/c_tail_01.x/c_tail_02.x
+    m_Weight: 0
+  - m_Path: root/root.x/c_tail_00.x/c_tail_01.x/c_tail_02.x/c_tail_03.x
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.l
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.l/thigh_stretch.l
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.l/thigh_stretch.l/leg_stretch.l
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.l/thigh_stretch.l/leg_stretch.l/foot.l
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.l/thigh_stretch.l/leg_stretch.l/foot.l/toes_01.l
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.l/thigh_stretch.l/leg_stretch.l/leg_twist.l
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.l/thigh_stretch.l/thigh_twist.l
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.r
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.r/thigh_stretch.r
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.r/thigh_stretch.r/leg_stretch.r
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.r/thigh_stretch.r/leg_stretch.r/foot.r
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.r/thigh_stretch.r/leg_stretch.r/foot.r/toes_01.r
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.r/thigh_stretch.r/leg_stretch.r/leg_twist.r
+    m_Weight: 0
+  - m_Path: root/root.x/c_thigh_b.r/thigh_stretch.r/thigh_twist.r
+    m_Weight: 0
+  - m_Path: root/root.x/spine_01.x
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_subneck_1.x
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_subneck_1.x/neck.x
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_subneck_1.x/neck.x/head.x
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_subneck_1.x/neck.x/head.x/c_skull_01.x
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_subneck_1.x/neck.x/head.x/c_skull_02.x
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_subneck_1.x/neck.x/head.x/c_skull_02.x/c_ear_01.l
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_subneck_1.x/neck.x/head.x/c_skull_02.x/c_ear_01.l/c_ear_02.l
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_subneck_1.x/neck.x/head.x/c_skull_02.x/c_ear_01.r
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_subneck_1.x/neck.x/head.x/c_skull_02.x/c_ear_01.r/c_ear_02.r
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_subneck_1.x/neck.x/head.x/c_skull_03.x
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.l
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.l/thigh_stretch_dupli_001.l
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.l/thigh_stretch_dupli_001.l/leg_stretch_dupli_001.l
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.l/thigh_stretch_dupli_001.l/leg_stretch_dupli_001.l/foot_dupli_001.l
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.l/thigh_stretch_dupli_001.l/leg_stretch_dupli_001.l/foot_dupli_001.l/toes_01_dupli_001.l
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.l/thigh_stretch_dupli_001.l/leg_stretch_dupli_001.l/leg_twist_dupli_001.l
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.l/thigh_stretch_dupli_001.l/thigh_twist_dupli_001.l
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.r
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.r/thigh_stretch_dupli_001.r
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.r/thigh_stretch_dupli_001.r/leg_stretch_dupli_001.r
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.r/thigh_stretch_dupli_001.r/leg_stretch_dupli_001.r/foot_dupli_001.r
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.r/thigh_stretch_dupli_001.r/leg_stretch_dupli_001.r/foot_dupli_001.r/toes_01_dupli_001.r
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.r/thigh_stretch_dupli_001.r/leg_stretch_dupli_001.r/leg_twist_dupli_001.r
+    m_Weight: 1
+  - m_Path: root/root.x/spine_01.x/spine_02.x/spine_03.x/c_thigh_b_dupli_001.r/thigh_stretch_dupli_001.r/thigh_twist_dupli_001.r
+    m_Weight: 1

@@ -769,6 +769,9 @@ namespace RPGClone.UI
             markerScratch.Clear();
             markerScratch.AddRange(MMOQuestMapMarkerProvider.BuildTrackedQuestMarkers(questLog));
             MMOPlayerMapMarkerProvider.AddRemotePlayerMarkers(markerScratch);
+            // Minimap-only entries stay at the end so large-map view indices still match.
+            var resources = Crafting.MMOGatheringWorld.Instance;
+            if (resources) resources.AddMarkers(markerScratch, player, minimapZoom);
             bool rebuildViews = force || HasMarkerLayoutChanged(markerScratch);
             markers.Clear();
             markers.AddRange(markerScratch);
@@ -849,7 +852,7 @@ namespace RPGClone.UI
                 {
                     AddMinimapMarker(marker);
                 }
-                else
+                else if (marker.MarkerType != MMOMapMarkerType.Resource)
                 {
                     AddLargeMapMarker(marker);
                 }
@@ -998,7 +1001,8 @@ namespace RPGClone.UI
 
             Vector2 local = WorldToMinimapPosition(markerView.Marker.WorldPosition, halfSize, out bool clamped);
             var marker = markerView.Marker;
-            bool visible = !clamped || marker.MarkerType != MMOMapMarkerType.QuestCreatureArea ||
+            bool visible = marker.MarkerType == MMOMapMarkerType.Resource ? !clamped :
+                !clamped || marker.MarkerType != MMOMapMarkerType.QuestCreatureArea ||
                 nearestCreature[(marker.Detail, marker.Label)].index == index;
             if (markerView.Icon.gameObject.activeSelf != visible) markerView.Icon.gameObject.SetActive(visible);
             if (!visible)
@@ -1101,6 +1105,15 @@ namespace RPGClone.UI
             if (marker.MarkerType == MMOMapMarkerType.PlayerCharacter)
             {
                 return CreateIcon(objectName, parent, triangleSprite, color, minimap ? new Vector2(16f, 20f) : new Vector2(20f, 25f));
+            }
+
+            if (marker.MarkerType == MMOMapMarkerType.Resource)
+            {
+                var dot = CreateIcon(objectName, parent, circleSprite, color, Vector2.one * 10f);
+                var outline = dot.gameObject.AddComponent<Outline>();
+                outline.effectDistance = new Vector2(1, -1);
+                outline.effectColor = new Color(.17f, .07f, .01f, .96f);
+                return dot;
             }
 
             if (marker.MarkerType == MMOMapMarkerType.QuestCreatureArea)
@@ -1367,7 +1380,7 @@ namespace RPGClone.UI
             MMOTooltipContent content = new(title, marker.Color);
             if (!string.IsNullOrWhiteSpace(marker.Detail))
             {
-                string detailPrefix = marker.MarkerType == MMOMapMarkerType.PlayerCharacter ? string.Empty : "Quest: ";
+                string detailPrefix = marker.MarkerType is MMOMapMarkerType.PlayerCharacter or MMOMapMarkerType.Resource ? string.Empty : "Quest: ";
                 content.Add($"{detailPrefix}{marker.Detail}", 11, FontStyle.Bold, new Color(1f, 0.86f, 0.35f, 1f));
             }
 
@@ -1384,6 +1397,7 @@ namespace RPGClone.UI
         {
             return markerType switch
             {
+                MMOMapMarkerType.Resource => "Gathering node",
                 MMOMapMarkerType.PlayerCharacter => "Player",
                 MMOMapMarkerType.QuestTurnIn => "Turn in objective",
                 MMOMapMarkerType.QuestNpc => "Speak objective",

@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
 using RPGClone.Characters;
+using RPGClone.Crafting;
+using RPGClone.Enemies;
 using RPGClone.Inventory;
+using RPGClone.Multiplayer;
 using RPGClone.Services;
 using RPGClone.UI;
 using RPGClone.Vfx;
@@ -19,6 +22,10 @@ namespace RPGClone.Loot
 
         private ParticleSystem sparkle;
         private MMOCorpseLootState corpseLootState;
+        private MMOItemDefinition skinYield;
+        public string KillId => corpseLootState?.corpseId;
+        public bool HasSkin => corpseLootState?.HasSkin == true;
+        public int SkinningLevel => corpseLootState?.skinningLevel ?? 0;
         private MMOPersonalLootState pendingLocalLootUpdate;
 
         public event Action<MMOLootableCorpse> LootEmptied;
@@ -47,10 +54,64 @@ namespace RPGClone.Loot
             }
 
             Vector2 pointerPosition = mouse.position.ReadValue();
-            if (IsPointerOverThisCorpse(pointerPosition))
+            if (corpseLootState == null || !TryGetComponent(out MMOEnemyController enemy) ||
+                !enemy.IsCorpse || !IsPointerOverThisCorpse(pointerPosition)) return;
+            if (HasPersonalLootForLocalPlayer()) MMOLootWindowPresenter.Open(this, pointerPosition);
+            else if (CanSkinLocally(out _))
+                MMORealmCommands.Send("corpse.skin", corpseLootState.enemySpawnId, choice: corpseLootState.corpseId);
+        }
+
+        private bool CanSkinLocally(out MMOCrafting skills)
+        {
+            skills = null;
+            return HasSkin && corpseLootState.CanSkin(ResolveLocalCharacterId(), corpseLootState.corpseId)
+                && MMOGameplaySessionService.LocalPlayer.TryGetComponent(out skills)
+                && skills.Get(MMOProfession.Skinning)?.skill > 0;
+        }
+
+        public string SkinningHint()
+        {
+            if (!CanSkinLocally(out var skills)) return null;
+            int skill = skills.Get(MMOProfession.Skinning).skill;
+            string color = MMOSkinningTable.DifficultyColor(SkinningLevel, skill, MMOProfession.Skinning.cap);
+            int required = MMOSkinningTable.Required(SkinningLevel);
+            string hint = $"<color=#{color}>Skinnable</color>";
+            if (skill < required) return $"{hint}  (Requires Skinning {required})";
+            return skills.GetComponent<MMOInventoryContainer>().CountItem(MMOSkinningTable.Current.knife) > 0
+                ? hint + "  (Right-click)" : hint + "\n<color=#ff5050>Requires Skinning Knife</color>";
+        }
+
+        public bool TrySkin(MMORealmActor actor, string killId, bool complete, out MMOItemDefinition result, out string failure)
+        {
+            result = null;
+            failure = "This corpse is no longer available for skinning.";
+            if (!MMOGameplaySessionService.IsHostAuthority || !actor || corpseLootState == null ||
+                !corpseLootState.CanSkin(actor.CharacterId, killId) ||
+                !TryGetComponent(out MMOEnemyController enemy) || !enemy.IsCorpse) return false;
+            if ((actor.transform.position - transform.position).sqrMagnitude > interactionDistance * interactionDistance)
             {
-                MMOLootWindowPresenter.Open(this, pointerPosition);
+                failure = "Move closer to skin this beast.";
+                return false;
             }
+            var table = MMOSkinningTable.Current;
+            var bags = actor.GetComponent<MMOInventoryContainer>();
+            int skill = actor.GetComponent<MMOCrafting>().Get(MMOProfession.Skinning)?.skill ?? 0;
+            if (!table) return false;
+            // Keep the same roll across cancellations and full-bag retries for this kill.
+            if (!skinYield) skinYield = table.Yield(SkinningLevel, UnityEngine.Random.Range(0, 100));
+            if (!table.CanGather(SkinningLevel, skill, bags, skinYield, out failure)) return false;
+            if (complete)
+            {
+                using (bags.BeginUpdate())
+                {
+                    if (!bags.TryAddItem(skinYield, 1, out _)) { failure = "Your bags are full."; return false; }
+                    corpseLootState.skinned = true;
+                    result = skinYield;
+                }
+                MMOPersonalLootService.PublishCorpseLoot(corpseLootState);
+                if (!HasAnyPersonalLoot()) AllPersonalLootEmptied?.Invoke(this);
+            }
+            return true;
         }
 
         public void SetLoot(IEnumerable<MMOItemStack> newLoot)
@@ -87,6 +148,7 @@ namespace RPGClone.Loot
 
         public void SetPersonalLoot(MMOCorpseLootState newCorpseLootState)
         {
+            if (corpseLootState?.corpseId != newCorpseLootState?.corpseId) skinYield = null;
             corpseLootState = Clone(newCorpseLootState);
             RefreshVisibleLoot();
             RefreshSparkle();
@@ -94,6 +156,8 @@ namespace RPGClone.Loot
 
         public void ApplyPersonalLootSnapshot(MMOCorpseLootState snapshot)
         {
+            if (corpseLootState != null && corpseLootState.revision > 0 &&
+                (snapshot == null || snapshot.revision <= corpseLootState.revision)) return;
             bool hadAnyLoot = HasAnyPersonalLoot();
             MMOCorpseLootState snapshotToApply = Clone(snapshot);
             ReconcilePendingLocalLoot(snapshotToApply);
@@ -129,6 +193,7 @@ namespace RPGClone.Loot
         {
             loot.Clear();
             corpseLootState = null;
+            skinYield = null;
             pendingLocalLootUpdate = null;
             RefreshSparkle();
         }
@@ -161,14 +226,16 @@ namespace RPGClone.Loot
             if (!RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(inventory))
                 return index.HasValue ? TryLootStackToInventory(index.Value, inventory) : TryLootToInventory(inventory);
             if (corpseLootState == null) return false;
+            string killId = corpseLootState.corpseId;
             int last = index ?? loot.Count - 1;
             int first = index ?? 0;
             bool changed = false;
             for (int slot = last; slot >= first; slot--)
             {
-                if (!await RPGClone.Multiplayer.MMORealmMessages.SendAndWaitAsync(new RPGClone.Multiplayer.MMORealmCommand
-                    { kind = "corpse.loot", id = corpseLootState.enemySpawnId, index = slot })) break;
+                if (corpseLootState?.corpseId != killId || !await RPGClone.Multiplayer.MMORealmMessages.SendAndWaitAsync(new RPGClone.Multiplayer.MMORealmCommand
+                    { kind = "corpse.loot", id = corpseLootState.enemySpawnId, choice = killId, index = slot })) break;
                 changed = true;
+                if (corpseLootState?.corpseId != killId) break;
                 foreach (MMOCorpseLootState snapshot in RPGClone.Multiplayer.MMOSharedSessionState.GetCorpseLootSnapshots(MMOGameplaySessionService.SessionId))
                     if (snapshot.enemySpawnId == corpseLootState.enemySpawnId) { ApplyPersonalLootSnapshot(snapshot); break; }
             }
@@ -178,7 +245,7 @@ namespace RPGClone.Loot
         public bool TryLootStackToInventory(int index, MMOInventoryContainer inventory)
         {
             if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(inventory))
-                return corpseLootState != null && RPGClone.Multiplayer.MMORealmCommands.Send("corpse.loot", corpseLootState.enemySpawnId, index);
+                return corpseLootState != null && RPGClone.Multiplayer.MMORealmCommands.Send("corpse.loot", corpseLootState.enemySpawnId, index, choice: corpseLootState.corpseId);
             RefreshVisibleLoot();
             if (inventory == null || index < 0 || index >= loot.Count)
             {
@@ -522,6 +589,9 @@ namespace RPGClone.Loot
             {
                 sessionId = source.sessionId,
                 corpseId = source.corpseId,
+                revision = source.revision,
+                skinningLevel = source.skinningLevel,
+                skinned = source.skinned,
                 enemySpawnId = source.enemySpawnId,
                 updatedUtcTicks = source.updatedUtcTicks,
                 personalLoot = new List<MMOPersonalLootState>()

@@ -44,9 +44,10 @@ namespace RPGClone.Inventory
                     : $"Restores {item.RestoreManaAmount} mana over {item.ConsumeDurationSeconds:0.#} sec.";
             buffController.ApplyBuff(new MMOBuffApplication
             {
+                Meal = item.ConsumableType == MMOConsumableType.Food ? item : null,
                 BuffId = $"consumable_{item.ConsumableType.ToString().ToLowerInvariant()}",
                 DisplayName = item.DisplayName,
-                Description = effectText + (item.RequiresStationary ? " Must remain stationary." : string.Empty),
+                Description = effectText + item.WellFedText + (item.RequiresStationary ? " Must remain stationary." : string.Empty),
                 Icon = item.Icon,
                 DurationSeconds = item.ConsumeDurationSeconds,
                 BreakOnMovement = item.RequiresStationary,

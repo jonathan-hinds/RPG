@@ -346,6 +346,8 @@ namespace RPGClone.CharacterSelection
             using (MMORealmCommands.Projection())
             {
                 realmCharacterIdentity = JsonUtility.FromJson<MMOCharacterSaveData>(JsonUtility.ToJson(saveData));
+                var crafting = GetComponent<Crafting.MMOCrafting>() ?? gameObject.AddComponent<Crafting.MMOCrafting>();
+                crafting.Restore(saveData.professions);
                 ApplySessionReplica(saveData, true);
                 ApplyWallet(saveData);
                 ApplyQuests(saveData, notifyProgress);
@@ -425,6 +427,8 @@ namespace RPGClone.CharacterSelection
             CaptureInventory(saveData);
             CaptureEquipment(saveData);
             CaptureWeaponSkills(saveData);
+            if (TryGetComponent(out Crafting.MMOCrafting crafting))
+                saveData.professions = Crafting.MMOProfessionProgress.Copy(crafting.Progress);
             CaptureLearnedAbilities(saveData);
             if (MMORealmConfiguration.IsServerProcess && realmCharacterIdentity != null)
                 saveData.actionBarSlots = realmCharacterIdentity.actionBarSlots;
@@ -469,6 +473,7 @@ namespace RPGClone.CharacterSelection
             destination.equippedBagItemIds = new System.Collections.Generic.List<string>(source.equippedBagItemIds ?? new System.Collections.Generic.List<string>());
             destination.equipment = new System.Collections.Generic.List<MMOEquipmentSlotSaveData>(source.equipment ?? new System.Collections.Generic.List<MMOEquipmentSlotSaveData>());
             destination.weaponSkills = new System.Collections.Generic.List<MMOWeaponSkillSaveEntry>(source.weaponSkills ?? new System.Collections.Generic.List<MMOWeaponSkillSaveEntry>());
+            destination.professions = Crafting.MMOProfessionProgress.Copy(source.professions);
             destination.learnedAbilityIds = new System.Collections.Generic.List<string>(source.learnedAbilityIds ?? new System.Collections.Generic.List<string>());
             destination.actionBarSlots = new System.Collections.Generic.List<MMOActionBarSlotSaveData>(source.actionBarSlots ?? new System.Collections.Generic.List<MMOActionBarSlotSaveData>());
             destination.activeQuests = new System.Collections.Generic.List<MMOQuestStateSaveData>(source.activeQuests ?? new System.Collections.Generic.List<MMOQuestStateSaveData>());
@@ -803,11 +808,16 @@ namespace RPGClone.CharacterSelection
             foreach (string abilityId in saveData.learnedAbilityIds ?? new System.Collections.Generic.List<string>())
             {
                 MMOAbilityDefinition ability = ResolveAbility(abilityId);
-                if (IsAbilityAllowedForCharacter(ability, archetype))
+                if (!Crafting.MMOProfession.Tracker(ability) && IsAbilityAllowedForCharacter(ability, archetype))
                 {
                     AddOwnedAbility(ownedAbilities, ability);
                 }
             }
+
+            if (saveData.professions != null)
+                foreach (var entry in saveData.professions)
+                    if (entry != null && entry.skill > 0)
+                        AddOwnedAbility(ownedAbilities, Crafting.MMOProfession.FindProfession(entry.id)?.trackingAbility);
 
             abilitySystem.ReplaceKnownAbilities(ownedAbilities);
         }

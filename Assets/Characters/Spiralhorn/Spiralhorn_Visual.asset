@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec76b4c3da7c5745bc508990c32e1e4, type: 3}
+  m_Name: Spiralhorn_Visual
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Animation.MMOCreatureVisualDefinition
+  creatureId: Spiralhorn
+  displayName: Spiralhorn
+  modelPrefab: {fileID: 919132149155446097, guid: 6da311384ae5fa940a222397b0e57dd0, type: 3}
+  diffuseTexture: {fileID: 2800000, guid: dccce18d3413be14ab2d7834c04d496e, type: 3}
+  normalTexture: {fileID: 0}
+  animationSet: {fileID: 11400000, guid: ceb5157325b25d649973756750c2e0ad, type: 2}
+  defaultEnemyDefinition: {fileID: 11400000, guid: 250be079787a5574581b4c5c8eaf54c4, type: 2}
+  matchingEnemyDefinitions:
+  - {fileID: 11400000, guid: 250be079787a5574581b4c5c8eaf54c4, type: 2}
+  - {fileID: 11400000, guid: 7fd0af8dfcba1e1479f75bdb2d64aa5c, type: 2}
+  - {fileID: 11400000, guid: 3c5c6792313ddbd4aa94d97eae4052a8, type: 2}
+  - {fileID: 11400000, guid: a65a31a0142bed34dbb0dab336398313, type: 2}
+  sceneNamePrefixes:
+  - Spiralhorn
+  bodyType: 1
+  targetHeight: 1.86
+  colliderRadius: 0.46
+  colliderLength: 1.95
+  colliderCenter: {x: 0, y: 0.84, z: 0.05}
+  visualLocalOffset: {x: 0, y: -0.25940883, z: 0}
+  visualLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelYawOffsetDegrees: 0
+  smoothness: 0.25
+  metallic: 0

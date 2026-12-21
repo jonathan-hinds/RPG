@@ -155,7 +155,8 @@ namespace RPGClone.EditorTools
             string path = $"Assets/_Project/Configs/Loot/{id}_Trash_Loot.asset";
             var table = AssetDatabase.LoadAssetAtPath<MMOLootTable>(path);
             if (table == null) { table = ScriptableObject.CreateInstance<MMOLootTable>(); AssetDatabase.CreateAsset(table, path); }
-            table.Configure(new[] { new MMOLootTableEntry(item, .65f, 1, 2) }); EditorUtility.SetDirty(table); return table;
+            var meat = AssetDatabase.LoadAssetAtPath<MMOItemDefinition>("Assets/_Project/Configs/Items/orjin_meat.asset");
+            table.Configure(new[] { new MMOLootTableEntry(item, .65f, 1, 2), new MMOLootTableEntry(meat, .75f, 1, 2) }); EditorUtility.SetDirty(table); return table;
         }
 
         [MenuItem("Tools/RPG Clone/Creatures/Orjin/Update Runtime Loot References")]

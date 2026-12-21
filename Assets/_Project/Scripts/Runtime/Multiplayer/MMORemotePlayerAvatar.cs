@@ -72,6 +72,9 @@ namespace RPGClone.Multiplayer
                 appliedPresentationSignature = presentationSignature;
             }
 
+            if (MMONetcodeSessionService.IsClientOnly && snapshot.activity != null &&
+                TryGetComponent(out Buffs.MMOCharacterBuffController buffs))
+                buffs.ProjectMeals(snapshot.activity);
             ApplyDynamicState(snapshot, !preserveAuthoritativeResources);
             if (preserveAuthoritativeResources)
             {

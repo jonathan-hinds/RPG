@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2006060383595032821
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1564402375919868408, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564402375919868408, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564402375919868408, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564402375919868408, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564402375919868408, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564402375919868408, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564402375919868408, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564402375919868408, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564402375919868408, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564402375919868408, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2973698345275490029, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: m_Name
+      value: RustmaneSpiralhorn_Level9Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: level
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: profile
+      value: 
+      objectReference: {fileID: 11400000, guid: 5656bb9e93eca90439209befaadc895f, type: 2}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: stats.armor
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: stats.spirit
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: stats.agility
+      value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: stats.stamina
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: stats.strength
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: health.maxValue
+      value: 290
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: stats.attackPower
+      value: 37
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: health.currentValue
+      value: 290
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: stats.meleeMaxDamage
+      value: 18.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075142459576673607, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: stats.meleeMinDamage
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 7208786966862490981, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}
+      propertyPath: definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 53114fda0684c1e4abcb4eb4236dd7e9, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bf370f182f6f7f8418de4e6507ee1d33, type: 3}

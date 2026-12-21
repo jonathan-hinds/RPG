@@ -9,6 +9,9 @@ namespace RPGClone.Loot
 {
     public static class MMOPersonalLootService
     {
+        private static long revision;
+        internal static long NextRevision() => ++revision;
+
         public static MMOCorpseLootState GenerateCorpseLoot(
             string enemySpawnId,
             MMOEnemyDefinition enemyDefinition,
@@ -19,7 +22,9 @@ namespace RPGClone.Loot
             MMOCorpseLootState corpseState = new()
             {
                 sessionId = MMOGameplaySessionService.SessionId,
-                corpseId = enemySpawnId,
+                corpseId = Guid.NewGuid().ToString("N"),
+                skinningLevel = enemyDefinition && Crafting.MMOSkinningTable.Current &&
+                    Crafting.MMOSkinningTable.Current.wildlife.Contains(enemyDefinition) ? enemyDefinition.Level : 0,
                 enemySpawnId = enemySpawnId,
                 updatedUtcTicks = DateTime.UtcNow.Ticks
             };
@@ -48,6 +53,7 @@ namespace RPGClone.Loot
                 return;
             }
 
+            state.revision = NextRevision();
             state.updatedUtcTicks = DateTime.UtcNow.Ticks;
             RPGClone.Multiplayer.MMOSharedSessionState.UpsertCorpseLootSnapshot(state);
         }

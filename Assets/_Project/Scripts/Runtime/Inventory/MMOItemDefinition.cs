@@ -41,6 +41,13 @@ namespace RPGClone.Inventory
         [Tooltip("Leave empty to let every class equip this item. Use this for class-specific weapon and shield rewards.")]
         [SerializeField] private List<MMOPlayableClass> allowedClasses = new();
 
+        [SerializeField, Min(0)] private int wellFedBonus;
+        public int WellFedBonus => wellFedBonus;
+        public void SetWellFedBonus(int amount) => wellFedBonus = Mathf.Max(0, amount);
+        public string WellFedText => wellFedBonus > 0
+            ? $" Eat for 10 sec to become Well Fed, gaining {wellFedBonus} Stamina and Spirit for 15 min."
+            : string.Empty;
+
         public string ItemId => string.IsNullOrWhiteSpace(itemId) ? name : itemId;
         public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
         public string Description => description;

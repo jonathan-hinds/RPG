@@ -6,6 +6,7 @@ namespace RPGClone.Buffs
 {
     public sealed class MMOBuffApplication
     {
+        public Inventory.MMOItemDefinition Meal;
         public string BuffId;
         public string DisplayName;
         public string Description;

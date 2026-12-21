@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e45ff5135a3e01347a0c2a39c026b942, type: 3}
+  m_Name: Cooking
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Crafting.MMOProfession
+  id: cooking
+  displayName: Cooking
+  icon: {fileID: 21300000, guid: cce0c8635bd384b4abd4547ee30c7de8, type: 3}
+  secondary: 1
+  gathering: 0
+  instructions: Open the recipe book to prepare food. Includes two starter recipes.
+  cap: 75
+  trainingCopper: 10
+  recipes:
+  - output: {fileID: 11400000, guid: 915c3e4aa250d664186ccec4f9df4797, type: 2}
+    required: 1
+    yellow: 13
+    green: 23
+    gray: 33
+    trainingCopper: 0
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 0dfa93bb41edb7145bd0e888ac38e7d1, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: bd151d166c93ec04a8b24a4f4a5bdab6, type: 2}
+    required: 1
+    yellow: 13
+    green: 23
+    gray: 33
+    trainingCopper: 0
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 488fc6d13d3bbca4eace7534bb458af7, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: 462c749ca5f47b24b86535fa94ea07dd, type: 2}
+    required: 10
+    yellow: 22
+    green: 32
+    gray: 42
+    trainingCopper: 10
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 488fc6d13d3bbca4eace7534bb458af7, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: a7a9a777846dd43438ed33b9e5c13c8e, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: 8ee9d8dbfc793ed4badcc36890d7d9ff, type: 2}
+    required: 18
+    yellow: 30
+    green: 40
+    gray: 50
+    trainingCopper: 15
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 0dfa93bb41edb7145bd0e888ac38e7d1, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: bf933372ab13cef4abf59c5d58e617f5, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: acf6b6a8ad7b21f4f9edf9a374a8ffe4, type: 2}
+    required: 26
+    yellow: 38
+    green: 48
+    gray: 58
+    trainingCopper: 20
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 71b7d92b11be2f04d8bfa3d0424ca1d5, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: a7a9a777846dd43438ed33b9e5c13c8e, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: d6ae3e3638b70a544ac93315fb8b2310, type: 2}
+    required: 35
+    yellow: 47
+    green: 57
+    gray: 67
+    trainingCopper: 25
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 0dfa93bb41edb7145bd0e888ac38e7d1, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 5f5c5a27efd7ff8448992c57da38438a, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: bf933372ab13cef4abf59c5d58e617f5, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: cfec09ccd478bdc46af8b617e149b959, type: 2}
+    required: 44
+    yellow: 56
+    green: 66
+    gray: 76
+    trainingCopper: 30
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5f5c5a27efd7ff8448992c57da38438a, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: a7a9a777846dd43438ed33b9e5c13c8e, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: 7fd0d5cc3eaccc84cbb6536d5aa47285, type: 2}
+    required: 52
+    yellow: 64
+    green: 74
+    gray: 84
+    trainingCopper: 35
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 488fc6d13d3bbca4eace7534bb458af7, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 5f5c5a27efd7ff8448992c57da38438a, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: bf933372ab13cef4abf59c5d58e617f5, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: 6600faef765f3114eae059cd7b77b894, type: 2}
+    required: 60
+    yellow: 72
+    green: 82
+    gray: 92
+    trainingCopper: 40
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 71b7d92b11be2f04d8bfa3d0424ca1d5, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: a7a9a777846dd43438ed33b9e5c13c8e, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: bf933372ab13cef4abf59c5d58e617f5, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: 3ed437d0713258b4eb901a6da5af223e, type: 2}
+    required: 68
+    yellow: 80
+    green: 90
+    gray: 100
+    trainingCopper: 50
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 0dfa93bb41edb7145bd0e888ac38e7d1, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 488fc6d13d3bbca4eace7534bb458af7, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 5f5c5a27efd7ff8448992c57da38438a, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: bf933372ab13cef4abf59c5d58e617f5, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: a7a9a777846dd43438ed33b9e5c13c8e, type: 2}
+      quantity: 1

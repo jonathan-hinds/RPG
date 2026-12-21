@@ -29,10 +29,30 @@ namespace RPGClone.Multiplayer
             MMOQuestLog quests = actor.GetComponent<MMOQuestLog>();
             MMOCharacterEquipment equipment = actor.GetComponent<MMOCharacterEquipment>();
             MMOAbilitySystem abilities = actor.GetComponent<MMOAbilitySystem>();
+            var crafting = actor.GetComponent<Crafting.MMOCrafting>();
+            if (crafting && crafting.Busy && command.kind is "world.begin" or "consumable.use" or "ability.use" or "attack.start")
+            {
+                failure = "Finish or cancel crafting first.";
+                return false;
+            }
             switch (command.kind)
             {
+                case "resource.gather":
+                    var resources = Crafting.MMOGatheringWorld.Instance;
+                    return resources && crafting.StartGathering(resources.At(command.index), command.otherIndex, out failure);
+                case "craft.start":
+                    var job = Crafting.MMOProfession.FindProfession(command.id);
+                    return job && !actor.IsInteracting &&
+                        crafting.StartBatch(job, command.choice, command.index, out failure);
+                case "craft.cancel":
+                    if (!crafting.Busy) return false;
+                    crafting.StopBatch("Cancelled.");
+                    return true;
                 case "ability.use":
                     MMOAbilityDefinition ability = actor.GetComponent<MMOCharacterPersistenceAgent>().FindAbilityById(command.id);
+                    var tracker = Crafting.MMOProfession.Tracker(ability);
+                    if (tracker) return !command.flag && abilities.KnowsAbility(ability) &&
+                        crafting.ToggleTracking(tracker, out failure);
                     // Even a generic ability request must respect the actor's weapon timer.
                     if (ability != null && ability.IsAutoAttack)
                         return !command.flag && actor.GetComponent<MMOAutoAttackController>().StartAutoAttack(ResolveTarget(command.target));
@@ -63,6 +83,12 @@ namespace RPGClone.Multiplayer
                         && (!motor.IsGrounded || motor.CurrentPlanarSpeed > .05f))
                     {
                         failure = "Stand still on land to eat or drink.";
+                        return false;
+                    }
+                    if (item.ConsumableType == MMOConsumableType.Food &&
+                        (actor.GetComponent<MMOCombatant>().IsInCombat || abilities.IsCasting))
+                    {
+                        failure = "You cannot eat in combat or while casting.";
                         return false;
                     }
                     if (!actor.GetComponent<MMOConsumableEffectController>().TryConsume(item)) return false;
@@ -101,10 +127,17 @@ namespace RPGClone.Multiplayer
                     if (!MMOSharedWorldObjectStateService.TryGetInteractable(command.id, out MMOQuestWorldInteractable world))
                     { failure = "This object could not be found. Update your client and reconnect."; return false; }
                     return world.TryRealmInteraction(actor.gameObject, command.kind == "world.use", out failure);
+                case "corpse.skin":
                 case "corpse.loot":
                     if (!MMOEnemyController.TryGetEnemy(command.id, out MMOEnemyController enemy) || enemy == null) return false;
                     MMOLootableCorpse corpse = enemy.GetComponent<MMOLootableCorpse>();
-                    return corpse != null && corpse.TryRealmLoot(actor.gameObject, actor.CharacterId, command.index, out failure);
+                    if (!enemy.IsCorpse || !corpse || string.IsNullOrEmpty(command.choice) || corpse.KillId != command.choice)
+                    {
+                        failure = "That corpse is gone.";
+                        return false;
+                    }
+                    if (command.kind == "corpse.skin") return crafting.StartSkinning(corpse, command.choice, out failure);
+                    return corpse.TryRealmLoot(actor.gameObject, actor.CharacterId, command.index, out failure);
                 case "vendor.buy":
                 case "vendor.sell":
                 case "vendor.trash":
@@ -122,7 +155,7 @@ namespace RPGClone.Multiplayer
                     {
                         if (trainer.TrainerId != command.id || !Near(actor, trainer, trainer.InteractionDistance)) continue;
                         foreach (MMOTrainerOfferEntry offer in trainer.Offers)
-                            if (offer.Ability != null && offer.Ability.AbilityId == command.choice) return trainer.TryTrain(offer, actor.gameObject, out failure);
+                            if (offer.Id == command.choice) return trainer.TryTrain(offer, actor.gameObject, out failure);
                     }
                     return false;
                 default: failure = "Unknown realm command."; return false;

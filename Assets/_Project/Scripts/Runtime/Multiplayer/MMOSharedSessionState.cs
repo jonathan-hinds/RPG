@@ -24,6 +24,7 @@ namespace RPGClone.Multiplayer
         public long updatedUtcTicks;
         public long runtimeUtcTicks;
         public MMOCharacterSaveData characterData = new();
+        public Crafting.MMOActivitySnapshot activity;
     }
 
     [Serializable]
@@ -223,7 +224,13 @@ namespace RPGClone.Multiplayer
                     store.participants.Add(existing);
                 }
 
+                if (snapshot.activity != null && existing.activity != null &&
+                    snapshot.activity.sequence < existing.activity.sequence) return;
                 CopyParticipant(snapshot, existing);
+                if (MMONetcodeSessionService.IsClientOnly && snapshot.activity != null &&
+                    snapshot.characterId == MMOGameplaySessionService.LocalPlayer.CharacterId &&
+                    MMOGameplaySessionService.LocalPlayer.TryGetComponent(out Crafting.MMOCrafting owner))
+                    owner.Project(snapshot.activity);
                 existing.updatedUtcTicks = DateTime.UtcNow.Ticks;
                 existing.runtimeUtcTicks = existing.updatedUtcTicks;
                 SaveStore(store);
@@ -1485,7 +1492,7 @@ namespace RPGClone.Multiplayer
                 {
                     store.corpseLootSnapshots.Add(Clone(snapshot));
                 }
-                else
+                else if (existing.revision == 0 || snapshot.revision > existing.revision)
                 {
                     Copy(snapshot, existing);
                 }
@@ -1520,6 +1527,7 @@ namespace RPGClone.Multiplayer
                 MMOPersonalLootState existingPersonalLoot = existing?.personalLoot?.Find(candidate =>
                     candidate != null && candidate.characterId == characterId);
                 if (existing == null
+                    || existing.corpseId != proposedSnapshot.corpseId
                     || proposedPersonalLoot == null
                     || existingPersonalLoot == null
                     || !IsValidLootDepletion(existingPersonalLoot, proposedPersonalLoot))
@@ -1533,6 +1541,7 @@ namespace RPGClone.Multiplayer
                 acceptedPersonalLoot.looted = !acceptedPersonalLoot.HasLoot;
                 int personalLootIndex = existing.personalLoot.IndexOf(existingPersonalLoot);
                 existing.personalLoot[personalLootIndex] = acceptedPersonalLoot;
+                existing.revision = MMOPersonalLootService.NextRevision();
                 existing.updatedUtcTicks = DateTime.UtcNow.Ticks;
                 SaveEnemyRuntimeStore(store);
                 authoritativeSnapshot = Clone(existing);
@@ -2483,6 +2492,9 @@ namespace RPGClone.Multiplayer
         {
             destination.sessionId = source.sessionId;
             destination.corpseId = source.corpseId;
+            destination.revision = source.revision;
+            destination.skinningLevel = source.skinningLevel;
+            destination.skinned = source.skinned;
             destination.enemySpawnId = source.enemySpawnId;
             destination.updatedUtcTicks = source.updatedUtcTicks;
             destination.personalLoot = new List<MMOPersonalLootState>();
@@ -2538,6 +2550,7 @@ namespace RPGClone.Multiplayer
             destination.isHost = source.isHost;
             destination.updatedUtcTicks = source.updatedUtcTicks;
             destination.runtimeUtcTicks = source.runtimeUtcTicks;
+            destination.activity = source.activity;
             destination.characterData = CloneCharacter(source.characterData);
         }
 
@@ -2573,6 +2586,7 @@ namespace RPGClone.Multiplayer
                 equippedBagItemIds = source.equippedBagItemIds != null ? new List<string>(source.equippedBagItemIds) : new List<string>(),
                 equipment = CloneEquipmentSlots(source.equipment),
                 weaponSkills = CloneWeaponSkills(source.weaponSkills),
+                professions = Crafting.MMOProfessionProgress.Copy(source.professions),
                 learnedAbilityIds = source.learnedAbilityIds != null ? new List<string>(source.learnedAbilityIds) : new List<string>(),
                 actionBarSlots = CloneActionBarSlots(source.actionBarSlots),
                 activeQuests = CloneQuestStates(source.activeQuests),

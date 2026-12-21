@@ -10,7 +10,8 @@ namespace RPGClone.World
         QuestCreatureArea,
         QuestWorldObject,
         QuestArea,
-        PlayerCharacter
+        PlayerCharacter,
+        Resource
     }
 
     public readonly struct MMOMapMarkerData

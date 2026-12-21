@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec76b4c3da7c5745bc508990c32e1e4, type: 3}
+  m_Name: RustmaneSpiralhorn_Visual
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Animation.MMOCreatureVisualDefinition
+  creatureId: RustmaneSpiralhorn
+  displayName: Rustmane Spiralhorn
+  modelPrefab: {fileID: 919132149155446097, guid: 6da311384ae5fa940a222397b0e57dd0, type: 3}
+  diffuseTexture: {fileID: 2800000, guid: 645c7ecb6a238944e95cffcdeea3b861, type: 3}
+  normalTexture: {fileID: 0}
+  animationSet: {fileID: 11400000, guid: ceb5157325b25d649973756750c2e0ad, type: 2}
+  defaultEnemyDefinition: {fileID: 11400000, guid: a7540bb572d835b40980551970bfe990, type: 2}
+  matchingEnemyDefinitions:
+  - {fileID: 11400000, guid: a7540bb572d835b40980551970bfe990, type: 2}
+  - {fileID: 11400000, guid: a8024cf7298c3ad46a2155f587016b4e, type: 2}
+  - {fileID: 11400000, guid: 53114fda0684c1e4abcb4eb4236dd7e9, type: 2}
+  sceneNamePrefixes:
+  - Rustmane Spiralhorn
+  bodyType: 1
+  targetHeight: 1.86
+  colliderRadius: 0.46
+  colliderLength: 1.95
+  colliderCenter: {x: 0, y: 0.84, z: 0.05}
+  visualLocalOffset: {x: 0, y: -0.25940883, z: 0}
+  visualLocalEulerAngles: {x: 0, y: 0, z: 0}
+  modelYawOffsetDegrees: 0
+  smoothness: 0.25
+  metallic: 0

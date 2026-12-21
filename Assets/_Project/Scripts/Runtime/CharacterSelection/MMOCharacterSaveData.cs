@@ -41,6 +41,7 @@ namespace RPGClone.CharacterSelection
         public List<string> equippedBagItemIds = new();
         public List<MMOEquipmentSlotSaveData> equipment = new();
         public List<MMOWeaponSkillSaveEntry> weaponSkills = new();
+        public List<Crafting.MMOProfessionProgress> professions = new();
         public List<string> learnedAbilityIds = new();
         public List<MMOActionBarSlotSaveData> actionBarSlots = new();
         public List<MMOQuestStateSaveData> activeQuests = new();

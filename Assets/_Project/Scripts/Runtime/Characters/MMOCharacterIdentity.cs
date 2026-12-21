@@ -235,6 +235,15 @@ namespace RPGClone.Characters
                 false);
         }
 
+        internal void SetWellFed(int amount)
+        {
+            if (stats.wellFed == amount) return;
+            EnsureStatBaseline();
+            stats.wellFed = amount;
+            health.SetMax(CalculateMaxHealth(), false);
+            Changed?.Invoke(this);
+        }
+
         private int CalculateMaxHealth()
         {
             int staminaDelta = stats != null && baselineStats != null

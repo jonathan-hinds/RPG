@@ -30,7 +30,7 @@ namespace RPGClone.UI
         {
             Instance = this;
             BuildIfNeeded();
-            gameObject.SetActive(false);
+            if (!trainer) gameObject.SetActive(false);
         }
 
         private void OnDestroy()
@@ -87,7 +87,7 @@ namespace RPGClone.UI
                 return Instance;
             }
 
-            MMOClassTrainerPresenter presenter = FindAnyObjectByType<MMOClassTrainerPresenter>();
+            MMOClassTrainerPresenter presenter = FindAnyObjectByType<MMOClassTrainerPresenter>(FindObjectsInactive.Include);
             if (presenter != null && MMOStandardWindow.HasAuthoredWindowLayout(presenter.gameObject))
             {
                 return presenter;
@@ -191,11 +191,31 @@ namespace RPGClone.UI
             trainButton.onClick.AddListener(TrainSelectedOffer);
         }
 
+        private int lastSkill, lastRecipes, lastCopper, lastPrimary;
+        private void Update()
+        {
+            if (!trainer || !trainer.Profession || !player) return;
+            var crafting = player.GetComponent<Crafting.MMOCrafting>();
+            var progress = crafting?.Get(trainer.Profession);
+            int primary = crafting?.PrimaryCount ?? 0;
+            int skill = progress?.skill ?? 0;
+            int recipes = progress?.recipes.Count ?? 0;
+            int copper = player.GetComponent<MMOCurrencyWallet>().Copper;
+            if (skill == lastSkill && recipes == lastRecipes && copper == lastCopper && primary == lastPrimary) return;
+            lastPrimary = primary;
+            lastSkill = skill;
+            lastRecipes = recipes;
+            lastCopper = copper;
+            Refresh();
+        }
+
         private void Refresh()
         {
-            titleText.text = trainer != null ? $"{trainer.DisplayName} - {trainer.TrainerClass} Trainer" : "Class Trainer";
+            titleText.text = trainer != null ? $"{trainer.DisplayName} - {trainer.Title}" : "Class Trainer";
             MMOCurrencyWallet wallet = player != null ? player.GetComponent<MMOCurrencyWallet>() : null;
             moneyText.text = wallet != null ? $"Money: {MMOCurrencyWallet.FormatCopper(wallet.Copper)}" : "Money: 0c";
+            if (trainer && trainer.Profession)
+                moneyText.text = $"{trainer.Profession.displayName} {player.GetComponent<Crafting.MMOCrafting>()?.Get(trainer.Profession)?.skill ?? 0}/{trainer.Profession.cap}      " + moneyText.text;
             RefreshList();
             RefreshTrainState();
         }
@@ -224,30 +244,40 @@ namespace RPGClone.UI
             rowRect.anchorMin = new Vector2(0f, 1f);
             rowRect.anchorMax = new Vector2(1f, 1f);
             rowRect.pivot = new Vector2(0f, 1f);
-            rowRect.anchoredPosition = new Vector2(0f, -index * (RowHeight + RowSpacing));
-            rowRect.sizeDelta = new Vector2(0f, RowHeight);
+            float height = offer.Profession ? 44 : RowHeight;
+            rowRect.anchoredPosition = new Vector2(0f, -index * (height + (offer.Profession ? 3 : RowSpacing)));
+            rowRect.sizeDelta = new Vector2(0f, height);
 
             MMOAbilityDefinition ability = offer.Ability;
             CreateAbilityIcon(rowRect, offer);
 
             Text name = MMOUiFactory.CreateText("Name", rowRect, 12, FontStyle.Bold, TextAnchor.MiddleLeft);
-            name.text = ability != null ? ability.DisplayName : "Unknown";
+            name.text = ability ? ability.DisplayName : offer.Recipe?.output.DisplayName ?? $"Apprentice {offer.Profession.displayName}";
+            bool known = IsKnown(offer);
+            if (offer.Profession && known) name.text += "  (Learned)";
             name.color = GetRowTextColor(offer);
             name.rectTransform.anchorMin = new Vector2(0f, 1f);
             name.rectTransform.anchorMax = new Vector2(1f, 1f);
             name.rectTransform.pivot = new Vector2(0f, 1f);
-            name.rectTransform.anchoredPosition = new Vector2(54f, -6f);
+            name.rectTransform.anchoredPosition = new Vector2(54f, offer.Profession ? -3f : -6f);
             name.rectTransform.sizeDelta = new Vector2(-66f, 20f);
 
             Text requirement = MMOUiFactory.CreateText("Requirement", rowRect, 11, FontStyle.Bold, TextAnchor.MiddleLeft);
-            requirement.text = $"Requires Level {offer.RequiredLevel}    Cost: {MMOCurrencyWallet.FormatCopper(offer.PriceCopper)}";
+            string gate = !offer.Profession ? $"Requires Level {offer.RequiredLevel}" :
+                offer.Recipe != null ? $"Requires {offer.Profession.displayName} {offer.Recipe.required}" :
+                offer.Profession.secondary ? "Secondary • No slot required" :
+                $"Primary • {player.GetComponent<Crafting.MMOCrafting>()?.PrimaryCount ?? 0}/{Crafting.MMOCrafting.PrimaryLimit} slots used";
+            requirement.text = gate + (known ? "" : $"    Cost: {MMOCurrencyWallet.FormatCopper(offer.PriceCopper)}");
             requirement.color = new Color(0.95f, 0.82f, 0.48f, 1f);
             requirement.rectTransform.anchorMin = new Vector2(0f, 0f);
             requirement.rectTransform.anchorMax = new Vector2(1f, 0f);
             requirement.rectTransform.pivot = new Vector2(0f, 0f);
-            requirement.rectTransform.anchoredPosition = new Vector2(54f, 6f);
+            requirement.rectTransform.anchoredPosition = new Vector2(54f, offer.Profession ? 3f : 6f);
             requirement.rectTransform.sizeDelta = new Vector2(-66f, 18f);
 
+            if (offer.Recipe != null) MMOItemTooltipTrigger.Bind(row.gameObject, offer.Recipe.output);
+            else if (offer.Profession) row.gameObject.AddComponent<MMOProfessionTooltipTrigger>()
+                .Configure(offer.Profession, player.GetComponent<Crafting.MMOCrafting>());
             if (ability != null)
             {
                 MMOAbilityTooltipTrigger tooltip = row.gameObject.AddComponent<MMOAbilityTooltipTrigger>();
@@ -293,6 +323,12 @@ namespace RPGClone.UI
             icon.anchoredPosition = new Vector2(5f, 0f);
             icon.sizeDelta = new Vector2(IconSize, IconSize);
 
+            if (offer.Profession)
+            {
+                MMOSlotView.Attach(icon.gameObject).Present(new MMOSlotPresentation(
+                    icon: offer.Recipe?.output.Icon ?? offer.Profession.icon, selected: offer == selectedOffer, usable: CanTrain(offer)));
+                return;
+            }
             MMOAbilityDefinition ability = offer != null ? offer.Ability : null;
             MMOSlotView.Attach(icon.gameObject).Present(
                 MMOAbilitySlotAdapter.Present(
@@ -316,6 +352,14 @@ namespace RPGClone.UI
             return MMONpcWindowFrame.PanelColor;
         }
 
+        private bool IsKnown(MMOTrainerOfferEntry offer)
+        {
+            if (!player) return false;
+            if (!offer.Profession) return player.GetComponent<MMOAbilitySystem>()?.KnowsAbility(offer.Ability) == true;
+            var progress = player.GetComponent<Crafting.MMOCrafting>()?.Get(offer.Profession);
+            return progress != null && (offer.Recipe == null || progress.recipes.Contains(offer.Id));
+        }
+
         private Color GetRowTextColor(MMOTrainerOfferEntry offer)
         {
             if (CanTrain(offer))
@@ -323,8 +367,7 @@ namespace RPGClone.UI
                 return new Color(0.18f, 1f, 0.18f, 1f);
             }
 
-            MMOAbilitySystem abilitySystem = player != null ? player.GetComponent<MMOAbilitySystem>() : null;
-            if (abilitySystem != null && abilitySystem.KnowsAbility(offer.Ability))
+            if (IsKnown(offer))
             {
                 return new Color(0.62f, 0.62f, 0.62f, 1f);
             }

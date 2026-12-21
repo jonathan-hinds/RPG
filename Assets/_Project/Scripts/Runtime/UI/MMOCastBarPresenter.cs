@@ -156,6 +156,41 @@ namespace RPGClone.UI
             MMOUiFactory.Stretch(label.rectTransform);
         }
 
+        private Crafting.MMOCrafting crafting;
+        private int shownCrafts;
+        private string craftId;
+        private float workDuration;
+
+        private void Update()
+        {
+            if (!abilitySystem || !label) return;
+            if (!crafting) crafting = abilitySystem.GetComponent<Crafting.MMOCrafting>();
+            var active = crafting ? crafting.Activity : null;
+            if (active == null || active.crafts <= 0)
+            {
+                if (craftId != null && currentAbility == null && string.IsNullOrEmpty(currentInteractionLabel)) Hide();
+                craftId = null;
+                return;
+            }
+            string work = !string.IsNullOrEmpty(active.gathering) ? active.gathering :
+                string.IsNullOrEmpty(active.recipe) ? active.profession : active.recipe;
+            if (craftId != work || shownCrafts != active.crafts)
+            {
+                craftId = work;
+                shownCrafts = active.crafts;
+                var job = Crafting.MMOProfession.FindProfession(active.profession);
+                var recipe = job?.Find(active.recipe);
+                workDuration = Mathf.Max(.01f, active.duration);
+                string name = !string.IsNullOrEmpty(active.gathering) ? $"Gathering {active.gathering}" :
+                    recipe?.output.DisplayName ?? job?.displayName;
+                label.text = shownCrafts > 1 ? $"{name}  ({shownCrafts} left)" : name;
+            }
+            SetVisible(true);
+            SetFill(1f - crafting.SecondsLeft / workDuration);
+            if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+                Multiplayer.MMORealmCommands.Send("craft.cancel");
+        }
+
         private void OnCastStarted(MMOAbilitySystem system, MMOAbilityDefinition ability, MMOCharacterIdentity target, float duration)
         {
             currentAbility = ability;

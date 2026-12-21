@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 595d6035765abcc44a7a05687d585711, type: 3}
+  m_Name: SkinningTable
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Crafting.MMOSkinningTable
+  wildlife:
+  - {fileID: 11400000, guid: 24688d0b0d4c2ad4386dca5c3590fa79, type: 2}
+  - {fileID: 11400000, guid: 78ec6ad803287bf4c8b99b8fbb193fb8, type: 2}
+  - {fileID: 11400000, guid: 827dbf94eaa41024594f66256406c7ff, type: 2}
+  - {fileID: 11400000, guid: 13660718a009be64e9f602f3e5d98771, type: 2}
+  - {fileID: 11400000, guid: 669b04a0390fe5a4597690c953340c91, type: 2}
+  - {fileID: 11400000, guid: 145be2146eb99f949bb7d88d6831b33c, type: 2}
+  - {fileID: 11400000, guid: 8637d309c2d380749b94135a98830dc1, type: 2}
+  - {fileID: 11400000, guid: 2881b4b2677d9144dbdaaa27a1c2ff29, type: 2}
+  - {fileID: 11400000, guid: 11c7f4cf96f4a6440b95d3bbc01cd409, type: 2}
+  - {fileID: 11400000, guid: 274ff1bf2f271a6428edeb5c96d04d17, type: 2}
+  - {fileID: 11400000, guid: 030b871cc5c78b54f8f523563bddf575, type: 2}
+  - {fileID: 11400000, guid: 9dd46040100018846b29922486096904, type: 2}
+  - {fileID: 11400000, guid: c9452862ce0b0ef45b6597fe3dd0fcba, type: 2}
+  - {fileID: 11400000, guid: 0e1bf3a7bc8f2c540a61c22f49cfc094, type: 2}
+  - {fileID: 11400000, guid: 5ae36935ffeda7941b4e3b23c52d8c09, type: 2}
+  - {fileID: 11400000, guid: 22c1048641395ad46955a9108134e399, type: 2}
+  - {fileID: 11400000, guid: 773c66a658830684e997faeb51c21d0e, type: 2}
+  - {fileID: 11400000, guid: 926c7dafc13371c4e966d4cd084d7053, type: 2}
+  - {fileID: 11400000, guid: 2d15c48c162a2b04588d2c4b864964c1, type: 2}
+  - {fileID: 11400000, guid: c1488fadda5fe644c85ef5998317dcb9, type: 2}
+  - {fileID: 11400000, guid: 250be079787a5574581b4c5c8eaf54c4, type: 2}
+  - {fileID: 11400000, guid: 7fd0af8dfcba1e1479f75bdb2d64aa5c, type: 2}
+  - {fileID: 11400000, guid: a7540bb572d835b40980551970bfe990, type: 2}
+  - {fileID: 11400000, guid: a8024cf7298c3ad46a2155f587016b4e, type: 2}
+  - {fileID: 11400000, guid: 3c5c6792313ddbd4aa94d97eae4052a8, type: 2}
+  - {fileID: 11400000, guid: a65a31a0142bed34dbb0dab336398313, type: 2}
+  - {fileID: 11400000, guid: 53114fda0684c1e4abcb4eb4236dd7e9, type: 2}
+  knife: {fileID: 11400000, guid: 6ffd54c98ee8d3d40b244cf684c8f724, type: 2}
+  scraps: {fileID: 11400000, guid: 91d347df55bb1a249a1fa4d687680709, type: 2}
+  light: {fileID: 11400000, guid: ab37dbaef36c43b47820303e90e98da1, type: 2}
+  hide: {fileID: 11400000, guid: 918395ba2452df94894a4d8dfd689b04, type: 2}
+  medium: {fileID: 11400000, guid: 5a9dd5bc0a011624ca708242f711a5c8, type: 2}
+  tiers:
+  - minLevel: 1
+    scraps: 85
+    light: 15
+    hide: 0
+    medium: 0
+  - minLevel: 4
+    scraps: 55
+    light: 45
+    hide: 0
+    medium: 0
+  - minLevel: 7
+    scraps: 25
+    light: 75
+    hide: 0
+    medium: 0
+  - minLevel: 9
+    scraps: 10
+    light: 85
+    hide: 5
+    medium: 0
+  - minLevel: 11
+    scraps: 0
+    light: 90
+    hide: 10
+    medium: 0
+  - minLevel: 16
+    scraps: 0
+    light: 60
+    hide: 10
+    medium: 30

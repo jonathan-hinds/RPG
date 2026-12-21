@@ -38,8 +38,25 @@ namespace RPGClone.Vendors
 
         private void Awake()
         {
+            ApplyGeneralGoodsStock();
             EnsureIdentity();
             RegisterInteractionFacing();
+        }
+
+        private void ApplyGeneralGoodsStock()
+        {
+            if (VendorId != "quartermaster_grakka") return;
+            stock.RemoveAll(entry => entry == null || !entry.Item || entry.Item.IsEquipment);
+            AddSupply("highland_sage", 5, 10);
+            AddSupply("rock_salt", 5, 10);
+            AddSupply("skinning_knife", 1, 82);
+        }
+
+        private void AddSupply(string id, int quantity, int price)
+        {
+            var item = MMOItemCatalog.FindLoadedById(id);
+            if (item && !stock.Exists(entry => entry.Item == item))
+                stock.Add(new MMOVendorStockEntry(item, quantity, price));
         }
 
         private void Start()
@@ -81,6 +98,7 @@ namespace RPGClone.Vendors
             displayNameOverride = newDisplayName;
             title = string.IsNullOrWhiteSpace(newTitle) ? "General Goods Merchant" : newTitle;
             stock = newStock != null ? new List<MMOVendorStockEntry>(newStock) : new List<MMOVendorStockEntry>();
+            ApplyGeneralGoodsStock();
             buysTrash = newBuysTrash;
             EnsureIdentity();
             RegisterInteractionFacing();

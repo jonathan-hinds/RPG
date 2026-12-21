@@ -62,14 +62,16 @@ namespace RPGClone.UI
 
         private void OnEnable()
         {
-            MMORealmMessages.CommandFailed += ShowRealmFailure;
+            MMORealmMessages.CommandFailed += ShowRealmNotice;
+            Crafting.MMOCrafting.GatheringNotice += ShowRealmNotice;
             ResolveCanvas();
             ResolveTargetFrame();
         }
 
         private void OnDisable()
         {
-            MMORealmMessages.CommandFailed -= ShowRealmFailure;
+            MMORealmMessages.CommandFailed -= ShowRealmNotice;
+            Crafting.MMOCrafting.GatheringNotice -= ShowRealmNotice;
             UnsubscribeTargetFrame();
         }
 
@@ -251,7 +253,7 @@ namespace RPGClone.UI
             ConfigureContextAction(label, () => { action(); HideContextMenu(); });
         }
 
-        private void ShowRealmFailure(string message)
+        private void ShowRealmNotice(string message)
         {
             if (canvas == null) return;
             if (realmNotice == null)

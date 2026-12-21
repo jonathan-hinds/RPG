@@ -160,7 +160,12 @@ namespace RPGClone.EditorTools
             p.FindProperty("portraitTint").colorValue=new Color(.52f,.32f,.18f);p.ApplyModifiedPropertiesWithoutUndo();
             var loot=AssetDatabase.LoadAssetAtPath<MMOLootTable>(LootPath);
             if(loot==null){loot=ScriptableObject.CreateInstance<MMOLootTable>();AssetDatabase.CreateAsset(loot,LootPath);}
-            loot.Configure(new[]{new MMOLootTableEntry(AssetDatabase.LoadAssetAtPath<MMOItemDefinition>("Assets/_Project/Configs/Items/Cracked_Tusk.asset"),.4f,1,1),new MMOLootTableEntry(AssetDatabase.LoadAssetAtPath<MMOItemDefinition>("Assets/_Project/Configs/Items/Matted_Pelt.asset"),.45f,1,1)});
+            loot.Configure(new[]
+            {
+                new MMOLootTableEntry(AssetDatabase.LoadAssetAtPath<MMOItemDefinition>("Assets/_Project/Configs/Items/Cracked_Tusk.asset"), .4f, 1, 1),
+                new MMOLootTableEntry(AssetDatabase.LoadAssetAtPath<MMOItemDefinition>("Assets/_Project/Configs/Items/Matted_Pelt.asset"), .45f, 1, 1),
+                new MMOLootTableEntry(AssetDatabase.LoadAssetAtPath<MMOItemDefinition>("Assets/_Project/Configs/Items/boar_meat.asset"), .75f, 1, 2)
+            });
             EditorUtility.SetDirty(loot);
             var enemy=CloneOrLoad<MMOEnemyDefinition>("Assets/_Project/Configs/Enemies/Wolf_Aggressive.asset",EnemyPath);
             var e=new SerializedObject(enemy);e.FindProperty("characterProfile").objectReferenceValue=profile;e.FindProperty("lootTable").objectReferenceValue=loot;e.ApplyModifiedPropertiesWithoutUndo();

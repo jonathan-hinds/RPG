@@ -48,8 +48,35 @@ namespace RPGClone.Characters
             SceneManager.MoveGameObjectToScene(root, scene);
             Instance = root.AddComponent<MMOPatrolWorld>();
             Instance.terrain = Terrain.activeTerrain;
+            root.AddComponent<Crafting.MMOGatheringWorld>();
+            Instance.PlaceTrainer(Crafting.MMOProfession.Herbalism, OathfireHerbalistLocation,
+                new MMOHighlandPatrols.Walker(35, "Nema", "Herbalism Trainer", "", "hair_chestnut",
+                    "reedbank_jerkin", "heatherwind_handwraps", "heatherwind_breeches", "reedbank_treads", null));
+            Instance.PlaceTrainer(Crafting.MMOProfession.Cooking, OathfireCookLocation,
+                new MMOHighlandPatrols.Walker(33, "Morga", "Cooking Trainer", "", "hair_copper",
+                    "heatherwind_tunic", "threadbare_cloth_gloves", "reedbank_leggings", "reedbank_treads", null));
+            Instance.PlaceTrainer(Crafting.MMOProfession.Skinning, OathfireSkinnerLocation,
+                new MMOHighlandPatrols.Walker(34, "Kavra", "Skinning Trainer", "", "hair_dark_brown",
+                    "wolfpelt_vest", "wolfpelt_grips", "duskhide_leggings", "duskhide_treads", null));
             foreach (var walker in MMOHighlandPatrols.Create())
                 Instance.patrols.Add(walker.Id, new Patrol { Walker = walker, Schedule = new MMOPatrolSchedule { id = walker.Id } });
+        }
+
+        public static readonly Vector3 OathfireHerbalistLocation = new(2078, 0, 451);
+        public static readonly Vector3 OathfireCookLocation = new(2078, 0, 460);
+
+        public static readonly Vector3 OathfireSkinnerLocation = new(2077, 0, 454.9f);
+
+        private void PlaceTrainer(Crafting.MMOProfession job, Vector3 position, MMOHighlandPatrols.Walker trainer)
+        {
+            if (!terrain || !job) return;
+            position.y = terrain.SampleHeight(position) + terrain.transform.position.y;
+            Transform visual = CreateVisual(trainer, position);
+            visual.rotation = Quaternion.Euler(0, -100, 0);
+            visual.gameObject.SetActive(false);
+            visual.gameObject.AddComponent<Trainers.MMOClassTrainerNpc>()
+                .ConfigureProfession("oathfire_" + job.id, trainer.Name, job);
+            visual.gameObject.SetActive(true);
         }
 
         private void OnDestroy()
