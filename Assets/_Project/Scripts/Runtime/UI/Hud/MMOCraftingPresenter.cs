@@ -14,6 +14,7 @@ namespace RPGClone.UI
         private MMOInventoryContainer bags;
         private MMORecipe selection;
         private RectTransform content;
+        private RectTransform recipeList;
         private int quantity = 1;
         private bool dirty;
         private int skill, known, queued;
@@ -32,6 +33,7 @@ namespace RPGClone.UI
             window.Close();
             window.owner = player;
             window.job = profession;
+            window.recipeList = null;
             window.bags = player.GetComponent<MMOInventoryContainer>();
             window.selection = profession.recipes.Find(r => player.Get(profession).recipes.Contains(r.Id));
             window.quantity = 1;
@@ -70,15 +72,24 @@ namespace RPGClone.UI
 
         private void Draw(MMOProfessionProgress progress)
         {
+            float offset = recipeList ? recipeList.anchoredPosition.y : 0;
             MMOUiFactory.DestroyChildren(content);
             var track = MMOUiFactory.CreateImage("Skill", content, MMONpcWindowFrame.PanelColor);
             Place(track.rectTransform, 4, 1, 398, 23);
             var fill = MMOUiFactory.CreateImage("Progress", track.transform, new Color(.18f, .35f, .55f), false);
             Place(fill.rectTransform, 1, 1, 396 * Mathf.Clamp01((float)skill / job.cap), 21);
+            if (MMOWindowStyle.Active)
+            {
+                track.color = MMOWindowStyle.Field;
+                fill.color = new Color32(27, 109, 108, 255);
+            }
             Label(track.transform, $"Apprentice {job.displayName}     {skill} / {job.cap}", 0, 0, 398, 23,
                 Color.white, TextAnchor.MiddleCenter);
 
             int row = 0;
+            RectTransform recipes = content;
+            if (MMOWindowStyle.Active)
+                recipes = MMOWindowStyle.List(MMOUiFactory.CreateRect("Recipes", content), 34, 288);
             foreach (var recipe in job.recipes)
             {
                 if (!progress.recipes.Contains(recipe.Id)) continue;
@@ -86,18 +97,30 @@ namespace RPGClone.UI
                 float chance = recipe.Chance(skill, job.cap);
                 Color color = chance == 1 ? new Color(1, .53f, .12f) : chance > .5f ? Color.yellow :
                     chance > 0 ? new Color(.26f, .94f, .32f) : Color.gray;
-                var button = MMOUiFactory.CreateTextButton(recipe.Id, content, "", Vector2.zero,
+                var button = MMOUiFactory.CreateTextButton(recipe.Id, recipes, "", Vector2.zero,
                     selection == recipe ? new Color(.31f,.2f,.085f) : MMONpcWindowFrame.PanelColor);
-                Place((RectTransform)button.transform, 4, 30 + 23 * row++, 398, 22);
+                if (MMOWindowStyle.Active)
+                {
+                    MMOWindowStyle.Row(button, selection == recipe);
+                    Place((RectTransform)button.transform, 0, 30 * row++, 395, 27);
+                }
+                else Place((RectTransform)button.transform, 4, 30 + 23 * row++, 398, 22);
                 button.onClick.AddListener(() => { selection = recipe; quantity = 1; error = null; dirty = true; });
                 var icon = MMOUiFactory.CreateImage("Icon", button.transform, Color.white, false);
                 icon.sprite = recipe.output.Icon;
                 Place(icon.rectTransform, 2, 1, 20, 20);
+                if (MMOWindowStyle.Active) Place(icon.rectTransform, 5, 3, 21, 21);
                 Label(button.transform, recipe.output.DisplayName, 30, 0, 278, 22, color);
                 Label(button.transform, $"[{count}]", 308, 0, 80, 22, count > 0 ? Color.white : Color.gray, TextAnchor.MiddleRight);
                 MMOItemTooltipTrigger.Bind(button.gameObject, recipe.output);
             }
 
+            if (MMOWindowStyle.Active)
+            {
+                recipeList = recipes;
+                MMOWindowStyle.Height(recipes, row * 30);
+                recipes.anchoredPosition = new(0, offset);
+            }
             var item = selection.output;
             Icon(item, 6, 268, 42);
             Label(content, $"{item.DisplayName}   •   {selection.seconds:0.#} sec", 56, 266, 344, 22, MMONpcWindowFrame.TitleColor);
@@ -166,6 +189,11 @@ namespace RPGClone.UI
             var label = MMOUiFactory.CreateText("Label", parent, 12, FontStyle.Bold, anchor);
             label.color = color;
             label.text = value;
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.Fit(label, 10, 13);
+                if (height == 22 && y == 0) height = 27;
+            }
             Place(label.rectTransform, x, y, width, height);
         }
 

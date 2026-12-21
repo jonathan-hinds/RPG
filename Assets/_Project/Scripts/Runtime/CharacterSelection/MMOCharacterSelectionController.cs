@@ -293,6 +293,7 @@ namespace RPGClone.CharacterSelection
         private Button CreateBottomButton(Transform parent, string label, float x, UnityEngine.Events.UnityAction action)
         {
             Button button = MMOUiFactory.CreateTextButton(label, parent, label, new Vector2(172f, 48f), new Color(0.18f, 0.12f, 0.06f, 0.96f));
+            MMOWindowStyle.ActionButton(button, label == "Enter World");
             button.onClick.AddListener(action);
             RectTransform rect = button.GetComponent<RectTransform>();
             rect.anchorMin = new Vector2(0.5f, 0.5f);
@@ -322,7 +323,7 @@ namespace RPGClone.CharacterSelection
                 return;
             }
 
-            MMOUiFactory.DestroyChildren(accountPanel);
+            MMOWindowStyle.ResetPanel(accountPanel);
             if (MMOSocialIdentityService.IsAuthenticated)
             {
                 SetAccountPanelLayout(false);
@@ -336,6 +337,7 @@ namespace RPGClone.CharacterSelection
                 label.rectTransform.sizeDelta = new Vector2(-128f, 30f);
 
                 Button logout = MMOUiFactory.CreateTextButton("Logout", accountPanel, "Logout", new Vector2(96f, 34f), new Color(0.12f, 0.08f, 0.055f, 0.96f));
+                MMOWindowStyle.ButtonSkin(logout);
                 logout.onClick.AddListener(LogoutAccount);
                 RectTransform logoutRect = logout.GetComponent<RectTransform>();
                 logoutRect.anchorMin = new Vector2(1f, 1f);
@@ -370,6 +372,7 @@ namespace RPGClone.CharacterSelection
             accountPasswordInput = CreateAccountInput(accountPanel, "Password", new Vector2(38f, -110f), "Password", true);
 
             Button login = MMOUiFactory.CreateTextButton("Login", accountPanel, "Login", new Vector2(118f, 34f), new Color(0.18f, 0.12f, 0.06f, 0.96f));
+            MMOWindowStyle.ActionButton(login, true);
             login.onClick.AddListener(LoginAccount);
             RectTransform loginRect = login.GetComponent<RectTransform>();
             loginRect.anchorMin = new Vector2(0f, 1f);
@@ -378,6 +381,7 @@ namespace RPGClone.CharacterSelection
             loginRect.anchoredPosition = new Vector2(98f, -158f);
 
             Button register = MMOUiFactory.CreateTextButton("Register", accountPanel, "Register", new Vector2(118f, 34f), new Color(0.18f, 0.12f, 0.06f, 0.96f));
+            MMOWindowStyle.ButtonSkin(register);
             register.onClick.AddListener(RegisterAccount);
             RectTransform registerRect = register.GetComponent<RectTransform>();
             registerRect.anchorMin = new Vector2(0f, 1f);
@@ -414,6 +418,7 @@ namespace RPGClone.CharacterSelection
             rect.anchoredPosition = position;
             rect.sizeDelta = new Vector2(384f, 36f);
 
+            MMOWindowStyle.Input(image);
             InputField input = image.gameObject.AddComponent<InputField>();
             input.contentType = password ? InputField.ContentType.Password : InputField.ContentType.Standard;
             Text text = MMOUiFactory.CreateText("Text", rect, 13, FontStyle.Normal, TextAnchor.MiddleLeft);
@@ -462,8 +467,10 @@ namespace RPGClone.CharacterSelection
         private void RefreshCharacterList()
         {
             bool canUseCharacters = MMOSocialIdentityService.IsAuthenticated;
+            var oldList = characterListPanel.GetComponentInChildren<ScrollRect>(true);
+            float offset = oldList && oldList.content ? oldList.content.anchoredPosition.y : 0;
             characterListPanel.gameObject.SetActive(canUseCharacters && !creatingCharacter);
-            MMOUiFactory.DestroyChildren(characterListPanel);
+            MMOWindowStyle.ResetPanel(characterListPanel);
             characterButtons.Clear();
             if (creatingCharacter || !canUseCharacters)
             {
@@ -478,15 +485,27 @@ namespace RPGClone.CharacterSelection
             header.rectTransform.anchoredPosition = new Vector2(0f, -18f);
             header.rectTransform.sizeDelta = new Vector2(0f, 34f);
 
+            RectTransform rows = characterListPanel;
+            if (MMOWindowStyle.Active)
+            {
+                MMOHudStyle.Lettering(header, 20, MMOHudStyle.Gold);
+                var viewport = MMOUiFactory.CreateRect("Roster", characterListPanel);
+                rows = MMOWindowStyle.List(viewport, 70, 14);
+                MMOWindowStyle.Insets(viewport, 19, 70, 9, 14);
+                MMOWindowStyle.Height(rows, roster.characters.Count * 72);
+                rows.anchoredPosition = new(0, offset);
+            }
             for (int i = 0; i < roster.characters.Count; i++)
             {
                 MMOCharacterSaveData character = roster.characters[i];
                 Button button = MMOUiFactory.CreateTextButton(
                     $"Character {i + 1}",
-                    characterListPanel,
+                    rows,
                     $"{character.DisplayName}\nLevel {character.level} {character.race} {character.characterClass}",
                     new Vector2(330f, 64f),
                     character == selectedCharacter ? new Color(0.28f, 0.18f, 0.08f, 0.96f) : new Color(0.09f, 0.07f, 0.052f, 0.95f));
+                MMOWindowStyle.Row(button, character == selectedCharacter);
+                if (MMOWindowStyle.Active) MMOWindowStyle.Fit(MMOUiFactory.FindButtonLabel(button), 12, 16);
                 int captured = i;
                 button.onClick.AddListener(() =>
                 {
@@ -499,14 +518,14 @@ namespace RPGClone.CharacterSelection
                 rect.anchorMin = new Vector2(0.5f, 1f);
                 rect.anchorMax = new Vector2(0.5f, 1f);
                 rect.pivot = new Vector2(0.5f, 1f);
-                rect.anchoredPosition = new Vector2(0f, -70f - i * 72f);
+                rect.anchoredPosition = new Vector2(0f, (MMOWindowStyle.Active ? 0 : -70f) - i * 72f);
                 characterButtons.Add(button);
             }
         }
 
         private void RefreshCreatePanel()
         {
-            MMOUiFactory.DestroyChildren(createPanel);
+            MMOWindowStyle.ResetPanel(createPanel);
             createPanel.gameObject.SetActive(MMOSocialIdentityService.IsAuthenticated && creatingCharacter);
             if (!creatingCharacter || !MMOSocialIdentityService.IsAuthenticated)
             {
@@ -529,6 +548,7 @@ namespace RPGClone.CharacterSelection
             CreateChoiceButton(createPanel, "Shaman", selectedClass == MMOPlayableClass.Shaman, -512f, () => SelectClass(MMOPlayableClass.Shaman));
 
             Button finish = MMOUiFactory.CreateTextButton("Finish", createPanel, "Create Character", new Vector2(330f, 48f), new Color(0.2f, 0.13f, 0.06f, 0.96f));
+            MMOWindowStyle.ActionButton(finish, true);
             finish.onClick.AddListener(CreateCharacter);
             RectTransform rect = finish.GetComponent<RectTransform>();
             rect.anchorMin = new Vector2(0.5f, 0f);
@@ -547,6 +567,7 @@ namespace RPGClone.CharacterSelection
             rect.anchoredPosition = new Vector2(0f, y);
             rect.sizeDelta = new Vector2(330f, 46f);
 
+            MMOWindowStyle.Input(image);
             InputField input = image.gameObject.AddComponent<InputField>();
             Text text = MMOUiFactory.CreateText("Text", rect, 16, FontStyle.Normal, TextAnchor.MiddleLeft);
             text.rectTransform.anchorMin = Vector2.zero;
@@ -585,6 +606,8 @@ namespace RPGClone.CharacterSelection
         private void CreateChoiceButton(Transform parent, string label, bool selected, float y, UnityEngine.Events.UnityAction action)
         {
             Button button = MMOUiFactory.CreateTextButton(label, parent, label, new Vector2(330f, 46f), selected ? new Color(0.28f, 0.18f, 0.08f, 0.96f) : new Color(0.08f, 0.065f, 0.05f, 0.94f));
+            MMOWindowStyle.Row(button, selected);
+            if (MMOWindowStyle.Active) MMOWindowStyle.Fit(MMOUiFactory.FindButtonLabel(button), 12, 16);
             button.onClick.AddListener(action);
             RectTransform rect = button.GetComponent<RectTransform>();
             rect.anchorMin = new Vector2(0.5f, 1f);
@@ -596,7 +619,7 @@ namespace RPGClone.CharacterSelection
         private void RefreshInfo()
         {
             infoPanel.gameObject.SetActive(MMOSocialIdentityService.IsAuthenticated && creatingCharacter);
-            MMOUiFactory.DestroyChildren(infoPanel);
+            MMOWindowStyle.ResetPanel(infoPanel);
             if (!creatingCharacter || !MMOSocialIdentityService.IsAuthenticated)
             {
                 return;
@@ -685,6 +708,7 @@ namespace RPGClone.CharacterSelection
         private void CreateAppearanceArrow(string objectName, string label, float x, float y, UnityEngine.Events.UnityAction action)
         {
             Button button = MMOUiFactory.CreateTextButton(objectName, infoPanel, label, new Vector2(58f, 46f), new Color(0.18f, 0.12f, 0.06f, 0.96f));
+            MMOWindowStyle.ButtonSkin(button);
             button.onClick.AddListener(action);
             RectTransform rect = button.GetComponent<RectTransform>();
             rect.anchorMin = new Vector2(0.5f, 0f);

@@ -23,6 +23,9 @@ namespace RPGClone.UI
         private RectTransform leftSlots;
         private RectTransform rightSlots;
         private RectTransform bottomSlots;
+        private Image portraitIcon;
+        private MMOHudGraphic crest;
+        private MMOCharacterModelView model;
 
         private static readonly Vector2 EquipmentSlotSize = new(42f, 42f);
         private static readonly Vector2 WeaponSlotSize = new(42f, 42f);
@@ -252,6 +255,71 @@ namespace RPGClone.UI
                 bottomSlots.anchoredPosition = new Vector2(0f, -318f);
                 bottomSlots.sizeDelta = new Vector2(142f, 42f);
             }
+            if (MMOWindowStyle.Active)
+                StyleCharacter(content, paperDoll);
+        }
+
+        private void StyleCharacter(RectTransform content, RectTransform paperDoll)
+        {
+            Vector2 top = new(.5f, 1);
+            MMOHudStyle.Place(leftSlots, Vector2.up, 0, 0, 44, 380);
+            MMOHudStyle.Place(rightSlots, Vector2.one, 0, 0, 44, 380);
+            MMOHudStyle.Place(bottomSlots, top, 0, -331, 148, 44);
+            MMOHudStyle.Place(paperDoll, top, 0, 0, 290, 313);
+            MMOWindowStyle.Panel(paperDoll, MMOHudGraphic.Shape.Card, false);
+            MMOHudStyle.Place(nameText.transform, top, 0, -7, 268, 32);
+            MMOHudStyle.Lettering(nameText, 23, MMOHudStyle.Gold);
+            MMOWindowStyle.Fit(nameText, 14, 23);
+            MMOHudStyle.Place(levelText.transform, top, 0, -38, 268, 22);
+            levelText.color = MMOWindowStyle.Muted;
+            levelText.fontSize = 15;
+
+            var portrait = paperDoll.Find("Portrait");
+            MMOHudStyle.Place(portrait, top, 0, -104, 164, 164);
+            MMOHudStyle.ClearImage(portrait);
+            MMOHudStyle.Draw(portrait, MMOHudGraphic.Shape.Compass);
+            crest = MMOHudStyle.Draw(portrait, MMOHudGraphic.Shape.Crest);
+            MMOHudStyle.Place(crest.transform, new(.5f, .5f), 0, 0, 128, 128);
+            portraitIcon = MMOUiFactory.CreateImage("Character portrait", portrait, Color.white, false);
+            portraitIcon.preserveAspect = true;
+            MMOWindowStyle.Insets(portraitIcon.rectTransform, 32, 32, 32, 32);
+            var viewport = MMOUiFactory.CreateRect("Character model", paperDoll);
+            MMOHudStyle.Place(viewport, top, 0, -65, 276, 238);
+            viewport.gameObject.layer = LayerMask.NameToLayer("UI");
+            viewport.gameObject.AddComponent<RawImage>().enabled = false;
+            model = viewport.gameObject.AddComponent<MMOCharacterModelView>();
+            foreach (int side in new[] { -1, 1 })
+            {
+                var rotate = MMOUiFactory.CreateTextButton(side < 0 ? "Rotate left" : "Rotate right",
+                    viewport, side < 0 ? "‹" : "›", new(28, 28), Color.clear);
+                MMOHudStyle.Place(rotate.transform, new(.5f, 0), side * 113, 5, 28, 28);
+                MMOWindowStyle.ButtonSkin(rotate);
+                MMOWindowStyle.Fit(MMOUiFactory.FindButtonLabel(rotate), 16, 21);
+                rotate.onClick.AddListener(() => model.Rotate(side * 30));
+            }
+            Stats("Base Stats", "ATTRIBUTES", "Strength\nAgility\nStamina\nIntellect\nSpirit\nArmor", 0, baseStatsValuesText);
+            Stats("Combat Stats", "COMBAT", "Attack power\nDamage\nSpeed\nSpell power\nCritical strike\nDodge\nBlock", 208, combatStatsValuesText);
+
+            void Stats(string key, string caption, string names, float x, Text values)
+            {
+                var panel = content.Find(key + " Panel") as RectTransform ?? MMOUiFactory.CreateRect(key + " Panel", content);
+                MMOHudStyle.Place(panel, Vector2.zero, x, 0, 198, 152);
+                MMOWindowStyle.Panel(panel, MMOHudGraphic.Shape.Card, false);
+                MMOWindowStyle.Caption(panel, caption, 12, 6, 170);
+                var labels = panel.Find(key + " Labels")?.GetComponent<Text>() ??
+                    MMOUiFactory.CreateText(key + " Labels", panel, 13, FontStyle.Normal, TextAnchor.UpperLeft);
+                labels.text = names;
+                labels.color = MMOWindowStyle.Muted;
+                values.transform.SetParent(panel, false);
+                values.color = MMOWindowStyle.Body;
+                labels.alignment = TextAnchor.UpperLeft;
+                values.alignment = TextAnchor.UpperRight;
+                labels.fontSize = values.fontSize = 13;
+                labels.fontStyle = values.fontStyle = FontStyle.Normal;
+                labels.lineSpacing = values.lineSpacing = 1.05f;
+                MMOHudStyle.Place(labels.transform, Vector2.up, 12, -31, 104, 118);
+                MMOHudStyle.Place(values.transform, Vector2.one, -12, -31, 82, 118);
+            }
         }
 
         private RectTransform CreateSlotColumn(Transform parent, string objectName, Vector2 position, Vector2 anchor, Vector2 pivot)
@@ -271,6 +339,15 @@ namespace RPGClone.UI
 
             nameText.text = character != null ? character.DisplayName : "Character";
             levelText.text = character != null ? $"Level {character.Level}" : string.Empty;
+            if (MMOWindowStyle.Active)
+            {
+                portraitIcon.sprite = character ? character.Portrait : null;
+                portraitIcon.enabled = portraitIcon.sprite != null;
+                crest.enabled = !portraitIcon.enabled;
+                model.Show(character, portraitIcon.transform.parent.gameObject);
+                if (character && character.TryGetComponent(out MMOCharacterCustomization customization))
+                    levelText.text += $"   •   {customization.Race} {customization.CharacterClass}";
+            }
             baseStatsValuesText.text = character != null ? FormatBaseStatValues(character) : string.Empty;
             combatStatsValuesText.text = character != null ? FormatCombatStatValues(character) : string.Empty;
 
@@ -343,6 +420,15 @@ namespace RPGClone.UI
             }
 
             interaction.Configure(equipment, inventory, slotType);
+            if (MMOWindowStyle.Active)
+            {
+                rectTransform.sizeDelta = new(44, 44);
+                if (horizontal) rectTransform.anchoredPosition = new(localIndex * 52, 0);
+                MMOHudStyle.ClearImage(slot.transform, true);
+                if (equippedItem == null) sharedSlotView.Present(MMOSlotPresentation.Empty());
+                MMOWindowStyle.Fit(label, 8, 11);
+                label.color = MMOWindowStyle.Muted;
+            }
         }
 
         private static bool HasSlot(IReadOnlyList<MMOEquipmentSlotType> slots, MMOEquipmentSlotType slotType)

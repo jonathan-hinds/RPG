@@ -189,6 +189,16 @@ namespace RPGClone.UI
 
             trainButton.onClick.RemoveAllListeners();
             trainButton.onClick.AddListener(TrainSelectedOffer);
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.MoneyLine(content, moneyText, "TRAINING");
+                listRoot = MMOWindowStyle.List(listRoot, 34, 56);
+                MMOHudStyle.Place(trainButton.transform, Vector2.right, 0, 0, 136, 36);
+                MMOHudStyle.Place(statusText.transform, Vector2.zero, 0, 0, 258, 44);
+                MMOWindowStyle.ActionButton(trainButton, true);
+                statusText.color = MMOWindowStyle.Body;
+                MMOWindowStyle.Fit(statusText, 11, 14);
+            }
         }
 
         private int lastSkill, lastRecipes, lastCopper, lastPrimary;
@@ -224,6 +234,7 @@ namespace RPGClone.UI
         {
             MMOUiFactory.DestroyChildren(listRoot);
             int count = trainer != null ? trainer.Offers.Count : 0;
+            if (MMOWindowStyle.Active) MMOWindowStyle.Height(listRoot, count * 64);
             for (int i = 0; i < count; i++)
             {
                 CreateOfferRow(trainer.Offers[i], i);
@@ -247,6 +258,12 @@ namespace RPGClone.UI
             float height = offer.Profession ? 44 : RowHeight;
             rowRect.anchoredPosition = new Vector2(0f, -index * (height + (offer.Profession ? 3 : RowSpacing)));
             rowRect.sizeDelta = new Vector2(0f, height);
+            if (MMOWindowStyle.Active)
+            {
+                rowRect.anchoredPosition = new(0, -index * 64);
+                rowRect.sizeDelta = new(0, 58);
+                MMOWindowStyle.Row(row, offer == selectedOffer);
+            }
 
             MMOAbilityDefinition ability = offer.Ability;
             CreateAbilityIcon(rowRect, offer);
@@ -274,6 +291,15 @@ namespace RPGClone.UI
             requirement.rectTransform.pivot = new Vector2(0f, 0f);
             requirement.rectTransform.anchoredPosition = new Vector2(54f, offer.Profession ? 3f : 6f);
             requirement.rectTransform.sizeDelta = new Vector2(-66f, 18f);
+            if (MMOWindowStyle.Active)
+            {
+                MMOHudStyle.Place(name.transform, Vector2.up, 59, -6, 326, 22);
+                MMOWindowStyle.Fit(name, 11, 15);
+                MMOHudStyle.Place(requirement.transform, Vector2.zero, 59, 7, 326, 19);
+                MMOWindowStyle.Fit(requirement, 10, 13);
+                requirement.color = MMOHudStyle.Gold;
+                if (known && !offer.Profession) name.text += "  (Learned)";
+            }
 
             if (offer.Recipe != null) MMOItemTooltipTrigger.Bind(row.gameObject, offer.Recipe.output);
             else if (offer.Profession) row.gameObject.AddComponent<MMOProfessionTooltipTrigger>()
@@ -322,6 +348,7 @@ namespace RPGClone.UI
             icon.pivot = new Vector2(0f, 0.5f);
             icon.anchoredPosition = new Vector2(5f, 0f);
             icon.sizeDelta = new Vector2(IconSize, IconSize);
+            if (MMOWindowStyle.Active) MMOHudStyle.Place(icon, new(0, .5f), 8, 0, 42, 42);
 
             if (offer.Profession)
             {
@@ -364,11 +391,13 @@ namespace RPGClone.UI
         {
             if (CanTrain(offer))
             {
+                if (MMOWindowStyle.Active) return MMOWindowStyle.Accent;
                 return new Color(0.18f, 1f, 0.18f, 1f);
             }
 
             if (IsKnown(offer))
             {
+                if (MMOWindowStyle.Active) return MMOWindowStyle.Muted;
                 return new Color(0.62f, 0.62f, 0.62f, 1f);
             }
 

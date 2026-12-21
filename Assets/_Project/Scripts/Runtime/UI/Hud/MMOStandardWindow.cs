@@ -31,6 +31,33 @@ namespace RPGClone.UI
         [SerializeField] private bool deactivateOnClose = true;
 
         private Action closeRequested;
+        private bool styled;
+        private Vector2 lastViewport;
+        private Vector2 lastSize;
+
+        private void OnEnable()
+        {
+            if (MMOWindowStyle.Active) transform.SetAsLastSibling();
+        }
+
+        private void LateUpdate()
+        {
+            if (!styled || transform.parent is not RectTransform viewport) return;
+            RectTransform root = (RectTransform)transform;
+            Vector2 size = viewport.rect.size;
+            if (lastViewport == size && lastSize == root.rect.size) return;
+            lastViewport = size;
+            lastSize = root.rect.size;
+            bool centered = root.pivot == new Vector2(.5f, .5f);
+            float scale = Mathf.Clamp01(Mathf.Min((size.y - (centered ? 32 : 250)) / lastSize.y,
+                (size.x - 48) / (centered ? lastSize.x : SecondaryWindowPosition.x + WindowSize.x)));
+            root.localScale = Vector3.one * scale;
+            if (!centered)
+            {
+                float x = root.anchoredPosition.x > 100 ? PrimaryWindowPosition.x + 480 * scale : PrimaryWindowPosition.x;
+                root.anchoredPosition = new(x, PrimaryWindowPosition.y);
+            }
+        }
 
         public RectTransform ContentRoot
         {
@@ -98,6 +125,11 @@ namespace RPGClone.UI
             EnsureFallbackVisuals();
             RegisterCloseButton();
             SetTitle(title);
+            if (MMOWindowStyle.Active && !styled)
+            {
+                MMOWindowStyle.Frame(root, contentRoot, titleText, closeButton);
+                styled = true;
+            }
         }
 
         public void SetTitle(string title)
@@ -157,6 +189,12 @@ namespace RPGClone.UI
 
         public static Button CreateQuestActionButton(string objectName, Transform parent, string label)
         {
+            if (MMOWindowStyle.Active)
+            {
+                var button = MMOUiFactory.CreateTextButton(objectName, parent, label, QuestButtonSize, Color.clear);
+                MMOWindowStyle.ActionButton(button, label is not ("Decline" or "Back" or "Cancel" or "+" or "-"));
+                return button;
+            }
             (Sprite normal, Sprite highlighted, Sprite pressed) = ResolveQuestButtonSprites();
             return MMOUiFactory.CreateTextButton(
                 objectName,
@@ -230,7 +268,7 @@ namespace RPGClone.UI
                 createdBackground = true;
             }
 
-            Sprite backgroundSprite = ResolveWindowSprite();
+            Sprite backgroundSprite = MMOWindowStyle.Active ? null : ResolveWindowSprite();
             if (backgroundSprite != null && (createdBackground || backgroundImage.sprite == null))
             {
                 backgroundImage.sprite = backgroundSprite;

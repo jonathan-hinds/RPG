@@ -78,8 +78,9 @@ namespace RPGClone.UI
             windowVersion++;
             lootRequestPending = false;
             gameObject.SetActive(true);
-            PositionAt(screenPosition);
+            if (!MMOWindowStyle.Active) PositionAt(screenPosition);
             Refresh();
+            if (MMOWindowStyle.Active) PositionAt(screenPosition);
 
             if (autoLootRoutine != null)
             {
@@ -199,6 +200,20 @@ namespace RPGClone.UI
             rowsRoot.pivot = new Vector2(0f, 1f);
             rowsRoot.anchoredPosition = new Vector2(8f, -34f);
             rowsRoot.sizeDelta = new Vector2(-16f, 36f);
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.Panel(root);
+                MMOHudStyle.Lettering(titleText, 15, MMOHudStyle.Gold);
+                MMOWindowStyle.Fit(titleText, 11, 15);
+                titleText.rectTransform.anchoredPosition = new(14, -10);
+                titleText.rectTransform.sizeDelta = new(-54, 22);
+                Button close = MMOUiFactory.CreateTextButton("Close", root, "", new(24, 24), Color.clear);
+                close.onClick.AddListener(Close);
+                MMOHudStyle.Place(close.transform, Vector2.one, -10, -9, 24, 24);
+                MMOHudStyle.ButtonIcon(close, MMOHudGraphic.Shape.Close, "Close loot", 15);
+                rowsRoot = MMOWindowStyle.List(rowsRoot, 42, 10);
+                MMOWindowStyle.Insets((RectTransform)rowsRoot.parent, 10, 42, 8, 10);
+            }
         }
 
         private void Refresh()
@@ -224,6 +239,11 @@ namespace RPGClone.UI
             }
 
             root.sizeDelta = new Vector2(230f, 42f + Mathf.Max(1, visibleRows) * 34f);
+            if (MMOWindowStyle.Active)
+            {
+                root.sizeDelta = new(292, 52 + Mathf.Clamp(visibleRows, 1, 8) * 48);
+                MMOWindowStyle.Height(rowsRoot, visibleRows * 48);
+            }
         }
 
         private void CreateLootRow(int lootIndex, MMOItemStack stack, int rowIndex)
@@ -260,6 +280,14 @@ namespace RPGClone.UI
             label.rectTransform.anchorMax = Vector2.one;
             label.rectTransform.offsetMin = new Vector2(36f, 0f);
             label.rectTransform.offsetMax = new Vector2(-8f, 0f);
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.Row(row);
+                MMOHudStyle.Place(rowRect, Vector2.up, 0, -rowIndex * 48, 264, 44);
+                MMOHudStyle.Place(iconSlot, new(0,.5f), 5, 0, 36, 36);
+                label.rectTransform.offsetMin = new(48, 0);
+                MMOWindowStyle.Fit(label, 11, 14);
+            }
 
             MMOItemTooltipTrigger.Bind(row.gameObject, stack.Item);
         }

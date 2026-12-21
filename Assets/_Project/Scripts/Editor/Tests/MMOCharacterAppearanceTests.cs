@@ -6,6 +6,7 @@ using RPGClone.Characters;
 using RPGClone.Inventory;
 using RPGClone.Multiplayer;
 using RPGClone.Player;
+using RPGClone.UI;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -14,6 +15,54 @@ namespace RPGClone.EditorTests
 {
     public sealed class MMOCharacterAppearanceTests
     {
+        [Test]
+        public void CharacterSheet_UsesIndependentBonesAndReleasesItsCameraWhenClosed()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Player/PlayerCapsule.prefab");
+            var catalog = Resources.Load<MMOCharacterAppearanceCatalog>("RPGClone/Character_Appearance_Catalog");
+            var root = new GameObject("Character sheet test");
+            var viewport = MMOUiFactory.CreateRect("Model", root.transform);
+            var fallback = MMOUiFactory.CreateRect("Portrait", root.transform).gameObject;
+            var type = typeof(MMOCharacterPanelPresenter).Assembly.GetType("RPGClone.UI.MMOCharacterModelView", true);
+            var model = viewport.gameObject.AddComponent(type);
+            const BindingFlags instance = BindingFlags.Instance | BindingFlags.NonPublic;
+            void Close() => type.GetMethod("OnDisable", instance).Invoke(model, null);
+            try
+            {
+                var actor = MMOCharacterPreviewActor.Create(prefab, root.transform, MMOPlayableRace.Orc,
+                    MMOPlayableClass.Warrior, null, catalog, "hair_1");
+                var identity = actor.GetComponent<MMOCharacterIdentity>() ?? actor.AddComponent<MMOCharacterIdentity>();
+                type.GetMethod("Show", instance).Invoke(model, new object[] { identity, fallback });
+                type.GetMethod("LateUpdate", instance).Invoke(model, null);
+                var stage = (Transform)type.GetField("stage", instance).GetValue(model);
+                Assert.That(stage, Is.Not.Null);
+                var camera = stage.GetComponent<Camera>();
+                Assert.That(camera.targetTexture, Is.Not.Null);
+                var pose = stage.GetChild(0);
+                var start = pose.localRotation;
+                var original = actor.transform.rotation;
+                type.GetMethod("Rotate", instance).Invoke(model, new object[] { 30f });
+                Assert.That(Quaternion.Angle(start, pose.localRotation), Is.EqualTo(30).Within(.01f));
+                Assert.That(actor.transform.rotation, Is.EqualTo(original));
+                Assert.That(fallback.activeSelf, Is.False);
+                Assert.That(stage.GetComponentsInChildren<Collider>(), Is.Empty);
+                Assert.That(stage.GetComponentsInChildren<MMOCharacterIdentity>(), Is.Empty);
+                var skins = stage.GetComponentsInChildren<SkinnedMeshRenderer>();
+                Assert.That(skins, Is.Not.Empty);
+                foreach (var skin in skins)
+                    foreach (var bone in skin.bones)
+                        if (bone) Assert.That(bone.IsChildOf(stage), Is.True);
+                Close();
+                Assert.That(camera == null, Is.True);
+                Assert.That(fallback.activeSelf, Is.True);
+            }
+            finally
+            {
+                Close();
+                Object.DestroyImmediate(root);
+            }
+        }
+
         [Test]
         public void AppearanceCatalog_NormalizesMissingAndUnknownStylesToFirstEntry()
         {

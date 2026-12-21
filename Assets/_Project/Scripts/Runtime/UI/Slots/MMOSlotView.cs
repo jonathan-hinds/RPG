@@ -96,15 +96,20 @@ namespace RPGClone.UI
             }
 
             view.EnsureVisualTree();
+            if (MMOWindowStyle.Active && view.hudOutline == null &&
+                (view.GetComponentInParent<MMOStandardWindow>(true) || view.GetComponentInParent<MMOLootWindowPresenter>(true)))
+            {
+                view.UseHudStyle(slotObject.TryGetComponent(out Image image) && image.raycastTarget);
+            }
             return view;
         }
 
-        // Opt in per slot so vendors, equipment, spellbook and other shared views retain their art.
-        internal void UseHudStyle()
+        // Icons embedded inside rows should leave pointer events to their parent button.
+        internal void UseHudStyle(bool hit = true)
         {
             if (hudOutline != null) return;
             EnsureVisualTree();
-            MMOHudStyle.ClearImage(transform, true);
+            MMOHudStyle.ClearImage(transform, hit);
             MMOUiFactory.Stretch(layerRoot);
             foreach (Image legacy in new[] { emptyBackground, normalFrame, borderTint, hoverFrame,
                          pressedFrame, selectedFrame, activeFrame, validDropFrame, invalidDropFrame })

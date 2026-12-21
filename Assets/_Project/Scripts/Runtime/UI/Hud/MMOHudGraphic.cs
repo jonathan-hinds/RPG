@@ -10,7 +10,8 @@ namespace RPGClone.UI
         internal enum Shape
         {
             Tray, Window, Socket, Outline, Experience, Compass, Plaque, Button,
-            Shield, Book, Scroll, Friends, Exit, Pack, Close, Plus, Minus, Map
+            Shield, Book, Scroll, Friends, Exit, Pack, Close, Plus, Minus, Map,
+            Panel, Sheet, Card, SelectedCard, Action, Coins, Blade, Hammer, Crest
         }
 
         [SerializeField] private Shape shape;
@@ -59,6 +60,17 @@ namespace RPGClone.UI
                     Plate(Inset(r, 1), 4, new Color32(98, 78, 57, 255), Brass);
                     Plate(Inset(r, 2), 3, new Color32(16, 20, 28, 255), new Color32(52, 60, 70, 255));
                     break;
+                case Shape.Card:
+                case Shape.SelectedCard:
+                case Shape.Action:
+                    bool accent = shape != Shape.Card;
+                    Plate(r, 5, Ink, Ink);
+                    Plate(Inset(r, 1), 4, accent ? Brass : Steel, accent ? Light : Steel);
+                    Plate(Inset(r, 2), 3, accent ? new Color32(16, 47, 54, 255) : new Color32(20, 26, 37, 255),
+                        accent ? new Color32(39, 91, 94, 255) : new Color32(43, 54, 70, 255));
+                    if (shape == Shape.SelectedCard)
+                        Line(new(r.xMin+3, r.yMin+5), new(r.xMin+3, r.yMax-5), 2, Sea);
+                    break;
                 case Shape.Experience:
                     for (int i = 1; i < 20; i++)
                     {
@@ -72,12 +84,23 @@ namespace RPGClone.UI
                     break;
                 case Shape.Tray:
                 case Shape.Plaque:
+                case Shape.Panel:
+                case Shape.Sheet:
                 case Shape.Window:
                     Plate(r, 9, Ink, Ink);
                     Plate(Inset(r, 2), 8, new Color32(104, 76, 45, 255), new Color32(225, 183, 114, 255));
                     Plate(Inset(r, 3.5f), 7, Ink, Slate);
                     Rim(Inset(r, 5), 6, 1, new Color32(86, 90, 97, 130));
-                    if (shape == Shape.Window)
+                    if (shape == Shape.Panel) break;
+                    if (shape == Shape.Sheet)
+                    {
+                        float rule = r.yMax - 54;
+                        Line(new(r.xMin+12,rule), new(r.xMax-12,rule), 1, Brass);
+                        Diamond(new(x,rule), 6, Ink);
+                        Diamond(new(x,rule), 4, Brass);
+                        Diamond(new(x,rule), 2, Sea);
+                    }
+                    else if (shape == Shape.Window)
                     {
                         Line(new(r.xMin + 10, r.yMax - 42), new(r.xMax - 10, r.yMax - 42), 1, Brass);
                         Line(new(r.xMin + 10, r.yMin + 36), new(r.xMax - 10, r.yMin + 36), 1, Steel);
@@ -134,6 +157,41 @@ namespace RPGClone.UI
             }
             switch (shape)
             {
+                case Shape.Coins:
+                    Ring(At(-3,-2), 7*s, 2*s, color);
+                    Diamond(At(-3,-2), 2.5f*s, color);
+                    Path(At(-3,7), At(1,10), At(6,9), At(10,5), At(10,0), At(7,-4));
+                    break;
+                case Shape.Blade:
+                    Path(At(-5,-2), At(5,8), At(10,10), At(8,5), At(-2,-5));
+                    Path(At(-9,1), At(1,-9));
+                    Path(At(-4,-4), At(-9,-9));
+                    Diamond(At(-9,-9), 2*s, color);
+                    break;
+                case Shape.Hammer:
+                    Path(At(-4,6), At(0,10), At(10,0), At(6,-4), At(-4,6));
+                    Path(At(0,1), At(-10,-8), At(-8,-10), At(1,0));
+                    break;
+                case Shape.Crest:
+                    foreach (int sign in new[] { -1, 1 })
+                    {
+                        Vector2 Side(float x, float y) => At(sign*x, y);
+                        for (int i = 0; i < 3; ++i)
+                        {
+                            float h = 5 - i * 2.7f;
+                            float span = 11 - i * 1.5f;
+                            Quad(Side(5,h-2), Side(5,h), Side(span,h+2), Side(span-1,h), Brass, Light);
+                        }
+                        Quad(p, At(0,8), Side(6,5.5f), Side(5,-3), Brass, Light);
+                        Quad(p, Side(5,-3), Side(3,-6), At(0,-8), Light, Brass);
+                        Quad(p, At(0,7), Side(5,5), Side(4,-3), Ink, Steel);
+                        Quad(p, Side(4,-3), Side(2,-5), At(0,-6.5f), Ink, Slate);
+                    }
+                    Diamond(p, 3.6f*s, Brass);
+                    Diamond(p, 3.2f*s, Ink);
+                    Diamond(p, 2.6f*s, Sea);
+                    Diamond(At(0,.7f), 1.1f*s, Color.white);
+                    break;
                 case Shape.Shield:
                     Path(At(0,10), At(9,7), At(8,-2), At(5,-7), At(0,-10), At(-5,-7), At(-8,-2), At(-9,7), At(0,10));
                     Diamond(p, 4*s, color);

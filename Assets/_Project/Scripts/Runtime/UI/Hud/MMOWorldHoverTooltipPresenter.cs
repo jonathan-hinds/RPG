@@ -422,6 +422,7 @@ namespace RPGClone.UI
 
         private void BuildIfNeeded()
         {
+            if (MMOWindowStyle.Active && nameText && canvasGroup && background) return;
             RectTransform root = (RectTransform)transform;
             root.anchorMin = new Vector2(1f, 0f);
             root.anchorMax = new Vector2(1f, 0f);
@@ -498,6 +499,7 @@ namespace RPGClone.UI
             {
                 questText = CreateText("Quest Context", 12, FontStyle.Normal, TextAnchor.UpperLeft, new Vector2(10f, -96f), new Vector2(-20f, 128f));
             }
+            if (MMOWindowStyle.Active) MMOWindowStyle.Panel(transform, hit: false);
         }
 
         private static string GetCharacterTitle(MMOCharacterIdentity identity)

@@ -94,6 +94,8 @@ namespace RPGClone.UI
             }
 
             emptyText.text = "No known abilities";
+            if (MMOWindowStyle.Active)
+                abilityGrid = MMOWindowStyle.List(abilityGrid, 0, 0);
         }
 
         private readonly System.Collections.Generic.List<(string id, int skill)> shown = new();
@@ -134,6 +136,7 @@ namespace RPGClone.UI
                     if (job && entry.skill > 0) CreateAbilityButton(null, next++, job, entry.skill);
                 }
             emptyText.gameObject.SetActive(next == 0);
+            if (MMOWindowStyle.Active) MMOWindowStyle.Height(abilityGrid, ((next + 1) / 2) * 64);
             for (int i = 0; i < abilityCount; i++)
             {
                 MMOAbilityDefinition ability = abilitySystem.KnownAbilities[i];
@@ -183,6 +186,13 @@ namespace RPGClone.UI
             label.rectTransform.anchorMax = Vector2.one;
             label.rectTransform.offsetMin = new Vector2(50f, 5f);
             label.rectTransform.offsetMax = new Vector2(-8f, -5f);
+            if (MMOWindowStyle.Active)
+            {
+                MMOHudStyle.Place(rectTransform, Vector2.up, column * 201, -row * 64, 195, 57);
+                MMOWindowStyle.Row(button, active);
+                MMOWindowStyle.Fit(label, 10, 14);
+                label.color = active ? MMOWindowStyle.Accent : MMOWindowStyle.Body;
+            }
 
             if (!ability)
             {

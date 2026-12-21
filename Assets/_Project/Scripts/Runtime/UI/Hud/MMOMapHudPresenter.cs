@@ -138,6 +138,12 @@ namespace RPGClone.UI
         private void LateUpdate()
         {
             UpdateLiveMapState(true);
+            if (MMOWindowStyle.Active && largeMapRoot && largeMapRoot.gameObject.activeSelf)
+            {
+                float scale = Mathf.Clamp01(Mathf.Min((root.rect.height - 32) / largeMapRoot.rect.height,
+                    (root.rect.width - 32) / largeMapRoot.rect.width));
+                largeMapRoot.localScale = Vector3.one * scale;
+            }
         }
 
         private void OnWillRenderCanvases()
@@ -467,6 +473,14 @@ namespace RPGClone.UI
             close.onClick.AddListener(CloseLargeMap);
             SetButtonTransform(close, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-16f, -16f));
             close.transform.SetAsLastSibling();
+            if (MMOWindowStyle.Active)
+            {
+                MMOHudStyle.ClearImage(frame.transform, true);
+                MMOWindowStyle.Header(largeMapRoot, largeMapZoneText, close, MMOHudGraphic.Shape.Map);
+                dim.transform.SetAsFirstSibling();
+                mapBorder.transform.SetSiblingIndex(2);
+                mapBorder.rectTransform.sizeDelta = new(LargeMapSize + 4, LargeMapSize + 4);
+            }
         }
 
         private static void SetButtonTransform(Button button, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 anchoredPosition)

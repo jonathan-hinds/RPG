@@ -102,6 +102,9 @@ namespace RPGClone.CharacterSelection
                 animator.Update(0f);
             }
 
+            // Preview instances are transient. Apply the same surface policy to base meshes
+            // and the equipped pieces after the appearance bindings are finished.
+            MMOCharacterUnlitMaterialUtility.ApplyVisibleMeshSurfaces(actor.transform);
             ApplyPresentation(actor, previewCamera, scaleMultiplier);
 
             return actor;

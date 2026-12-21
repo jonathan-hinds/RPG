@@ -61,7 +61,7 @@ namespace RPGClone.UI
             shadow.effectDistance = new Vector2(1, -1);
         }
 
-        private static void ButtonIcon(Button button, Shape icon, string hint, float size, float offset = 0)
+        internal static void ButtonIcon(Button button, Shape icon, string hint, float size, float offset = 0)
         {
             ClearImage(button.transform, true);
             Text old = MMOUiFactory.FindButtonLabel(button);

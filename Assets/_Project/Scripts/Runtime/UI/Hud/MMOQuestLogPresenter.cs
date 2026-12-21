@@ -115,6 +115,11 @@ namespace RPGClone.UI
 
             RectTransform viewport = rowsRoot;
             MMOUiFactory.DestroyChildren(viewport);
+            if (MMOWindowStyle.Active)
+            {
+                rowsRoot = MMOWindowStyle.List(viewport, 0, 0);
+                return;
+            }
             if (!viewport.GetComponent<RectMask2D>()) viewport.gameObject.AddComponent<RectMask2D>();
             ScrollRect scroll = viewport.GetComponent<ScrollRect>() ?? viewport.gameObject.AddComponent<ScrollRect>();
             rowsRoot = MMOUiFactory.CreateRect("Quest List", viewport);
@@ -135,7 +140,7 @@ namespace RPGClone.UI
             MMOUiFactory.DestroyChildren(rowsRoot);
             if (questLog == null || questLog.ActiveQuests.Count == 0)
             {
-                rowsRoot.sizeDelta = new Vector2(0f, 60f);
+                rowsRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 60);
                 Text empty = MMOUiFactory.CreateText("Empty", rowsRoot, 14, FontStyle.Normal, TextAnchor.UpperLeft);
                 empty.text = "No active quests.";
                 empty.color = new Color(0.82f, 0.76f, 0.66f, 1f);
@@ -152,18 +157,18 @@ namespace RPGClone.UI
                     if (state.UsesChecklist(objective) && objective.TargetRule == MMOQuestTargetRule.AllNamed)
                         sites += objective.Targets.Count;
                 float height = 104f + (collapsed.Contains(state.Quest) ? 0 : sites * 18f);
-                CreateQuestRow(state, y, height, sites > 0);
+                height = CreateQuestRow(state, y, height, sites > 0);
                 y += height + 8f;
             }
-            rowsRoot.sizeDelta = new Vector2(0f, y);
+            rowsRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, y);
         }
 
-        private void CreateQuestRow(MMOQuestRuntimeState state, float y, float height, bool checklist)
+        private float CreateQuestRow(MMOQuestRuntimeState state, float y, float height, bool checklist)
         {
             MMOQuestDefinition quest = state.Quest;
             if (quest == null)
             {
-                return;
+                return 0;
             }
 
             Image row = MMOUiFactory.CreateImage(quest.DisplayName, rowsRoot, new Color(0.052f, 0.044f, 0.034f, 0.96f));
@@ -195,6 +200,7 @@ namespace RPGClone.UI
                 var button = toggle.GetComponent<RectTransform>();
                 button.anchorMin = button.anchorMax = button.pivot = Vector2.right;
                 button.anchoredPosition = new Vector2(-8f, 8f);
+                MMOWindowStyle.ButtonSkin(toggle);
                 toggle.onClick.AddListener(() =>
                 {
                     if (expanded) collapsed.Add(quest);
@@ -215,6 +221,20 @@ namespace RPGClone.UI
             trackRect.anchorMax = new Vector2(1f, 1f);
             trackRect.pivot = new Vector2(1f, 1f);
             trackRect.anchoredPosition = new Vector2(-8f, -8f);
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.Panel(rect, state.Tracked ? MMOHudGraphic.Shape.SelectedCard : MMOHudGraphic.Shape.Card);
+                MMOWindowStyle.ActionButton(track, !state.Tracked);
+                name.rectTransform.sizeDelta = new(-114, 36);
+                MMOWindowStyle.Fit(name, 11, 15);
+                objectives.supportRichText = true;
+                objectives.fontSize = 14;
+                objectives.color = MMOWindowStyle.Body;
+                objectives.rectTransform.offsetMax = new(-12, -46);
+                height = Mathf.Max(88, 50 + objectives.preferredHeight + (checklist ? 44 : 12));
+                rect.sizeDelta = new(0, height);
+            }
+            return height;
         }
 
         private static string FormatObjectives(MMOQuestRuntimeState state, bool expanded)

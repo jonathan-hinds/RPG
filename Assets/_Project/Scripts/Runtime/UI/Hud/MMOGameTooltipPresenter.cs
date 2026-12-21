@@ -237,6 +237,11 @@ namespace RPGClone.UI
         {
             Image background = gameObject.GetComponent<Image>() ?? gameObject.AddComponent<Image>();
             background.raycastTarget = false;
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.Panel(transform, hit: false);
+                return;
+            }
             background.sprite = theme.PanelSprite;
             background.type = theme.PanelSprite != null && theme.PanelSprite.border.sqrMagnitude > 0f
                 ? Image.Type.Sliced

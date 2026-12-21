@@ -226,6 +226,13 @@ namespace RPGClone.UI
             colors.highlightedColor = new Color(1f, 0.82f, 0.25f, 1f);
             colors.pressedColor = new Color(0.8f, 0.62f, 0.18f, 1f);
             button.colors = colors;
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.Row(button);
+                text.fontSize = 13;
+                text.color = MMOWindowStyle.Body;
+                text.rectTransform.offsetMin = new(8, 0);
+            }
         }
 
         private void ConfigureContextAction(string buttonName, Action action)
@@ -489,6 +496,13 @@ namespace RPGClone.UI
             bool remoteAccepted = trade.IsAcceptedBy(remoteId);
             localTradePane.color = localAccepted ? AcceptedColor : WaitingColor;
             remoteTradePane.color = remoteAccepted ? AcceptedColor : WaitingColor;
+            if (MMOWindowStyle.Active)
+            {
+                localTradePane.color = localAccepted ? new Color32(25, 71, 68, 255) : MMOWindowStyle.Field;
+                remoteTradePane.color = remoteAccepted ? new Color32(25, 71, 68, 255) : MMOWindowStyle.Field;
+                if (localAccepted) localTradeName.text += "  •  Ready";
+                if (remoteAccepted) remoteTradeName.text += "  •  Ready";
+            }
             tradeButton.interactable = !localAccepted;
             MMOUiFactory.FindButtonLabel(tradeButton).text = localAccepted ? "Accepted" : "Trade";
             if (localCopperInput != null && !localCopperInput.isFocused)
@@ -517,6 +531,7 @@ namespace RPGClone.UI
             root.pivot = new Vector2(0.5f, 0.5f);
             root.anchoredPosition = Vector2.zero;
             root.sizeDelta = new Vector2(620f, 580f);
+            if (MMOWindowStyle.Active) root.sizeDelta = new(620, 538);
             RectTransform content = tradeWindow.ContentRoot;
             MMOUiFactory.DestroyChildren(content);
 
@@ -560,6 +575,12 @@ namespace RPGClone.UI
             playerName = MMOUiFactory.CreateText("Player Name", pane.transform, 13, FontStyle.Bold, TextAnchor.MiddleCenter);
             playerName.color = MMONpcWindowFrame.TitleColor;
             Place(playerName.rectTransform, new Vector2(10f, -6f), new Vector2(252f, 28f), new Vector2(0f, 1f));
+            if (MMOWindowStyle.Active)
+            {
+                outline.effectColor = new Color32(86, 100, 116, 255);
+                MMOHudStyle.Lettering(playerName, 15, MMOHudStyle.Gold);
+                MMOWindowStyle.Fit(playerName, 11, 15);
+            }
             return pane;
         }
 
@@ -594,6 +615,11 @@ namespace RPGClone.UI
             slotRect.anchoredPosition = Vector2.zero;
             slotRect.sizeDelta = new Vector2(44f, 44f);
             MMOSlotView slot = slotObject.GetComponent<MMOSlotView>() ?? MMOSlotView.Attach(slotObject);
+            if (MMOWindowStyle.Active)
+            {
+                slot.UseHudStyle();
+                row.color = new Color32(41, 54, 69, 160);
+            }
             slot.Present(MMOSlotPresentation.Empty());
             MMOItemTooltipTrigger.Bind(slotObject, null);
             if (local)
@@ -606,6 +632,7 @@ namespace RPGClone.UI
             itemName.color = MMONpcWindowFrame.BodyColor;
             itemName.raycastTarget = false;
             Place(itemName.rectTransform, new Vector2(52f, 0f), new Vector2(186f, 44f), new Vector2(0f, 1f));
+            if (MMOWindowStyle.Active) MMOWindowStyle.Fit(itemName, 11, 14);
             return slot;
         }
 
@@ -652,6 +679,11 @@ namespace RPGClone.UI
             text.rectTransform.offsetMax = new Vector2(-6f, -1f);
             MMOUiFactory.Stretch(text.rectTransform);
             input.textComponent = text;
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.Input(background);
+                MMOWindowStyle.Insets(text.rectTransform, 8, 2, 8, 2);
+            }
             input.contentType = InputField.ContentType.IntegerNumber;
             input.text = "0";
             return input;
@@ -681,6 +713,11 @@ namespace RPGClone.UI
         private Image CreateTooltipPanel(string objectName, Transform parent)
         {
             Image panel = MMOUiFactory.CreateImage(objectName, parent, MMONpcWindowFrame.BackgroundColor);
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.Panel(panel.transform);
+                return panel;
+            }
             Sprite sprite = Resources.Load<Sprite>(TooltipPanelResourcePath);
             if (sprite != null)
             {

@@ -155,6 +155,8 @@ namespace RPGClone.UI
             declineButton = FindOrCreateQuestButton("Decline Button", "Decline", new Vector2(0f, 0f), new Vector2(0f, 0f), Vector2.zero, MMOStandardWindow.QuestButtonSize);
             backButton = FindOrCreateQuestButton("Back Button", "Back", new Vector2(0f, 0f), new Vector2(0f, 0f), Vector2.zero, MMOStandardWindow.QuestButtonSize);
             completeButton = FindOrCreateQuestButton("Complete Button", "Complete Quest", new Vector2(1f, 0f), new Vector2(1f, 0f), Vector2.zero, MMOStandardWindow.QuestButtonSize);
+            if (MMOWindowStyle.Active)
+                dynamicRoot = MMOWindowStyle.List(dynamicRoot, 0, 52);
             HideActionButtons();
         }
 
@@ -207,6 +209,13 @@ namespace RPGClone.UI
 
             Text title = CreateText("Title", npc != null ? npc.DisplayName : walker?.Name ?? "Quest Giver", 20, FontStyle.Bold, TextAnchor.MiddleLeft, 0f, 0f, 40f);
             title.color = MMONpcWindowFrame.TitleColor;
+            if (MMOWindowStyle.Active)
+            {
+                GetComponent<MMOStandardWindow>().SetTitle(title.text);
+                title.text = npc ? "Available quests" : "Conversation";
+                title.color = MMOWindowStyle.Accent;
+                title.fontSize = 16;
+            }
 
             float y = 52f;
             List<MMOQuestDefinition> turnIns = npc != null && questLog != null ? questLog.GetTurnInQuestsForNpc(npc.NpcId) : new List<MMOQuestDefinition>();
@@ -232,8 +241,16 @@ namespace RPGClone.UI
             {
                 Text empty = CreateText("Empty", walker?.Greeting ?? "I have no work for you right now.", 14, FontStyle.Normal, TextAnchor.UpperLeft, 0f, y, 120f);
                 empty.color = MMONpcWindowFrame.BodyColor;
+                if (MMOWindowStyle.Active)
+                {
+                    empty.fontSize = 16;
+                    empty.color = MMOWindowStyle.Body;
+                    empty.rectTransform.sizeDelta = new(0, empty.preferredHeight + 4);
+                    y += empty.rectTransform.sizeDelta.y;
+                }
             }
 
+            if (MMOWindowStyle.Active) MMOWindowStyle.Height(dynamicRoot, y, true);
             ConfigureQuestActionButton(goodbyeButton, "Goodbye", true, Close);
         }
 
@@ -256,6 +273,11 @@ namespace RPGClone.UI
             MMOUiFactory.Stretch(label.rectTransform);
             label.rectTransform.offsetMin = new Vector2(12f, 0f);
             label.rectTransform.offsetMax = new Vector2(-12f, 0f);
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.Row(button, turnIn);
+                MMOWindowStyle.Fit(label, 11, 15);
+            }
         }
 
         private void OpenQuest(MMOQuestDefinition quest, bool turnIn)
@@ -285,13 +307,29 @@ namespace RPGClone.UI
             Text objective = CreateText("Objectives", quest.ObjectiveSummary, 13, FontStyle.Bold, TextAnchor.UpperLeft, 0f, 266f, 74f);
             objective.color = Color.white;
             MMOItemDefinition objectiveItem = GetFirstReferencedObjectiveItem(quest);
+            float objectiveY = 266, rewardY = 350;
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.Fit(title, 13, 20);
+                body.fontSize = 16;
+                body.lineSpacing = 1.12f;
+                body.color = MMOWindowStyle.Body;
+                body.rectTransform.sizeDelta = new(0, body.preferredHeight + 4);
+                objectiveY = 48 + body.rectTransform.sizeDelta.y + 18;
+                MMOWindowStyle.Caption(dynamicRoot, "OBJECTIVES", 0, objectiveY, 210);
+                objectiveY += 27;
+                objective.fontSize = 15;
+                objective.rectTransform.anchoredPosition = new(0, -objectiveY);
+                objective.rectTransform.sizeDelta = new(objectiveItem ? -52 : 0, 0);
+                objective.rectTransform.sizeDelta = new(objective.rectTransform.sizeDelta.x, objective.preferredHeight + 4);
+                rewardY = objectiveY + Mathf.Max(objectiveItem ? 42 : 0, objective.rectTransform.sizeDelta.y) + 18;
+            }
             if (objectiveItem != null)
             {
                 MMOItemTooltipTrigger.Bind(objective.gameObject, objectiveItem);
-                CreateObjectiveItemIcon(objectiveItem, 266f);
+                CreateObjectiveItemIcon(objectiveItem, objectiveY);
             }
 
-            float rewardY = 350f;
             MMOQuestRewardDefinition rewards = quest.Rewards;
             if (rewards != null)
             {
@@ -302,12 +340,19 @@ namespace RPGClone.UI
                     rewardText += $"  {MMOCurrencyWallet.FormatCopper(rewards.MoneyCopper)}";
                 }
 
-                CreateText("Reward Summary", rewardText, 13, FontStyle.Bold, TextAnchor.UpperLeft, 0f, rewardY, 24f).color = new Color(1f, 0.82f, 0.34f, 1f);
+                CreateText("Reward Summary", rewardText, MMOWindowStyle.Active ? 15 : 13, FontStyle.Bold, TextAnchor.UpperLeft, 0f, rewardY, 24f).color = new Color(1f, 0.82f, 0.34f, 1f);
                 rewardY += 30f;
                 rewardY = CreateGuaranteedRewards(rewards, rewardY);
+                if (MMOWindowStyle.Active && HasChoiceRewards(rewards))
+                {
+                    MMOWindowStyle.Caption(dynamicRoot, turnIn ? "CHOOSE ONE" : "CHOICE OF REWARD", 0, rewardY, 250);
+                    rewardY += 26;
+                }
                 CreateRewardChoices(rewards, rewardY, turnIn);
+                if (MMOWindowStyle.Active) rewardY += 54 * Mathf.CeilToInt(rewards.ChoiceItems.Count / 7f);
             }
 
+            if (MMOWindowStyle.Active) MMOWindowStyle.Height(dynamicRoot, rewardY, changedQuest);
             CreateActionButtons(turnIn);
         }
 
@@ -321,13 +366,17 @@ namespace RPGClone.UI
                     continue;
                 }
 
-                Button itemButton = CreateItemIconButton($"Reward {stack.Item.DisplayName}", stack.Item, stack.Quantity, new Vector2(index * 52f, -startY), false);
+                Button itemButton = CreateItemIconButton($"Reward {stack.Item.DisplayName}", stack.Item, stack.Quantity, RewardPosition(index, startY), false);
                 MMOItemTooltipTrigger.Bind(itemButton.gameObject, stack.Item);
                 index++;
             }
 
-            return index > 0 ? startY + 54f : startY;
+            return MMOWindowStyle.Active ? startY + 54 * Mathf.CeilToInt(index / 7f) : index > 0 ? startY + 54f : startY;
         }
+
+        private static Vector2 RewardPosition(int index, float y) => MMOWindowStyle.Active
+            ? new Vector2(index % 7 * 56, -y - index / 7 * 54)
+            : new Vector2(index * 52, -y);
 
         private void CreateRewardChoices(MMOQuestRewardDefinition rewards, float startY, bool canChoose)
         {
@@ -345,7 +394,7 @@ namespace RPGClone.UI
                 }
 
                 bool isSelected = canChoose && selectedReward == item;
-                Button choice = CreateItemIconButton($"Reward {item.DisplayName}", item, 0, new Vector2(index * 52f, -startY), isSelected);
+                Button choice = CreateItemIconButton($"Reward {item.DisplayName}", item, 0, RewardPosition(index, startY), isSelected);
                 MMOItemTooltipTrigger.Bind(choice.gameObject, item);
                 if (canChoose)
                 {
@@ -499,6 +548,11 @@ namespace RPGClone.UI
                 rect.sizeDelta = size;
             }
 
+            if (MMOWindowStyle.Active)
+            {
+                MMOHudStyle.Place(button.transform, anchor, 0, 0, 154, 36);
+                MMOWindowStyle.ActionButton(button, anchor.x == 1);
+            }
             Text text = MMOUiFactory.FindButtonLabel(button);
             if (text != null)
             {

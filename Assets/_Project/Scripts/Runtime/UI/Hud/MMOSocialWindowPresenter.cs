@@ -38,6 +38,25 @@ namespace RPGClone.UI
             rect.pivot = new Vector2(0f, 1f);
             rect.anchoredPosition = new Vector2(14f, -378f);
             leave.onClick.AddListener(() => MMORealmCommands.Send("group.leave"));
+            if (MMOWindowStyle.Active)
+            {
+                ((RectTransform)transform).sizeDelta = new(462, 496);
+                MMOHudStyle.Lettering(characterText, 20, MMOHudStyle.Gold);
+                realmText.color = MMOWindowStyle.Accent;
+                realmText.fontSize = 15;
+                partyText.fontSize = 15;
+                partyText.lineSpacing = 1.2f;
+                help.color = MMOWindowStyle.Muted;
+                help.fontSize = 14;
+                MMOWindowStyle.Caption(content, "PARTY", 14, 89, 100);
+                var members = MMOUiFactory.CreateRect("Party members", content);
+                MMOHudStyle.Place(members, Vector2.up, 0, -115, 406, 158);
+                MMOWindowStyle.Panel(members, MMOHudGraphic.Shape.Card, false);
+                members.SetAsFirstSibling();
+                partyText.rectTransform.anchoredPosition = new(14, -128);
+                MMOWindowStyle.ButtonSkin(leave);
+                MMOHudStyle.Place(leave.transform, Vector2.right, 0, 0, 148, 36);
+            }
         }
 
         private static Text Label(Transform parent, string name, float y, float height)

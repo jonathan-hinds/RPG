@@ -144,6 +144,7 @@ namespace RPGClone.UI
 
             outline.effectColor = new Color(0.72f, 0.63f, 0.42f, 1f);
             outline.effectDistance = new Vector2(1f, -1f);
+            if (MMOWindowStyle.Active) MMOWindowStyle.Panel(transform, hit: false);
 
             contentRoot = MMOUiFactory.CreateRect("Content", transform);
             contentRoot.anchorMin = Vector2.zero;
@@ -596,6 +597,7 @@ namespace RPGClone.UI
 
             outline.effectColor = new Color(0.72f, 0.63f, 0.42f, 1f);
             outline.effectDistance = new Vector2(1f, -1f);
+            if (MMOWindowStyle.Active) MMOWindowStyle.Panel(transform, hit: false);
 
             contentRoot = MMOUiFactory.CreateRect("Content", transform);
             contentRoot.anchorMin = Vector2.zero;

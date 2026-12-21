@@ -39,6 +39,7 @@ namespace RPGClone.Rendering
                 return;
             }
 
+            if (renderingData.cameraData.camera == UI.MMOCharacterModelView.PreviewCamera) return;
             CameraType cameraType = renderingData.cameraData.cameraType;
             if (cameraType != CameraType.Game && cameraType != CameraType.SceneView)
             {

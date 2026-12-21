@@ -260,6 +260,21 @@ namespace RPGClone.UI
                 moneyText.rectTransform.anchoredPosition = new Vector2(0f, -4f);
                 moneyText.rectTransform.sizeDelta = new Vector2(-12f, 22f);
             }
+
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.MoneyLine(content, moneyText, "MERCHANT");
+                MMOWindowStyle.Insets(stockRoot, 0, 34, 0, 98);
+                MMOHudStyle.Place(previousButton.transform, Vector2.zero, 0, 0, 96, 34);
+                MMOHudStyle.Place(nextButton.transform, Vector2.right, 0, 0, 96, 34);
+                MMOHudStyle.Place(pageText.transform, new(.5f, 0), 0, 0, 180, 34);
+                MMOHudStyle.Place(statusText.transform, Vector2.zero, 0, 43, 405, 42);
+                MMOWindowStyle.ButtonSkin(previousButton);
+                MMOWindowStyle.ButtonSkin(nextButton);
+                statusText.fontSize = pageText.fontSize = 14;
+                statusText.color = MMOWindowStyle.Muted;
+                statusText.text = "Right-click to buy. Right-click an item in your bags to sell.";
+            }
         }
 
         private void Refresh()
@@ -284,6 +299,7 @@ namespace RPGClone.UI
 
         private void CreateStockSlot(MMOVendorStockEntry entry, int index)
         {
+            if (MMOWindowStyle.Active && (entry == null || !entry.IsValid)) return;
             Button card = MMOUiFactory.CreateTextButton($"Vendor Slot {index + 1}", stockRoot, string.Empty, new Vector2(CardWidth, CardHeight), MMONpcWindowFrame.PanelColor);
             RectTransform rect = card.GetComponent<RectTransform>();
             int column = index % Columns;
@@ -293,6 +309,11 @@ namespace RPGClone.UI
             rect.pivot = new Vector2(0f, 1f);
             rect.anchoredPosition = new Vector2(column * (CardWidth + CardSpacing), -row * (CardHeight + CardSpacing));
             rect.sizeDelta = new Vector2(CardWidth, CardHeight);
+            if (MMOWindowStyle.Active)
+            {
+                MMOWindowStyle.Row(card);
+                MMOHudStyle.Place(rect, Vector2.up, column * 207, -row * 81, 199, 73);
+            }
 
             if (entry == null || !entry.IsValid)
             {
@@ -333,6 +354,16 @@ namespace RPGClone.UI
             price.rectTransform.pivot = new Vector2(0f, 0f);
             price.rectTransform.anchoredPosition = new Vector2(56f, 6f);
             price.rectTransform.sizeDelta = new Vector2(-64f, 18f);
+            if (MMOWindowStyle.Active)
+            {
+                MMOHudStyle.Place(iconRect, new(0, .5f), 7, 0, 46, 46);
+                MMOHudStyle.Place(itemName.transform, Vector2.up, 61, -6, 131, 39);
+                MMOWindowStyle.Fit(itemName, 10, 14);
+                MMOHudStyle.Place(price.transform, Vector2.zero, 61, 8, 130, 18);
+                price.alignment = TextAnchor.MiddleLeft;
+                price.fontSize = 13;
+                price.color = MMOHudStyle.Gold;
+            }
 
             MMOVendorItemPurchaseTrigger buyTrigger = card.gameObject.GetComponent<MMOVendorItemPurchaseTrigger>();
             if (buyTrigger == null)
