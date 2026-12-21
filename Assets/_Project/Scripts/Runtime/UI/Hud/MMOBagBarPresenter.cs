@@ -28,6 +28,7 @@ namespace RPGClone.UI
         private Vector2 lastViewportSize;
         private bool windowPoolInitialized;
         private bool suppressReflow;
+        private float hudInset = 120;
 
         private void Awake()
         {
@@ -159,6 +160,11 @@ namespace RPGClone.UI
 
             RemoveClosedWindowsFromOrder();
             lastViewportSize = viewport.rect.size;
+            if (MMOHudStyle.Enabled)
+            {
+                LayoutHudWindows();
+                return;
+            }
             float viewportHeight = viewport.rect.height;
             float availableTop = viewportHeight - Mathf.Max(0f, viewportTopInset);
             float columnWidth = Mathf.Max(1f, ((RectTransform)inventoryPanel.transform).rect.width);
@@ -197,6 +203,49 @@ namespace RPGClone.UI
                     ? windowHeight
                     : currentColumnHeight + windowSpacing + windowHeight;
                 windowRect.SetAsLastSibling();
+            }
+        }
+
+        internal void SetHudInset(float inset)
+        {
+            if (Mathf.Approximately(inset, hudInset)) return;
+            hudInset = inset;
+            if (openWindowOrder.Count > 0) ReflowOpenWindows();
+        }
+
+        private void LayoutHudWindows()
+        {
+            // Reserve the minimap corner and the lower controls. Shrink only if all columns won't fit.
+            const float gap = 8;
+            float height = Mathf.Max(1, lastViewportSize.y - hudInset - 270);
+            float width = Mathf.Max(1, lastViewportSize.x - 40);
+            float scale = 1;
+            for (int i = 0; i < openWindowOrder.Count; i++)
+            {
+                var window = (RectTransform)bagWindows[openWindowOrder[i]].transform;
+                scale = Mathf.Min(scale, height / window.rect.height);
+            }
+            int columns = 0;
+            float y = 0;
+            foreach (int index in openWindowOrder)
+            {
+                var window = (RectTransform)bagWindows[index].transform;
+                if (y > 0 && y + window.rect.height > height / scale)
+                {
+                    columns++;
+                    y = 0;
+                }
+                window.anchorMin = window.anchorMax = window.pivot = new Vector2(1, 0);
+                window.anchoredPosition = new Vector2(-columns * (MMOHudStyle.BagWidth + gap), y);
+                y += window.rect.height + gap;
+            }
+            scale = Mathf.Min(scale, width / ((columns + 1) * (MMOHudStyle.BagWidth + gap)));
+            foreach (int index in openWindowOrder)
+            {
+                var window = (RectTransform)bagWindows[index].transform;
+                window.anchoredPosition = new Vector2(-20, hudInset) + window.anchoredPosition * scale;
+                window.localScale = Vector3.one * scale;
+                window.SetAsLastSibling();
             }
         }
 
@@ -313,7 +362,7 @@ namespace RPGClone.UI
                 {
                     presentation = new MMOSlotPresentation(
                         secondaryText: capacity > 0 ? capacity.ToString() : null,
-                        centerText: bagIndex < 0 ? "BP" : "+",
+                        centerText: MMOHudStyle.Enabled ? null : bagIndex < 0 ? "BP" : "+",
                         iconTint: bagIndex < 0 ? Color.white : new Color(0.72f, 0.68f, 0.58f, 0.72f));
                     MMOItemTooltipTrigger tooltip = slot.GetComponent<MMOItemTooltipTrigger>();
                     if (tooltip != null)
@@ -322,7 +371,13 @@ namespace RPGClone.UI
                     }
                 }
 
-                MMOSlotView.Attach(slot.gameObject).Present(presentation);
+                var view = MMOSlotView.Attach(slot.gameObject);
+                if (MMOHudStyle.Enabled)
+                {
+                    view.UseHudStyle();
+                    MMOHudStyle.BagSlot(slot, visualIndex, bagIndex < 0, bag == null);
+                }
+                view.Present(presentation);
                 MMOBagSlotInteraction interaction = slot.GetComponent<MMOBagSlotInteraction>();
                 interaction?.Configure(this, inventory, bagIndex);
             }

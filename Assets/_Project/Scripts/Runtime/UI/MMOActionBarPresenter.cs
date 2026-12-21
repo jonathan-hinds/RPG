@@ -323,7 +323,7 @@ namespace RPGClone.UI
 
             bool hasAuthoredLayout = transform.childCount > 0;
             RectTransform root = (RectTransform)transform;
-            if (!hasAuthoredLayout)
+            if (!hasAuthoredLayout && !MMOHudStyle.Enabled)
             {
                 Vector2 requiredSize = new((48f * slotCount) + (4f * (slotCount - 1)) + 12f, 56f);
                 root.sizeDelta = new Vector2(
@@ -333,6 +333,12 @@ namespace RPGClone.UI
             }
 
             ResolveAuthoredSlotButtons();
+
+            if (MMOHudStyle.Enabled)
+            {
+                MMOPanelSkin.ApplyActionBar(gameObject);
+                MMOHudStyle.Draw(root, MMOHudGraphic.Shape.Tray).transform.SetAsFirstSibling();
+            }
 
             for (int i = 0; i < buttons.Count; i++)
             {
@@ -346,12 +352,7 @@ namespace RPGClone.UI
 
         private void ResolveAuthoredSlotButtons()
         {
-            if (buttons.Count > 0)
-            {
-                return;
-            }
-
-            for (int index = 0; index < slotCount; index++)
+            for (int index = buttons.Count; index < slotCount; index++)
             {
                 Transform existing = transform.Find($"Action Slot {index + 1}");
                 if (existing == null)
@@ -404,6 +405,16 @@ namespace RPGClone.UI
                 ?? buttonObject.AddComponent<MMOActionBarSlotView>();
             slotView.Configure(this, index);
             MMOSlotView sharedSlotView = MMOSlotView.Attach(buttonObject);
+            if (MMOHudStyle.Enabled)
+            {
+                button.transition = Selectable.Transition.None;
+                sharedSlotView.UseHudStyle();
+                int col = index % MMOHudStyle.Columns;
+                int row = index / MMOHudStyle.Columns;
+                MMOHudStyle.Place(rectTransform, Vector2.zero,
+                    12 + col * MMOHudStyle.ActionStride, 8 + row * MMOHudStyle.ActionStride,
+                    MMOHudStyle.ActionSize, MMOHudStyle.ActionSize);
+            }
             sharedSlotView.Present(MMOSlotPresentation.Empty());
             MMOAbilityTooltipTrigger tooltipTrigger = buttonObject.GetComponent<MMOAbilityTooltipTrigger>()
                 ?? buttonObject.AddComponent<MMOAbilityTooltipTrigger>();
@@ -489,7 +500,8 @@ namespace RPGClone.UI
 
         private void EnsureSlotState()
         {
-            slotCount = Mathf.Max(DefaultSlotCount, slotCount);
+            int minimum = MMOHudStyle.Enabled ? MMOHudStyle.Columns * MMOHudStyle.ActionRows : DefaultSlotCount;
+            slotCount = Mathf.Max(minimum, slotCount);
             slots ??= new List<MMOActionBarSlot>();
             while (slots.Count < slotCount)
             {
@@ -532,6 +544,11 @@ namespace RPGClone.UI
 
         private static string GetKeyLabel(Key key)
         {
+            if (MMOHudStyle.Enabled)
+            {
+                if (key == Key.Minus) return "-";
+                if (key == Key.Equals) return "=";
+            }
             string value = key.ToString();
             return value.StartsWith("Digit") ? value["Digit".Length..] : value;
         }

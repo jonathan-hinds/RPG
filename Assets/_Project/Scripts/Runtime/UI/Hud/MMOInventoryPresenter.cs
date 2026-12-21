@@ -25,6 +25,7 @@ namespace RPGClone.UI
         private RectTransform slotGrid;
         private Text moneyText;
         private Text titleText;
+        private Text spaceText;
         private Vector2 authoredPanelSize;
         private bool authoredPanelSizeCaptured;
 
@@ -165,7 +166,7 @@ namespace RPGClone.UI
                 authoredPanelSizeCaptured = true;
             }
 
-            if (!hasAuthoredLayout)
+            if (!hasAuthoredLayout && !MMOHudStyle.Enabled)
             {
                 MMOPanelSkin.ApplyBagPanel(gameObject);
             }
@@ -251,6 +252,9 @@ namespace RPGClone.UI
                 moneyText.rectTransform.anchoredPosition = new Vector2(-18f, 10f);
                 moneyText.rectTransform.sizeDelta = new Vector2(-36f, 28f);
             }
+
+            if (MMOHudStyle.Enabled && spaceText == null)
+                spaceText = MMOHudStyle.Inventory(transform, titleText, moneyText, closeButton, slotGrid);
         }
 
         private void Refresh()
@@ -277,14 +281,19 @@ namespace RPGClone.UI
 
             int slotCount = inventory != null ? inventory.GetBagCapacity(displayedBagIndex) : 0;
             int rows = Mathf.Max(1, Mathf.CeilToInt(slotCount / (float)Columns));
-            ((RectTransform)transform).sizeDelta = new Vector2(
-                authoredPanelSize.x,
-                authoredPanelSize.y + (rows - BackpackRows) * SlotStride);
+            ((RectTransform)transform).sizeDelta = MMOHudStyle.Enabled
+                ? new Vector2(MMOHudStyle.BagWidth, 92 + rows * MMOHudStyle.BagStride)
+                : new Vector2(authoredPanelSize.x, authoredPanelSize.y + (rows - BackpackRows) * SlotStride);
+            int free = 0;
             for (int i = 0; i < slotCount; i++)
             {
                 int globalSlotIndex = inventory.GetBagStartIndex(displayedBagIndex) + i;
-                CreateSlot(i, globalSlotIndex, inventory.GetSlot(globalSlotIndex));
+                MMOItemStack stack = inventory.GetSlot(globalSlotIndex);
+                if (stack == null || stack.IsEmpty) free++;
+                CreateSlot(i, globalSlotIndex, stack);
             }
+
+            if (spaceText != null) spaceText.text = $"{free} free";
 
             for (int i = 0; i < slotGrid.childCount; i++)
             {
@@ -345,7 +354,14 @@ namespace RPGClone.UI
             }
 
             useTrigger.Configure(inventory, globalSlotIndex);
-            MMOSlotView.Attach(slot.gameObject).Present(MMOSlotPresentation.Empty());
+            var view = MMOSlotView.Attach(slot.gameObject);
+            if (MMOHudStyle.Enabled)
+            {
+                float stride = MMOHudStyle.BagStride;
+                MMOHudStyle.Place(rectTransform, Vector2.up, column * stride, -row * stride, stride - 4, stride - 4);
+                view.UseHudStyle();
+            }
+            view.Present(MMOSlotPresentation.Empty());
 
             if (!hasItem)
             {

@@ -57,6 +57,8 @@ namespace RPGClone.UI
         private Text secondaryText;
         private Text centerText;
         private Text cooldownText;
+        private MMOHudGraphic hudOutline;
+        private static Sprite sweepSprite;
 
         private MMOSlotPresentation presentation;
         private MMOSlotDropState dropState;
@@ -97,6 +99,43 @@ namespace RPGClone.UI
             return view;
         }
 
+        // Opt in per slot so vendors, equipment, spellbook and other shared views retain their art.
+        internal void UseHudStyle()
+        {
+            if (hudOutline != null) return;
+            EnsureVisualTree();
+            MMOHudStyle.ClearImage(transform, true);
+            MMOUiFactory.Stretch(layerRoot);
+            foreach (Image legacy in new[] { emptyBackground, normalFrame, borderTint, hoverFrame,
+                         pressedFrame, selectedFrame, activeFrame, validDropFrame, invalidDropFrame })
+                legacy.enabled = false;
+
+            MMOHudStyle.Draw(layerRoot, MMOHudGraphic.Shape.Socket).transform.SetAsFirstSibling();
+            hudOutline = MMOHudStyle.Draw(layerRoot, MMOHudGraphic.Shape.Outline);
+            foreach (Image overlay in new[] { icon, cooldown, disabledOverlay, unavailableOverlay, attentionOverlay, procGlow })
+                SetInset(overlay.rectTransform, 3);
+
+            // Unity's radial Image fill needs a sprite even for a flat color sweep.
+            if (sweepSprite == null)
+            {
+                var white = Texture2D.whiteTexture;
+                sweepSprite = Sprite.Create(white, new Rect(0, 0, white.width, white.height), new Vector2(.5f, .5f));
+                sweepSprite.hideFlags = HideFlags.HideAndDontSave;
+            }
+            cooldown.sprite = sweepSprite;
+            cooldown.type = Image.Type.Filled;
+            cooldown.fillMethod = Image.FillMethod.Radial360;
+            cooldown.fillOrigin = 2;
+            cooldown.fillClockwise = false;
+            attentionOverlay.sprite = procGlow.sprite = null;
+            procGlow.color = new Color(1, .7f, .2f, .25f);
+            MMOHudStyle.Lettering(primaryText, 15, Color.white);
+            MMOHudStyle.Lettering(secondaryText, 13, MMOHudStyle.Gold);
+            MMOHudStyle.Lettering(centerText, 14, Color.white);
+            MMOHudStyle.Lettering(cooldownText, 17, Color.white);
+            RefreshStates();
+        }
+
         public void Present(MMOSlotPresentation newPresentation)
         {
             presentation = newPresentation;
@@ -106,6 +145,7 @@ namespace RPGClone.UI
 
         public void SetCooldown(float normalizedRemaining, string label)
         {
+            if (hudOutline != null && normalizedRemaining <= 0 && presentation.CooldownNormalized <= 0) return;
             presentation = new MMOSlotPresentation(
                 icon: presentation.Icon,
                 categorySilhouette: presentation.CategorySilhouette,
@@ -503,6 +543,18 @@ namespace RPGClone.UI
             validDropFrame.gameObject.SetActive(showValidDrop);
             invalidDropFrame.gameObject.SetActive(showInvalidDrop);
             borderTint.gameObject.SetActive(presentation.BorderTint.a > 0.001f && !hasSemanticState);
+            if (hudOutline != null)
+            {
+                Color rim = showInvalidDrop ? invalidDropFrame.color
+                    : showValidDrop ? validDropFrame.color
+                    : showPressed ? pressedFrame.color
+                    : showActive ? activeFrame.color
+                    : showSelected ? selectedFrame.color
+                    : showHover ? MMOHudStyle.Gold
+                    : borderTint.color;
+                hudOutline.color = rim;
+                hudOutline.enabled = rim.a > .001f;
+            }
             ApplyIconTint();
         }
 

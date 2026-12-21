@@ -401,6 +401,9 @@ namespace RPGClone.UI
             minimapZoneText.rectTransform.anchoredPosition = new Vector2(-20f, -MinimapDiameter - 10f);
             minimapZoneText.rectTransform.sizeDelta = new Vector2(190f, 22f);
             minimapZoneText.color = new Color(1f, 0.86f, 0.42f, 1f);
+            if (MMOHudStyle.Enabled)
+                MMOHudStyle.Minimap(minimapRoot, minimapMask, minimapMarkerLayer, border,
+                    minimapZoneText, zoomIn, zoomOut, mapButton);
         }
 
         private void BuildLargeMap()

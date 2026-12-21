@@ -107,6 +107,8 @@ namespace RPGClone.UI
             label = MMOUiFactory.CreateText("Label", transform, 10, FontStyle.Bold, TextAnchor.MiddleCenter);
             label.color = Color.white;
             MMOUiFactory.Stretch(label.rectTransform);
+            if (MMOHudStyle.Enabled)
+                MMOHudStyle.Experience(background, fill, label);
         }
 
         private void Refresh()

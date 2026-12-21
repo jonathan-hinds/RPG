@@ -20,6 +20,35 @@ namespace RPGClone.UI
         [SerializeField] private MMOReturnToCharacterSelectionController returnToCharacterSelectionController;
 
         private RectTransform menuButtons;
+        private RectTransform experienceRect;
+        private RectTransform castRect;
+        private float layoutWidth;
+        private int layoutRows;
+
+        private void Start()
+        {
+            if (!MMOHudStyle.Enabled || transform.parent == null) return;
+            experienceRect = transform.parent.GetComponentInChildren<MMOExperienceBarPresenter>(true)?.transform as RectTransform;
+            castRect = transform.parent.GetComponentInChildren<MMOCastBarPresenter>(true)?.transform as RectTransform;
+            layoutRows = 0;
+            RefreshLayout();
+        }
+
+        private void OnRectTransformDimensionsChange() => RefreshLayout();
+
+        private void LateUpdate() => RefreshLayout();
+
+        private void RefreshLayout()
+        {
+            if (!MMOHudStyle.Enabled || actionBar == null || menuButtons == null || bagBar == null) return;
+            float width = ((RectTransform)transform).rect.width;
+            int rows = Mathf.Max(1, Mathf.CeilToInt(actionBar.Slots.Count / (float)MMOHudStyle.Columns));
+            if (Mathf.Approximately(width, layoutWidth) && layoutRows == rows) return;
+            layoutWidth = width;
+            layoutRows = rows;
+            float inset = MMOHudStyle.LayoutBars(width, rows, actionBar.transform, menuButtons, bagBar.transform, experienceRect, castRect);
+            bagBar.SetHudInset(inset);
+        }
 
         private void Awake()
         {
@@ -116,7 +145,7 @@ namespace RPGClone.UI
                 root.sizeDelta = new Vector2(1080f, 96f);
             }
 
-            if (!hasAuthoredLayout)
+            if (!hasAuthoredLayout && !MMOHudStyle.Enabled)
             {
                 MMOPanelSkin.ApplyBottomHud(gameObject);
             }
@@ -155,6 +184,12 @@ namespace RPGClone.UI
                     actionRect.pivot = new Vector2(0f, 0.5f);
                     actionRect.anchoredPosition = new Vector2(12f, 0f);
                 }
+            }
+
+            if (MMOHudStyle.Enabled)
+            {
+                MMOHudStyle.Bottom(root, menuButtons, bagBar.transform);
+                layoutRows = 0;
             }
         }
 

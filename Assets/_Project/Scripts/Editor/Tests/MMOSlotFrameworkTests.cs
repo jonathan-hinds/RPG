@@ -577,6 +577,37 @@ namespace RPGClone.Tests
         }
 
         [Test]
+        public void ActionBarCanGrowAndReuseASecondRowAfterInitialBinding()
+        {
+            GameObject root = new("Action Bar", typeof(RectTransform));
+            MMOItemDefinition item = ScriptableObject.CreateInstance<MMOItemDefinition>();
+            try
+            {
+                var presenter = root.AddComponent<MMOActionBarPresenter>();
+                presenter.ApplySlots(null);
+                var slots = presenter.Slots.ToList();
+                int firstRow = slots.Count;
+                slots[0].SetItem(item);
+                slots.AddRange(Enumerable.Range(0, firstRow).Select(_ => new MMOActionBarSlot()));
+                presenter.ApplySlots(slots);
+                Transform last = root.transform.Find($"Action Slot {slots.Count}");
+                Assert.That(last, Is.Not.Null);
+                presenter.AcceptDrop(slots.Count - 1, MMOSlotDragPayload.ActionBarItem(item, presenter, 0));
+                Assert.That(presenter.Slots[^1].item, Is.SameAs(item));
+                presenter.ApplySlots(slots.Take(firstRow).ToList());
+                Assert.That(last.gameObject.activeSelf, Is.False);
+                presenter.ApplySlots(slots);
+                Assert.That(last.gameObject.activeSelf, Is.True);
+                Assert.That(root.GetComponentsInChildren<MMOActionBarSlotView>(true).Length, Is.EqualTo(slots.Count));
+            }
+            finally
+            {
+                Object.DestroyImmediate(item);
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        [Test]
         public void ActionBarSwapPreservesBothBindingsAndKeys()
         {
             GameObject actionBarObject = new("Action Bar", typeof(RectTransform));
