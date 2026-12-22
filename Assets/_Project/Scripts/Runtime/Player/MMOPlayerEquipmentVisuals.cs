@@ -23,6 +23,9 @@ namespace RPGClone.Player
         private readonly Dictionary<Renderer, Material[]> originalMaterials = new();
         private MMOCharacterEquipment subscribedEquipment;
         private MMOCombatant subscribedCombatant;
+        private MMOPlayerCombatAnimator combatAnimator;
+        private bool stowForCasting;
+        private bool useAttackGrip;
         private IMMOPlayerLocomotionSource locomotionSource;
         private int lastEquipmentSignature;
         private bool hasAttachmentPresentationOverride;
@@ -74,6 +77,8 @@ namespace RPGClone.Player
         private void LateUpdate()
         {
             EnsureReferences();
+            stowForCasting = combatAnimator != null && combatAnimator.UsesCastingPose;
+            useAttackGrip = combatAnimator != null && combatAnimator.UsesWeaponAttackPose;
             SubscribeToEquipment();
             SubscribeToCombatant();
             int equipmentSignature = CalculateEquipmentSignature();
@@ -852,6 +857,11 @@ namespace RPGClone.Player
 
         private void EnsureReferences()
         {
+            if (combatAnimator == null)
+            {
+                TryGetComponent(out combatAnimator);
+            }
+
             if (equipment == null)
             {
                 equipment = GetComponent<MMOCharacterEquipment>();
@@ -939,6 +949,7 @@ namespace RPGClone.Player
                 foreach (MMOEquipmentVisualDefinition visualDefinition in directVisualDefinitions)
                 {
                     hash = hash * 31 + (visualDefinition != null ? visualDefinition.GetHashCode() : 0);
+                    hash = hash * 31 + (int)ResolveAttachmentPresentationState(visualDefinition);
                 }
 
                 return hash;
@@ -962,6 +973,16 @@ namespace RPGClone.Player
             if (hasAttachmentPresentationOverride)
             {
                 return attachmentPresentationOverride;
+            }
+
+            if (stowForCasting)
+            {
+                return MMOEquipmentAttachmentPresentationState.Stowed;
+            }
+
+            if (useAttackGrip && visualDefinition != null && visualDefinition.EquipmentSlot == MMOEquipmentSlotType.MainHand)
+            {
+                return MMOEquipmentAttachmentPresentationState.Ready;
             }
 
             return MMOEquipmentAttachmentPresentationResolver.Resolve(

@@ -52,6 +52,36 @@ namespace RPGClone.Player
         private bool damageReactionActive;
         private bool castInProgress;
 
+        // The upper body can take over an action that started on the base layer.
+        // Keep the striking grip even if the legs are playing a run cycle.
+        public bool UsesWeaponAttackPose => isActiveAndEnabled && layeredActionPlayer.ActionActive
+            && Time.time < attackPriorityUntil;
+
+        // Keep both hands free through the release and the crossfade out of it.
+        public bool UsesCastingPose
+        {
+            get
+            {
+                if (!isActiveAndEnabled || !IsAnimatorReady()) return false;
+                if (IsCastingLayer(0)) return true;
+                int upper = layeredActionPlayer.UpperBodyLayerIndex;
+                return upper > 0 && upper < animator.layerCount && animator.GetLayerWeight(upper) > 0f
+                    && IsCastingLayer(upper);
+            }
+        }
+
+        private bool IsCastingLayer(int layer)
+        {
+            return IsCastState(animator.GetCurrentAnimatorStateInfo(layer).fullPathHash)
+                || (animator.IsInTransition(layer) && IsCastState(animator.GetNextAnimatorStateInfo(layer).fullPathHash));
+        }
+
+        private static bool IsCastState(int hash)
+        {
+            return hash == CastingStateHash || hash == CastStateHash
+                || hash == UpperBodyCastingStateHash || hash == UpperBodyCastStateHash;
+        }
+
         public string DebugLastRequestedState => lastRequestedState;
         public bool DebugLastBaseLayerBusy => lastBaseLayerBusy;
         public bool DebugLastAnimatorReady => lastAnimatorReady;

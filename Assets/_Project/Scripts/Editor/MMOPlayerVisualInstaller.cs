@@ -304,6 +304,7 @@ namespace RPGClone.EditorTools
                 "CharacterTest_Attack2H",
                 false,
                 0);
+            MMOWeaponSwingBaker.Bake(PlayerModelPath, attack, twoHandAttack);
             AnimationClip damage = ExtractBestAnimationClip(
                 PlayerModelFolder + "/CombatDamage.fbx",
                 new[] { "damage", "hit", "hurt" },
