@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using RPGClone.Abilities;
 using RPGClone.Characters;
 using RPGClone.Combat;
+using RPGClone.Enemies;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -49,10 +50,16 @@ namespace RPGClone.Animation
         private int nextAttackIndex;
         private bool dead;
         private float castReturnTime;
+        private float pendingAttackUntil;
+        private MMOEnemyController enemy;
+        private MMOEnemyGrounding grounding;
+        private float restHeight;
 
         private void Awake()
         {
+            enemy = GetComponent<MMOEnemyController>();
             EnsureReferences();
+            if (visualRoot) restHeight = visualRoot.localPosition.y;
             ApplyCreatureSurfacePolicy();
             ApplyAnimationSet();
             layeredActionPlayer.Configure(animator, LocomotionHash);
@@ -87,6 +94,7 @@ namespace RPGClone.Animation
 
         private void OnDisable()
         {
+            pendingAttackUntil = 0;
             layeredActionPlayer.Reset();
             layeredMovementState.Reset();
             if (abilitySystem != null)
@@ -123,13 +131,43 @@ namespace RPGClone.Animation
             }
 
             float worldSpeed = dead ? 0f : GetWorldSpeed();
-            animator.SetFloat(
-                MoveSpeedHash,
-                animationSet.NormalizeMoveSpeed(worldSpeed),
-                animationSet.MovementDampSeconds,
-                Time.deltaTime);
-            layeredActionPlayer.PromoteToUpperBodyIfMoving(IsMovingForLayeredAction(worldSpeed));
+            float blend = animationSet.NormalizeMoveSpeed(worldSpeed);
+            if (enemy)
+            {
+                // The proxy already traverses a finite network segment. Filtering its
+                // speed again lets an idle pose travel and a planted body keep running.
+                animator.SetFloat(MoveSpeedHash, blend);
+                if (pendingAttackUntil > 0 && (blend == 0 || Time.time >= pendingAttackUntil))
+                {
+                    pendingAttackUntil = 0;
+                    PlayAttack();
+                }
+            }
+            else
+            {
+                animator.SetFloat(MoveSpeedHash, blend, animationSet.MovementDampSeconds, Time.deltaTime);
+            }
+
+            bool moving = IsMovingForLayeredAction(worldSpeed);
+            layeredActionPlayer.PromoteToUpperBodyIfMoving(moving);
+            if (enemy && moving && layeredActionPlayer.ActionActive && !layeredActionPlayer.UsingUpperBodyLayer)
+            {
+                // Some quadrupeds have no usable mask. Restore the stride on renewed pursuit.
+                layeredActionPlayer.Stop(.05f);
+                castReturnTime = 0;
+            }
             lastPosition = transform.position;
+        }
+
+        private void LateUpdate()
+        {
+            if (!enemy || !visualRoot || visualRoot == transform || !animationSet
+                || Multiplayer.MMORealmConfiguration.IsServerProcess) return;
+            Vector3 local = visualRoot.localPosition;
+            float height = restHeight + grounding.Sample(transform) + animationSet.EnemyGroundOffset;
+            if (Mathf.Abs(local.y - height) <= .0001f) return;
+            local.y = height;
+            visualRoot.localPosition = local;
         }
 
         public void Configure(MMOCreatureAnimationSet newAnimationSet, Animator newAnimator, Transform newVisualRoot)
@@ -141,6 +179,7 @@ namespace RPGClone.Animation
         {
             animationSet = newAnimationSet;
             animator = newAnimator;
+            if (newVisualRoot && newVisualRoot != visualRoot) restHeight = newVisualRoot.localPosition.y;
             visualRoot = newVisualRoot;
             visualYawOffsetDegrees = newVisualYawOffsetDegrees;
             layeredMovementState.Reset();
@@ -170,6 +209,7 @@ namespace RPGClone.Animation
                 }
 
                 dead = true;
+                pendingAttackUntil = 0;
                 layeredMovementState.Reset();
                 if (animator == null)
                 {
@@ -291,6 +331,14 @@ namespace RPGClone.Animation
                 return;
             }
 
+            // Reliable release and unreliable movement can arrive in either order.
+            // Wait at most one snapshot plus its final step, never delay damage.
+            if (enemy && !enemy.IsAuthorityOwner && GetWorldSpeed() > .03f)
+            {
+                pendingAttackUntil = Time.time + .15f;
+                return;
+            }
+
             PlayAttack();
         }
 
@@ -387,7 +435,7 @@ namespace RPGClone.Animation
                 return;
             }
 
-            if (Time.time < nextDamageReactionTime || IsAttackTakingPriority())
+            if (pendingAttackUntil > 0 || Time.time < nextDamageReactionTime || IsAttackTakingPriority())
             {
                 return;
             }
@@ -532,6 +580,7 @@ namespace RPGClone.Animation
 
         private bool IsMovingForLayeredAction(float worldSpeed)
         {
+            if (enemy) return !dead && worldSpeed > .03f;
             return !dead
                 && animationSet != null
                 && layeredMovementState.Evaluate(

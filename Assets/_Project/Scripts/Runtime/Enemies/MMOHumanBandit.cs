@@ -28,6 +28,8 @@ namespace RPGClone.Enemies
         private MMOPlayerCombatAnimator presentation;
         private Animator rig;
         private Vector3 restPosition;
+        private MMOEnemyGrounding grounding;
+        private float groundOffset;
         private float fall;
         private bool dead;
         private WaterTrail trail;
@@ -51,6 +53,9 @@ namespace RPGClone.Enemies
         private void OnWindup(MMOAutoAttackController source, MMOAbilityDefinition ability,
             MMOCharacterIdentity target, float duration, float impactTime)
         {
+            // Weapon users begin their animation before release. Briefly plant the
+            // windup, but still let the server reject an out-of-range impact.
+            enemy.PlantForSwing(Mathf.Clamp(impactTime - Time.time, 0f, .3f));
             SwingSequence++;
             swingDuration = duration;
             swingExpires = Mathf.Max(impactTime, Time.time) + .25f;
@@ -120,6 +125,7 @@ namespace RPGClone.Enemies
             if (!dead)
             {
                 fall = 0;
+                groundOffset = 0;
                 rig.transform.localPosition = restPosition;
                 rig.transform.localRotation = Quaternion.identity;
             }
@@ -130,13 +136,20 @@ namespace RPGClone.Enemies
             if (MMORealmConfiguration.IsServerProcess || !rig.gameObject.activeSelf) return;
             if (!dead)
             {
+                // Preserve the swim animation's own pitch and pivot offset.
+                float offset = grounding.Sample(transform, MMOWaterBody.At(transform.position, MMOWaterBody.FloatDepth - .035f));
+                if (offset != groundOffset)
+                {
+                    rig.transform.localPosition += Vector3.up * (offset - groundOffset);
+                    groundOffset = offset;
+                }
                 trail.Update(transform.position, enemy.CurrentWorldSpeed);
                 return;
             }
             fall = Mathf.Min(1, fall + Time.deltaTime * 2.3f);
             float t = Mathf.SmoothStep(0, 1, fall);
             rig.transform.localRotation = Quaternion.Euler(-90 * t, 0, 0);
-            rig.transform.localPosition = restPosition + Vector3.up * (.21f * t);
+            rig.transform.localPosition = restPosition + Vector3.up * (groundOffset + .21f * t);
         }
     }
 }

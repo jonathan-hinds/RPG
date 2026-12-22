@@ -59,7 +59,12 @@ namespace RPGClone.Enemies
         private bool waitingAtRoamPoint;
         private bool configured;
         private bool corpseActive;
+        private MMOEnemyNavigation navigation;
         private float nextChaseRepathTime;
+        private float committedUntil;
+        private float lastInReach = float.NegativeInfinity;
+        private bool pursuing;
+        private bool roaming;
         [SerializeField, Min(0)] private float shoreWaitSeconds = 5;
         private float shoreArrival = -1;
         private float shoreApproach = -1;
@@ -72,8 +77,7 @@ namespace RPGClone.Enemies
         private bool respawning;
         private float corpseDespawnEndTime;
         private float respawnEndTime;
-        private Vector3 proxyTargetPosition;
-        private Quaternion proxyTargetRotation;
+        private MMOEnemyMotion motion;
         private float proxyWorldSpeed;
         private bool proxyHasSnapshot;
         private bool authorityEventsSubscribed;
@@ -148,7 +152,6 @@ namespace RPGClone.Enemies
             if (!IsAuthorityOwner)
             {
                 UpdateProxyPresentation();
-                StopMoving();
                 return;
             }
 
@@ -186,6 +189,7 @@ namespace RPGClone.Enemies
             {
                 nextAggroScanTime = Time.time + definition.AggroScanInterval;
                 TryAcquireAggroTarget();
+                if (currentTarget != null) UpdateCombat();
             }
 
             if (currentTarget == null)
@@ -267,6 +271,8 @@ namespace RPGClone.Enemies
             }
 
             EnsureReferences();
+            // Only compare timestamps from the same sender. Playback uses local frame time.
+            float sampleSeconds = (snapshot.updatedUtcTicks - lastAppliedSnapshotUtcTicks) / (float)TimeSpan.TicksPerSecond;
             lastAppliedSnapshotUtcTicks = snapshot.updatedUtcTicks;
             Vector3 snapshotPosition = snapshot.position.ToVector3();
             Quaternion snapshotRotation = Quaternion.Euler(snapshot.rotationEuler.ToVector3());
@@ -287,9 +293,15 @@ namespace RPGClone.Enemies
                 || wasRespawning != respawning
                 || wasCorpse != corpseActive
                 || (transform.position - snapshotPosition).sqrMagnitude >= proxySnapDistance * proxySnapDistance;
-            proxyTargetPosition = snapshotPosition;
-            proxyTargetRotation = snapshotRotation;
-            proxyWorldSpeed = snapshot.runtimeState == EnemyRuntimeState.Alive ? Mathf.Max(0f, snapshot.worldSpeed) : 0f;
+            float speed = snapshot.runtimeState == EnemyRuntimeState.Alive ? Mathf.Max(0f, snapshot.worldSpeed) : 0f;
+            motion.Receive(transform.position, transform.rotation, snapshotPosition, snapshotRotation,
+                speed, sampleSeconds, proxyInterpolationSeconds, shouldSnap, snapshot.inCombat,
+                definition ? definition.WalkSpeed : 1.5f);
+            if (shouldSnap)
+            {
+                transform.SetPositionAndRotation(snapshotPosition, snapshotRotation);
+                proxyWorldSpeed = 0f;
+            }
             proxyHasSnapshot = true;
             MMOAbilityDefinition replicatedCastAbility = abilitySystem.FindKnownAbilityById(snapshot.castAbilityId);
             MMOCharacterIdentity replicatedCastTarget = null;
@@ -304,10 +316,6 @@ namespace RPGClone.Enemies
                 replicatedCastTarget,
                 snapshot.castDurationSeconds,
                 snapshot.castNormalizedProgress);
-            if (shouldSnap)
-            {
-                transform.SetPositionAndRotation(proxyTargetPosition, proxyTargetRotation);
-            }
 
             SetPresentationActive(snapshot.runtimeState != EnemyRuntimeState.Respawning);
             if (bandit) bandit.ApplyRemote(snapshot, currentTarget);
@@ -320,15 +328,15 @@ namespace RPGClone.Enemies
 
         private void UpdateProxyPresentation()
         {
-            if (!proxyHasSnapshot || respawning)
+            if (!proxyHasSnapshot || respawning || motion.Settled)
             {
                 proxyWorldSpeed = 0f;
                 return;
             }
 
-            float interpolation = Mathf.Clamp01(Time.deltaTime / Mathf.Max(0.02f, proxyInterpolationSeconds));
-            transform.position = Vector3.Lerp(transform.position, proxyTargetPosition, interpolation);
-            transform.rotation = Quaternion.Slerp(transform.rotation, proxyTargetRotation, interpolation);
+            proxyWorldSpeed = motion.Advance(Time.deltaTime, out Vector3 position, out Quaternion rotation);
+            if (transform.position != position || transform.rotation != rotation)
+                transform.SetPositionAndRotation(position, rotation);
         }
 
         private void ConfigureFromDefinition(bool resetResources)
@@ -347,10 +355,14 @@ namespace RPGClone.Enemies
             }
 
             autoAttackController.SetHandleRightClickInput(false);
+            autoAttackController.SetFaceTargetWhileAttacking(false);
             autoAttackController.SetAutoAttackAbility(definition.AutoAttackAbility);
 
             agent.speed = definition.WalkSpeed * GetMovementSpeedMultiplier();
             agent.stoppingDistance = definition.StoppingDistance;
+            // Reach cruising speed in about a tenth of a second. Combat stops are explicit.
+            agent.acceleration = Mathf.Max(agent.acceleration, definition.ChaseSpeed * 10f);
+            agent.angularSpeed = Mathf.Max(agent.angularSpeed, 1080f);
             agent.autoBraking = true;
             agent.updateRotation = true;
 
@@ -361,6 +373,7 @@ namespace RPGClone.Enemies
         {
             if (shoreApproach < 0)
             {
+                StopMoving();
                 shoreApproach = Time.time;
                 nextChaseRepathTime = 0;
                 autoAttackController.StopAutoAttack();
@@ -377,7 +390,7 @@ namespace RPGClone.Enemies
                 BeginReturnHome();
                 return;
             }
-            if (!CanMoveOnNavMesh() || agent.pathPending || Time.time < nextChaseRepathTime) return;
+            if (!CanMoveOnNavMesh() || Time.time < nextChaseRepathTime) return;
             nextChaseRepathTime = Time.time + .35f;
             Vector3 shore = water.Shore(transform.position, currentTarget.transform.position);
             if (NavMesh.SamplePosition(shore, out var hit, 6, agent.areaMask) &&
@@ -386,13 +399,13 @@ namespace RPGClone.Enemies
                 agent.speed = definition.ChaseSpeed * GetMovementSpeedMultiplier();
                 agent.stoppingDistance = .6f;
                 agent.isStopped = false;
-                if (agent.SetDestination(hit.position)) return;
+                if (navigation.Route(agent, hit.position)) return;
             }
             StopMoving();
             shoreArrival = Time.time;
         }
 
-        private void UpdateCombat()
+        private void UpdateCombat(bool movementOnly = false)
         {
             if (!IsValidTarget(currentTarget))
             {
@@ -401,6 +414,7 @@ namespace RPGClone.Enemies
             }
 
             var water = Water.MMOWaterBody.At(currentTarget.transform.position);
+            if (movementOnly && (water || (bandit && bandit.Pursuit.Crossing) || abilitySystem.IsCasting)) return;
             if (water && !bandit)
             {
                 ApproachShore(water);
@@ -408,6 +422,7 @@ namespace RPGClone.Enemies
             }
             if (shoreApproach >= 0)
             {
+                StopMoving();
                 shoreArrival = shoreApproach = -1;
                 nextChaseRepathTime = 0;
             }
@@ -423,11 +438,19 @@ namespace RPGClone.Enemies
             }
 
             float sqrDistance = (currentTarget.transform.position - transform.position).sqrMagnitude;
+            float attackRange = GetAttackRange();
+            // Contact can hold the feet, never the weapon timer. Release the
+            // plant as soon as the target leaves the small reach margin.
+            if (Time.time < committedUntil)
+            {
+                if (WithinContactMargin(sqrDistance, attackRange)) return;
+                committedUntil = 0f;
+            }
 
             if (abilitySystem.IsCasting)
             {
                 autoAttackController.StopAutoAttack();
-                StopForCasting();
+                StopMoving();
                 FaceCurrentTarget();
                 return;
             }
@@ -437,11 +460,12 @@ namespace RPGClone.Enemies
             {
                 float abilityRange = GetCombatAbilityEngagementRange(readyAbility);
                 bool inAbilityRange = sqrDistance <= abilityRange * abilityRange;
-                autoAttackController.StopAutoAttack();
+                if (!movementOnly) autoAttackController.StopAutoAttack();
 
                 if (inAbilityRange)
                 {
-                    StopForCasting();
+                    if (movementOnly) return;
+                    StopMoving();
                     FaceCurrentTarget();
                     MMOCharacterIdentity abilityTarget =
                         readyAbility.TargetType == MMOAbilityTargetType.Self ? identity : currentTarget;
@@ -455,11 +479,11 @@ namespace RPGClone.Enemies
                 return;
             }
 
-            float attackRange = GetAttackRange();
             bool inAttackRange = sqrDistance <= attackRange * attackRange;
 
             if (bandit && (water || bandit.Pursuit.Crossing))
             {
+                if (pursuing) StopMoving();
                 float speed = IsMovementPrevented() ? 0 : definition.ChaseSpeed * GetMovementSpeedMultiplier();
                 if (!bandit.Pursuit.Chase(agent, water, currentTarget.transform.position, speed, inAttackRange))
                 {
@@ -469,44 +493,76 @@ namespace RPGClone.Enemies
             }
             else
             {
-                ChaseTarget(attackRange, inAttackRange);
+                // A small step across the boundary must persist before starting a new
+                // path. A target actually running away clears the margin immediately.
+                if (inAttackRange) lastInReach = Time.time;
+                bool hold = !pursuing && Time.time - lastInReach < .09f
+                    && WithinContactMargin(sqrDistance, attackRange);
+                ChaseTarget(attackRange, inAttackRange || hold);
             }
-            if (bandit && inAttackRange) FaceCurrentTarget();
+            if (inAttackRange) FaceCurrentTarget();
 
-            if (autoAttackController.CurrentTarget != currentTarget)
+            if (!movementOnly && autoAttackController.CurrentTarget != currentTarget)
             {
                 autoAttackController.StartAutoAttack(currentTarget);
             }
         }
 
+        private static bool WithinContactMargin(float sqrDistance, float reach)
+        {
+            return sqrDistance < (reach + .18f) * (reach + .18f);
+        }
+
         private void ChaseTarget(float desiredRange, bool? rangeOverride = null)
         {
-            bool inRange = rangeOverride ?? abilitySystem.IsInRange(currentTarget, desiredRange);
-
-            if (CanMoveOnNavMesh())
+            if (rangeOverride ?? abilitySystem.IsInRange(currentTarget, desiredRange))
             {
-                float sanitizedRange = Mathf.Max(0.1f, desiredRange);
-                agent.speed = definition.ChaseSpeed * GetMovementSpeedMultiplier();
-                agent.stoppingDistance = Mathf.Max(
-                    0.01f,
-                    sanitizedRange * Mathf.Clamp(
-                        engagementStoppingDistanceFraction,
-                        0.01f,
-                        0.2f));
-                agent.isStopped = inRange;
-
-                Vector3 targetPosition = currentTarget.transform.position;
-                if (!inRange && ShouldRepathToTarget(targetPosition))
-                {
-                    lastChaseTargetPosition = targetPosition;
-                    nextChaseRepathTime = Time.time + chaseRepathInterval;
-                    agent.SetDestination(CalculateEngagementDestination(
-                        transform.position,
-                        targetPosition,
-                        sanitizedRange,
-                        engagementRangeFraction));
-                }
+                StopMoving();
+                return;
             }
+
+            if (!CanMoveOnNavMesh()) return;
+            bool starting = !pursuing;
+            pursuing = true;
+            if (agent.isStopped) agent.isStopped = false;
+            agent.autoBraking = false;
+            agent.speed = definition.ChaseSpeed * GetMovementSpeedMultiplier();
+            agent.stoppingDistance = Mathf.Max(.01f, desiredRange * engagementStoppingDistanceFraction);
+
+            Vector3 target = currentTarget.transform.position;
+            if (!starting && Time.time < nextChaseRepathTime) return;
+            bool moved = (target - lastChaseTargetPosition).sqrMagnitude >= chaseRepathDistance * chaseRepathDistance;
+            bool usable = agent.hasPath && !agent.pathPending && !agent.isPathStale
+                && agent.pathStatus == NavMeshPathStatus.PathComplete;
+            bool shortOfTarget = usable && agent.remainingDistance <= agent.stoppingDistance + .05f;
+            if (!starting && usable && !moved && !shortOfTarget && agent.velocity.sqrMagnitude > .01f) return;
+
+            // For a fleeing target the last stand-off point may already be outside
+            // reach by the time we get there. Aim deeper, still stopping on actual reach.
+            float dy = target.y - transform.position.y;
+            float planarReach = Mathf.Sqrt(Mathf.Max(0, desiredRange * desiredRange - dy * dy));
+            Vector3 destination = !starting && (moved || shortOfTarget || !usable)
+                ? target
+                : CalculateEngagementDestination(transform.position, target, planarReach, engagementRangeFraction);
+
+            nextChaseRepathTime = Time.time + Mathf.Min(.1f, chaseRepathInterval);
+            if (navigation.Route(agent, destination, target))
+                lastChaseTargetPosition = target;
+        }
+
+        private void OnEnemyRelease(MMOAbilitySystem source, MMOAbilityDefinition ability,
+            MMOCharacterIdentity target, Vector3 position, bool groundTarget)
+        {
+            if (!ability || !ability.IsAutoAttack || !target || target != currentTarget) return;
+            PlantForSwing(Mathf.Min(.34f, autoAttackController.CurrentSwingDuration * .35f));
+        }
+
+        internal void PlantForSwing(float seconds)
+        {
+            if (!IsAuthorityOwner || !currentTarget) return;
+            StopMoving();
+            FaceCurrentTarget();
+            committedUntil = Time.time + seconds;
         }
 
         private static Vector3 CalculateEngagementDestination(
@@ -574,20 +630,6 @@ namespace RPGClone.Enemies
             return Mathf.Max(0.1f, ability != null ? ability.Range : 0f);
         }
 
-        private void StopForCasting()
-        {
-            if (!CanMoveOnNavMesh())
-            {
-                return;
-            }
-
-            agent.isStopped = true;
-            if (agent.hasPath)
-            {
-                agent.ResetPath();
-            }
-        }
-
         private void FaceCurrentTarget()
         {
             if (currentTarget == null)
@@ -614,15 +656,11 @@ namespace RPGClone.Enemies
             agent.speed = definition.WalkSpeed * GetMovementSpeedMultiplier();
             agent.stoppingDistance = 0.15f;
 
-            bool hasArrived = !agent.pathPending && agent.remainingDistance <= Mathf.Max(agent.stoppingDistance, 0.25f);
-            if (!hasArrived && agent.hasPath)
+            if (agent.pathPending) return;
+            if (roaming)
             {
-                return;
-            }
-
-            if (agent.hasPath && hasArrived)
-            {
-                agent.isStopped = true;
+                if (agent.hasPath && agent.remainingDistance > .25f) return;
+                StopMoving();
                 waitingAtRoamPoint = true;
                 nextRoamDecisionTime = Time.time + UnityEngine.Random.Range(definition.MinRoamIdleSeconds, definition.MaxRoamIdleSeconds);
                 return;
@@ -638,7 +676,7 @@ namespace RPGClone.Enemies
             {
                 waitingAtRoamPoint = false;
                 agent.isStopped = false;
-                agent.SetDestination(destination);
+                roaming = agent.SetDestination(destination);
             }
         }
 
@@ -682,16 +720,16 @@ namespace RPGClone.Enemies
                 return;
             }
 
+            if (target == currentTarget) return;
+            committedUntil = 0f;
+            lastInReach = float.NegativeInfinity;
+            StopMoving();
             currentTarget = target;
             MMOCombatant targetCombatant = target.GetComponent<MMOCombatant>();
             combatant.EngageCombatWith(targetCombatant);
             waitingAtRoamPoint = false;
             nextRoamDecisionTime = 0f;
             nextChaseRepathTime = 0f;
-            if (CanMoveOnNavMesh())
-            {
-                agent.ResetPath();
-            }
         }
 
         private void BeginReturnHome()
@@ -712,6 +750,8 @@ namespace RPGClone.Enemies
         private void ClearCombat(bool evading)
         {
             shoreArrival = shoreApproach = -1;
+            committedUntil = 0f;
+            StopMoving();
             abilitySystem.CancelActiveCast(evading ? "Casting interrupted by evading." : "Casting interrupted.");
             currentTarget = null;
             autoAttackController.StopAutoAttack();
@@ -768,7 +808,7 @@ namespace RPGClone.Enemies
                 * GetMovementSpeedMultiplier();
             agent.stoppingDistance = definition.LeashReturnArrivalDistance;
             agent.isStopped = false;
-            if (!agent.pathPending && (!agent.hasPath || Time.time >= nextReturnRepathTime))
+            if ((!agent.hasPath || agent.pathPending || agent.isPathStale) && Time.time >= nextReturnRepathTime)
             {
                 SetReturnDestination();
             }
@@ -786,7 +826,7 @@ namespace RPGClone.Enemies
                 * GetMovementSpeedMultiplier();
             agent.stoppingDistance = definition.LeashReturnArrivalDistance;
             agent.isStopped = false;
-            agent.SetDestination(homePosition);
+            navigation.Route(agent, homePosition);
             nextReturnRepathTime = Time.time + chaseRepathInterval;
         }
 
@@ -798,10 +838,15 @@ namespace RPGClone.Enemies
             }
 
             lastDamageSource = source;
+            bool acquired = currentTarget != source.Identity;
             EnterCombat(source.Identity);
             if (amount > 0 && IsAuthorityOwner && CanReceiveHostileActions)
             {
                 leashState.RecordCombatActivity(transform.position, Time.time);
+                // The AI update may already have run this tick. Start the approach
+                // at impact without releasing an ability inside a damage callback.
+                if (acquired && currentTarget == source.Identity)
+                    UpdateCombat(movementOnly: true);
             }
         }
 
@@ -1031,6 +1076,7 @@ namespace RPGClone.Enemies
 
         private float GetAuthoritativeWorldSpeed()
         {
+            if (Time.time < committedUntil) return 0f;
             if (bandit && bandit.Pursuit.Crossing) return bandit.Pursuit.Speed;
             if (corpseActive || respawning || combatant == null || !combatant.IsAlive || !CanMoveOnNavMesh())
             {
@@ -1042,7 +1088,7 @@ namespace RPGClone.Enemies
                 return 0f;
             }
 
-            Vector3 velocity = agent.velocity.sqrMagnitude > 0.0001f ? agent.velocity : agent.desiredVelocity;
+            Vector3 velocity = agent.velocity;
             velocity.y = 0f;
             return velocity.magnitude;
         }
@@ -1082,19 +1128,13 @@ namespace RPGClone.Enemies
             return agent != null && agent.enabled && agent.isOnNavMesh && !IsMovementPrevented();
         }
 
-        private bool ShouldRepathToTarget(Vector3 targetPosition)
-        {
-            return Time.time >= nextChaseRepathTime
-                || (targetPosition - lastChaseTargetPosition).sqrMagnitude >= chaseRepathDistance * chaseRepathDistance;
-        }
-
         private void StopMoving()
         {
-            if (agent != null && agent.enabled && agent.isOnNavMesh)
-            {
-                agent.isStopped = true;
-                agent.ResetPath();
-            }
+            roaming = pursuing = false;
+            if (!agent || !agent.enabled || !agent.isOnNavMesh) return;
+            if (!agent.isStopped) agent.isStopped = true;
+            if (agent.hasPath || agent.pathPending) agent.ResetPath();
+            if (!agent.autoBraking) agent.autoBraking = true;
         }
 
         private bool IsMovementPrevented()
@@ -1188,6 +1228,8 @@ namespace RPGClone.Enemies
 
             if (!isAuthority)
             {
+                committedUntil = 0;
+                pursuing = roaming = false;
                 if (agent.enabled && agent.isOnNavMesh)
                 {
                     agent.isStopped = true;
@@ -1216,11 +1258,13 @@ namespace RPGClone.Enemies
                 return;
             }
 
+            if (abilitySystem) abilitySystem.AbilityReleased -= OnEnemyRelease;
             combatant.Damaged -= OnDamaged;
             combatant.DamageDealt -= OnDamageDealt;
             combatant.Died -= OnDied;
             if (subscribe)
             {
+                abilitySystem.AbilityReleased += OnEnemyRelease;
                 combatant.Damaged += OnDamaged;
                 combatant.DamageDealt += OnDamageDealt;
                 combatant.Died += OnDied;

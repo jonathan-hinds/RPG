@@ -44,15 +44,27 @@ namespace RPGClone.EditorTests
                 snapshot.worldSpeed = 0; snapshot.updatedUtcTicks = ++ticks; enemy.ApplySnapshot(snapshot);
                 yield return Wait(.35f);
                 AssertClip(animator,"Boar_Idle");
-                snapshot.worldSpeed = enemy.Definition.WalkSpeed; snapshot.updatedUtcTicks = ++ticks; enemy.ApplySnapshot(snapshot);
-                Assert.That(enemy.CurrentWorldSpeed, Is.EqualTo(enemy.Definition.WalkSpeed));
+                // Speed without displacement used to make a stationary proxy run forever.
+                // Feed the same moving samples the realm publishes at 10 Hz.
+                foreach (float speed in new[] { enemy.Definition.WalkSpeed, enemy.Definition.ChaseSpeed })
+                {
+                    snapshot.worldSpeed = speed;
+                    for (int i = 0; i < 6; ++i)
+                    {
+                        snapshot.position.z += speed * .1f;
+                        snapshot.updatedUtcTicks = ticks += TimeSpan.TicksPerSecond / 10;
+                        enemy.ApplySnapshot(snapshot);
+                        yield return Wait(i == 5 ? .06f : .1f);
+                    }
+                    Assert.That(enemy.CurrentWorldSpeed, Is.GreaterThan(0));
+                    AssertClip(animator, speed == enemy.Definition.WalkSpeed ? "Boar_Walk" : "Boar_Run");
+                }
+                snapshot.worldSpeed = 0;
+                snapshot.updatedUtcTicks = ticks += TimeSpan.TicksPerSecond / 10;
+                enemy.ApplySnapshot(snapshot);
                 yield return Wait(.5f);
-                AssertClip(animator,"Boar_Walk");
-                snapshot.worldSpeed = enemy.Definition.ChaseSpeed; snapshot.updatedUtcTicks = ++ticks; enemy.ApplySnapshot(snapshot);
-                yield return Wait(.5f);
-                AssertClip(animator,"Boar_Run");
-                snapshot.worldSpeed = 0; snapshot.updatedUtcTicks = ++ticks; enemy.ApplySnapshot(snapshot);
-                yield return Wait(.5f);
+                Assert.That(enemy.CurrentWorldSpeed, Is.Zero);
+                Assert.That(instance.transform.position, Is.EqualTo(snapshot.position.ToVector3()));
                 abilities.PlayReplicatedAbilityReleased(enemy.Definition.AutoAttackAbility,null,Vector3.forward,false);
                 yield return Wait(.2f);
                 AssertClip(animator,"Boar_Attack1");

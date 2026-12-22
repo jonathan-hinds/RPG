@@ -64,6 +64,9 @@ namespace RPGClone.Animation
         [Header("Presentation")]
         [SerializeField] private bool applyRootMotion;
         [SerializeField] private float modelYawOffsetDegrees;
+        [SerializeField, Tooltip("Vertical correction for the planted pose, in enemy root units.")]
+        private float enemyGroundOffset;
+        public float EnemyGroundOffset => enemyGroundOffset;
 
         public RuntimeAnimatorController BaseController => baseController;
         public AnimationClip Idle => idle;

@@ -33,3 +33,4 @@ MonoBehaviour:
   layeredMovementHoldSeconds: 0.2
   applyRootMotion: 0
   modelYawOffsetDegrees: 0
+  enemyGroundOffset: 0.05

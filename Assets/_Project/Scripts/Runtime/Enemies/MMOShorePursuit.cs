@@ -13,6 +13,7 @@ namespace RPGClone.Enemies
         private readonly List<Vector3> route = new();
         private readonly Collider[] overlaps = new Collider[16];
         private MMOWaterBody body;
+        private MMOEnemyNavigation navigation;
         private float nextPath;
         private float blocked;
         public float Speed { get; private set; }
@@ -43,7 +44,7 @@ namespace RPGClone.Enemies
                 approach.y = 0;
                 if (approach.sqrMagnitude > 16f && !NearEdge(agent, target))
                 {
-                    if (Time.time >= nextPath && !agent.pathPending)
+                    if (Time.time >= nextPath)
                     {
                         nextPath = Time.time + .3f;
                         if (agent.hasPath && agent.pathStatus == NavMeshPathStatus.PathPartial &&
@@ -52,7 +53,7 @@ namespace RPGClone.Enemies
                         agent.stoppingDistance = .2f;
                         agent.isStopped = false;
                         if (!NavMesh.SamplePosition(shore, out var bank, 8f, agent.areaMask) ||
-                            !agent.SetDestination(bank.position)) return false;
+                            !navigation.Route(agent, bank.position)) return false;
                     }
                     return true;
                 }

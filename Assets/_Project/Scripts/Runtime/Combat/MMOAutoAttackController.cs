@@ -86,6 +86,8 @@ namespace RPGClone.Combat
             interactionCamera = camera;
         }
 
+        internal void SetFaceTargetWhileAttacking(bool value) => faceTargetWhileAttacking = value;
+
         public void SetHandleRightClickInput(bool value)
         {
             handleRightClickInput = value;
