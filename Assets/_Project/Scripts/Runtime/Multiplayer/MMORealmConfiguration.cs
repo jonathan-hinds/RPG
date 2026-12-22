@@ -14,8 +14,8 @@ namespace RPGClone.Multiplayer
         public const string WorldScene = UseHighlands ? "Experimental_ClassicInspiredWorld" : "OrcishStarterValley";
         public const string WorldScenePath = (UseHighlands ? "Assets/Experimental_ClassicInspiredWorld/" : "Assets/Scenes/") + WorldScene + ".unity";
         public const int MaximumPlayers = 5;
-        // Corpse indices require identical item catalogs, including the currency entry.
-        public const ushort GameProtocolVersion = UseHighlands ? (ushort)18 : (ushort)3;
+        // Wand loot, reward choices and replicated ranged state require matching catalogs.
+        public const ushort GameProtocolVersion = UseHighlands ? (ushort)19 : (ushort)3;
         public const string CertificateFingerprint = "0957c78876f7ad0e79aa845543de77c2533fafb0aa14030eedc855f1820b6ccf";
         public static bool IsServerProcess { get; } = Array.Exists(Environment.GetCommandLineArgs(), argument => argument == "-realmServer");
         public static string ApiUrl => IsServerProcess ? "https://127.0.0.1:8443" : $"https://{Address}:8443";

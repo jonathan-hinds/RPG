@@ -113,7 +113,7 @@ namespace RPGClone.Combat
                 amount = Mathf.Max(1, Mathf.RoundToInt(amount * 2f));
             }
 
-            int mitigatedAmount = CalculatePhysicalMitigation(amount);
+            int mitigatedAmount = ability != null && ability.IsWandShot ? amount : CalculatePhysicalMitigation(amount);
             MMOCharacterBuffController buffController = GetComponent<MMOCharacterBuffController>();
             int absorbedAmount = buffController != null ? buffController.AbsorbDamageAsMana(mitigatedAmount) : 0;
             int appliedAmount = Mathf.Max(0, mitigatedAmount - absorbedAmount);

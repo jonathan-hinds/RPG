@@ -15,6 +15,23 @@ namespace RPGClone.Combat
         private const float UnarmedMaxDamage = 2f;
         private const float UnarmedSpeedSeconds = 2f;
 
+        // Use the item that actually fired. Equipment can change during flight.
+        internal static void ApplyWandDamage(MMOCombatant source, MMOCombatant target,
+            MMOAbilityDefinition ability, MMOItemDefinition wand)
+        {
+            if (!source || !target || !target.IsAlive || !wand || !wand.IsWand) return;
+            int skill = GetWeaponSkill(source.Identity, MMOWeaponType.Wand);
+            if (RollMiss(skill, GetDefenseSkill(target.Identity)))
+            {
+                target.NotifyMiss(source, ability);
+                return;
+            }
+
+            int amount = Random.Range(Mathf.RoundToInt(wand.WeaponMinDamage), Mathf.RoundToInt(wand.WeaponMaxDamage) + 1);
+            target.ApplyDamage(source, ability, amount, RollSpellCritical(source.Identity));
+            GetOrAddWeaponSkills(source.Identity)?.TryAwardSkillUp(MMOWeaponType.Wand);
+        }
+
         public static int ApplyWeaponDamage(
             MMOCombatant source,
             MMOCombatant target,

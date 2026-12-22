@@ -143,7 +143,7 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
-        public void GrakkaSellsKnifeAndSuppliesButNoEquipment()
+        public void GrakkaSellsSuppliesAndOnlyTheStarterWand()
         {
             var vendor = npc.AddComponent<MMOVendorNpc>();
             var gear = new MMOVendorStockEntry(content.items.First(item => item.IsEquipment), 1, 0);
@@ -151,7 +151,9 @@ namespace RPGClone.EditorTests
             vendor.Configure("other", "Other", new[] { gear }, true);
             Assert.AreSame(gear, vendor.Stock.Single());
             vendor.Configure("quartermaster_grakka", "Grakka", new[] { gear, bag }, true);
-            Assert.IsFalse(vendor.Stock.Any(s => s.Item.IsEquipment));
+            var wand = vendor.Stock.Single(s => s.Item.IsEquipment);
+            Assert.AreEqual("hearthtwig_wand", wand.Item.ItemId);
+            Assert.AreEqual(10, wand.PriceCopper);
             Assert.Contains(bag, vendor.Stock.ToList());
             Assert.IsTrue(vendor.Stock.Any(s => s.Item.ItemId == "rock_salt"));
             var offer = vendor.Stock.Single(s => s.Item == table.knife);

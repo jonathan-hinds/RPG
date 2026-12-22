@@ -756,6 +756,9 @@ namespace RPGClone.CharacterSelection
             if (saveData.weaponSkills != null && saveData.weaponSkills.Count > 0)
             {
                 weaponSkills.RestoreSkills(saveData.weaponSkills);
+                if (archetype != null && archetype.CharacterClass == MMOPlayableClass.Mage
+                    && !saveData.weaponSkills.Exists(s => s != null && s.weaponType == MMOWeaponType.Wand))
+                    weaponSkills.SetSkillToCap(MMOWeaponType.Wand);
                 return;
             }
 
@@ -836,6 +839,8 @@ namespace RPGClone.CharacterSelection
             {
                 return false;
             }
+
+            if (ability.IsWandShot) return archetype != null && archetype.CharacterClass == MMOPlayableClass.Mage;
 
             if (ability.IsAutoAttack || ability.AbilityId == "auto_attack")
             {

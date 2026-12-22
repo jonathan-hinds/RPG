@@ -193,13 +193,13 @@ namespace RPGClone.UI
             if (item.IsWeapon)
             {
                 content.AddDouble(
-                    item.IsTwoHandedWeapon ? "Two-Hand" : "Main Hand",
+                    item.IsWand ? "Ranged" : item.IsTwoHandedWeapon ? "Two-Hand" : "Main Hand",
                     MMOUiFactory.FormatEnumLabel(item.WeaponType),
                     theme.BodyFontSize,
                     FontStyle.Normal,
                     theme.PrimaryText);
                 content.AddDouble(
-                    $"{item.WeaponMinDamage:0}-{item.WeaponMaxDamage:0} Damage",
+                    $"{item.WeaponMinDamage:0}-{item.WeaponMaxDamage:0}{(item.IsWand ? " " + item.WandSchool : "")} Damage",
                     $"Speed {item.WeaponSpeedSeconds:0.00}",
                     theme.BodyFontSize,
                     FontStyle.Normal,

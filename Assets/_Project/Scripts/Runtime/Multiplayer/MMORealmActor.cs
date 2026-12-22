@@ -134,6 +134,7 @@ namespace RPGClone.Multiplayer
             MMOSharedSessionState.UpsertParticipant(new MMOSessionParticipantSnapshot
             {
                 participantId = state.accountId, accountId = state.accountId, characterId = CharacterId,
+                shootingWand = GetComponent<Combat.MMOAutoAttackController>()?.IsShooting == true,
                 activity = activity, characterData = state, sceneName = MMORealmConfiguration.WorldScene,
                 sessionId = MMORealmConfiguration.RealmId, isHost = false
             });

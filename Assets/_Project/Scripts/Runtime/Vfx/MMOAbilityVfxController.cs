@@ -142,10 +142,13 @@ namespace RPGClone.Vfx
             Vector3 targetPosition,
             bool hasGroundTarget)
         {
-            if (source != abilitySystem || ability == null || ability.VisualEffects == null)
+            if (source != abilitySystem || ability == null) return;
+            if (ability.IsWandShot)
             {
+                MMOWandBolt.Launch(source, ability, target, targetPosition);
                 return;
             }
+            if (!ability.VisualEffects) return;
 
             PlayCasterBounce(ability.VisualEffects);
             PlayRelease(ability, ability.VisualEffects, target, targetPosition, hasGroundTarget, false);

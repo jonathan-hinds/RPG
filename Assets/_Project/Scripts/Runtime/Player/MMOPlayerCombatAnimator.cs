@@ -51,6 +51,11 @@ namespace RPGClone.Player
         private bool hasDeferredDamageReaction;
         private bool damageReactionActive;
         private bool castInProgress;
+        private bool wandAttack;
+        private static readonly int ShootState = Animator.StringToHash("Base Layer.Shoot");
+        private static readonly int UpperShootState = Animator.StringToHash(MMOPlayerCombatAnimationSet.UpperBodyLayerName + ".Shoot");
+        public bool UsesWand => isActiveAndEnabled && autoAttackController && autoAttackController.IsShooting
+            && !UsesCastingPose && (combatant == null || combatant.IsAlive);
 
         // The upper body can take over an action that started on the base layer.
         // Keep the striking grip even if the legs are playing a run cycle.
@@ -134,6 +139,16 @@ namespace RPGClone.Player
 
         private void Update()
         {
+            if (wandAttack && (!autoAttackController || !autoAttackController.IsShooting))
+            {
+                wandAttack = false;
+                if (UsesWeaponAttackPose)
+                {
+                    attackPriorityUntil = 0f;
+                    activeActionEndTime = float.PositiveInfinity;
+                    ReturnToLocomotion();
+                }
+            }
             ApplyCombatIdleState(false);
             layeredActionPlayer.PromoteToUpperBodyIfMoving(IsMovingForLayeredAction());
             UpdateDeferredDamageReaction();
@@ -249,11 +264,24 @@ namespace RPGClone.Player
                 return;
             }
 
-            if ((abilitySystem != null && abilitySystem.IsCasting) || IsActionTakingPriority())
+            if ((abilitySystem != null && abilitySystem.IsCasting) || (!ability.IsWandShot && IsActionTakingPriority()))
             {
                 return;
             }
 
+            controller.ShowRemoteWeapon(ability.IsWandShot);
+            if (ability.IsWandShot)
+            {
+                if (!controller.IsShooting) return;
+                if (!IsAnimatorReady() || !animationSet ||
+                    !layeredActionPlayer.Play(ShootState, UpperShootState, IsMovingForLayeredAction(), animationSet.AttackTransitionSeconds)) return;
+                wandAttack = true;
+                animator.SetFloat(ActionSpeedHash, 1f);
+                attackPriorityUntil = activeActionEndTime = Time.time + 0.9f;
+                damageReactionActive = false;
+                lastRequestedState = "Shoot";
+                return;
+            }
             PlayWeaponAttack(swingDurationSeconds);
         }
 
@@ -273,14 +301,14 @@ namespace RPGClone.Player
                 return;
             }
 
-            bool inCombat = combatant != null && combatant.IsInCombat;
+            bool inCombat = UsesWand || (combatant != null && combatant.IsInCombat);
             if (animator != null && animator.runtimeAnimatorController != null)
             {
                 animator.SetBool(InCombatHash, inCombat);
             }
 
             MMOWeaponType weaponType = inCombat && combatant != null && combatant.Identity != null
-                ? MMOCombatResolver.GetWeaponSnapshot(combatant.Identity).WeaponType
+                ? (UsesWand ? MMOWeaponType.Wand : MMOCombatResolver.GetWeaponSnapshot(combatant.Identity).WeaponType)
                 : MMOWeaponType.None;
 
             if (!force
@@ -414,6 +442,7 @@ namespace RPGClone.Player
             }
 
             MMOWeaponType weaponType = MMOCombatResolver.GetWeaponSnapshot(combatant.Identity).WeaponType;
+            wandAttack = false;
             int stateHash = ResolveAttackStateHash(weaponType);
             int upperBodyStateHash = ResolveUpperBodyAttackStateHash(weaponType);
             if (!layeredActionPlayer.Play(
@@ -468,6 +497,7 @@ namespace RPGClone.Player
                 return;
             }
 
+            wandAttack = false;
             castInProgress = true;
             animator.SetFloat(ActionSpeedHash, 1f);
             if (!layeredActionPlayer.Play(
@@ -493,6 +523,7 @@ namespace RPGClone.Player
                 return;
             }
 
+            wandAttack = false;
             animator.SetFloat(ActionSpeedHash, 1f);
             if (!layeredActionPlayer.Play(
                     CastStateHash,

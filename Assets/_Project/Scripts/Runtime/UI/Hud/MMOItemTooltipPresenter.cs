@@ -197,7 +197,7 @@ namespace RPGClone.UI
                 if (item.IsWeapon)
                 {
                     AddLine($"{FormatWeaponHand(item)} {MMOUiFactory.FormatEnumLabel(item.WeaponType)}", 11, FontStyle.Normal, Color.white);
-                    AddLine($"{item.WeaponMinDamage:0}-{item.WeaponMaxDamage:0} Damage     Speed {item.WeaponSpeedSeconds:0.00}", 11, FontStyle.Normal, Color.white);
+                    AddLine($"{item.WeaponMinDamage:0}-{item.WeaponMaxDamage:0}{(item.IsWand ? " " + item.WandSchool : "")} Damage     Speed {item.WeaponSpeedSeconds:0.00}", 11, FontStyle.Normal, Color.white);
                     AddLine($"({item.WeaponDps:0.0} damage per second)", 11, FontStyle.Normal, Color.white);
                 }
                 else if (item.IsShield)
@@ -295,7 +295,7 @@ namespace RPGClone.UI
 
         private static string FormatWeaponHand(MMOItemDefinition item)
         {
-            return item.IsTwoHandedWeapon ? "Two-Hand" : "One-Hand";
+            return item.IsWand ? "Ranged" : item.IsTwoHandedWeapon ? "Two-Hand" : "One-Hand";
         }
 
         private static string FormatAllowedClasses(MMOItemDefinition item)

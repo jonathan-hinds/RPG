@@ -55,7 +55,7 @@ namespace RPGClone.Multiplayer
                         crafting.ToggleTracking(tracker, out failure);
                     // Even a generic ability request must respect the actor's weapon timer.
                     if (ability != null && ability.IsAutoAttack)
-                        return !command.flag && actor.GetComponent<MMOAutoAttackController>().StartAutoAttack(ResolveTarget(command.target));
+                        return !command.flag && actor.GetComponent<MMOAutoAttackController>().StartAutoAttack(ResolveTarget(command.target), ability);
                     return command.flag
                         ? abilities.TryUseAbilityAtPosition(ability, command.position.ToVector3(), out failure)
                         : abilities.TryUseAbility(ability, ResolveTarget(command.target), out failure);
@@ -75,6 +75,7 @@ namespace RPGClone.Multiplayer
                     {
                         MMOExperienceComponent experience = actor.GetComponent<MMOExperienceComponent>();
                         if (experience == null || experience.IsAtMaxLevel || !inventory.TryRemoveItem(item, 1)) return false;
+                        actor.GetComponent<MMOAutoAttackController>()?.CancelShooting();
                         experience.AddExperience(item.ExperienceRewardAmount);
                         return true;
                     }
@@ -92,6 +93,7 @@ namespace RPGClone.Multiplayer
                         return false;
                     }
                     if (!actor.GetComponent<MMOConsumableEffectController>().TryConsume(item)) return false;
+                    actor.GetComponent<MMOAutoAttackController>()?.CancelShooting();
                     return inventory.TryRemoveItem(item, 1);
                 case "quest.accept":
                 case "quest.complete":

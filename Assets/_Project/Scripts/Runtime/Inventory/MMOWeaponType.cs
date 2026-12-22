@@ -9,6 +9,7 @@ namespace RPGClone.Inventory
         OneHandMace = 4,
         TwoHandMace = 5,
         Staff = 6,
-        Shield = 7
+        Shield = 7,
+        Wand = 8
     }
 }

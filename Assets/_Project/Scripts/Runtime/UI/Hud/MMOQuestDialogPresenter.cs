@@ -386,7 +386,7 @@ namespace RPGClone.UI
             }
 
             int index = 0;
-            foreach (MMOItemDefinition item in rewards.ChoiceItems)
+            foreach (MMOItemDefinition item in rewards.ChoicesFor(questLog))
             {
                 if (item == null)
                 {

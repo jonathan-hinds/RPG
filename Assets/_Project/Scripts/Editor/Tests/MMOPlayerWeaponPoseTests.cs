@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using RPGClone.Characters;
+using RPGClone.Inventory;
 using RPGClone.Player;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -29,6 +30,44 @@ namespace RPGClone.Tests
         public void TearDown()
         {
             EditorSceneManager.ClosePreviewScene(preview);
+        }
+
+        [TestCase("Hearthtwig Wand")]
+        [TestCase("Dusknut Wand")]
+        [TestCase("Rimepoint Wand")]
+        [TestCase("Cinderpeak Wand")]
+        [TestCase("Violet Watch Wand")]
+        public void WandHandleStaysInRightHandThroughShotAndRecovery(string folder)
+        {
+            var visual = AssetDatabase.LoadAssetAtPath<MMOEquipmentVisualDefinition>(
+                $"Assets/_Project/Equipment/Weapons/Wands/{folder}/EV_{folder.Replace(' ', '_')}.asset");
+            var shoot = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Player/Animations/Clips/CharacterTest_Shoot.anim");
+            var equipment = actor.AddComponent<MMOPlayerEquipmentVisuals>();
+            equipment.SetAttachmentPresentationOverride(MMOEquipmentAttachmentPresentationState.Ready);
+            equipment.SetDirectVisualDefinitions(new[] { visual });
+            var marker = equipment.FindActiveEquipmentVisual(visual.EquipmentSlot);
+            Transform socket = marker.transform.parent;
+            Transform hand = socket.parent;
+            Assert.AreEqual("cc_weapon.r", socket.name);
+            Assert.AreEqual("hand.r", hand.name);
+
+            Transform model = marker.GetComponentInChildren<MeshFilter>().transform;
+            // The wrap on both starter meshes runs from 30 to 142 mm along the shaft.
+            Vector3 middle = Vector3.up * 0.086f;
+            var rest = combat.GetCombatIdleClip(MMOWeaponType.Wand);
+            rest.SampleAnimation(actor, 0f);
+            Vector3 grip = hand.InverseTransformPoint(model.TransformPoint(middle));
+            Quaternion rotation = Quaternion.Inverse(hand.rotation) * model.rotation;
+            foreach (var clip in new[] { shoot, rest })
+            {
+                for (int i = 0; i <= 45; i++)
+                {
+                    clip.SampleAnimation(actor, clip.length * i / 45f);
+                    float drift = Vector3.Distance(hand.TransformPoint(grip), model.TransformPoint(middle));
+                    Assert.Less(drift, 0.0015f, $"{clip.name} frame {i}");
+                    Assert.Less(Quaternion.Angle(rotation, Quaternion.Inverse(hand.rotation) * model.rotation), 0.1f);
+                }
+            }
         }
 
         [TestCase(false)]

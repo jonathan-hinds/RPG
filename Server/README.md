@@ -2,7 +2,15 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261222-wildloot18-icons`, game protocol 18. Use `Builds/WildLoot18Icons/Client/RPG Clone.exe` or extract `Builds/WildLoot18Icons/RPG-Clone-Windows-2026-12-22-WildLoot18Icons.zip` for the corrected loot icons. See [Wild loot](../Docs/Highlands-Wild-Loot.md) and [Cooking recipes](../Docs/Oathfire-cooking.md).
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261222-wands19`, game protocol 19. Launch `D:/Unity/RPGCloneBuilds/Wands19/Client/RPG Clone.exe` or extract the full `RPG-Clone-Windows-2026-12-22-Wands19.zip` from the Wands19 folder. Older clients have incompatible equipment, quest and loot catalogs.
+
+The release adds five mage wands and Shoot. Buy Hearthtwig Wand from Quartermaster Grakka in Oathfire for 10 copper, equip it in Ranged and use Shoot. Attack switches back to the melee weapon. Both builds contain 193 items, 25 abilities and 44 quests.
+
+The switch verified a database backup in `/var/backups/rpg-clone/wands19-switch-20261222T183928Z`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261222-wands19/Api/switch_wands.sh rollback` returns to Wild Loot 18 Icons. Use `wands` to switch forward. Each switch installs matching creation templates and leaves the live database in place. Keep players offline during any rollback because protocol 18 cannot preserve wand items or skill progress.
+
+### Previous Wild Loot 18 Icons deployment
+
+Release `dedicated-20261222-wildloot18-icons` uses protocol 18. See [Wild loot](../Docs/Highlands-Wild-Loot.md) and [Cooking recipes](../Docs/Oathfire-cooking.md).
 
 The icon update verified the backup at `/var/backups/rpg-clone/wildloot18-icons-switch-20261222T161156Z`. Use `/opt/rpg-clone/releases/dedicated-20261222-wildloot18-icons/Api/switch_loot.sh` on an empty realm. The `rollback` mode returns to `dedicated-20261222-wildloot18` and `loot` restores the icon release. Both use protocol 18.
 

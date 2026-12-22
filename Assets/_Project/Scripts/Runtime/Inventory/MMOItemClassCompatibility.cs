@@ -11,6 +11,8 @@ namespace RPGClone.Inventory
                 return false;
             }
 
+            if (item.IsWand) return characterClass == MMOPlayableClass.Mage;
+
             return item.IsWeapon
                 || item.IsShield
                 || item.ArmorWeight <= GetMaximumArmorWeight(characterClass);

@@ -69,6 +69,10 @@ namespace RPGClone.Inventory
         public MMOCharacterStats StatBonuses => statBonuses;
         public MMOEquipmentVisualDefinition EquipmentVisual => equipmentVisual;
         public MMOWeaponType WeaponType => weaponType;
+        [SerializeField] private Abilities.MMODamageSchool wandSchool;
+        public bool IsWand => IsWeapon && weaponType == MMOWeaponType.Wand;
+        public Abilities.MMODamageSchool WandSchool => wandSchool;
+        public void SetWandSchool(Abilities.MMODamageSchool school) => wandSchool = school;
         public float WeaponMinDamage => Mathf.Max(0f, weaponMinDamage);
         public float WeaponMaxDamage => Mathf.Max(WeaponMinDamage, weaponMaxDamage);
         public float WeaponSpeedSeconds => Mathf.Max(0.1f, weaponSpeedSeconds);
@@ -79,9 +83,7 @@ namespace RPGClone.Inventory
         public bool IsConsumable => itemType == MMOItemType.Consumable && consumableType != MMOConsumableType.None;
         public bool IsWeapon => IsEquipment && weaponType != MMOWeaponType.None && weaponType != MMOWeaponType.Shield;
         public bool IsShield => IsEquipment && weaponType == MMOWeaponType.Shield;
-        public bool IsTwoHandedWeapon => weaponType == MMOWeaponType.TwoHandSword
-            || weaponType == MMOWeaponType.TwoHandMace
-            || weaponType == MMOWeaponType.Staff;
+        public bool IsTwoHandedWeapon => IsTwoHandedWeaponType(weaponType);
         public float WeaponDps => IsWeapon ? (WeaponMinDamage + WeaponMaxDamage) * 0.5f / WeaponSpeedSeconds : 0f;
 
         public void Configure(
@@ -242,9 +244,12 @@ namespace RPGClone.Inventory
             IEnumerable<MMOPlayableClass> newAllowedClasses = null,
             Sprite newIcon = null)
         {
-            MMOEquipmentSlotType slot = IsTwoHandedWeaponType(newWeaponType) || newWeaponType != MMOWeaponType.Shield
-                ? MMOEquipmentSlotType.MainHand
-                : MMOEquipmentSlotType.OffHand;
+            MMOEquipmentSlotType slot = newWeaponType switch
+            {
+                MMOWeaponType.Wand => MMOEquipmentSlotType.Ranged,
+                MMOWeaponType.Shield => MMOEquipmentSlotType.OffHand,
+                _ => MMOEquipmentSlotType.MainHand
+            };
             ConfigureEquipment(newItemId, newDisplayName, newDescription, newQuality, slot, MMOArmorWeight.Cloth, newStatBonuses, newVendorValueCopper, newIcon);
             weaponType = newWeaponType;
             weaponMinDamage = Mathf.Max(0f, newMinDamage);

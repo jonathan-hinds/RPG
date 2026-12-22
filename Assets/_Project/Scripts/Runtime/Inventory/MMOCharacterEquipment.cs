@@ -81,7 +81,7 @@ namespace RPGClone.Inventory
                 return false;
             }
 
-            if (item.IsWeapon && item.EquipmentSlot != MMOEquipmentSlotType.MainHand)
+            if (item.IsWeapon && item.EquipmentSlot != (item.IsWand ? MMOEquipmentSlotType.Ranged : MMOEquipmentSlotType.MainHand))
             {
                 return false;
             }

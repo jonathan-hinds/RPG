@@ -13,6 +13,16 @@ namespace RPGClone.Quests
         [SerializeField] private List<MMOItemStack> guaranteedItems = new();
         [SerializeField] private List<MMOItemDefinition> choiceItems = new();
 
+        [SerializeField] private MMOItemDefinition mageReplaces;
+        [SerializeField] private MMOItemDefinition mageReward;
+
+        public IEnumerable<MMOItemDefinition> ChoicesFor(Component owner)
+        {
+            bool swap = mageReplaces && mageReward && owner
+                && owner.GetComponent<Characters.MMOCharacterCustomization>()?.CharacterClass == Characters.MMOPlayableClass.Mage;
+            foreach (var item in choiceItems) yield return swap && item == mageReplaces ? mageReward : item;
+        }
+
         public int Experience => Mathf.Max(0, experience);
         public int MoneyCopper => Mathf.Max(0, moneyCopper);
         public IReadOnlyList<MMOItemStack> GuaranteedItems => guaranteedItems;

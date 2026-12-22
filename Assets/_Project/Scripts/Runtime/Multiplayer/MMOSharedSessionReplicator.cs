@@ -263,6 +263,8 @@ namespace RPGClone.Multiplayer
                         ownerStateSignature = signature;
                     }
                     if (identity.TryGetComponent(out Crafting.MMOCrafting crafting)) crafting.Project(participant.activity);
+                    if (MMONetcodeSessionService.IsClientOnly && autoAttackController)
+                        autoAttackController.ProjectWand(participant.shootingWand, participant.activity?.sequence ?? 0);
                     identity.Health.SetCurrent(participant.characterData.currentHealth);
                     identity.Mana.SetCurrent(participant.characterData.currentMana);
                 }

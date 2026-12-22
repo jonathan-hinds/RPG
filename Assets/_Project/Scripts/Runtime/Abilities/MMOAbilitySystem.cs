@@ -144,10 +144,18 @@ namespace RPGClone.Abilities
             }
         }
 
+        internal bool RejectShot(MMOAbilityDefinition ability, MMOCharacterIdentity target)
+            => Fail(ability, target, IsCasting ? "Already casting." : "Equip a wand in your ranged slot.", out _);
+
         public bool TryUseAbility(MMOAbilityDefinition ability, MMOCharacterIdentity target, out string failureReason)
         {
             EnsureInitialized();
             failureReason = string.Empty;
+            if (ability != null && ability.IsWandShot)
+            {
+                if (!TryGetComponent(out MMOAutoAttackController attacks)) return false;
+                if (!attacks.ReleasingShot) return attacks.StartAutoAttack(target, ability);
+            }
             if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
                 return ability != null && RPGClone.Multiplayer.MMORealmCommands.Send("ability.use", ability.AbilityId,
                     target: RPGClone.Multiplayer.MMORealmCommandRouter.TargetId(target));
@@ -418,7 +426,13 @@ namespace RPGClone.Abilities
                     return;
                 }
 
-                if (ability.Projectile.Enabled)
+                if (ability.IsWandShot)
+                {
+                    var wand = MMOAutoAttackController.EquippedWand(this);
+                    MMOProjectileSimulation.Launch(this, ability, resolvedTarget,
+                        () => MMOCombatResolver.ApplyWandDamage(combatant, targetCombatant, ability, wand));
+                }
+                else if (ability.Projectile.Enabled)
                     MMOProjectileSimulation.Launch(this, ability, resolvedTarget, () => ApplyEffects(ability, targetCombatant));
                 else ApplyEffects(ability, targetCombatant);
             }
@@ -446,7 +460,7 @@ namespace RPGClone.Abilities
         public bool IsInAbilityRange(MMOAbilityDefinition ability, MMOCharacterIdentity target)
         {
             if (ability == null || target == null) return false;
-            if (!ability.IsAutoAttack) return IsInRange(target, ability.Range);
+            if (!ability.IsAutoAttack || ability.IsWandShot) return IsInRange(target, ability.Range);
 
             MMOCharacterIdentity source = Identity;
             float reach = source.Stats != null ? source.Stats.MeleeRange : ability.Range;
@@ -689,6 +703,9 @@ namespace RPGClone.Abilities
                 failureReason = $"{identity.DisplayName} does not know the requested ability.";
                 return false;
             }
+
+            if (ability.IsWandShot)
+                return !request.hasGroundTarget && GetComponent<MMOAutoAttackController>().StartAutoAttack(target, ability);
 
             if (request.requestKind == CombatActionRequestKind.ChannelCancel)
             {

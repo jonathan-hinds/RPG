@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a4c6e6fb7e37634a9d9ad2a12dc7533, type: 3}
+  m_Name: Mage_Shoot
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Abilities.MMOAbilityDefinition
+  projectile:
+    enabled: 1
+    speed: 24
+    lifetime: 2
+    minimumTravelSeconds: 0.13
+    maximumTravelSeconds: 1.28
+    originOffset: {x: 0.26, y: 1.18, z: 0.78}
+    impactOffset: {x: 0, y: 0.85, z: 0}
+  abilityId: mage_shoot
+  displayName: Shoot
+  description: Fire your equipped wand repeatedly for its listed damage. Costs no
+    mana. Move, cast a spell or use Shoot again to stop. Attack switches back to
+    melee.
+  icon: {fileID: 21300000, guid: 3b41147c87be40c4dabdf30c06431e9f, type: 3}
+  targetType: 2
+  autoAttack: 1
+  toggled: 1
+  range: 30
+  cooldownSeconds: 0
+  manaCost: 0
+  manaCostSource: 0
+  maximumManaCostPercent: 0
+  castTimeSeconds: 0
+  channeled: 0
+  interruptOnMovement: 0
+  castOnSelfWhenFriendlyTargetInvalid: 0
+  resetCooldownOnCriticalHit: 0
+  animationStyle: 0
+  visualEffects: {fileID: 0}
+  areaRadius: 0
+  areaTargetFilter: 0
+  effects: []

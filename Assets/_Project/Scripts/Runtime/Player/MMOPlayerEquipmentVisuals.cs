@@ -237,6 +237,8 @@ namespace RPGClone.Player
                     MMOEquipmentVisualDefinition visualDefinition = equippedItem?.Item != null
                         ? equippedItem.Item.EquipmentVisual
                         : null;
+                    if (equippedItem?.Item != null && equippedItem.Item.IsWand && (!combatAnimator || !combatAnimator.UsesWand))
+                        continue;
                     if (visualDefinition != null && IsVisualCompatibleWithSlot(visualDefinition, equippedItem.SlotType))
                     {
                         ApplyVisualDefinition(visualDefinition, liveSkeleton);
@@ -975,7 +977,11 @@ namespace RPGClone.Player
                 return attachmentPresentationOverride;
             }
 
-            if (stowForCasting)
+            if (visualDefinition && visualDefinition.EquipmentSlot == MMOEquipmentSlotType.Ranged)
+                return combatAnimator && combatAnimator.UsesWand
+                    ? MMOEquipmentAttachmentPresentationState.Ready : MMOEquipmentAttachmentPresentationState.Stowed;
+
+            if (stowForCasting || (combatAnimator && combatAnimator.UsesWand))
             {
                 return MMOEquipmentAttachmentPresentationState.Stowed;
             }

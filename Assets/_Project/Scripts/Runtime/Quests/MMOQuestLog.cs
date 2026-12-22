@@ -175,7 +175,7 @@ namespace RPGClone.Quests
 
             ResolveReferences();
             if (HasChoiceRewards(quest.Rewards)
-                ? chosenReward == null || !quest.Rewards.ChoiceItems.Contains(chosenReward)
+                ? chosenReward == null || !quest.Rewards.ChoicesFor(this).Contains(chosenReward)
                 : chosenReward != null)
             {
                 failure = "Select a reward offered by this quest.";
@@ -905,7 +905,7 @@ namespace RPGClone.Quests
                 return null;
             }
 
-            if (chosenReward != null && rewards.ChoiceItems.Contains(chosenReward))
+            if (chosenReward != null && rewards.ChoicesFor(this).Contains(chosenReward))
             {
                 return chosenReward;
             }

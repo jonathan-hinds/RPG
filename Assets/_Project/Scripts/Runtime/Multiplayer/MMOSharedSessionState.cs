@@ -25,6 +25,7 @@ namespace RPGClone.Multiplayer
         public long runtimeUtcTicks;
         public MMOCharacterSaveData characterData = new();
         public Crafting.MMOActivitySnapshot activity;
+        public bool shootingWand;
     }
 
     [Serializable]
@@ -2551,6 +2552,7 @@ namespace RPGClone.Multiplayer
             destination.updatedUtcTicks = source.updatedUtcTicks;
             destination.runtimeUtcTicks = source.runtimeUtcTicks;
             destination.activity = source.activity;
+            destination.shootingWand = source.shootingWand;
             destination.characterData = CloneCharacter(source.characterData);
         }
 

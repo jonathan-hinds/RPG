@@ -42,7 +42,33 @@ namespace RPGClone.EditorTools
         [MenuItem("Tools/RPG Clone/Animation/Import seven character actions")]
         public static void Import()
         {
-            var source = JsonUtility.FromJson<Source>(File.ReadAllText("Library/motion7.json"));
+            var controls = Bake("Library/motion7.json", false);
+            var set = new SerializedObject(AssetDatabase.LoadMainAssetAtPath(Prefix+"PlayerLocomotion.asset"));
+            set.FindProperty("npcWalk").objectReferenceValue = controls["Walk"];
+            set.FindProperty("swimIdle").objectReferenceValue = controls["SwimIdle"];
+            set.FindProperty("swimForward").objectReferenceValue = controls["Swim"];
+            set.FindProperty("swimBackwards").objectReferenceValue = controls["SwimBackwards"];
+            set.ApplyModifiedPropertiesWithoutUndo();
+            AssetDatabase.SaveAssetIfDirty(set.targetObject);
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(MMOLayeredAnimationInstaller.PlayerControllerPath);
+            ConfigureInteractions(controller);
+            AssetDatabase.SaveAssetIfDirty(controller);
+        }
+
+        [MenuItem("Tools/RPG Clone/Animation/Import wand shot")]
+        public static void ImportShoot()
+        {
+            Bake("Library/shoot.json", true);
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(MMOLayeredAnimationInstaller.PlayerControllerPath);
+            MMOLayeredAnimationInstaller.ConfigureShoot(controller);
+            AssetDatabase.SaveAssetIfDirty(controller);
+        }
+
+        private static Dictionary<string,AnimationClip> Bake(string path, bool shoot)
+        {
+            var source = JsonUtility.FromJson<Source>(File.ReadAllText(path));
+            if (shoot && (source.clips.Length != 1 || source.clips[0].name != "Shoot" || source.clips[0].frames != 46))
+                throw new InvalidDataException("Expected only the 46-frame Shoot action.");
             var run = AssetDatabase.LoadAssetAtPath<AnimationClip>(Prefix + "Run.anim");
             var bindings = AnimationUtility.GetCurveBindings(run);
             var paths = bindings.Select(b => b.path).Distinct().ToHashSet();
@@ -111,17 +137,7 @@ namespace RPGClone.EditorTools
                 AssetDatabase.SaveAssetIfDirty(clip);
                 controls.Add(motion.name,clip);
             }
-            var set = new SerializedObject(AssetDatabase.LoadMainAssetAtPath(Prefix+"PlayerLocomotion.asset"));
-            set.FindProperty("npcWalk").objectReferenceValue = controls["Walk"];
-            set.FindProperty("swimIdle").objectReferenceValue = controls["SwimIdle"];
-            set.FindProperty("swimForward").objectReferenceValue = controls["Swim"];
-            set.FindProperty("swimBackwards").objectReferenceValue = controls["SwimBackwards"];
-            set.ApplyModifiedPropertiesWithoutUndo();
-            AssetDatabase.SaveAssetIfDirty(set.targetObject);
-            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(MMOLayeredAnimationInstaller.PlayerControllerPath);
-            ConfigureInteractions(controller);
-            AssetDatabase.SaveAssetIfDirty(controller);
-            Debug.Log("Imported seven character motions onto " + paths.Count + " transform paths.");
+            return controls;
         }
     }
 }

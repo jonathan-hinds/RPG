@@ -80,3 +80,5 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e0dce1f3300d42541bb5571a226732d3, type: 2}
     - {fileID: 11400000, guid: 95764ea0c88bc6a428641fba0366df45, type: 2}
     - {fileID: 0}
+    mageReplaces: {fileID: 11400000, guid: 95764ea0c88bc6a428641fba0366df45, type: 2}
+    mageReward: {fileID: 11400000, guid: 3947caa9535705740a9789e9f44ec755, type: 2}

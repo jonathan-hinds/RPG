@@ -240,9 +240,30 @@ namespace RPGClone.EditorTools
 
             ConfigureUpperBodyLayer(controller, mask);
             if (rig.ControllerPath == PlayerControllerPath)
+            {
                 MMOCharacterMotionImporter.ConfigureInteractions(controller);
+                ConfigureShoot(controller);
+            }
             EditorUtility.SetDirty(controller);
             return controller;
+        }
+
+        internal static void ConfigureShoot(AnimatorController controller)
+        {
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Player/Animations/Clips/CharacterTest_Shoot.anim");
+            if (!clip) throw new InvalidOperationException("Missing Shoot animation.");
+            foreach (var layer in controller.layers)
+            {
+                if (layer.name != "Base Layer" && layer.name != MMOLayeredActionPlayer.UpperBodyLayerName) continue;
+                var machine = layer.stateMachine;
+                var state = FindState(machine, "Shoot") ?? machine.AddState("Shoot", new Vector3(1080, -430, 0));
+                state.motion = clip;
+                state.tag = "Attack";
+                state.writeDefaultValues = false;
+                EditorUtility.SetDirty(state);
+                EditorUtility.SetDirty(machine);
+            }
+            EditorUtility.SetDirty(controller);
         }
 
         private static void ConfigureUpperBodyLayer(AnimatorController controller, AvatarMask mask)

@@ -41,6 +41,8 @@ namespace RPGClone.Abilities
         public Sprite Icon => icon;
         public MMOAbilityTargetType TargetType => targetType;
         public bool IsAutoAttack => autoAttack;
+        public const string ShootId = "mage_shoot";
+        public bool IsWandShot => autoAttack && AbilityId == ShootId;
         public bool IsToggled => toggled;
         public float Range => range;
         public float CooldownSeconds => cooldownSeconds;
