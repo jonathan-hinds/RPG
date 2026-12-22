@@ -201,8 +201,39 @@ namespace RPGClone.EditorTests
 
                 Assert.That(text, Does.Contain("7 Armor"));
                 Assert.That(text, Does.Contain("+8 Attack Power"));
-                Assert.That(text, Does.Contain("+9 Spell Power"));
+                Assert.That(text, Does.Contain("+8 Attack Power\nEquip: Increases damage and healing done by magical spells and effects by up to 9."));
+                Assert.That(text, Does.Not.Contain("+9 Spell Power"));
                 Assert.That(text, Does.Not.Contain("17 Armor"));
+            }
+            finally
+            {
+                Object.DestroyImmediate(item);
+            }
+        }
+
+        [TestCase(0, 0, null)]
+        [TestCase(13, 40, "Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects.")]
+        [TestCase(0, 11, "Equip: Increases healing done by magical spells and effects by up to 11.")]
+        [TestCase(15, 0, "Equip: Increases damage done by magical spells and effects by up to 15.")]
+        public void WeaponTooltip_FormatsPowerAsOneGreenEffectAfterAttributes(int damage, int healing, string expected)
+        {
+            var item = ScriptableObject.CreateInstance<MMOItemDefinition>();
+            try
+            {
+                MMOCharacterStats bonuses = new();
+                bonuses.Configure(0, 0, 0, 6, 0, 0, 0, 0, 0f, 0f, 2f, 3f, newHealingPower: healing, newSpellDamage: damage);
+                item.ConfigureWeapon("test_staff", "Test Staff", "", MMOItemQuality.Uncommon,
+                    MMOWeaponType.Staff, 1f, 2f, 3f, bonuses, 10);
+                var theme = MMOTooltipTheme.LoadDefault();
+                var lines = MMOTooltipContentBuilder.BuildItem(item, theme: theme).Lines.ToList();
+                int index = lines.FindIndex(line => line.Text == "+6 Intellect");
+                Assert.That(index, Is.GreaterThanOrEqualTo(0));
+                Assert.That(lines.Count(line => line.Text.StartsWith("Equip:")), Is.EqualTo(expected == null ? 0 : 1));
+                if (expected != null)
+                {
+                    Assert.That(lines[index + 1].Text, Is.EqualTo(expected));
+                    Assert.That(lines[index + 1].Color, Is.EqualTo(theme.PositiveText));
+                }
             }
             finally
             {

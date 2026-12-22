@@ -14,12 +14,14 @@ Return to Morga for further lessons. Each recipe makes one serving. A meal resto
 | 1 | Wolf Broth | Included | Wolf Ribs | 210 | +1 |
 | 10 | Glazed Wolf Ribs | 10c | Wolf Ribs, Rock Salt | 240 | +1 |
 | 18 | Sage-Roasted Haunch | 15c | Boar Meat, Highland Sage | 270 | +2 |
-| 26 | Salt-Cured Wolf | 20c | 2 Wolf Ribs, Rock Salt | 300 | +2 |
-| 35 | Highland Skewers | 25c | Boar Meat, Orjin Meat, Highland Sage | 330 | +2 |
-| 44 | Crisp Orjin Strips | 30c | Orjin Meat, Rock Salt | 360 | +3 |
-| 52 | Hunter's Stew | 35c | Wolf Ribs, Orjin Meat, Highland Sage | 390 | +3 |
-| 60 | Razorcrag Roast | 40c | 2 Boar Meat, Rock Salt, Highland Sage | 420 | +3 |
-| 68 | Oathfire Feast | 50c | Boar Meat, Wolf Ribs, Orjin Meat, Highland Sage, Rock Salt | 450 | +4 |
+| 26 | Spiralhorn Jerky | 20c | 2 Spiralhorn Meat, Rock Salt | 300 | +2 |
+| 35 | Highland Skewers | 25c | Boar Meat, Orjin Meat, Highland Sage, Canyon Peppers | 330 | +2 |
+| 44 | Crisp Orjin Strips | 30c | Orjin Meat, Rock Salt, Wild Tallow | 360 | +3 |
+| 52 | Hunter's Stew | 35c | Wolf Ribs, Orjin Meat, Highland Sage, Canyon Peppers, Marbled Flank | 390 | +3 |
+| 60 | Sage-Roasted Spiralhorn | 40c | 2 Spiralhorn Meat, Rock Salt, Highland Sage | 420 | +3 |
+| 68 | Oathfire Feast | 50c | Boar Meat, Wolf Ribs, Orjin Meat, Highland Sage, Rock Salt, Golden Sap | 450 | +4 |
+
+See the [Highlands drop tables](Highlands-Wild-Loot.md#material) for sources and chances. The new ingredients come from personal corpse loot and require no gathering skill.
 
 ## Design and tuning
 

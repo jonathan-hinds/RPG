@@ -17,5 +17,63 @@ MonoBehaviour:
     dropChance: 0.75
     minQuantity: 1
     maxQuantity: 2
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 28012d1fdbfec7d4a9876b2f838707f9, type: 2}
+    dropChance: 0.0115
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 62c1b86a21c212b4b8bd23b2a6ed711c, type: 2}
+    dropChance: 0.016
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: a6c1aa5c7832e764eb4746e6670210d7, type: 2}
+    dropChance: 0.011
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 757d315c6ad4ea940be9f14e9c902c65, type: 2}
+    dropChance: 0.32
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: de829b3297110fa41b77a27149a94cdc, type: 2}
+    dropChance: 0.42
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 299e6b8f68d4f994cb6a1dc3b0252dab, type: 2}
+    dropChance: 0.3
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: acc71229da2746b4d9148903c32ff05b, type: 2}
+    dropChance: 0.25
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0

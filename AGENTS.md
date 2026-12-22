@@ -32,3 +32,7 @@ This Unity project treats Git as the source of truth. Follow these rules for all
 - After restoring or editing a scene, verify the target scene opens in Unity and has nonzero root objects.
 - Check the Unity console/editor log for `Invalid serialized file header`, `Problem detected while opening the Scene file`, and missing prefab GUID errors.
 - Preserve scene `.meta` GUIDs when replacing scene contents, especially build-setting scenes.
+
+## Spell VFX
+
+- For new spells and other classes, use the revised mage effects in [Docs/SpellVFX.md](Docs/SpellVFX.md) as the visual reference. Keep fire free of yellow tendrils, wire-like trails and connecting beams. Preserve each class's identity, original effects and network timing.

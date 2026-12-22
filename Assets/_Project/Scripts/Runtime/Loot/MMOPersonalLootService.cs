@@ -38,7 +38,7 @@ namespace RPGClone.Loot
                 }
 
                 List<MMOItemStack> rolledLoot = enemyDefinition != null && enemyDefinition.LootTable != null
-                    ? enemyDefinition.LootTable.GenerateLoot(recipient.GameObject)
+                    ? enemyDefinition.LootTable.GenerateLoot(recipient.GameObject, enemyDefinition.Level)
                     : new List<MMOItemStack>();
                 corpseState.personalLoot.Add(ToPersonalLootState(recipient, rolledLoot));
             }

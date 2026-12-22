@@ -51,6 +51,12 @@ namespace RPGClone.Abilities
         public float ChargeStopDistance => Mathf.Max(0.1f, chargeStopDistance);
         public float ChargeImpactDelaySeconds => Mathf.Max(0f, chargeImpactDelaySeconds);
 
+        private float SpellPowerBonus(MMOCharacterStats stats)
+        {
+            int power = effectType == MMOAbilityEffectType.Heal ? stats.HealingPower : stats.SpellDamage;
+            return power * coefficient;
+        }
+
         public int CalculateAmount(MMOCharacterIdentity caster)
         {
             MMOCharacterStats stats = caster != null ? caster.Stats : null;
@@ -62,7 +68,7 @@ namespace RPGClone.Abilities
                 {
                     MMOAbilityAmountSource.WeaponDamage => stats.RollMeleeWeaponDamage() * coefficient,
                     MMOAbilityAmountSource.AttackPower => stats.AttackPower * coefficient,
-                    MMOAbilityAmountSource.SpellPower => stats.SpellPower * coefficient,
+                    MMOAbilityAmountSource.SpellPower => SpellPowerBonus(stats),
                     _ => 0f
                 };
             }
@@ -90,7 +96,7 @@ namespace RPGClone.Abilities
                         maximum = minimum;
                         break;
                     case MMOAbilityAmountSource.SpellPower:
-                        minimum += stats.SpellPower * coefficient;
+                        minimum += SpellPowerBonus(stats);
                         maximum = minimum;
                         break;
                 }

@@ -5,6 +5,7 @@ using RPGClone.Crafting;
 using RPGClone.Enemies;
 using RPGClone.Inventory;
 using RPGClone.Multiplayer;
+using RPGClone.Quests;
 using RPGClone.Services;
 using RPGClone.UI;
 using RPGClone.Vfx;
@@ -261,7 +262,7 @@ namespace RPGClone.Loot
             }
 
             int originalQuantity = stack.Quantity;
-            inventory.TryAddStack(stack, out int remainingQuantity);
+            int remainingQuantity = TransferLoot(inventory, stack.Item, originalQuantity);
             if (remainingQuantity <= 0)
             {
                 RemoveVisibleLootIndex(index);
@@ -302,6 +303,21 @@ namespace RPGClone.Loot
             }
         }
 
+        private static int TransferLoot(MMOInventoryContainer inventory, MMOItemDefinition item, int quantity)
+        {
+            if (item.ItemType == MMOItemType.Currency)
+            {
+                var wallet = inventory.GetComponent<MMOCurrencyWallet>();
+                if (!MMOGameplaySessionService.IsHostAuthority || !wallet || quantity > int.MaxValue - wallet.Copper)
+                    return quantity;
+                wallet.AddCopper(quantity);
+                return 0;
+            }
+
+            inventory.TryAddItem(item, quantity, out int remaining);
+            return remaining;
+        }
+
         public bool TryRealmLoot(GameObject actor, string characterId, int index) => TryRealmLoot(actor, characterId, index, out _);
 
         public bool TryRealmLoot(GameObject actor, string characterId, int index, out string failure)
@@ -316,8 +332,12 @@ namespace RPGClone.Loot
             MMOPersonalLootItemState entry = personal.items[index];
             MMOItemDefinition item = MMOItemCatalog.FindLoadedById(entry.itemId);
             if (item == null || entry.quantity <= 0) return false;
-            inventory.TryAddItem(item, entry.quantity, out int remaining);
-            if (remaining == entry.quantity) { failure = "Your inventory is full."; return false; }
+            int remaining = TransferLoot(inventory, item, entry.quantity);
+            if (remaining == entry.quantity)
+            {
+                failure = item.ItemType == MMOItemType.Currency ? "Cannot collect copper." : "Your inventory is full.";
+                return false;
+            }
             if (remaining <= 0) personal.items.RemoveAt(index);
             else entry.quantity = remaining;
             personal.looted = personal.items.Count == 0;

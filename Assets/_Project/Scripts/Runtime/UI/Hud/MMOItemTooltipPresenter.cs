@@ -290,7 +290,7 @@ namespace RPGClone.UI
             if (stats.Spirit > 0) yield return $"+{stats.Spirit} Spirit";
             if (stats.BaseArmor > 0) yield return $"+{stats.BaseArmor} Armor";
             if (stats.BaseAttackPower > 0) yield return $"+{stats.BaseAttackPower} Attack Power";
-            if (stats.BaseSpellPower > 0) yield return $"+{stats.BaseSpellPower} Spell Power";
+            foreach (string effect in MMOTooltipContentBuilder.BuildPowerEffects(stats)) yield return effect;
         }
 
         private static string FormatWeaponHand(MMOItemDefinition item)

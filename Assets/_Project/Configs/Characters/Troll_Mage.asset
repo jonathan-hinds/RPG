@@ -27,7 +27,7 @@ MonoBehaviour:
     spirit: 9
     armor: 4
     attackPower: 2
-    spellPower: 8
+    spellPower: 0
     meleeMinDamage: 2
     meleeMaxDamage: 4.1
     meleeAttackSpeed: 2.4

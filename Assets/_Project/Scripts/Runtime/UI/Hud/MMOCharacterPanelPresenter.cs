@@ -297,8 +297,8 @@ namespace RPGClone.UI
                 MMOWindowStyle.Fit(MMOUiFactory.FindButtonLabel(rotate), 16, 21);
                 rotate.onClick.AddListener(() => model.Rotate(side * 30));
             }
-            Stats("Base Stats", "ATTRIBUTES", "Strength\nAgility\nStamina\nIntellect\nSpirit\nArmor", 0, baseStatsValuesText);
-            Stats("Combat Stats", "COMBAT", "Attack power\nDamage\nSpeed\nSpell power\nCritical strike\nDodge\nBlock", 208, combatStatsValuesText);
+            Stats("Base Stats", "ATTRIBUTES", "Strength\nAgility\nStamina\nIntellect\nSpirit\nArmor\nBlock", 0, baseStatsValuesText);
+            Stats("Combat Stats", "COMBAT", "Attack power\nDamage\nSpeed\nSpell damage\nSpell healing\nCritical strike\nDodge", 208, combatStatsValuesText);
 
             void Stats(string key, string caption, string names, float x, Text values)
             {
@@ -466,7 +466,7 @@ namespace RPGClone.UI
                 return string.Empty;
             }
 
-            return $"{stats.Strength}\n{stats.Agility}\n{stats.Stamina}\n{stats.Intellect}\n{stats.Spirit}\n{stats.Armor}";
+            return $"{stats.Strength}\n{stats.Agility}\n{stats.Stamina}\n{stats.Intellect}\n{stats.Spirit}\n{stats.Armor}\n{MMOCombatResolver.GetBlockValue(character)}";
         }
 
         private static string FormatCombatStatValues(MMOCharacterIdentity character)
@@ -478,9 +478,7 @@ namespace RPGClone.UI
             }
 
             MMOWeaponSnapshot weapon = MMOCombatResolver.GetWeaponSnapshot(character);
-            int blockValue = MMOCombatResolver.GetBlockValue(character);
-            string blockLine = blockValue > 0 ? $"\n{blockValue}" : "\n0";
-            return $"{stats.AttackPower}\n{weapon.MinDamage:0}-{weapon.MaxDamage:0}\n{MMOCombatResolver.GetAttackSpeed(character):0.00}\n{stats.SpellPower}\n{stats.CriticalStrikeChance:0.0}%\n{stats.DodgeChance:0.0}%{blockLine}";
+            return $"{stats.AttackPower}\n{weapon.MinDamage:0}-{weapon.MaxDamage:0}\n{MMOCombatResolver.GetAttackSpeed(character):0.00}\n{stats.SpellDamage}\n{stats.HealingPower}\n{stats.CriticalStrikeChance:0.0}%\n{stats.DodgeChance:0.0}%";
         }
     }
 }

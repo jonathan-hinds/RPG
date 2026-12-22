@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using NUnit.Framework;
+using RPGClone.Abilities;
 using RPGClone.Characters;
 using RPGClone.Inventory;
+using RPGClone.UI;
+using UnityEditor;
 using UnityEngine;
 
 namespace RPGClone.Tests
@@ -129,6 +132,63 @@ namespace RPGClone.Tests
             moreIntellect.SetDerivedStatContext(MMOPlayableClass.Mage);
             Assert.That(moreIntellect.SpellPower, Is.EqualTo(stats.SpellPower));
             Assert.That(moreIntellect.SpellCriticalStrikeChance, Is.GreaterThan(stats.SpellCriticalStrikeChance));
+        }
+
+        [TestCase("Orc_Mage")]
+        [TestCase("Troll_Mage")]
+        [TestCase("Orc_Shaman")]
+        [TestCase("Troll_Shaman")]
+        [TestCase("Orc_Warrior")]
+        [TestCase("Troll_Warrior")]
+        public void PlayableProfiles_HaveNoInnateSpellBonusesAtAnyLevel(string name)
+        {
+            var archetype = AssetDatabase.LoadAssetAtPath<MMOCharacterArchetypeDefinition>(
+                $"Assets/_Project/Configs/Archetypes/{name}.asset");
+            MMOCharacterStats stats = new();
+            stats.CopyFrom(archetype.StartingProfile.BaseStats);
+            for (int level = 1; level <= archetype.Progression.MaxLevel; level++)
+            {
+                if (level > 1)
+                {
+                    archetype.Progression.GetStatGainsForLevel(level).ApplyTo(stats);
+                }
+
+                Assert.That(stats.SpellDamage, Is.Zero, $"Damage at level {level}");
+                Assert.That(stats.HealingPower, Is.Zero, $"Healing at level {level}");
+            }
+        }
+
+        [Test]
+        public void GearCombinesSharedAndSeparateBonusesBeforeApplyingSpellCoefficients()
+        {
+            GameObject character = CreateCharacter(MMOPlayableClass.Shaman);
+            var caster = character.GetComponent<MMOCharacterIdentity>();
+            var equipment = character.GetComponent<MMOCharacterEquipment>();
+            var staff = Track(ScriptableObject.CreateInstance<MMOItemDefinition>());
+            staff.ConfigureWeapon("test_staff", "Test Staff", "", MMOItemQuality.Uncommon,
+                MMOWeaponType.Staff, 1f, 2f, 3f, CreateStats(0, 0, 0, 0, 0, spellPower: 18), 0);
+            var split = CreateStats(0, 0, 0, 0, 0);
+            split.AddValues(0, 0, 0, 0, 0, 0, 0, 0, 0f, 0f, healingPowerBonus: 40, spellDamageBonus: 13);
+            var robe = CreateArmor("test_robe", MMOEquipmentSlotType.Chest, MMOArmorWeight.Cloth, split);
+            MMOAbilityEffectDefinition damage = new();
+            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Fire, 24f, 0.85f);
+            MMOAbilityEffectDefinition heal = new();
+            heal.Configure(MMOAbilityEffectType.Heal, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Holy, 30f, 0.8f);
+
+            Assert.That(equipment.TryEquip(staff), Is.True);
+            Assert.That(caster.Stats.SpellDamage, Is.EqualTo(18));
+            Assert.That(caster.Stats.HealingPower, Is.EqualTo(18));
+            Assert.That(equipment.TryEquip(robe), Is.True);
+            Assert.That(caster.Stats.SpellDamage, Is.EqualTo(31));
+            Assert.That(caster.Stats.HealingPower, Is.EqualTo(58));
+            Assert.That(damage.CalculateAmount(caster), Is.EqualTo(50));
+            Assert.That(heal.CalculateAmount(caster), Is.EqualTo(76));
+            Assert.That(MMOTooltipContentBuilder.BuildAbilityEffectSummary(null, damage, caster), Is.EqualTo("Deals 50 Fire damage."));
+            Assert.That(MMOTooltipContentBuilder.BuildAbilityEffectSummary(null, heal, caster), Is.EqualTo("Heals 76 health."));
+
+            equipment.ClearEquipment();
+            Assert.That(damage.CalculateAmount(caster), Is.EqualTo(24));
+            Assert.That(heal.CalculateAmount(caster), Is.EqualTo(30));
         }
 
         [Test]

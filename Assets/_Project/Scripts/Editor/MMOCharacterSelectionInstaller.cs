@@ -280,8 +280,8 @@ namespace RPGClone.EditorTools
             return new ProgressionSet
             {
                 Warrior = CreateProgression("Warrior_Level_Progression", CreateStatGrowth(3, 3, 1, 0, 1, 2, 2, 0, 0.35f, 0.55f)),
-                Mage = CreateProgression("Mage_Level_Progression", CreateStatGrowth(1, 0, 1, 3, 3, 0, 0, 3, 0.05f, 0.1f)),
-                Shaman = CreateProgression("Shaman_Level_Progression", CreateStatGrowth(2, 2, 1, 2, 2, 1, 1, 2, 0.2f, 0.35f))
+                Mage = CreateProgression("Mage_Level_Progression", CreateStatGrowth(1, 0, 1, 3, 3, 0, 0, 0, 0.05f, 0.1f)),
+                Shaman = CreateProgression("Shaman_Level_Progression", CreateStatGrowth(2, 2, 1, 2, 2, 1, 1, 0, 0.2f, 0.35f))
             };
         }
 
@@ -532,8 +532,8 @@ namespace RPGClone.EditorTools
 
             MMOCharacterStats stats = characterClass switch
             {
-                MMOPlayableClass.Mage => CreateStats(8, 4, 7, 7, 8, 4, 2, 8, 2f, 4f, 2.4f, 3f),
-                MMOPlayableClass.Shaman => CreateStats(11, 10, 8, 6, 8, 12, 8, 5, 4f, 7f, 2.2f, 3f),
+                MMOPlayableClass.Mage => CreateStats(8, 4, 7, 7, 8, 4, 2, 0, 2f, 4f, 2.4f, 3f),
+                MMOPlayableClass.Shaman => CreateStats(11, 10, 8, 6, 8, 12, 8, 0, 4f, 7f, 2.2f, 3f),
                 _ => CreateStats(14, 14, 9, 4, 8, 22, 12, 0, 5f, 9f, 2.1f, 3f)
             };
 

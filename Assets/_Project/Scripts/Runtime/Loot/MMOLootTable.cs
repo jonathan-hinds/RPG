@@ -17,18 +17,22 @@ namespace RPGClone.Loot
             return GenerateLoot(null);
         }
 
-        public List<MMOItemStack> GenerateLoot(GameObject looter)
+        public List<MMOItemStack> GenerateLoot(GameObject looter, int enemyLevel = 1)
         {
+            enemyLevel = Mathf.Max(1, enemyLevel);
             List<MMOItemStack> generatedLoot = new();
             MMOQuestLog questLog = looter != null ? looter.GetComponent<MMOQuestLog>() : null;
             foreach (MMOLootTableEntry entry in entries)
             {
-                if (entry == null || entry.Item == null || !CanGenerateEntry(entry, questLog) || Random.value > entry.DropChance)
+                if (entry == null || entry.Item == null || !entry.IncludesLevel(enemyLevel)
+                    || !CanGenerateEntry(entry, questLog) || Random.value > entry.DropChance)
                 {
                     continue;
                 }
 
-                int quantity = Random.Range(entry.MinQuantity, entry.MaxQuantity + 1);
+                // Currency ranges are copper per enemy level. Roll once per eligible character.
+                int scale = entry.Item.ItemType == MMOItemType.Currency ? enemyLevel : 1;
+                int quantity = Random.Range(entry.MinQuantity * scale, entry.MaxQuantity * scale + 1);
                 if (quantity > 0)
                 {
                     generatedLoot.Add(new MMOItemStack(entry.Item, quantity));

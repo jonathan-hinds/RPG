@@ -8,6 +8,7 @@ namespace RPGClone.Inventory
         Equipment,
         Quest,
         Container,
-        Tool
+        Tool,
+        Currency
     }
 }

@@ -196,7 +196,7 @@ namespace RPGClone.EditorTools
                 400,
                 110,
                 1.12f,
-                CreateStatGrowth(2, 1, 1, 1, 1, 1, 1, 1, 0.2f, 0.3f));
+                CreateStatGrowth(2, 1, 1, 1, 1, 1, 1, 0, 0.2f, 0.3f));
             EditorUtility.SetDirty(progression);
             return progression;
         }

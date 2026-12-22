@@ -405,7 +405,29 @@ namespace RPGClone.UI
             if (stats.Spirit > 0) yield return $"+{stats.Spirit} Spirit";
             if (!armorAlreadyShown && stats.BaseArmor > 0) yield return $"{stats.BaseArmor} Armor";
             if (stats.BaseAttackPower > 0) yield return $"+{stats.BaseAttackPower} Attack Power";
-            if (stats.BaseSpellPower > 0) yield return $"+{stats.BaseSpellPower} Spell Power";
+            foreach (string effect in BuildPowerEffects(stats)) yield return effect;
+        }
+
+        internal static IEnumerable<string> BuildPowerEffects(MMOCharacterStats stats)
+        {
+            int damage = stats.SpellDamage;
+            int healing = stats.HealingPower;
+            if (damage > 0 && damage == healing)
+            {
+                yield return $"Equip: Increases damage and healing done by magical spells and effects by up to {damage}.";
+            }
+            else if (damage > 0 && healing > 0)
+            {
+                yield return $"Equip: Increases healing done by up to {healing} and damage done by up to {damage} for all magical spells and effects.";
+            }
+            else if (healing > 0)
+            {
+                yield return $"Equip: Increases healing done by magical spells and effects by up to {healing}.";
+            }
+            else if (damage > 0)
+            {
+                yield return $"Equip: Increases damage done by magical spells and effects by up to {damage}.";
+            }
         }
 
         private static string BuildConsumableEffectText(MMOItemDefinition item)

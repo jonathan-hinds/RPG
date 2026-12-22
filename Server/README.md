@@ -2,7 +2,17 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** - Razorcrag Highlands, release `dedicated-20261220-herbalism17`, game protocol 17. Use `Builds/Herbalism17/Client/RPG Clone.exe` or extract `Builds/Herbalism17/RPG-Clone-Windows-2026-12-20-Herbalism17.zip`. See [Herbalism and connected acceptance](../Docs/Oathfire-herbalism.md) and [Cooking recipes](../Docs/Oathfire-cooking.md). The [Highland patrols](PATROLS.md), [auto-attack](CHARACTER_MOTION.md) and [zone switch](RAZORCRAG.md) guides cover older releases.
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261222-wildloot18-icons`, game protocol 18. Use `Builds/WildLoot18Icons/Client/RPG Clone.exe` or extract `Builds/WildLoot18Icons/RPG-Clone-Windows-2026-12-22-WildLoot18Icons.zip` for the corrected loot icons. See [Wild loot](../Docs/Highlands-Wild-Loot.md) and [Cooking recipes](../Docs/Oathfire-cooking.md).
+
+The icon update verified the backup at `/var/backups/rpg-clone/wildloot18-icons-switch-20261222T161156Z`. Use `/opt/rpg-clone/releases/dedicated-20261222-wildloot18-icons/Api/switch_loot.sh` on an empty realm. The `rollback` mode returns to `dedicated-20261222-wildloot18` and `loot` restores the icon release. Both use protocol 18.
+
+### Previous Wild Loot 18 deployment
+
+The switch from `dedicated-20261221-pursuit17` verified the backup at `/var/backups/rpg-clone/wildloot18-switch-20261222T153947Z`. The release script is `/opt/rpg-clone/releases/dedicated-20261222-wildloot18/Api/switch_loot.sh`. Its `rollback` and `loot` modes require an empty realm. Keep players offline during any rollback because protocol 17 cannot resolve the new inventory IDs.
+
+### Previous Herbalism 17 deployment
+
+See [Herbalism and connected acceptance](../Docs/Oathfire-herbalism.md). The [Highland patrols](PATROLS.md), [auto-attack](CHARACTER_MOTION.md) and [zone switch](RAZORCRAG.md) guides cover older releases.
 
 Both builds contain the same 284 herb sites. The health report counts 50 quest objects separately from gathering sites. The switch verified a database backup in `/var/backups/rpg-clone/herbalism17-switch-20261220T235454Z`. With an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261220-herbalism17/Api/switch_herbs.sh rollback` returns to Spiralhorn 16. Use `herbs` to restore protocol 17. Keep players offline during rollback because older clients and servers cannot preserve the new herbs and profession data.
 

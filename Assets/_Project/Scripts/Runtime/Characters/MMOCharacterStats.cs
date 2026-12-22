@@ -27,7 +27,9 @@ namespace RPGClone.Characters
         [Header("Combat")]
         [SerializeField, Min(0)] private int armor;
         [SerializeField, Min(0)] private int attackPower = 8;
-        [SerializeField, Min(0)] private int spellPower;
+        [SerializeField, Min(0), Tooltip("Adds equally to spell damage and healing.")] private int spellPower;
+        [SerializeField, Min(0), Tooltip("Extra damage only. For split bonuses, enter the damage and healing amounts separately.")] private int spellDamage;
+        [SerializeField, Min(0), Tooltip("Extra healing only, in addition to shared Spell Power.")] private int healingPower;
         [SerializeField, Min(0f)] private float meleeMinDamage = 4f;
         [SerializeField, Min(0f)] private float meleeMaxDamage = 7f;
         [SerializeField, Min(0.1f)] private float meleeAttackSpeed = 2f;
@@ -55,6 +57,8 @@ namespace RPGClone.Characters
             (attackPower + Strength * GetAttackPowerPerStrength(derivedStatClass) + runtimeAttackPowerBonus)
             * Mathf.Max(0.1f, runtimeAttackPowerMultiplier));
         public int SpellPower => spellPower;
+        public int SpellDamage => spellPower + spellDamage;
+        public int HealingPower => spellPower + healingPower;
         public float MeleeMinDamage => meleeMinDamage;
         public float MeleeMaxDamage => Mathf.Max(meleeMinDamage, meleeMaxDamage);
         public float MeleeAttackSpeed => meleeAttackSpeed / Mathf.Max(0.1f, runtimeAttackSpeedMultiplier);
@@ -104,7 +108,9 @@ namespace RPGClone.Characters
             float newMeleeMinDamage,
             float newMeleeMaxDamage,
             float newMeleeAttackSpeed,
-            float newMeleeRange)
+            float newMeleeRange,
+            int newHealingPower = 0,
+            int newSpellDamage = 0)
         {
             SetValues(
                 newStamina,
@@ -115,6 +121,8 @@ namespace RPGClone.Characters
                 newArmor,
                 newAttackPower,
                 newSpellPower,
+                newHealingPower,
+                newSpellDamage,
                 newMeleeMinDamage,
                 newMeleeMaxDamage,
                 newMeleeAttackSpeed,
@@ -141,7 +149,9 @@ namespace RPGClone.Characters
                 source.meleeMinDamage,
                 source.meleeMaxDamage,
                 source.meleeAttackSpeed,
-                source.meleeRange);
+                source.meleeRange,
+                source.healingPower,
+                source.spellDamage);
         }
 
         public void Add(MMOCharacterStats source)
@@ -160,6 +170,8 @@ namespace RPGClone.Characters
                 armor + source.armor,
                 attackPower + source.attackPower,
                 spellPower + source.spellPower,
+                healingPower + source.healingPower,
+                spellDamage + source.spellDamage,
                 meleeMinDamage + source.meleeMinDamage,
                 meleeMaxDamage + source.meleeMaxDamage,
                 meleeAttackSpeed,
@@ -183,6 +195,8 @@ namespace RPGClone.Characters
                 armor - source.armor,
                 attackPower - source.attackPower,
                 spellPower - source.spellPower,
+                healingPower - source.healingPower,
+                spellDamage - source.spellDamage,
                 meleeMinDamage - source.meleeMinDamage,
                 meleeMaxDamage - source.meleeMaxDamage,
                 meleeAttackSpeed,
@@ -200,7 +214,9 @@ namespace RPGClone.Characters
             int attackPowerBonus,
             int spellPowerBonus,
             float meleeMinDamageBonus,
-            float meleeMaxDamageBonus)
+            float meleeMaxDamageBonus,
+            int healingPowerBonus = 0,
+            int spellDamageBonus = 0)
         {
             SetValues(
                 stamina + staminaBonus,
@@ -211,6 +227,8 @@ namespace RPGClone.Characters
                 armor + armorBonus,
                 attackPower + attackPowerBonus,
                 spellPower + spellPowerBonus,
+                healingPower + healingPowerBonus,
+                spellDamage + spellDamageBonus,
                 meleeMinDamage + meleeMinDamageBonus,
                 meleeMaxDamage + meleeMaxDamageBonus,
                 meleeAttackSpeed,
@@ -252,6 +270,8 @@ namespace RPGClone.Characters
             int newArmor,
             int newAttackPower,
             int newSpellPower,
+            int newHealingPower,
+            int newSpellDamage,
             float newMeleeMinDamage,
             float newMeleeMaxDamage,
             float newMeleeAttackSpeed,
@@ -266,6 +286,8 @@ namespace RPGClone.Characters
             armor = Mathf.Max(0, newArmor);
             attackPower = Mathf.Max(0, newAttackPower);
             spellPower = Mathf.Max(0, newSpellPower);
+            healingPower = Mathf.Max(0, newHealingPower);
+            spellDamage = Mathf.Max(0, newSpellDamage);
             meleeMinDamage = Mathf.Max(0f, newMeleeMinDamage);
             meleeMaxDamage = Mathf.Max(meleeMinDamage, newMeleeMaxDamage);
             meleeAttackSpeed = Mathf.Max(0.1f, newMeleeAttackSpeed);

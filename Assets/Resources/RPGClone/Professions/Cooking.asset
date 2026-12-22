@@ -17,6 +17,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: cce0c8635bd384b4abd4547ee30c7de8, type: 3}
   secondary: 1
   gathering: 0
+  trackingAbility: {fileID: 0}
   instructions: Open the recipe book to prepare food. Includes two starter recipes.
   cap: 75
   trainingCopper: 10
@@ -91,6 +92,8 @@ MonoBehaviour:
       quantity: 1
     - item: {fileID: 11400000, guid: bf933372ab13cef4abf59c5d58e617f5, type: 2}
       quantity: 1
+    - item: {fileID: 11400000, guid: 1803f4ec7bf12dd44afd4a1f7198c76b, type: 2}
+      quantity: 1
   - output: {fileID: 11400000, guid: cfec09ccd478bdc46af8b617e149b959, type: 2}
     required: 44
     yellow: 56
@@ -102,6 +105,8 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: 5f5c5a27efd7ff8448992c57da38438a, type: 2}
       quantity: 1
     - item: {fileID: 11400000, guid: a7a9a777846dd43438ed33b9e5c13c8e, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 2855e1fd60e93c448b9515500e7501f0, type: 2}
       quantity: 1
   - output: {fileID: 11400000, guid: 7fd0d5cc3eaccc84cbb6536d5aa47285, type: 2}
     required: 52
@@ -116,6 +121,10 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: 5f5c5a27efd7ff8448992c57da38438a, type: 2}
       quantity: 1
     - item: {fileID: 11400000, guid: bf933372ab13cef4abf59c5d58e617f5, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 1803f4ec7bf12dd44afd4a1f7198c76b, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 757d315c6ad4ea940be9f14e9c902c65, type: 2}
       quantity: 1
   - output: {fileID: 11400000, guid: 6600faef765f3114eae059cd7b77b894, type: 2}
     required: 60
@@ -148,4 +157,6 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: bf933372ab13cef4abf59c5d58e617f5, type: 2}
       quantity: 1
     - item: {fileID: 11400000, guid: a7a9a777846dd43438ed33b9e5c13c8e, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: acc71229da2746b4d9148903c32ff05b, type: 2}
       quantity: 1

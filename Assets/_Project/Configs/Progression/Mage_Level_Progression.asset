@@ -24,7 +24,7 @@ MonoBehaviour:
     spirit: 3
     armor: 0
     attackPower: 0
-    spellPower: 3
+    spellPower: 0
     meleeMinDamage: 0.05
     meleeMaxDamage: 0.1
   levelOverrides:

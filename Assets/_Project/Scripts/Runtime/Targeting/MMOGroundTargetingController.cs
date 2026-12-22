@@ -205,7 +205,9 @@ namespace RPGClone.Targeting
                 return;
             }
 
-            customIndicatorRoot = Instantiate(prefab);
+            customIndicatorRoot = ability.AbilityId == "mage_flamestrike"
+                ? MageSpellVfx.Spawn(ability, prefab, Vector3.zero, Quaternion.identity, null)
+                : Instantiate(prefab);
             customIndicatorRoot.name = $"{prefab.name} (Preview)";
             customIndicatorRoot.hideFlags = HideFlags.DontSave;
             customIndicator = customIndicatorRoot.GetComponentInChildren<IMMOGroundTargetingVfx>(true);
