@@ -27,6 +27,8 @@ namespace RPGClone.UI
 
         public void OnEndDrag(PointerEventData eventData)
         {
+            if (presenter && MMOSlotDragState.ReleasedInWorld(eventData))
+                presenter.ClearDraggedBinding(slotIndex, MMOSlotDragState.Current);
             MMOSlotDragState.EndDrag();
         }
 

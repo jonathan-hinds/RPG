@@ -409,10 +409,10 @@ namespace RPGClone.Multiplayer
             }
 
             ApplyParticipantRuntimeSnapshot(snapshot);
-            if (snapshot.acknowledgedInput != 0 && MMOCharacterSession.HasSelectedCharacter
+            if (MMOCharacterSession.HasSelectedCharacter
                 && MMOCharacterSession.SelectedCharacter.characterId == snapshot.characterId
                 && MMOGameplaySessionService.LocalPlayer.TryGetComponent(out Player.MMOPlayerMotor motor))
-                motor.AcknowledgeMovement(snapshot.acknowledgedInput, snapshot.inputOrigin);
+                motor.ReceivePose(snapshot);
         }
 
         private static void OnEnemyRuntimeMessage(ulong senderClientId, FastBufferReader reader)
@@ -868,6 +868,8 @@ namespace RPGClone.Multiplayer
             writer.WriteValueSafe((byte)snapshot.groundPose);
             writer.WriteValueSafe(snapshot.acknowledgedInput);
             writer.WriteValueSafe(snapshot.inputOrigin);
+            writer.WriteValueSafe(snapshot.poseSequence);
+            writer.WriteValueSafe(snapshot.chargeElapsed);
             writer.WriteValueSafe(snapshot.updatedUtcTicks);
             return writer;
         }
@@ -889,7 +891,9 @@ namespace RPGClone.Multiplayer
                 if (pose > (byte)Player.MMOGroundPose.Seated) return false;
                 reader.ReadValueSafe(out uint acknowledgedInput);
                 reader.ReadValueSafe(out Vector3 inputOrigin);
-                if (!IsFinite(inputOrigin)) return false;
+                reader.ReadValueSafe(out uint poseSequence);
+                reader.ReadValueSafe(out float chargeElapsed);
+                if (!IsFinite(inputOrigin) || float.IsNaN(chargeElapsed) || float.IsInfinity(chargeElapsed)) return false;
                 reader.ReadValueSafe(out long updatedUtcTicks);
 
                 snapshot = new MMOSessionParticipantRuntimeSnapshot
@@ -903,6 +907,8 @@ namespace RPGClone.Multiplayer
                     groundPose = (Player.MMOGroundPose)pose,
                     acknowledgedInput = acknowledgedInput,
                     inputOrigin = inputOrigin,
+                    poseSequence = poseSequence,
+                    chargeElapsed = chargeElapsed,
                     updatedUtcTicks = updatedUtcTicks
                 };
                 return IsValidRuntimeSnapshot(snapshot);

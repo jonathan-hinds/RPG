@@ -172,6 +172,11 @@ namespace RPGClone.Combat
             handleRightClickInput = value;
         }
 
+        public void ToggleSelectedAttack(MMOAbilityDefinition ability)
+        {
+            if (targetSelectionController) ToggleAutoAttack(targetSelectionController.CurrentTarget, ability);
+        }
+
         public void ToggleAutoAttack(MMOCharacterIdentity target, MMOAbilityDefinition requested = null)
         {
             if (IsAutoAttacking && currentTarget == target && AutoAttackAbility == (requested ?? autoAttackAbility))
@@ -186,20 +191,25 @@ namespace RPGClone.Combat
         public bool StartAutoAttack(MMOCharacterIdentity target, MMOAbilityDefinition requested = null)
         {
             EnsureInitialized();
-            if (combatant == null || !combatant.IsAlive || !IsValidAttackTarget(combatant.Identity, target)) return false;
-            if (!abilitySystem || !autoAttackAbility) return false;
+            if (!combatant || !combatant.IsAlive || !abilitySystem || !autoAttackAbility || !target || target == combatant.Identity)
+                return false;
+            bool routed = Multiplayer.MMORealmCommands.ShouldRoute(this);
             var next = requested != null && requested.IsWandShot ? requested : null;
+            // Like targeted spells, let the realm decide whether a player is a legal duel
+            // opponent. The local duel snapshot can still be on the countdown revision.
+            bool playerMeleeRequest = routed && !next && MMOGameplaySessionService.Players.TryGetParticipant(target, out _);
+            if (!playerMeleeRequest && !IsValidAttackTarget(combatant.Identity, target)) return false;
             var wand = next ? EquippedWand(this) : null;
             if (next && (!wand || !abilitySystem.KnowsAbility(next) || abilitySystem.IsCasting
                 || GetComponent<MMOCharacterCustomization>()?.CharacterClass != MMOPlayableClass.Mage
                 || !GetComponent<MMOCharacterEquipment>().CanEquip(wand)))
                 return abilitySystem.RejectShot(next, target);
 
-            bool routed = RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this);
-            if (routed && !next && !RPGClone.Multiplayer.MMORealmCommands.Send("attack.start",
-                target: RPGClone.Multiplayer.MMORealmCommandRouter.TargetId(target))) return false;
-
-            if (currentTarget == target && shoot == next && firingWand == wand) return true;
+            if (currentTarget == target && shoot == next && firingWand == wand)
+            {
+                if (routed && !next) RequestAttack(target, false, ++attackRequest);
+                return true;
+            }
             shoot = next;
             confirmedShoot = false;
             firingWand = wand;
@@ -208,7 +218,7 @@ namespace RPGClone.Combat
             {
                 currentTarget = target;
                 hasSwingTimer = nextSwingTime > Time.time;
-                if (next) RequestShoot(target, ++shootRequest);
+                RequestAttack(target, next != null, ++attackRequest);
                 return true;
             }
             if (!shoot && !abilitySystem.KnowsAbility(autoAttackAbility)) abilitySystem.LearnAbility(autoAttackAbility);
@@ -240,16 +250,16 @@ namespace RPGClone.Combat
             return true;
         }
 
-        private int shootRequest;
+        private int attackRequest;
 
-        private async void RequestShoot(MMOCharacterIdentity target, int request)
+        private async void RequestAttack(MMOCharacterIdentity target, bool wand, int request)
         {
             bool accepted = await Multiplayer.MMORealmMessages.SendAndWaitAsync(new Multiplayer.MMORealmCommand
             {
-                kind = "ability.use", id = MMOAbilityDefinition.ShootId,
+                kind = wand ? "ability.use" : "attack.start", id = wand ? MMOAbilityDefinition.ShootId : null,
                 target = Multiplayer.MMORealmCommandRouter.TargetId(target)
             });
-            if (this && request == shootRequest && shoot && !accepted && !confirmedShoot)
+            if (this && request == attackRequest && currentTarget == target && !accepted && !confirmedShoot)
                 ClearAttack();
         }
 
@@ -262,6 +272,7 @@ namespace RPGClone.Combat
 
         private void ClearAttack()
         {
+            attackRequest++;
             confirmedShoot = remoteWand = false;
             MMOCombatant targetCombatant = currentTarget != null ? currentTarget.GetComponent<MMOCombatant>() : null;
             combatant?.DisengageCombatWith(targetCombatant);
@@ -332,6 +343,9 @@ namespace RPGClone.Combat
                 targetSelectionController.SelectTarget(target);
             }
 
+            // An ordinary right-click on a friendly player should only select them.
+            if (target.Faction == MMOEntityFaction.Player
+                && !MMOFactionRules.CanDamage(combatant.Identity, target)) return;
             StartAutoAttack(target);
         }
 
@@ -343,8 +357,7 @@ namespace RPGClone.Combat
                 return;
             }
 
-            MMOCombatant targetCombatant = currentTarget.GetComponent<MMOCombatant>();
-            if (combatant == null || !combatant.IsAlive || targetCombatant == null || !targetCombatant.IsAlive)
+            if (combatant == null || !combatant.IsAlive || !IsValidAttackTarget(combatant.Identity, currentTarget))
             {
                 StopAutoAttack();
                 return;
@@ -368,7 +381,8 @@ namespace RPGClone.Combat
                 return;
             }
 
-            FaceCurrentTarget();
+            // A server-only turn reverses forward input when a player runs through the target.
+            if (combatant.Identity.Faction != MMOEntityFaction.Player) FaceCurrentTarget();
             TryStartSwingWindup();
 
             if (Time.time < nextSwingTime)

@@ -259,6 +259,102 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
+        public void FreshDuel_AttackButtonTogglesSelectedPlayerOnlyAfterCountdown()
+        {
+            var a = CreateCombatant("A", "first");
+            var b = CreateCombatant("B", "second");
+            var other = CreateCombatant("Other", "third");
+            var ability = UnityEditor.AssetDatabase.LoadAssetAtPath<MMOAbilityDefinition>(
+                "Assets/_Project/Configs/Abilities/Auto_Attack.asset");
+            var attacks = a.gameObject.AddComponent<MMOAutoAttackController>();
+            attacks.SetAutoAttackAbility(ability);
+            var targeting = a.gameObject.AddComponent<Targeting.MMOTargetSelectionController>();
+            attacks.SetTargetSelectionController(targeting);
+            targeting.SelectTarget(b.Identity);
+            var duel = new MMODuelSessionSnapshot { duelId = "fresh", challengerCharacterId = "first",
+                challengedCharacterId = "second", status = MMODuelSessionStatus.Countdown };
+            MMOPlayerInteractionState.Upsert(duel);
+            attacks.ToggleSelectedAttack(ability);
+            Assert.False(attacks.IsAutoAttacking);
+            duel.status = MMODuelSessionStatus.Active;
+            duel.revision++;
+            MMOPlayerInteractionState.Upsert(duel);
+            Assert.False(attacks.StartAutoAttack(other.Identity));
+            attacks.ToggleSelectedAttack(ability);
+            Assert.AreSame(b.Identity, attacks.CurrentTarget);
+            Assert.True(attacks.HasActiveSwingTimer);
+            Assert.Zero(attacks.GetAutoAttackCooldownRemaining());
+            attacks.ToggleSelectedAttack(ability);
+            Assert.False(attacks.IsAutoAttacking);
+        }
+
+        [Test]
+        public void RematchAtZeroMana_RetainedResultDoesNotCancelAttack()
+        {
+            var a = CreateCombatant("A", "first");
+            var b = CreateCombatant("B", "second");
+            a.Identity.Mana.SetCurrent(0);
+            b.Identity.Mana.SetCurrent(0);
+            var attack = UnityEditor.AssetDatabase.LoadAssetAtPath<MMOAbilityDefinition>(
+                "Assets/_Project/Configs/Abilities/Auto_Attack.asset");
+            Assert.Zero(attack.CalculateManaCost(a.Identity));
+            var first = a.gameObject.AddComponent<MMOAutoAttackController>();
+            var second = b.gameObject.AddComponent<MMOAutoAttackController>();
+            first.SetAutoAttackAbility(attack);
+            second.SetAutoAttackAbility(attack);
+            var old = new MMODuelSessionSnapshot { duelId = "old", challengerCharacterId = "first",
+                challengedCharacterId = "second", status = MMODuelSessionStatus.Won };
+            MMOPlayerInteractionState.Upsert(old);
+            var next = new MMODuelSessionSnapshot { duelId = "new", challengerCharacterId = "second",
+                challengedCharacterId = "first", status = MMODuelSessionStatus.Countdown };
+            MMOPlayerInteractionState.Upsert(next);
+            Assert.False(first.StartAutoAttack(b.Identity));
+            next.status = MMODuelSessionStatus.Active;
+            next.revision++;
+            MMOPlayerInteractionState.Upsert(next);
+            first.ToggleAutoAttack(b.Identity, attack);
+            second.ToggleAutoAttack(a.Identity, attack);
+            MMOPlayerInteractionService.CleanupDuelEffects(old);
+            Assert.True(first.IsAutoAttacking);
+            Assert.True(second.IsAutoAttacking);
+            first.ToggleAutoAttack(b.Identity, attack);
+            Assert.False(first.IsAutoAttacking);
+        }
+
+        [Test]
+        public void DestructionRequiresExactStackAndCannotBeReplayed()
+        {
+            var item = CreateItem("ore", "Ore", MMOItemType.Material, 20);
+            var stack = new MMOItemStack(item, 8);
+            Assert.False(stack.TryClearMatching("other", 8));
+            Assert.False(stack.TryClearMatching("ore", 7));
+            Assert.AreEqual(8, stack.Quantity);
+            Assert.True(stack.TryClearMatching("ore", 8));
+            Assert.True(stack.IsEmpty);
+            Assert.False(stack.TryClearMatching("ore", 8));
+        }
+
+        [Test]
+        public void ClearingShortcutKeepsKeyAndRejectsStaleDrag()
+        {
+            var root = new GameObject("bar", typeof(RectTransform));
+            createdObjects.Add(root);
+            var bar = root.AddComponent<UI.MMOActionBarPresenter>();
+            var slot = new UI.MMOActionBarSlot { key = UnityEngine.InputSystem.Key.Digit1 };
+            var ability = ScriptableObject.CreateInstance<MMOAbilityDefinition>();
+            createdObjects.Add(ability);
+            slot.SetAbility(ability);
+            bar.ApplySlots(new[] {slot});
+            var drag = UI.MMOSlotDragPayload.AbilityBinding(ability, bar, 0);
+            bar.ClearDraggedBinding(0, drag);
+            Assert.True(bar.Slots[0].IsEmpty);
+            Assert.AreEqual(UnityEngine.InputSystem.Key.Digit1, slot.key);
+            slot.SetItem(CreateItem("ore", "Ore", MMOItemType.Material, 20));
+            bar.ClearDraggedBinding(0, drag);
+            Assert.False(slot.IsEmpty);
+        }
+
+        [Test]
         public void DuelCleanup_StopsBothPlayersAutoAttackingEachOther()
         {
             MMOCombatant first = CreateCombatant("First", "first");

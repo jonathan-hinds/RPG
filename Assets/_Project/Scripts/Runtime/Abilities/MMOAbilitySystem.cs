@@ -27,6 +27,7 @@ namespace RPGClone.Abilities
         private MMOCombatant combatant;
         private ActiveCast activeCast;
         private ActiveCharge activeCharge;
+        internal float ChargeElapsed => activeCharge == null ? -1f : Time.time - activeCharge.Started;
         private ReplicatedCastPresentation replicatedCast;
 
         public event Action<MMOAbilitySystem, MMOAbilityDefinition, MMOCharacterIdentity, string> AbilityFailed;
@@ -1028,13 +1029,16 @@ namespace RPGClone.Abilities
             bool restorePlayerMotor = playerMotor != null && playerMotor.enabled;
             if (restorePlayerMotor)
             {
+                playerMotor.ResetForCharge();
                 playerMotor.enabled = false;
             }
 
             CharacterController characterController = GetComponent<CharacterController>();
             int cornerIndex = charge.Corners.Length > 1 ? 1 : 0;
 
-            while (activeCharge == charge && charge.Target != null && charge.TargetCombatant != null && charge.TargetCombatant.IsAlive)
+            // A blocked path or a fleeing target cannot take the motor away indefinitely.
+            while (activeCharge == charge && ChargeElapsed < 4f && charge.Target != null
+                && charge.TargetCombatant != null && charge.TargetCombatant.IsAlive)
             {
                 float stopDistance = charge.Effect.ChargeStopDistance;
                 Vector3 toTarget = charge.Target.transform.position - transform.position;
@@ -1600,6 +1604,7 @@ namespace RPGClone.Abilities
 
         private sealed class ActiveCharge
         {
+            public readonly float Started = Time.time;
             public readonly MMOAbilityDefinition Ability;
             public readonly MMOCharacterIdentity Target;
             public readonly MMOCombatant TargetCombatant;

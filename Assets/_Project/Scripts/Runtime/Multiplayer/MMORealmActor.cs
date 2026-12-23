@@ -18,6 +18,8 @@ namespace RPGClone.Multiplayer
         private float lastSentBreath = Water.MMOBreath.Capacity;
         public float AimPitch => Mathf.Clamp(controls?.pitch ?? 0, -89, 89);
         private MMOPlayerMotor motor;
+        private Abilities.MMOAbilitySystem abilities;
+        private uint poseSequence;
         private Buffs.MMOCharacterBuffController buffs;
         private Crafting.MMOCrafting crafting;
         private static long activitySequence;
@@ -39,6 +41,14 @@ namespace RPGClone.Multiplayer
         public MMORealmAdmission Admission { get; private set; }
         public string CharacterId => Admission.characterData.characterId;
         public float AimYaw => controls?.yaw ?? transform.eulerAngles.y;
+        private bool newFacing;
+
+        public bool ConsumeFacing()
+        {
+            bool fresh = newFacing && Time.unscaledTime - inputAt <= .3f;
+            newFacing = false;
+            return fresh;
+        }
         public MMOInputState MovementInput
         {
             get
@@ -54,6 +64,14 @@ namespace RPGClone.Multiplayer
         {
             if (input.sequence <= inputSequence) return;
             inputSequence = input.sequence;
+            if (abilities && abilities.ChargeElapsed >= 0f)
+            {
+                controls = null;
+                newFacing = false;
+                observedJumpSequence = input.jumpSequence;
+                return;
+            }
+            newFacing = true;
             inputOrigin = transform.position;
             bool newJump = input.jumpSequence != observedJumpSequence;
             observedJumpSequence = input.jumpSequence;
@@ -105,6 +123,7 @@ namespace RPGClone.Multiplayer
             identity = GetComponent<MMOCharacterIdentity>();
             combatant = GetComponent<Combat.MMOCombatant>();
             motor = GetComponent<MMOPlayerMotor>();
+            abilities = GetComponent<Abilities.MMOAbilitySystem>();
             buffs = GetComponent<Buffs.MMOCharacterBuffController>();
             persistence = GetComponent<MMOCharacterPersistenceAgent>();
             persistence.ApplyRealmState(admission.characterData, true);
@@ -177,7 +196,7 @@ namespace RPGClone.Multiplayer
                 nextRuntime = Time.unscaledTime + 0.05f;
                 MMOSharedSessionState.UpsertParticipantRuntime(MMORealmConfiguration.RealmId, CharacterId,
                     transform.position, transform.eulerAngles, identity.Health.CurrentValue, identity.Mana.CurrentValue, ResolveGroundPose(),
-                    inputSequence, inputOrigin);
+                    inputSequence, inputOrigin, ++poseSequence, abilities.ChargeElapsed);
             }
         }
     }

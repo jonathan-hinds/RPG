@@ -37,6 +37,29 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
+        public void PartyKillCountsForLegacyAndScopedObjectivesWithoutBypassingSpawnRules()
+        {
+            var legacy = new MMOQuestObjectiveDefinition();
+            legacy.Configure("kill", MMOQuestObjectiveType.KillCreature, "Kill", 2, newRequiredCreatureId: "boar");
+            var scoped = new MMOQuestObjectiveDefinition();
+            scoped.Configure("near", MMOQuestObjectiveType.KillCreature, "Near", 1, newRequiredCreatureId: "boar");
+            scoped.ConfigureSpawnPool(new[] { "near" });
+            var quest = ScriptableObject.CreateInstance<MMOQuestDefinition>();
+            owned.Add(quest);
+            quest.Configure("party", "Party", 1, 1, "", "", "", "", "", "", new[] { legacy, scoped }, null);
+            var log = Actor(MMOEntityFaction.Player).gameObject.AddComponent<MMOQuestLog>();
+            var state = new MMOQuestRuntimeState(quest);
+            log.RestoreState(new[] {state}, null, null);
+            Assert.True(log.RecordCreatureKilled(null, "boar", true, "far"));
+            Assert.AreEqual(1, state.GetProgress(0));
+            Assert.Zero(state.GetProgress(1));
+            Assert.True(log.RecordCreatureKilled(null, "boar", false, "near"));
+            Assert.AreEqual(2, state.GetProgress(0));
+            Assert.AreEqual(1, state.GetProgress(1));
+            Assert.False(log.RecordCreatureKilled(null, "boar", true, "near"));
+        }
+
+        [Test]
         public void AuthoredWorld_HasUniqueSavedIdentities_AndFourDistinctRuneNodes()
         {
             const string path = "Assets/Scenes/OrcishStarterValley.unity";

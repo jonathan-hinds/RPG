@@ -51,7 +51,7 @@ namespace RPGClone.Player
                 Vector3.down,
                 hits,
                 castDistance,
-                Physics.DefaultRaycastLayers,
+                Physics.DefaultRaycastLayers & ~LayerMask.GetMask(Characters.MMOCharacterCollisionPolicy.CharacterLayerName),
                 QueryTriggerInteraction.Ignore);
 
             float closestGap = float.PositiveInfinity;

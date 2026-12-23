@@ -406,6 +406,15 @@ namespace RPGClone.Inventory
             return false;
         }
 
+        public bool TryDestroyStack(int index, string itemId, int quantity)
+        {
+            if (!Services.MMOGameplaySessionService.IsHostAuthority) return false;
+            MMOItemStack stack = GetSlot(index);
+            if (stack == null || !stack.TryClearMatching(itemId, quantity)) return false;
+            NotifyChanged();
+            return true;
+        }
+
         public bool TryMoveSlot(int sourceIndex, int targetIndex)
         {
             if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))

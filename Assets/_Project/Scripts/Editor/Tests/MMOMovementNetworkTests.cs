@@ -9,6 +9,43 @@ namespace RPGClone.EditorTests
 {
     public class MMOMovementNetworkTests
     {
+        [Test]
+        public void ChargeFollowsServerPathAcrossDroppedSamplesThenReleasesMotor()
+        {
+            var playback = new MMOChargePlayback();
+            var face = Quaternion.identity;
+            Vector3 last = default;
+            for (int tick = 0; tick < 25; tick++)
+            {
+                if (tick <= 20 && tick != 6 && tick != 12)
+                    playback.Receive(last, face, Vector3.forward * tick * .9f, face, tick * .05f);
+                if (tick == 21) playback.Receive(last, face, Vector3.forward * 18, face, -1);
+                for (int i = 0; i < 3 && playback.Active; i++)
+                {
+                    playback.Advance(1f / 60f, out var position, out _);
+                    if (tick >= 3 && tick < 20) Assert.That(position.z - last.z, Is.EqualTo(.3f).Within(.001f));
+                    last = position;
+                }
+            }
+            Assert.False(playback.Active);
+            Assert.AreEqual(18f, last.z);
+            playback.Receive(last, face, last, face, 0);
+            playback.Advance(1f, out _, out _);
+            Assert.False(playback.Active);
+        }
+
+        [Test]
+        public void ChargeDropsWalkingCorrectionsAndInflightSamples()
+        {
+            var sync = new MMOMovementReconciliation();
+            sync.Record(1, Vector3.zero);
+            sync.Record(2, Vector3.zero);
+            sync.Acknowledge(1, Vector3.back, Vector3.zero, out _);
+            sync.ResetPrediction();
+            Assert.False(sync.Acknowledge(2, Vector3.forward * 15, Vector3.zero, out _));
+            Assert.AreEqual(Vector3.zero, sync.Step(.1f));
+        }
+
         [TestCase(3)]
         [TestCase(8)]
         [TestCase(21)]

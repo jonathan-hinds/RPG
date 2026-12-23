@@ -72,6 +72,32 @@ namespace RPGClone.Player
 
         private readonly MMOMovementReconciliation reconciliation = new();
 
+        private readonly MMOChargePlayback charge = new();
+        private uint lastPose;
+
+        internal void ResetForCharge()
+        {
+            reconciliation.ResetPrediction();
+            horizontalVelocity = Vector3.zero;
+            verticalVelocity = 0;
+            jumpBufferedUntil = float.NegativeInfinity;
+        }
+
+        internal void ReceivePose(Multiplayer.MMOSessionParticipantRuntimeSnapshot pose)
+        {
+            if (pose.poseSequence <= lastPose) return;
+            lastPose = pose.poseSequence;
+            if (pose.chargeElapsed >= 0f || charge.Active)
+            {
+                if (!charge.Active) ResetForCharge();
+                charge.Receive(transform.position, transform.rotation, pose.position.ToVector3(),
+                    Quaternion.Euler(pose.rotationEuler.ToVector3()), pose.chargeElapsed);
+                return;
+            }
+
+            AcknowledgeMovement(pose.acknowledgedInput, pose.inputOrigin);
+        }
+
         public void AcknowledgeMovement(uint sequence, Vector3 origin)
         {
             if (!reconciliation.Acknowledge(sequence, origin, transform.position, out Vector3 warp)) return;
@@ -88,8 +114,16 @@ namespace RPGClone.Player
             MMOInputState input = realmActor != null ? realmActor.MovementInput : inputReader.Current;
             if (realmActor == null)
             {
+                if (charge.Active)
+                {
+                    // Do not record walking inputs against server positions mid-dash.
+                    charge.Advance(Time.unscaledDeltaTime, out Vector3 position, out Quaternion rotation);
+                    transform.SetPositionAndRotation(position, rotation);
+                    return;
+                }
+
                 uint sent = RPGClone.Multiplayer.MMORealmMessages.SendInput(input,
-                    cameraController != null ? cameraController.PlanarYaw : transform.eulerAngles.y,
+                    input.RightMouseHeld && cameraController != null ? cameraController.PlanarYaw : transform.eulerAngles.y,
                     cameraController != null ? cameraController.Pitch : 0);
                 reconciliation.Record(sent, transform.position);
             }
@@ -188,6 +222,10 @@ namespace RPGClone.Player
         private void UpdateFacing(MMOInputState input, MMOPlayerMovementConfig config)
         {
             RPGClone.Multiplayer.MMORealmActor realmActor = GetComponent<RPGClone.Multiplayer.MMORealmActor>();
+            // Rebase keyboard steering on the same pre-input heading as the owner.
+            // A missed turn packet must not leave the two motors walking in different directions.
+            if (realmActor && realmActor.ConsumeFacing() && !input.RightMouseHeld)
+                transform.rotation = Quaternion.Euler(0, realmActor.AimYaw, 0);
             if (input.RightMouseHeld && (realmActor != null || cameraController != null))
             {
                 Quaternion targetRotation = Quaternion.Euler(0f, realmActor != null ? realmActor.AimYaw : cameraController.PlanarYaw, 0f);

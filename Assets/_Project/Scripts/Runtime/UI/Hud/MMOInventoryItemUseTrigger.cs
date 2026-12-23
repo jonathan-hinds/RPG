@@ -55,6 +55,10 @@ namespace RPGClone.UI
 
         public void OnEndDrag(PointerEventData eventData)
         {
+            var payload = MMOSlotDragState.Current;
+            if (inventory && payload.SourceInventory == inventory && payload.SourceSlotIndex == slotIndex
+                && MMOSlotDragState.ReleasedInWorld(eventData))
+                MMODestroyItemDialog.Show(GetComponentInParent<Canvas>()?.rootCanvas, payload);
             MMOSlotDragState.EndDrag();
         }
 

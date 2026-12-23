@@ -207,6 +207,11 @@ namespace RPGClone.UI
             }
 
             if (tracker) button.onClick.AddListener(() => abilitySystem.TryUseAbility(ability, null, out _));
+            if (ability.IsAutoAttack) button.onClick.AddListener(() =>
+            {
+                if (abilitySystem.TryGetComponent(out Combat.MMOAutoAttackController attacks))
+                    attacks.ToggleSelectedAttack(ability);
+            });
             MMOSpellBookAbilityView dragView = buttonObject.AddComponent<MMOSpellBookAbilityView>();
             dragView.Configure(ability, sharedSlotView);
 

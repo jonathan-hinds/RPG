@@ -2,7 +2,15 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261222-armor20`, game protocol 20. Launch `D:/Unity/RPGCloneBuilds/Armor20/Client/RPG Clone.exe` or extract the full `RPG-Clone-Windows-2026-12-22-Armor20.zip` from the Armor20 folder. Players need the matching client to see the updated ratings and join the realm.
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261223-party21`, game protocol 21. Launch `D:/Unity/RPGCloneBuilds/Party21/Client/RPG Clone.exe` or extract the full `RPG-Clone-Windows-2026-12-23-Party21.zip` from that release folder. Everyone joining the realm needs the new client.
+
+[Party 21 gameplay changes and connected acceptance](PARTY21.md) covers bag deletion, shortcut removal, melee dueling, player steering, Charge and party rewards. Strict builds succeeded with 283 matching compiled methods. All eight new EditMode checks and ten backend tests passed. The suite passed 383 of 397 checks with the same 14 failures as Armor 20. Windows startup, release hashes, both services, login enforcement and 732/732 navigation agents were verified. No authenticated multiplayer session was run during deployment.
+
+The switch verified the database backup in `/var/backups/rpg-clone/party21-switch-20261223T142733Z`. With the realm empty, run `sudo /opt/rpg-clone/releases/dedicated-20261223-party21/Api/switch_party.sh rollback` to return to Armor 20 or use `party` to switch forward. Both directions keep the live database and require the matching client.
+
+### Previous Armor 20 deployment
+
+Release `dedicated-20261222-armor20` used protocol 20. Its matching client remains in `D:/Unity/RPGCloneBuilds/Armor20/Client/`.
 
 [Armor balance for levels 1–10](../Docs/Armor.md) covers the 95 body items, five shields, combat rules and estimated damage changes. The release preserves all 193 item IDs, 25 abilities, 44 quests and the existing creation templates. Verification covered all 100 armor and block values in both builds, 252 matching compiled methods, a Windows startup without login, and realm health with all 732 enemies on the navigation mesh. No authenticated combat session was run during deployment.
 

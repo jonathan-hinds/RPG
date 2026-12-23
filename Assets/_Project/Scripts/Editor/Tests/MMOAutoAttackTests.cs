@@ -82,6 +82,18 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
+        public void PassingThroughEnemyDoesNotRedirectPlayerMovement()
+        {
+            Assert.True(player.StartAutoAttack(enemy));
+            var flags = BindingFlags.NonPublic | BindingFlags.Instance;
+            typeof(MMOAutoAttackController).GetMethod("ShowReplicatedSwing", flags).Invoke(player, new object[] { 3f });
+            enemy.transform.position = Vector3.back;
+            typeof(MMOAutoAttackController).GetMethod("UpdateAutoAttack", flags).Invoke(player, null);
+            Assert.AreEqual(Vector3.forward, player.transform.forward);
+            Assert.True(player.IsAutoAttacking);
+        }
+
+        [Test]
         public void MovingIntoReachKeepsTheOpeningSwingReady()
         {
             enemy.transform.position = Vector3.forward * 6f;

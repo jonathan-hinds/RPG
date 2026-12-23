@@ -1,0 +1,24 @@
+# Party 21 gameplay changes
+
+This release pairs the Windows player with the Linux realm on game protocol 21. Everyone in a group needs the new player. The character database and creation templates stay in place.
+
+## Bags and shortcuts
+
+* **Destroy a stack.** Left-drag an item from a bag into open world space. The confirmation names the item and shows the count for a stack. Cancel or press Escape to keep it. Destroy removes the entire stack without a vendor payout. The realm checks the owner, command ID, slot, item ID and quantity and rejects destruction during a trade. The previous drag handler discarded the cursor payload without offering deletion. This follows the [WoW bag interaction](https://us.forums.blizzard.com/en/wow/t/delete-item/1368330).
+* **Clear a shortcut.** Left-drag an action-bar icon into open world space. Previously the bar handled assignments and swaps only. It now saves empty slots with their original keys. Dragging an item shortcut off the bar leaves its stack in the bag. A spell remains available in the spellbook. The bar supports [dragging actions off](https://us.forums.blizzard.com/en/wow/t/remove-useless-quest-item-from-action-bar/249041) without requiring Shift because it is unlocked.
+
+## Combat and party credit
+
+* **Dueling.** After the countdown, right-click the opponent or their target portrait to start melee, or select them and toggle Attack on the bar or in the spellbook. The previous portrait always opened the social menu and the spellbook entry only ended a drag. A client could suppress a melee request before the server got it, and a rejected request could leave the toggle lit. In rematches a previous duel's retained result could also stop both attacks repeatedly. The server validates the current pair, rechecks hostility on swings and keeps the nonlethal finish. Mana costs and recovery are unchanged. See Blizzard's [movement and combat guide](https://worldofwarcraft.blizzard.com/en-us/news/20151231).
+* **Moving through enemies.** The server could rotate a player toward the target while the owner's movement continued along the old heading. Running through an enemy could put the two movement directions in opposition. Player attacks now leave facing to the movement motor. Keyboard movement resynchronizes heading with fresh controls, and ground checks exclude character bodies.
+* **Charge.** Remote observers already followed server poses. The owner instead corrected a dash as if it were a walking error, with a two-unit-per-second correction cap and a snap beyond eight units. The owner now plays sequenced server poses using elapsed Charge time, discards old walking predictions and resumes control after the final sample. A stalled path has a timeout. Damage and impact remain on the realm. See Blizzard's [Warrior overview](https://worldofwarcraft.blizzard.com/en-us/news/10875180/new-player-guides-warrior-class-overview).
+* **Shared kills.** Four of 18 authored kill objectives used personal credit explicitly or by default. All kill objectives now count matching kills for eligible members, including those who dealt no damage. Specific spawn requirements still apply. XP already had a group split, but server actors previously waited for queued reward processing. Both rewards now apply directly to each eligible server actor at death, with targeted events marked applied to prevent duplicates. The existing living-member requirement, 80-unit default radius, level scaling and XP split remain. Items, conversations and exploration keep their own requirements. See Blizzard's [Classic primer](https://worldofwarcraft.blizzard.com/en-us/news/23090134) and [group XP rules](https://us.media.blizzard.com/manuals/wow/wow-classic-manual-enUS.pdf#page=142).
+
+## Connected acceptance
+
+Use separate accounts on the live realm, ideally on separate networks. These checks distinguish gameplay from compilation and server readiness.
+
+1. Cancel a deletion, then destroy a disposable stack. Remove an ability and an item shortcut. Sign back in and verify the stack, empty slots, key bindings and spellbook.
+2. Duel in Oathfire. Start with melee before casting. Check both directions, step outside and back into reach, and finish at one health. Immediately rematch and try the portrait, bar and spellbook. Confirm a third player cannot attack either duelist.
+3. With both players present, run through an attacking enemy, release movement and change direction several times. Charge from short and long range while the observer watches. Confirm a continuous approach, one impact and normal steering afterward.
+4. Group two players with the same unfinished kill objective. Alternate final blows and leave one player idle in range. Check both quest counters and eligible XP after each kill and again after login. Repeat with the second player far away, then outside the group. Check a spawn-restricted objective with both matching and unrelated enemies.

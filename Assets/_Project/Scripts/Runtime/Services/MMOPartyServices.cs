@@ -142,7 +142,8 @@ namespace RPGClone.Services
             MMOPlayerParticipant eventSource,
             Vector3 eventPosition,
             float range,
-            bool requireAlive = true)
+            bool requireAlive = true,
+            bool fallbackToSource = true)
         {
             List<MMOPlayerParticipant> eligible = new();
             MMOPartySnapshot party = MMOGameplaySessionService.Party.GetPartyFor(eventSource.CharacterId);
@@ -159,10 +160,8 @@ namespace RPGClone.Services
                 }
             }
 
-            if (eligible.Count == 0 && eventSource.IsValid)
-            {
+            if (fallbackToSource && eligible.Count == 0 && eventSource.IsValid)
                 eligible.Add(eventSource);
-            }
 
             return eligible;
         }
@@ -181,7 +180,8 @@ namespace RPGClone.Services
                 return;
             }
 
-            List<MMOPlayerParticipant> recipients = MMORewardEligibilityService.GetEligiblePartyMembers(sourceParticipant, eventPosition, range);
+            List<MMOPlayerParticipant> recipients = MMORewardEligibilityService.GetEligiblePartyMembers(
+                sourceParticipant, eventPosition, range, fallbackToSource: false);
             if (recipients.Count == 0)
             {
                 return;
@@ -201,17 +201,17 @@ namespace RPGClone.Services
                     continue;
                 }
 
-                if (recipient.IsLocal)
-                {
-                    recipient.GameObject.GetComponent<MMOExperienceComponent>()?.AddExperience(adjustedExperience);
-                }
+                // Dedicated actors own the save even though no player is local to the server.
+                var experience = recipient.GameObject.GetComponent<MMOExperienceComponent>();
+                if (!experience) continue;
+                experience.AddExperience(adjustedExperience);
 
                 RPGClone.Multiplayer.MMOSharedSessionState.PublishExperienceRewardEvent(
                     MMOGameplaySessionService.SessionId,
                     recipient.CharacterId,
                     enemyDefinition.name,
                     adjustedExperience,
-                    recipient.IsLocal ? recipient.CharacterId : string.Empty);
+                    recipient.CharacterId);
             }
         }
 
@@ -249,18 +249,14 @@ namespace RPGClone.Services
                 return;
             }
 
-            List<MMOPlayerParticipant> recipients = MMORewardEligibilityService.GetEligiblePartyMembers(sourceParticipant, eventPosition, range);
+            List<MMOPlayerParticipant> recipients = MMORewardEligibilityService.GetEligiblePartyMembers(
+                sourceParticipant, eventPosition, range, fallbackToSource: false);
             foreach (MMOPlayerParticipant recipient in recipients)
             {
                 bool isPartyCredit = recipient.CharacterId != sourceParticipant.CharacterId;
-                if (recipient.IsLocal)
-                {
-                    MMOQuestLog questLog = recipient.GameObject != null ? recipient.GameObject.GetComponent<MMOQuestLog>() : null;
-                    if (questLog == null || !questLog.RecordCreatureKilled(enemyDefinition, creatureId, isPartyCredit, enemySpawnId))
-                    {
-                        continue;
-                    }
-                }
+                var questLog = recipient.GameObject.GetComponent<MMOQuestLog>();
+                if (!questLog || !questLog.RecordCreatureKilled(enemyDefinition, creatureId, isPartyCredit, enemySpawnId))
+                    continue;
 
                 RPGClone.Multiplayer.MMOSharedSessionState.PublishQuestKillCreditEvent(
                     MMOGameplaySessionService.SessionId,
@@ -269,7 +265,7 @@ namespace RPGClone.Services
                     enemyDefinition != null ? enemyDefinition.name : string.Empty,
                     creatureId,
                     isPartyCredit,
-                    recipient.IsLocal ? recipient.CharacterId : string.Empty);
+                    recipient.CharacterId);
             }
         }
     }

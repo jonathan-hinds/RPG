@@ -149,6 +149,15 @@ namespace RPGClone.UI
                 return;
             }
 
+            var local = MMOGameplaySessionService.LocalPlayer;
+            if (MMOPlayerInteractionService.CanPlayersDamageEachOther(local.Identity, character)
+                && local.TryGetComponent(out Combat.MMOAutoAttackController attacks))
+            {
+                HideContextMenu();
+                attacks.StartAutoAttack(character);
+                return;
+            }
+
             EnsureContextMenu();
             contextTitle.text = character.DisplayName;
             contextMenu.gameObject.SetActive(true);

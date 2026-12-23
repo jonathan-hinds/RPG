@@ -46,6 +46,15 @@ namespace RPGClone.UI
             }
         }
 
+        public static bool ReleasedInWorld(PointerEventData data)
+        {
+            // UI drops get first refusal. Losing focus or releasing outside the game is a cancel.
+            return HasPayload && data != null && data.button == PointerEventData.InputButton.Left
+                && Application.isFocused && Screen.safeArea.Contains(data.position)
+                && !(data.pointerCurrentRaycast.module is GraphicRaycaster)
+                && data.pointerCurrentRaycast.gameObject?.GetComponentInParent<Canvas>() == null;
+        }
+
         public static void EndDrag()
         {
             sourceView?.SetDragging(false);

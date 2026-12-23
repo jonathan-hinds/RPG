@@ -41,6 +41,13 @@ namespace RPGClone.Inventory
             return amount - accepted;
         }
 
+        public bool TryClearMatching(string itemId, int expectedQuantity)
+        {
+            if (IsEmpty || item.ItemId != itemId || quantity != expectedQuantity) return false;
+            Clear();
+            return true;
+        }
+
         public void Clear()
         {
             item = null;

@@ -891,6 +891,8 @@ namespace RPGClone.Enemies
                 sourceParticipant,
                 eventPosition,
                 rewardEligibility.PartyCreditRadius);
+            if (MMOGameplaySessionService.IsHostAuthority)
+                RPGClone.Multiplayer.MMORealmServer.RequestCheckpoint();
         }
 
         private void BecomeCorpse()

@@ -60,8 +60,23 @@ namespace RPGClone.Multiplayer
                         ? abilities.TryUseAbilityAtPosition(ability, command.position.ToVector3(), out failure)
                         : abilities.TryUseAbility(ability, ResolveTarget(command.target), out failure);
                 case "ability.cancel": abilities.CancelActiveCast("Cancelled by player."); return true;
-                case "attack.start": return actor.GetComponent<MMOAutoAttackController>().StartAutoAttack(ResolveTarget(command.target));
+                case "attack.start":
+                    var opponent = ResolveTarget(command.target);
+                    if (actor.GetComponent<MMOAutoAttackController>().StartAutoAttack(opponent)) return true;
+                    failure = opponent && opponent.Faction == MMOEntityFaction.Player
+                        ? "You can only attack a living opponent during an active duel."
+                        : "You cannot attack that target.";
+                    return false;
                 case "attack.stop": actor.GetComponent<MMOAutoAttackController>().StopAutoAttack(); return true;
+                case "inventory.destroy":
+                    if (PlayerInteraction.MMOPlayerInteractionState.FindCurrentTrade(actor.CharacterId) != null)
+                    {
+                        failure = "Finish trading before destroying items.";
+                        return false;
+                    }
+                    if (inventory.TryDestroyStack(command.index, command.id, command.quantity)) return true;
+                    failure = "That stack has changed. Check your bags and try again.";
+                    return false;
                 case "inventory.move": return inventory.TryMoveSlot(command.index, command.otherIndex);
                 case "inventory.bag.equip": return inventory.TryEquipBagFromInventory(command.index, command.otherIndex);
                 case "inventory.bag.unequip": return inventory.TryUnequipBagToInventory(command.index, command.otherIndex);

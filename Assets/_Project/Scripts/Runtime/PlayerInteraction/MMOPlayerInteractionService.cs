@@ -180,7 +180,9 @@ namespace RPGClone.PlayerInteraction
             if (duel == null
                 || duel.status == MMODuelSessionStatus.Pending
                 || duel.status == MMODuelSessionStatus.Countdown
-                || duel.status == MMODuelSessionStatus.Active)
+                || duel.status == MMODuelSessionStatus.Active
+                // A retained result from the previous fight must not clear the rematch.
+                || MMOPlayerInteractionState.AreActivelyDueling(duel.challengerCharacterId, duel.challengedCharacterId))
             {
                 return;
             }

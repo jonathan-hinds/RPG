@@ -80,7 +80,9 @@ namespace RPGClone.Quests
         public string RequiredCreatureId => requiredCreatureId;
         public string RequiredWorldObjectId => requiredWorldObjectId;
         public string RequiredNpcId => requiredNpcId;
-        public MMOQuestPartyCreditBehavior PartyCreditBehavior => partyCreditBehavior;
+        // Older kill objectives predate shared credit. Keep authored rules for non-kill interactions.
+        public MMOQuestPartyCreditBehavior PartyCreditBehavior => objectiveType == MMOQuestObjectiveType.KillCreature
+            ? MMOQuestPartyCreditBehavior.EligibleParty : partyCreditBehavior;
         public bool ConsumeRequiredItemsOnTurnIn => consumeRequiredItemsOnTurnIn;
         public IReadOnlyList<MMOQuestObjectiveMapHint> MapHints => mapHints;
 

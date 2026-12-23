@@ -87,6 +87,8 @@ namespace RPGClone.Multiplayer
         // Only the live, authenticated runtime stream drives movement reconciliation.
         [NonSerialized] public uint acknowledgedInput;
         [NonSerialized] public Vector3 inputOrigin;
+        [NonSerialized] public uint poseSequence;
+        [NonSerialized] public float chargeElapsed = -1f;
         public Player.MMOGroundPose groundPose;
         public string sessionId;
         public string characterId;
@@ -253,7 +255,8 @@ namespace RPGClone.Multiplayer
             int currentHealth,
             int currentMana,
             Player.MMOGroundPose groundPose = Player.MMOGroundPose.Standing,
-            uint acknowledgedInput = 0, Vector3 inputOrigin = default)
+            uint acknowledgedInput = 0, Vector3 inputOrigin = default,
+            uint poseSequence = 0, float chargeElapsed = -1f)
         {
             if (string.IsNullOrWhiteSpace(sessionId) || string.IsNullOrWhiteSpace(characterId))
             {
@@ -264,6 +267,8 @@ namespace RPGClone.Multiplayer
             {
                 acknowledgedInput = acknowledgedInput,
                 inputOrigin = inputOrigin,
+                poseSequence = poseSequence,
+                chargeElapsed = chargeElapsed,
                 groundPose = groundPose,
                 sessionId = sessionId,
                 characterId = characterId,

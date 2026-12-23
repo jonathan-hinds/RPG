@@ -224,6 +224,24 @@ namespace RPGClone.UI
                 && (payload.Ability != null || payload.Item != null);
         }
 
+        public void ClearDraggedBinding(int index, MMOSlotDragPayload payload)
+        {
+            if (!payload.IsValid || payload.SourceActionBar != this || payload.SourceSlotIndex != index
+                || index < 0 || index >= slots.Count) return;
+            var slot = slots[index];
+            if (slot.ability != payload.Ability || slot.item != payload.Item) return;
+            slot.ClearBinding();
+            BindingChanged();
+        }
+
+        private void BindingChanged()
+        {
+            Refresh();
+            if (Multiplayer.MMONetcodeSessionService.IsClientOnly
+                && MMOGameplaySessionService.LocalPlayer.TryGetComponent(out CharacterSelection.MMOCharacterPersistenceAgent owner))
+                _ = owner.SaveCurrentCharacterAsync();
+        }
+
         public void AcceptDrop(int targetIndex, MMOSlotDragPayload payload)
         {
             if (!CanAcceptDrop(targetIndex, payload))
@@ -252,7 +270,7 @@ namespace RPGClone.UI
                 }
             }
 
-            Refresh();
+            BindingChanged();
         }
 
         private void ResolveReferences()
