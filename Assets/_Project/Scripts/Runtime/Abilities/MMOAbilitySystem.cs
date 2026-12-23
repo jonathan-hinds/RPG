@@ -778,7 +778,7 @@ namespace RPGClone.Abilities
 
                 SpendResourceCost(ability);
                 StartCooldown(ability);
-                targetCombatant.ApplyDamage(combatant, ability, chargeEffect.CalculateAmount(identity));
+                targetCombatant.ApplyDamage(combatant, ability, chargeEffect.CalculateAmount(identity), damageSchool: chargeEffect.DamageSchool);
                 return true;
             }
 
@@ -1084,7 +1084,7 @@ namespace RPGClone.Abilities
                             out _,
                             CombatActionRequestKind.ChargeImpact))
                     {
-                        charge.TargetCombatant.ApplyDamage(combatant, charge.Ability, amount);
+                        charge.TargetCombatant.ApplyDamage(combatant, charge.Ability, amount, damageSchool: charge.Effect.DamageSchool);
                     }
 
                     ChargeCompleted?.Invoke(this, charge.Ability, charge.Target);
@@ -1299,7 +1299,7 @@ namespace RPGClone.Abilities
                 return;
             }
 
-            channel.TargetCombatant.ApplyDamage(combatant, channel.Ability, amount);
+            channel.TargetCombatant.ApplyDamage(combatant, channel.Ability, amount, damageSchool: effect.DamageSchool);
         }
 
         private MMOAbilityDefinition FindKnownAbility(string abilityId)

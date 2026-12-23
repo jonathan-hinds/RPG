@@ -22,6 +22,7 @@ namespace RPGClone.Combat
         private MMOCharacterIdentity identity;
         private float lastCombatActivityTime = float.NegativeInfinity;
         private bool inCombat;
+        private float physicalRoundingRemainder;
 
         public static event Action<MMOCombatant> CombatantEnabled;
         public static event Action<MMOCombatant> CombatantDisabled;
@@ -99,21 +100,36 @@ namespace RPGClone.Combat
             }
         }
 
-        public void ApplyDamage(MMOCombatant source, MMOAbilityDefinition ability, int amount, bool isCritical = false, bool publishToCombatEventStream = true)
+        public void ApplyDamage(MMOCombatant source, MMOAbilityDefinition ability, int amount, bool isCritical = false,
+            bool publishToCombatEventStream = true, MMODamageSchool damageSchool = MMODamageSchool.Physical, bool periodic = false)
         {
-            if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly && publishToCombatEventStream) return;
+            // Periodic effects are bleeds or spells. Only a direct physical impact checks armor.
+            ApplyHit(source, ability, amount, isCritical, publishToCombatEventStream,
+                !periodic && damageSchool == MMODamageSchool.Physical);
+        }
+
+        internal int ApplyHit(MMOCombatant source, MMOAbilityDefinition ability, float amount, bool isCritical,
+            bool publishToCombatEventStream, bool applyArmor, int? weaponSkill = null, int elementalBonus = 0)
+        {
+            if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly && publishToCombatEventStream) return 0;
             if (!IsAlive || amount <= 0 || !CanReceiveHostileActions()
                 || (source != null && !MMOFactionRules.CanDamage(source.Identity, Identity)))
             {
-                return;
+                return 0;
             }
 
-            if (isCritical)
+            int multiplier = isCritical ? 2 : 1;
+            int mitigatedAmount = applyArmor
+                ? CalculatePhysicalMitigation(amount * multiplier, source != null ? source.Identity.Level : identity.Level)
+                : Mathf.RoundToInt(amount * multiplier);
+            if (weaponSkill.HasValue)
             {
-                amount = Mathf.Max(1, Mathf.RoundToInt(amount * 2f));
+                int blocked = MMOCombatResolver.TryApplyBlock(identity, weaponSkill.Value, ref mitigatedAmount);
+                if (blocked > 0) NotifyBlock(source, ability, blocked, publishToCombatEventStream);
+                mitigatedAmount += elementalBonus * multiplier;
+                if (mitigatedAmount == 0) return 0;
             }
 
-            int mitigatedAmount = ability != null && ability.IsWandShot ? amount : CalculatePhysicalMitigation(amount);
             MMOCharacterBuffController buffController = GetComponent<MMOCharacterBuffController>();
             int absorbedAmount = buffController != null ? buffController.AbsorbDamageAsMana(mitigatedAmount) : 0;
             int appliedAmount = Mathf.Max(0, mitigatedAmount - absorbedAmount);
@@ -152,6 +168,7 @@ namespace RPGClone.Combat
                     PublishDeathEvent(source, ability);
                 }
             }
+            return appliedAmount;
         }
 
         public void ApplyResolvedDamage(MMOCombatant source, MMOAbilityDefinition ability, int appliedAmount, bool isCritical = false, bool publishToCombatEventStream = true)
@@ -367,20 +384,18 @@ namespace RPGClone.Combat
             }
 
             inCombat = value;
+            if (!value) physicalRoundingRemainder = 0f;
             CombatStateChanged?.Invoke(this, inCombat);
         }
 
-        private int CalculatePhysicalMitigation(int amount)
+        private int CalculatePhysicalMitigation(float amount, int attackerLevel)
         {
-            EnsureInitialized();
-            int armor = identity != null && identity.Stats != null ? identity.Stats.Armor : 0;
-            if (armor <= 0)
-            {
-                return amount;
-            }
-
-            float reduction = armor / (armor + 400f + 85f * Mathf.Max(1, identity.Level));
-            return Mathf.Max(1, Mathf.RoundToInt(amount * (1f - Mathf.Clamp01(reduction))));
+            float reduction = MMOCombatResolver.ArmorReduction(identity.Stats?.Armor ?? 0, attackerLevel);
+            // Carry fractions across swings so small upgrades still matter on 5-10 damage hits.
+            float exact = Mathf.Max(1f, amount * (1f - reduction)) + physicalRoundingRemainder;
+            int damage = Mathf.Max(1, Mathf.RoundToInt(exact));
+            physicalRoundingRemainder = exact - damage;
+            return damage;
         }
 
         private void PublishDamageEvent(

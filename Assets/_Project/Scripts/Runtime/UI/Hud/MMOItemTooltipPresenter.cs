@@ -203,7 +203,7 @@ namespace RPGClone.UI
                 else if (item.IsShield)
                 {
                     AddLine($"Off Hand Shield", 11, FontStyle.Normal, Color.white);
-                    AddLine($"{item.StatBonuses.Armor} Armor", 11, FontStyle.Normal, Color.white);
+                    AddLine($"{item.StatBonuses.BaseArmor} Armor", 11, FontStyle.Normal, Color.white);
                     AddLine($"{item.ShieldBlockValue} Block", 11, FontStyle.Normal, Color.white);
                 }
                 else
@@ -222,7 +222,7 @@ namespace RPGClone.UI
                     AddLine($"Requires Level {item.RequiredLevel}", 11, FontStyle.Normal, Color.white);
                 }
 
-                foreach (string statLine in BuildStatLines(item.StatBonuses))
+                foreach (string statLine in BuildStatLines(item.StatBonuses, item.IsShield))
                 {
                     AddLine(statLine, 11, FontStyle.Normal, new Color(0.18f, 1f, 0.18f, 1f));
                 }
@@ -276,7 +276,7 @@ namespace RPGClone.UI
             return line;
         }
 
-        private static IEnumerable<string> BuildStatLines(MMOCharacterStats stats)
+        private static IEnumerable<string> BuildStatLines(MMOCharacterStats stats, bool armorAlreadyShown)
         {
             if (stats == null)
             {
@@ -288,7 +288,7 @@ namespace RPGClone.UI
             if (stats.Agility > 0) yield return $"+{stats.Agility} Agility";
             if (stats.Intellect > 0) yield return $"+{stats.Intellect} Intellect";
             if (stats.Spirit > 0) yield return $"+{stats.Spirit} Spirit";
-            if (stats.BaseArmor > 0) yield return $"+{stats.BaseArmor} Armor";
+            if (!armorAlreadyShown && stats.BaseArmor > 0) yield return $"+{stats.BaseArmor} Armor";
             if (stats.BaseAttackPower > 0) yield return $"+{stats.BaseAttackPower} Attack Power";
             foreach (string effect in MMOTooltipContentBuilder.BuildPowerEffects(stats)) yield return effect;
         }

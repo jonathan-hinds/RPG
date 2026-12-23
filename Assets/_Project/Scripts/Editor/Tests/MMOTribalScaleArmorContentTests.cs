@@ -15,14 +15,14 @@ namespace RPGClone.Tests
 
         private static readonly ArmorExpectation[] ArmorExpectations =
         {
-            new("Cloth/Tribal Seer's Vestments/Tribal_Seers_Vestments.asset", "tribal_seers_vestments", 4, MMOArmorWeight.Cloth, MMOEquipmentSlotType.Chest, MMOCharacterBodyPart.Torso, 6, 1, 0, 0, 2, 1),
-            new("Cloth/Tribal Seer's Legwraps/Tribal_Seers_Legwraps.asset", "tribal_seers_legwraps", 5, MMOArmorWeight.Cloth, MMOEquipmentSlotType.Legs, MMOCharacterBodyPart.Legs, 5, 0, 0, 0, 2, 1),
-            new("Leather/Tribal Mystic's Grips/Tribal_Mystics_Grips.asset", "tribal_mystics_grips", 6, MMOArmorWeight.Leather, MMOEquipmentSlotType.Hands, MMOCharacterBodyPart.Hands, 5, 1, 0, 0, 2, 1),
-            new("Leather/Tribal Mystic's Treads/Tribal_Mystics_Treads.asset", "tribal_mystics_treads", 7, MMOArmorWeight.Leather, MMOEquipmentSlotType.Feet, MMOCharacterBodyPart.Feet, 6, 1, 0, 0, 2, 2),
-            new("Leather/Scalehunter Grips/Scalehunter_Grips.asset", "scalehunter_grips", 4, MMOArmorWeight.Leather, MMOEquipmentSlotType.Hands, MMOCharacterBodyPart.Hands, 4, 0, 1, 1, 0, 0),
-            new("Leather/Scalehunter Treads/Scalehunter_Treads.asset", "scalehunter_treads", 5, MMOArmorWeight.Leather, MMOEquipmentSlotType.Feet, MMOCharacterBodyPart.Feet, 5, 1, 1, 1, 0, 0),
-            new("Mail/Scaleguard Legguards/Scaleguard_Legguards.asset", "scaleguard_legguards", 6, MMOArmorWeight.Mail, MMOEquipmentSlotType.Legs, MMOCharacterBodyPart.Legs, 8, 1, 1, 1, 0, 0),
-            new("Mail/Scaleguard Hauberk/Scaleguard_Hauberk.asset", "scaleguard_hauberk", 7, MMOArmorWeight.Mail, MMOEquipmentSlotType.Chest, MMOCharacterBodyPart.Torso, 10, 2, 2, 0, 0, 0)
+            new("Cloth/Tribal Seer's Vestments/Tribal_Seers_Vestments.asset", "tribal_seers_vestments", 4, MMOArmorWeight.Cloth, MMOEquipmentSlotType.Chest, MMOCharacterBodyPart.Torso, 16, 1, 0, 0, 2, 1),
+            new("Cloth/Tribal Seer's Legwraps/Tribal_Seers_Legwraps.asset", "tribal_seers_legwraps", 5, MMOArmorWeight.Cloth, MMOEquipmentSlotType.Legs, MMOCharacterBodyPart.Legs, 16, 0, 0, 0, 2, 1),
+            new("Leather/Tribal Mystic's Grips/Tribal_Mystics_Grips.asset", "tribal_mystics_grips", 6, MMOArmorWeight.Leather, MMOEquipmentSlotType.Hands, MMOCharacterBodyPart.Hands, 29, 1, 0, 0, 2, 1),
+            new("Leather/Tribal Mystic's Treads/Tribal_Mystics_Treads.asset", "tribal_mystics_treads", 7, MMOArmorWeight.Leather, MMOEquipmentSlotType.Feet, MMOCharacterBodyPart.Feet, 36, 1, 0, 0, 2, 2),
+            new("Leather/Scalehunter Grips/Scalehunter_Grips.asset", "scalehunter_grips", 4, MMOArmorWeight.Leather, MMOEquipmentSlotType.Hands, MMOCharacterBodyPart.Hands, 26, 0, 1, 1, 0, 0),
+            new("Leather/Scalehunter Treads/Scalehunter_Treads.asset", "scalehunter_treads", 5, MMOArmorWeight.Leather, MMOEquipmentSlotType.Feet, MMOCharacterBodyPart.Feet, 32, 1, 1, 1, 0, 0),
+            new("Mail/Scaleguard Legguards/Scaleguard_Legguards.asset", "scaleguard_legguards", 6, MMOArmorWeight.Mail, MMOEquipmentSlotType.Legs, MMOCharacterBodyPart.Legs, 80, 1, 1, 1, 0, 0),
+            new("Mail/Scaleguard Hauberk/Scaleguard_Hauberk.asset", "scaleguard_hauberk", 7, MMOArmorWeight.Mail, MMOEquipmentSlotType.Chest, MMOCharacterBodyPart.Torso, 100, 2, 2, 0, 0, 0)
         };
 
         private static readonly LootExpectation[] LootExpectations =

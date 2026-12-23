@@ -334,7 +334,7 @@ namespace RPGClone.Buffs
 
                 if (damageAmount > 0 && combatant != null)
                 {
-                    combatant.ApplyDamage(buff.Source, buff.Ability, damageAmount);
+                    combatant.ApplyDamage(buff.Source, buff.Ability, damageAmount, periodic: true);
                 }
 
                 buff.ScheduleNextTick();

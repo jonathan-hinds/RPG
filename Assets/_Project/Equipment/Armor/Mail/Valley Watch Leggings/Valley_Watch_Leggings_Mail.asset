@@ -35,7 +35,7 @@ MonoBehaviour:
     agility: 0
     intellect: 0
     spirit: 0
-    armor: 5
+    armor: 42
     attackPower: 0
     spellPower: 0
     meleeMinDamage: 0

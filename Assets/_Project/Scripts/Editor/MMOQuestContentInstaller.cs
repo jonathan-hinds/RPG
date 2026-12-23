@@ -232,20 +232,20 @@ namespace RPGClone.EditorTools
                 20,
                 0);
 
-            items.BootRewards = CreateGearSet("Trailbreaker's Boots", MMOEquipmentSlotType.Feet, 2);
-            items.GloveRewards = CreateGearSet("Razorcrag Grips", MMOEquipmentSlotType.Hands, 2);
-            items.ChestRewards = CreateGearSet("Ashguard Vest", MMOEquipmentSlotType.Chest, 4);
-            items.LegRewards = CreateGearSet("Valley Watch Leggings", MMOEquipmentSlotType.Legs, 3);
+            items.BootRewards = CreateGearSet("Trailbreaker's Boots", MMOEquipmentSlotType.Feet, 7, 17, 33);
+            items.GloveRewards = CreateGearSet("Razorcrag Grips", MMOEquipmentSlotType.Hands, 6, 16, 30);
+            items.ChestRewards = CreateGearSet("Ashguard Vest", MMOEquipmentSlotType.Chest, 10, 25, 48);
+            items.LegRewards = CreateGearSet("Valley Watch Leggings", MMOEquipmentSlotType.Legs, 9, 22, 42);
             return items;
         }
 
-        private static MMOItemDefinition[] CreateGearSet(string baseName, MMOEquipmentSlotType slot, int armorBase)
+        private static MMOItemDefinition[] CreateGearSet(string baseName, MMOEquipmentSlotType slot, int cloth, int leather, int mail)
         {
             return new[]
             {
-                GetOrCreateGear($"{baseName} (Cloth)", $"{Sanitize(baseName).ToLowerInvariant()}_cloth", $"Light cloth {MMOUiFactoryName(slot)} for new spellcasters.", slot, MMOArmorWeight.Cloth, armorBase),
-                GetOrCreateGear($"{baseName} (Leather)", $"{Sanitize(baseName).ToLowerInvariant()}_leather", $"Supple leather {MMOUiFactoryName(slot)} for scouts and shamans.", slot, MMOArmorWeight.Leather, armorBase + 1),
-                GetOrCreateGear($"{baseName} (Mail)", $"{Sanitize(baseName).ToLowerInvariant()}_mail", $"Linked mail {MMOUiFactoryName(slot)} for frontline warriors.", slot, MMOArmorWeight.Mail, armorBase + 2)
+                GetOrCreateGear($"{baseName} (Cloth)", $"{Sanitize(baseName).ToLowerInvariant()}_cloth", $"Light cloth {MMOUiFactoryName(slot)} for new spellcasters.", slot, MMOArmorWeight.Cloth, cloth),
+                GetOrCreateGear($"{baseName} (Leather)", $"{Sanitize(baseName).ToLowerInvariant()}_leather", $"Supple leather {MMOUiFactoryName(slot)} for scouts and shamans.", slot, MMOArmorWeight.Leather, leather),
+                GetOrCreateGear($"{baseName} (Mail)", $"{Sanitize(baseName).ToLowerInvariant()}_mail", $"Linked mail {MMOUiFactoryName(slot)} for frontline warriors.", slot, MMOArmorWeight.Mail, mail)
             };
         }
 
@@ -352,7 +352,8 @@ namespace RPGClone.EditorTools
                 AssetDatabase.CreateAsset(item, path);
             }
 
-            item.ConfigureEquipment(itemId, displayName, description, MMOItemQuality.Common, slot, armorWeight, CreateStats(0, 0, 0, 0, 0, armor, 0, 0), Math.Max(1, armor * 4));
+            int basePrice = slot == MMOEquipmentSlotType.Chest ? 16 : slot == MMOEquipmentSlotType.Legs ? 12 : 8;
+            item.ConfigureEquipment(itemId, displayName, description, MMOItemQuality.Common, slot, armorWeight, CreateStats(0, 0, 0, 0, 0, armor, 0, 0), basePrice + 4 * (int)armorWeight);
             EditorUtility.SetDirty(item);
             return item;
         }

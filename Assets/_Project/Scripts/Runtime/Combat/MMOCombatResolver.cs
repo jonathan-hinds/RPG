@@ -28,7 +28,7 @@ namespace RPGClone.Combat
             }
 
             int amount = Random.Range(Mathf.RoundToInt(wand.WeaponMinDamage), Mathf.RoundToInt(wand.WeaponMaxDamage) + 1);
-            target.ApplyDamage(source, ability, amount, RollSpellCritical(source.Identity));
+            target.ApplyDamage(source, ability, amount, RollSpellCritical(source.Identity), damageSchool: wand.WandSchool);
             GetOrAddWeaponSkills(source.Identity)?.TryAwardSkillUp(MMOWeaponType.Wand);
         }
 
@@ -59,25 +59,14 @@ namespace RPGClone.Combat
             }
 
             float amount = effect.FlatAmount + CalculateWeaponDamage(source.Identity, weapon, effect.Coefficient, weaponSkill);
-            int roundedAmount = Mathf.Max(0, Mathf.RoundToInt(amount));
-            bool isCritical = RollCritical(source.Identity);
-            int blockedAmount = TryApplyBlock(source.Identity, target.Identity, weaponSkill, ref roundedAmount);
-            if (blockedAmount > 0)
-            {
-                target.NotifyBlock(source, ability, blockedAmount);
-            }
-
             MMOCharacterBuffController sourceBuffs = source.GetComponent<MMOCharacterBuffController>();
-            roundedAmount += sourceBuffs != null ? sourceBuffs.CalculateMeleeAttackBonusDamage() : 0;
-
-            if (roundedAmount > 0)
-            {
-                target.ApplyDamage(source, ability, roundedAmount, isCritical);
-            }
+            int elementalBonus = sourceBuffs != null ? sourceBuffs.CalculateMeleeAttackBonusDamage() : 0;
+            int damage = target.ApplyHit(source, ability, amount, RollCritical(source.Identity),
+                publishToCombatEventStream: true, applyArmor: true, weaponSkill: weaponSkill, elementalBonus: elementalBonus);
 
             MMOWeaponSkillController skillController = GetOrAddWeaponSkills(source.Identity);
             skillController?.TryAwardSkillUp(weapon.WeaponType);
-            return roundedAmount;
+            return damage;
         }
 
         public static int ApplyAbilityDamage(
@@ -96,7 +85,7 @@ namespace RPGClone.Combat
                 && effect.EffectType == MMOAbilityEffectType.Damage
                 && effect.DamageSchool != MMODamageSchool.Physical;
             bool isCritical = canSpellCrit && RollSpellCritical(source != null ? source.Identity : null);
-            target.ApplyDamage(source, ability, amount, isCritical);
+            target.ApplyDamage(source, ability, amount, isCritical, damageSchool: effect?.DamageSchool ?? MMODamageSchool.Physical);
             return amount;
         }
 
@@ -142,7 +131,7 @@ namespace RPGClone.Combat
                 weaponSkill / (float)Mathf.Max(1, GetDefenseSkill(source)),
                 0.5f,
                 1.15f);
-            float coefficient = Mathf.Max(0f, effect.Coefficient);
+            float coefficient = Mathf.Max(0f, effect.Coefficient) * WeaponMultiplier(source);
             int minimum = Mathf.Max(
                 0,
                 Mathf.RoundToInt(effect.FlatAmount + (weapon.MinDamage + attackPowerBonus) * coefficient * skillMultiplier));
@@ -150,6 +139,20 @@ namespace RPGClone.Combat
                 minimum,
                 Mathf.RoundToInt(effect.FlatAmount + (weapon.MaxDamage + attackPowerBonus) * coefficient * skillMultiplier));
             return new MMOAbilityAmountRange(minimum, maximum);
+        }
+
+        public static float ArmorReduction(int armor, int attackerLevel)
+        {
+            float rating = Mathf.Max(0, armor);
+            return Mathf.Min(0.75f, rating / (rating + 400f + 85f * Mathf.Max(1, attackerLevel)));
+        }
+
+        // Offset the new gear budget on NPC swings only. Ease in through the starter levels.
+        private static float WeaponMultiplier(MMOCharacterIdentity source)
+        {
+            return source.Faction == MMOEntityFaction.Hostile
+                ? Mathf.Lerp(1.12f, 1.22f, Mathf.InverseLerp(2f, 5f, source.Level))
+                : 1f;
         }
 
         public static bool CanBlock(MMOCharacterIdentity identity)
@@ -191,7 +194,7 @@ namespace RPGClone.Combat
             float baseDamage = Random.Range(weapon.MinDamage, weapon.MaxDamage);
             float attackPowerBonus = stats != null ? stats.AttackPower / AttackPowerDamageDivisor * weapon.SpeedSeconds : 0f;
             float skillMultiplier = Mathf.Clamp(weaponSkill / (float)Mathf.Max(1, GetDefenseSkill(source)), 0.5f, 1.15f);
-            return (baseDamage + attackPowerBonus) * Mathf.Max(0f, coefficient) * skillMultiplier;
+            return (baseDamage + attackPowerBonus) * Mathf.Max(0f, coefficient) * skillMultiplier * WeaponMultiplier(source);
         }
 
         private static bool RollMiss(int weaponSkill, int defenseSkill)
@@ -229,7 +232,7 @@ namespace RPGClone.Combat
             return Mathf.Clamp(chance, 0f, 60f);
         }
 
-        private static int TryApplyBlock(MMOCharacterIdentity source, MMOCharacterIdentity target, int attackerWeaponSkill, ref int amount)
+        internal static int TryApplyBlock(MMOCharacterIdentity target, int attackerWeaponSkill, ref int amount)
         {
             if (amount <= 0 || !CanBlock(target))
             {

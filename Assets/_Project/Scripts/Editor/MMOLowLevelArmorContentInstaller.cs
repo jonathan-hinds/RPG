@@ -23,20 +23,20 @@ namespace RPGClone.EditorTools
 
         private static readonly ArmorPieceSpec[] ArmorPieces =
         {
-            new("Cultist", "Chest", "Cloth", "Cinderweave Robe", "cinderweave_robe", "A soot-dark robe stitched for careful spellwork.", MMOArmorWeight.Cloth, MMOEquipmentSlotType.Chest, MMOCharacterBodyPart.Torso, 5, 140, 35, 0, 0, 0, 0, 0),
-            new("Cultist", "Gloves", "Cloth", "Cinderweave Handwraps", "cinderweave_handwraps", "Fine wraps that steady the hands and focus the mind.", MMOArmorWeight.Cloth, MMOEquipmentSlotType.Hands, MMOCharacterBodyPart.Hands, 3, 75, 18, 0, 0, 0, 1, 1),
-            new("Cultist", "Pants", "Cloth", "Cinderweave Trousers", "cinderweave_trousers", "Layered cloth trousers made for the ash-choked valley.", MMOArmorWeight.Cloth, MMOEquipmentSlotType.Legs, MMOCharacterBodyPart.Legs, 4, 110, 27, 0, 0, 0, 0, 0),
-            new("Cultist", "Boots", "Cloth", "Cinderweave Sandals", "cinderweave_sandals", "Light sandals reinforced against hot stone and cinders.", MMOArmorWeight.Cloth, MMOEquipmentSlotType.Feet, MMOCharacterBodyPart.Feet, 3, 75, 18, 0, 0, 0, 0, 0),
+            new("Cultist", "Chest", "Cloth", "Cinderweave Robe", "cinderweave_robe", "A soot-dark robe stitched for careful spellwork.", MMOArmorWeight.Cloth, MMOEquipmentSlotType.Chest, MMOCharacterBodyPart.Torso, 15, 140, 35, 0, 0, 0, 0, 0),
+            new("Cultist", "Gloves", "Cloth", "Cinderweave Handwraps", "cinderweave_handwraps", "Fine wraps that steady the hands and focus the mind.", MMOArmorWeight.Cloth, MMOEquipmentSlotType.Hands, MMOCharacterBodyPart.Hands, 9, 75, 18, 0, 0, 0, 1, 1),
+            new("Cultist", "Pants", "Cloth", "Cinderweave Trousers", "cinderweave_trousers", "Layered cloth trousers made for the ash-choked valley.", MMOArmorWeight.Cloth, MMOEquipmentSlotType.Legs, MMOCharacterBodyPart.Legs, 13, 110, 27, 0, 0, 0, 0, 0),
+            new("Cultist", "Boots", "Cloth", "Cinderweave Sandals", "cinderweave_sandals", "Light sandals reinforced against hot stone and cinders.", MMOArmorWeight.Cloth, MMOEquipmentSlotType.Feet, MMOCharacterBodyPart.Feet, 10, 75, 18, 0, 0, 0, 0, 0),
 
-            new("Wolfs Fur", "Chest", "Leather", "Wolfpelt Vest", "wolfpelt_vest", "A warm hide vest cut for hunters of the valley.", MMOArmorWeight.Leather, MMOEquipmentSlotType.Chest, MMOCharacterBodyPart.Torso, 6, 155, 38, 0, 0, 0, 0, 0),
-            new("Wolfs Fur", "Gloves", "Leather", "Wolfpelt Grips", "wolfpelt_grips", "Supple hide grips that keep their hold in rain and blood.", MMOArmorWeight.Leather, MMOEquipmentSlotType.Hands, MMOCharacterBodyPart.Hands, 4, 85, 21, 0, 0, 0, 0, 0),
-            new("Wolfs Fur", "Pants", "Leather", "Wolfpelt Leggings", "wolfpelt_leggings", "Tough leggings sewn from layered wolf hide.", MMOArmorWeight.Leather, MMOEquipmentSlotType.Legs, MMOCharacterBodyPart.Legs, 5, 125, 31, 0, 0, 0, 0, 0),
-            new("Wolfs Fur", "Boots", "Leather", "Wolfpelt Treads", "wolfpelt_treads", "Quiet leather boots for stalking dangerous ground.", MMOArmorWeight.Leather, MMOEquipmentSlotType.Feet, MMOCharacterBodyPart.Feet, 4, 85, 21, 1, 0, 1, 0, 0),
+            new("Wolfs Fur", "Chest", "Leather", "Wolfpelt Vest", "wolfpelt_vest", "A warm hide vest cut for hunters of the valley.", MMOArmorWeight.Leather, MMOEquipmentSlotType.Chest, MMOCharacterBodyPart.Torso, 40, 155, 38, 0, 0, 0, 0, 0),
+            new("Wolfs Fur", "Gloves", "Leather", "Wolfpelt Grips", "wolfpelt_grips", "Supple hide grips that keep their hold in rain and blood.", MMOArmorWeight.Leather, MMOEquipmentSlotType.Hands, MMOCharacterBodyPart.Hands, 25, 85, 21, 0, 0, 0, 0, 0),
+            new("Wolfs Fur", "Pants", "Leather", "Wolfpelt Leggings", "wolfpelt_leggings", "Tough leggings sewn from layered wolf hide.", MMOArmorWeight.Leather, MMOEquipmentSlotType.Legs, MMOCharacterBodyPart.Legs, 35, 125, 31, 0, 0, 0, 0, 0),
+            new("Wolfs Fur", "Boots", "Leather", "Wolfpelt Treads", "wolfpelt_treads", "Quiet leather boots for stalking dangerous ground.", MMOArmorWeight.Leather, MMOEquipmentSlotType.Feet, MMOCharacterBodyPart.Feet, 27, 85, 21, 1, 0, 1, 0, 0),
 
-            new("Bone Breaker", "Chest", "Mail", "Bonebreaker Hauberk", "bonebreaker_hauberk", "A compact mail hauberk reinforced for close fighting.", MMOArmorWeight.Mail, MMOEquipmentSlotType.Chest, MMOCharacterBodyPart.Torso, 7, 170, 42, 1, 1, 0, 0, 0),
-            new("Bone Breaker", "Gloves", "Mail", "Bonebreaker Gauntlets", "bonebreaker_gauntlets", "Linked gauntlets with battered iron knuckles.", MMOArmorWeight.Mail, MMOEquipmentSlotType.Hands, MMOCharacterBodyPart.Hands, 5, 95, 23, 0, 0, 0, 0, 0),
-            new("Bone Breaker", "Pants", "Mail", "Bonebreaker Legguards", "bonebreaker_legguards", "Mail legguards built to turn glancing blows.", MMOArmorWeight.Mail, MMOEquipmentSlotType.Legs, MMOCharacterBodyPart.Legs, 6, 140, 35, 0, 0, 0, 0, 0),
-            new("Bone Breaker", "Boots", "Mail", "Bonebreaker Warboots", "bonebreaker_warboots", "Heavy warboots that still leave room to run.", MMOArmorWeight.Mail, MMOEquipmentSlotType.Feet, MMOCharacterBodyPart.Feet, 5, 95, 23, 0, 0, 0, 0, 0)
+            new("Bone Breaker", "Chest", "Mail", "Bonebreaker Hauberk", "bonebreaker_hauberk", "A compact mail hauberk reinforced for close fighting.", MMOArmorWeight.Mail, MMOEquipmentSlotType.Chest, MMOCharacterBodyPart.Torso, 78, 170, 42, 1, 1, 0, 0, 0),
+            new("Bone Breaker", "Gloves", "Mail", "Bonebreaker Gauntlets", "bonebreaker_gauntlets", "Linked gauntlets with battered iron knuckles.", MMOArmorWeight.Mail, MMOEquipmentSlotType.Hands, MMOCharacterBodyPart.Hands, 49, 95, 23, 0, 0, 0, 0, 0),
+            new("Bone Breaker", "Pants", "Mail", "Bonebreaker Legguards", "bonebreaker_legguards", "Mail legguards built to turn glancing blows.", MMOArmorWeight.Mail, MMOEquipmentSlotType.Legs, MMOCharacterBodyPart.Legs, 68, 140, 35, 0, 0, 0, 0, 0),
+            new("Bone Breaker", "Boots", "Mail", "Bonebreaker Warboots", "bonebreaker_warboots", "Heavy warboots that still leave room to run.", MMOArmorWeight.Mail, MMOEquipmentSlotType.Feet, MMOCharacterBodyPart.Feet, 54, 95, 23, 0, 0, 0, 0, 0)
         };
 
         [MenuItem("Tools/RPG Clone/Items/Install Level 5 Armor Vendors")]

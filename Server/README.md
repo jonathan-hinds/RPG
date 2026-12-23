@@ -2,7 +2,15 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261222-wands19`, game protocol 19. Launch `D:/Unity/RPGCloneBuilds/Wands19/Client/RPG Clone.exe` or extract the full `RPG-Clone-Windows-2026-12-22-Wands19.zip` from the Wands19 folder. Older clients have incompatible equipment, quest and loot catalogs.
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261222-armor20`, game protocol 20. Launch `D:/Unity/RPGCloneBuilds/Armor20/Client/RPG Clone.exe` or extract the full `RPG-Clone-Windows-2026-12-22-Armor20.zip` from the Armor20 folder. Players need the matching client to see the updated ratings and join the realm.
+
+[Armor balance for levels 1–10](../Docs/Armor.md) covers the 95 body items, five shields, combat rules and estimated damage changes. The release preserves all 193 item IDs, 25 abilities, 44 quests and the existing creation templates. Verification covered all 100 armor and block values in both builds, 252 matching compiled methods, a Windows startup without login, and realm health with all 732 enemies on the navigation mesh. No authenticated combat session was run during deployment.
+
+The switch verified the database backup under `/var/backups/rpg-clone/armor20-switch-20261222T200517Z`. With the realm empty, run `sudo /opt/rpg-clone/releases/dedicated-20261222-armor20/Api/switch_armor.sh rollback` to return to Wands 19. Use `armor` to switch forward. Both directions verify a backup and keep the live character database in place. Use the client matching the active protocol.
+
+### Previous Wands 19 deployment
+
+Release `dedicated-20261222-wands19` uses protocol 19.
 
 The release adds five mage wands and Shoot. Buy Hearthtwig Wand from Quartermaster Grakka in Oathfire for 10 copper, equip it in Ranged and use Shoot. Attack switches back to the melee weapon. Both builds contain 193 items, 25 abilities and 44 quests.
 

@@ -26,14 +26,14 @@ Armor values below are in cloth, leather and mail order. Every equipment quest o
 
 | Quest | Reward | Armor | What changes |
 |---|---|---|---|
-| Loose Reins | Reinbinder’s gloves | 3 / 4 / 5 | Familiar Razorcrag visuals, armor only |
-| Between the Packs | Packrunner’s boots | 3 / 4 / 5 | Familiar Trailbreaker visuals, armor only |
-| The Other Road | Wayfinder’s legs | 4 / 5 / 6 | Heatherwind, Reedbank and Bogiron visuals, armor only |
-| Paid Twice | Tollkeeper’s chest | 5 / 6 / 8 | First attribute bonuses |
-| Blind the Lookouts | Signalbreaker’s gloves | 4 / 5 / 6 | Two different attributes |
-| High Ground | Ridgeline gloves | 4 / 5 / 6 | Same armor and two points allocated differently |
-| Douse the Signal | Kilnforged legs | 5 / 6 / 8 | Stamina with intellect or strength |
-| The Next Three Wagons | Caravan Guard’s chest | 7 / 8 / 11 | Final four-point reward |
+| Loose Reins | Reinbinder’s gloves | 11 / 29 / 57 | Familiar Razorcrag visuals, armor only |
+| Between the Packs | Packrunner’s boots | 12 / 32 / 63 | Familiar Trailbreaker visuals, armor only |
+| The Other Road | Wayfinder’s legs | 16 / 41 / 80 | Heatherwind, Reedbank and Bogiron visuals, armor only |
+| Paid Twice | Tollkeeper’s chest | 20 / 52 / 100 | First attribute bonuses |
+| Blind the Lookouts | Signalbreaker’s gloves | 14 / 35 / 68 | Two different attributes |
+| High Ground | Ridgeline gloves | 14 / 35 / 68 | Same armor and two points allocated differently |
+| Douse the Signal | Kilnforged legs | 19 / 49 / 95 | Stamina with intellect or strength |
+| The Next Three Wagons | Caravan Guard’s chest | 22 / 56 / 108 | Final four-point reward |
 
 ## Multiplayer checks
 

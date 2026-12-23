@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using RPGClone.Abilities;
 using RPGClone.Characters;
+using RPGClone.Combat;
 using RPGClone.Inventory;
 using RPGClone.UI;
 using UnityEditor;
@@ -215,6 +216,58 @@ namespace RPGClone.Tests
             item.SetRequiredLevel(5);
 
             Assert.That(character.GetComponent<MMOCharacterEquipment>().CanEquip(item), Is.False);
+        }
+
+        [TestCase(0, 1, 0f)]
+        [TestCase(485, 1, 0.5f)]
+        [TestCase(825, 5, 0.5f)]
+        [TestCase(1250, 10, 0.5f)]
+        [TestCase(5500, 60, 0.5f)]
+        [TestCase(16500, 60, 0.75f)]
+        [TestCase(50000, 60, 0.75f)]
+        public void ArmorUsesAttackerLevelAndCapsAtSeventyFivePercent(int armor, int level, float expected)
+        {
+            Assert.That(MMOCombatResolver.ArmorReduction(armor, level), Is.EqualTo(expected).Within(0.00001f));
+        }
+
+        [Test]
+        public void PhysicalHitsUseSourceLevelAndCarryFractionsButSpellsBleedsAndReplayBypassArmor()
+        {
+            var attacker = Track(new GameObject("Attacker")).AddComponent<MMOCombatant>();
+            attacker.Identity.Configure("Attacker", 5, null, Color.white, MMOEntityFaction.Hostile, true,
+                CreateStats(0, 0, 0, 0, 0), 100, 0);
+            var defender = CreateCharacter(MMOPlayableClass.Warrior).AddComponent<MMOCombatant>();
+            defender.Identity.Configure("Defender", 10, null, Color.white, MMOEntityFaction.Player, true,
+                CreateStats(0, 0, 0, 0, 0, armor: 825), 500, 0);
+
+            for (int i = 0; i < 10; i++)
+                defender.ApplyDamage(attacker, null, 5, false, false);
+            Assert.That(defender.Identity.Health.CurrentValue, Is.EqualTo(475));
+            defender.ApplyDamage(attacker, null, 40, true, false);
+            Assert.That(defender.Identity.Health.CurrentValue, Is.EqualTo(435));
+            defender.ApplyDamage(attacker, null, 40, false, false, MMODamageSchool.Nature);
+            defender.ApplyDamage(attacker, null, 40, false, false, periodic: true);
+            defender.ApplyResolvedDamage(attacker, null, 40, false, false);
+            Assert.That(defender.Identity.Health.CurrentValue, Is.EqualTo(315));
+        }
+
+        [Test]
+        public void VendorSetsHaveDistinctProtectionAndLeaveRoomForOtherDefenses()
+        {
+            var totals = new int[3];
+            var pieces = new int[3];
+            foreach (string guid in AssetDatabase.FindAssets("t:MMOItemDefinition", new[] { "Assets/_Project/Equipment/Armor" }))
+            {
+                var item = AssetDatabase.LoadAssetAtPath<MMOItemDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+                if (!item.ItemId.StartsWith("cinderweave_") && !item.ItemId.StartsWith("wolfpelt_")
+                    && !item.ItemId.StartsWith("bonebreaker_")) continue;
+                totals[(int)item.ArmorWeight] += item.StatBonuses.BaseArmor;
+                pieces[(int)item.ArmorWeight]++;
+            }
+
+            CollectionAssert.AreEqual(new[] { 4, 4, 4 }, pieces);
+            CollectionAssert.AreEqual(new[] { 47, 127, 249 }, totals);
+            Assert.That(MMOCombatResolver.ArmorReduction(totals[2] + 57 + 60, 5), Is.InRange(0.30f, 0.31f));
         }
 
         private GameObject CreateCharacter(MMOPlayableClass characterClass)

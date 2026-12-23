@@ -35,7 +35,7 @@ MonoBehaviour:
     agility: 0
     intellect: 0
     spirit: 0
-    armor: 11
+    armor: 60
     attackPower: 0
     spellPower: 0
     meleeMinDamage: 0
@@ -47,5 +47,5 @@ MonoBehaviour:
   weaponMinDamage: 0
   weaponMaxDamage: 0
   weaponSpeedSeconds: 2
-  shieldBlockValue: 2
+  shieldBlockValue: 3
   allowedClasses: 0000000002000000

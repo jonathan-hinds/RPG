@@ -297,7 +297,7 @@ namespace RPGClone.UI
                 MMOWindowStyle.Fit(MMOUiFactory.FindButtonLabel(rotate), 16, 21);
                 rotate.onClick.AddListener(() => model.Rotate(side * 30));
             }
-            Stats("Base Stats", "ATTRIBUTES", "Strength\nAgility\nStamina\nIntellect\nSpirit\nArmor\nBlock", 0, baseStatsValuesText);
+            Stats("Base Stats", "ATTRIBUTES", "Strength\nAgility\nStamina\nIntellect\nSpirit\nArmor (own Lv)\nBlock", 0, baseStatsValuesText);
             Stats("Combat Stats", "COMBAT", "Attack power\nDamage\nSpeed\nSpell damage\nSpell healing\nCritical strike\nDodge", 208, combatStatsValuesText);
 
             void Stats(string key, string caption, string names, float x, Text values)
@@ -318,7 +318,7 @@ namespace RPGClone.UI
                 labels.fontStyle = values.fontStyle = FontStyle.Normal;
                 labels.lineSpacing = values.lineSpacing = 1.05f;
                 MMOHudStyle.Place(labels.transform, Vector2.up, 12, -31, 104, 118);
-                MMOHudStyle.Place(values.transform, Vector2.one, -12, -31, 82, 118);
+                MMOHudStyle.Place(values.transform, Vector2.one, -12, -31, 86, 118);
             }
         }
 
@@ -466,7 +466,8 @@ namespace RPGClone.UI
                 return string.Empty;
             }
 
-            return $"{stats.Strength}\n{stats.Agility}\n{stats.Stamina}\n{stats.Intellect}\n{stats.Spirit}\n{stats.Armor}\n{MMOCombatResolver.GetBlockValue(character)}";
+            float reduction = 100f * MMOCombatResolver.ArmorReduction(stats.Armor, character.Level);
+            return $"{stats.Strength}\n{stats.Agility}\n{stats.Stamina}\n{stats.Intellect}\n{stats.Spirit}\n{stats.Armor} ({reduction:0.#}%)\n{MMOCombatResolver.GetBlockValue(character)}";
         }
 
         private static string FormatCombatStatValues(MMOCharacterIdentity character)
