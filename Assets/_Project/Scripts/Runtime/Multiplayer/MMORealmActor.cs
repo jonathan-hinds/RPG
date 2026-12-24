@@ -64,7 +64,7 @@ namespace RPGClone.Multiplayer
         {
             if (input.sequence <= inputSequence) return;
             inputSequence = input.sequence;
-            if (abilities && abilities.ChargeElapsed >= 0f)
+            if (buffs && buffs.IsPetrified || abilities && abilities.ChargeElapsed >= 0f)
             {
                 controls = null;
                 newFacing = false;
@@ -222,7 +222,7 @@ namespace RPGClone.Multiplayer
                 nextRuntime = Time.unscaledTime + 0.05f;
                 MMOSharedSessionState.UpsertParticipantRuntime(MMORealmConfiguration.RealmId, CharacterId,
                     transform.position, transform.eulerAngles, identity.Health.CurrentValue, identity.Mana.CurrentValue, ResolveGroundPose(),
-                    inputSequence, inputOrigin, ++poseSequence, abilities.ChargeElapsed);
+                    inputSequence, inputOrigin, ++poseSequence, abilities.ChargeElapsed, buffs ? buffs.PetrifySeconds : 0);
             }
         }
     }

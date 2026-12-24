@@ -149,6 +149,41 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
+        public void RedwaterServicesFitTheRegistryAndLeaveTheStepsClear()
+        {
+            const string path = "Assets/Experimental_ClassicInspiredWorld/Experimental_ClassicInspiredWorld.unity";
+            var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+            bool opened = !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            try
+            {
+                Physics.SyncTransforms();
+                var clerk = MMOPatrolWorld.RedwaterBankerLocation;
+                Assert.IsTrue(Physics.Raycast(clerk + Vector3.up * .2f, Vector3.down, out var floor, .25f));
+                StringAssert.Contains("Registry Walkable floor", floor.collider.name);
+                Assert.AreEqual(floor.point.y, clerk.y, .005f);
+                Assert.IsFalse(Physics.CheckCapsule(clerk + Vector3.up * .38f, clerk + Vector3.up * 1.64f,
+                    .36f, ~0, QueryTriggerInteraction.Ignore));
+                Assert.IsTrue(Physics.Raycast(clerk + Vector3.up, Vector3.left, out var desk, .8f));
+                StringAssert.Contains("Registry desk", desk.collider.name);
+                var customer = clerk + Vector3.left * 3;
+                Assert.IsFalse(Physics.Linecast(customer + Vector3.up * 1.6f, clerk + Vector3.up * 1.55f));
+
+                var post = MMOPatrolWorld.RedwaterMailboxLocation;
+                var terrain = scene.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<Terrain>()).First();
+                post.y = terrain.SampleHeight(post) + terrain.transform.position.y;
+                var box = Resources.Load<GameObject>("RPGClone/Cinderpost").GetComponent<BoxCollider>();
+                var rotation = Quaternion.Euler(0, 90, 0);
+                Assert.IsFalse(Physics.CheckBox(post + rotation * box.center + Vector3.up * .02f,
+                    box.size * .5f, rotation, ~0, QueryTriggerInteraction.Ignore));
+                Assert.IsTrue(Physics.Raycast(post + Vector3.up * .1f, Vector3.forward, out var steps, 1.5f));
+                StringAssert.Contains("Registry rear exit Approach step", steps.collider.name);
+                Assert.Greater(steps.distance, box.size.x * .5f);
+            }
+            finally { if (opened) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        [Test]
         public void BankerHasClearGround()
         {
             const string path = "Assets/Experimental_ClassicInspiredWorld/Experimental_ClassicInspiredWorld.unity";

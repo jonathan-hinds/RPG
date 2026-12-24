@@ -96,6 +96,14 @@ Shader "RPGClone/Mage/ElementalVolume"
                         col=lerp(float3(.072,.022,.018),col,saturate(density*4));
                         a=saturate(ds*(density*4+soot*2)*cap);
                     }
+                    else if(mode>14.5) // Dense, cool billows lit from above and inside.
+                    {
+                        float cloud=.72-length(bent)+.52*f;
+                        float scatter=saturate(.26+.76*h+.61*f-.42*cloud);
+                        col=lerp(float3(.074,.046,.14),float3(.94,.91,1.08),scatter);
+                        col+=float3(.29,.074,.68)*saturate(1-3*t);
+                        a=ds*cap*smoothstep(-.06,.23,cloud)*6.2;
+                    }
                     else if(mode>13.5) // Cold vapour peels away from the dense head into a broken wake.
                     {
                         float envelope=smoothstep(0,.28,h)*(1-smoothstep(.25,1,h));

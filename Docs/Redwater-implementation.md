@@ -4,6 +4,8 @@ At level 7 take **The Road to Redwater** from Warchief Korga in Oathfire and spe
 
 Visit **Lodgekeeper Mava** in the Wayfarers Lodge for hunting and scouting, **Watch Captain Kanruk** for road security and **Sorra** for freight and evidence. **Dren Packstrap** sells general goods, including food, water and a bag. **Throk Ironhand** trains warriors, **Izra Cinderlight** trains mages and **Naru Reedwalker** trains shamans.
 
+Cross the Trading Hall courtyard and go through the arch opposite the entrance. Right-click **Vessa, Banker** behind the registry desk to open your [bank](Oathfire-bank.md). The [mailbox](Oathfire-mail.md) is outside the rear arch, beside the short stone steps. Both towns use the same character bank and inbox.
+
 ## Unlocks and pacing
 
 Each row opens when all the main quests in its prerequisite rows have been turned in. The character must be at least level 7. The later trips use quest levels 8 and 9 for difficulty and XP scaling. Side trips are optional throughout.

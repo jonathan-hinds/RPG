@@ -194,6 +194,14 @@ namespace RPGClone.Abilities
             stackLimit = 1;
         }
 
+        public void ConfigurePetrify()
+        {
+            ConfigureTemporaryStatModifier(20f, 0, 1f, 1f, 1f, 1f, 0f, 1f, true);
+            effectType = MMOAbilityEffectType.Petrify;
+            damageSchool = MMODamageSchool.Arcane;
+            preventsMovement = true;
+        }
+
         public void ConfigureWeaponEmpowerment(float newDurationSeconds, float newMaximumManaDamagePercent)
         {
             ConfigureTemporaryStatModifier(

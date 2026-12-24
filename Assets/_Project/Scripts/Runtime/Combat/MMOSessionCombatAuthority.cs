@@ -101,6 +101,7 @@ namespace RPGClone.Combat
 
                 if (effect.EffectType == MMOAbilityEffectType.Damage
                     || effect.EffectType == MMOAbilityEffectType.PeriodicDamage
+                    || effect.EffectType == MMOAbilityEffectType.Petrify
                     || effect.EffectType == MMOAbilityEffectType.Charge)
                 {
                     return true;

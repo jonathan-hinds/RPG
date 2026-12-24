@@ -24,6 +24,11 @@ namespace RPGClone.Multiplayer
             if (command.kind == "preferences.actionbar") return actor.SetActionBarPreferences(command.actionBarSlots);
             MMOCharacterIdentity identity = actor.GetComponent<MMOCharacterIdentity>();
             if (identity.Health.CurrentValue <= 0) { failure = "You cannot do that while dead."; return false; }
+            if (actor.TryGetComponent(out Buffs.MMOCharacterBuffController buffs) && buffs.IsPetrified)
+            {
+                failure = "Unable to act while petrified.";
+                return false;
+            }
             MMOInventoryContainer inventory = actor.GetComponent<MMOInventoryContainer>();
             MMOCurrencyWallet wallet = actor.GetComponent<MMOCurrencyWallet>();
             MMOQuestLog quests = actor.GetComponent<MMOQuestLog>();
@@ -45,7 +50,7 @@ namespace RPGClone.Multiplayer
                 case "bank.remove":
                 case "bank.unlock":
                     var patrolWorld = Characters.MMOPatrolWorld.Instance;
-                    if (!patrolWorld || !patrolWorld.Banker || !Near(actor, patrolWorld.Banker, 5f))
+                    if (!patrolWorld || !patrolWorld.NearBanker(actor.transform.position))
                     { failure = "Move closer to the banker."; return false; }
                     if (actor.IsInteracting || crafting.Busy || actor.GetComponent<Combat.MMOCombatant>().IsInCombat ||
                         PlayerInteraction.MMOPlayerInteractionState.FindCurrentTrade(actor.CharacterId) != null)

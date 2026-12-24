@@ -23,18 +23,18 @@ namespace RPGClone.UI
 
         internal static void Dismiss() { if (window) window.Close(); }
 
-        public static void Open(Transform npc, Transform player)
+        public static void Open(Transform npc, Transform player, string town)
         {
             MMOMailPresenter.Dismiss();
             var hud = FindAnyObjectByType<MMOBottomHudPresenter>();
             if (!hud || !player.TryGetComponent(out MMOInventoryContainer inventory)) return;
             if (!window)
             {
-                var panel = MMOWindowPrefabResolver.Instantiate(MMOWindowPrefabId.Generic, hud.transform.parent, "Oathfire Bank");
+                var panel = MMOWindowPrefabResolver.Instantiate(MMOWindowPrefabId.Generic, hud.transform.parent, "Bank");
                 window = panel.AddComponent<MMOBankPresenter>();
                 MMOStandardWindow.ApplyDefaultPlacement((RectTransform)panel.transform);
-                window.content = MMOStandardWindow.Ensure(panel, "Oathfire Bank", window.Close).ContentRoot;
             }
+            window.content = MMOStandardWindow.Ensure(window.gameObject, town + " Bank", window.Close).ContentRoot;
             window.banker = npc;
             window.pack = inventory;
             window.bank = null;
@@ -59,7 +59,7 @@ namespace RPGClone.UI
         private void Update()
         {
             if (!banker || !pack || !MMONetcodeSessionService.IsConnected ||
-                (banker.position - pack.transform.position).sqrMagnitude > 30.25f ||
+                (banker.position - pack.transform.position).sqrMagnitude > Characters.MMOPatrolWorld.BankRangeSquared ||
                 Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
                 pack.GetComponent<Characters.MMOCharacterIdentity>().Health.CurrentValue <= 0 ||
                 pack.GetComponent<Combat.MMOCombatant>().IsInCombat)

@@ -34,19 +34,19 @@ namespace RPGClone.UI
         private bool composing, cod, deleting;
         private string notice;
 
-        public static void Open(Transform post, Transform player)
+        public static void Open(Transform post, Transform player, string town)
         {
             var hud = FindAnyObjectByType<MMOBottomHudPresenter>();
             if (!hud || !player.TryGetComponent(out MMOInventoryContainer inventory) ||
-                (post.position - player.position).sqrMagnitude > 25 || IsOpen) return;
+                (post.position - player.position).sqrMagnitude > Characters.MMOPatrolWorld.MailRangeSquared || IsOpen) return;
             MMOBankPresenter.Dismiss();
             if (!window)
             {
                 var panel = MMOWindowPrefabResolver.Instantiate(MMOWindowPrefabId.Generic, hud.transform.parent, "Mailbox");
                 window = panel.AddComponent<MMOMailPresenter>();
                 MMOStandardWindow.ApplyDefaultPlacement((RectTransform)panel.transform);
-                window.root = MMOStandardWindow.Ensure(panel, "Oathfire Post", Dismiss).ContentRoot;
             }
+            window.root = MMOStandardWindow.Ensure(window.gameObject, town + " Post", Dismiss).ContentRoot;
             window.post = post;
             window.pack = inventory;
             window.gameObject.SetActive(true);
@@ -69,7 +69,7 @@ namespace RPGClone.UI
         {
             var keyboard = Keyboard.current;
             if (!pack || !post || !MMONetcodeSessionService.IsConnected ||
-                (pack.transform.position - post.position).sqrMagnitude > 25 ||
+                (pack.transform.position - post.position).sqrMagnitude > Characters.MMOPatrolWorld.MailRangeSquared ||
                 pack.GetComponent<Characters.MMOCharacterIdentity>().Health.CurrentValue <= 0 ||
                 pack.GetComponent<Combat.MMOCombatant>().IsInCombat ||
                 keyboard?.escapeKey.wasPressedThisFrame == true || pending != null && Time.unscaledTime > deadline)

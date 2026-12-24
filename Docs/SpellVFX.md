@@ -10,6 +10,7 @@ The December 2026 mage revision is the style reference for future spells and cla
 | [Flamestrike](SpellVFX/Flamestrike.jpg) | A strong vertical opening settles into scattered jets and glowing cracks. Preserve the visible boundary and let players see through the sustained phase. |
 | [Frost Wave](SpellVFX/FrostWave.jpg) | A travelling front leaves fractured ice on the terrain. Uneven clusters of faceted crystals break the silhouette. |
 | [Arcane Missile](SpellVFX/ArcaneMissile.jpg) | Staggered charges launch from a crown and curve toward the target. Blue-violet filaments suit this school. |
+| [Petrify](../Assets/_Project/Scripts/Runtime/Vfx/PetrifyVfx.cs) | A violet seal holds a block of basalt above the target. Let the smoke part before the drop. The landing throws dust sideways. The second puff reveals the actor already free to move. |
 | [Mage Armor](SpellVFX/MageArmor.jpg) | Curved translucent plates gather around the wearer and draw inward. The silhouette stays readable after application. |
 
 ## Art direction
@@ -34,6 +35,21 @@ The visual study used stills as references for shape, contrast and scale. The ti
 - [World of Warcraft Retail](https://www.wowhead.com/spell=228597/frostbolt) and [Guild Wars 2](https://forum-en.gw2archive.eu/forum/game/gw2/OK-about-Meteorlogicus) show how a bright blue leading shape stays readable against scattered particles. Keep the chips smaller and dimmer as the wake disperses.
 - [Final Fantasy XIII](https://jegged.com/Games/Final-Fantasy-XIII/Datalog/Primers-Battle.html) and [Black Desert Online](https://www.tw.playblackdesert.com/zh-TW/News/Detail?countryType=zh-TW&groupContentNo=1599) informed the concentrated contact flash and the wider spray of fragments. The cloud clears first so individual shards remain visible.
 - [Dark Souls III](https://pgr.hatenablog.com/entry/2016/03/27/183824) and [Elden Ring](https://www.sportskeeda.com/esports/elden-ring-spells-skills-inflict-frostbite) informed the compact charge and uneven crystal silhouette. Check the point from the side and the rotating fins from the caster's view.
+
+## Petrify
+
+The [hand effect](../Assets/_Project/Scripts/Runtime/Vfx/PetrifyFocus.cs) gathers faceted chips as the cast progresses. The confirmed debuff starts the transformation. [Runestone](../Assets/Resources/Mage/Runestone.shader) cuts the same luminous seal into four faces, so a player approaching from behind can still read it. Only the mesh falls. Keep navigation, selection, combat range and collision on the actor.
+
+At 0.45 seconds the suspended stone starts to fall. It lands at 0.88 seconds with a short downward settle and a spreading wall of dirt. Expiry, a damaging hit and a successful transfer to another target all restore the body immediately. The release cloud stays at the old position while the actor moves out of it.
+
+The reference study used stills and spell descriptions. All mesh shapes, runes and timing are original.
+
+- [World of Warcraft Retail](https://www.wowhead.com/spell=218434/polymorph) uses a replacement silhouette to make crowd control legible. Keep the transformed shape recognizable at spell range.
+- [Guild Wars 2, Churning Earth](https://www.newgamenetwork.com/media/9791/guild-wars-2/) shows the scale of an impact through airborne debris. Pair a low, wide dust front with smaller pieces moving on separate arcs.
+- [Final Fantasy XIII battle screenshots](https://www.rpgsite.net/news/612-new-final-fantasy-xiii-ps3-screenshots) informed the brief flash at contact. Let the bright pulse fade so the rune stays readable through overlapping attacks.
+- [Black Desert Online, Witch Awakening](https://www.tw.playblackdesert.com/News/Notice/Detail?boardNo=631&boardType=0) separates concentrated energy at the hands from much heavier elemental forms. Reserve the largest silhouette for the target.
+- [Dark Souls, Lordran photo tour](https://blog.automaton2000.com/2017/05/dark-souls-1-photo-tour.html) informed the contrast between weathered surfaces and a small light source. Keep the mineral grain visible beneath the glow.
+- [Elden Ring, Rock Sling](https://www.juegolandia.net/truco-guia/elden-ring-como-conseguir-rock-sling/) pairs suspended stone with violet gravity magic. Use that pause to establish weight before the vertical drop.
 
 ## Warrior
 

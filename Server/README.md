@@ -2,7 +2,29 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261223-grounding32`, game protocol 32. Everyone needs the matching [Windows client](D:/Unity/RPGCloneBuilds/Grounding32/Client/RPG%20Clone.exe) or the extracted [Windows ZIP](D:/Unity/RPGCloneBuilds/Grounding32/RPG-Clone-Windows-2026-12-23-Grounding32.zip).
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261224-petrify34`, game protocol 34. Use the matching [Windows client](D:/Unity/RPGCloneBuilds/Petrify34/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Petrify34/RPG-Clone-Windows-2026-12-24-Petrify34.zip).
+
+Mage trainers teach Fireball (Rank 2) at level 8 for 250 copper and [Petrify](../Docs/SpellVFX.md#petrify) at level 10 for 300 copper. Rank 1 remains available. Protocol 34 carries the remaining Petrify duration on both player and enemy runtime messages.
+
+For connected acceptance, test an opener and an enemy already attacking another party member. Let one cast expire, interrupt one with damage and switch another to a second target. Check that threat survives, the mage stays in combat, and both clients see release before the smoke clears. Repeat in a duel with a cast in progress and a periodic damage tick. Confirm the one-target limit separately for two mages. Successful repeats use 20, 10, 5 and 2.5 seconds with 100%, 75%, 50% and 25% hit chance. The target recovers 20% of maximum health and mana per second. Resistance resets 20 seconds after release.
+
+Both strict builds passed with 2,261 matching compiled methods. All 20 backend tests and 99 of 102 selected Unity tests passed, including the six spell checks. Three trade settlement failures matched Party 21. Windows startup, ZIP integrity, packed trainer and ability data, database integrity, login enforcement and 732/732 navigation agents passed. The [Unity preview](D:/Unity/RPGCloneBuilds/Petrify34/Petrify.mp4) shortens the hold. No authenticated gameplay test was run.
+
+The empty-realm switch verified `/var/backups/rpg-clone/petrify34-switch-20261224T044831Z/20261224T044831Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261224-petrify34/Api/switch_petrify.sh rollback` restores Registry 33 using the live database. The old release cannot resolve the two new ability IDs. Use matching clients. The forward command takes `highlands`.
+
+### Previous Registry 33 deployment
+
+Release `dedicated-20261223-registry33`, game protocol 33. Everyone needs the matching [Windows client](D:/Unity/RPGCloneBuilds/Registry33/Client/RPG%20Clone.exe) or the extracted [Windows ZIP](D:/Unity/RPGCloneBuilds/Registry33/RPG-Clone-Windows-2026-12-23-Registry33.zip).
+
+In [Redwater](../Docs/Redwater-implementation.md), Vessa serves the Trading Hall registry desk. The mailbox stands beside the short rear steps. The realm checks proximity to the corresponding service in either town. To verify in a connected session, deposit an item in Oathfire and withdraw it in Redwater, then send and collect mail across towns.
+
+Both strict builds passed and 2,092 compiled methods matched. All 20 backend tests passed. Unity passed 178 of 179 tests, including the registry placement check. The unshipped Orcish Starter Valley scene still lacks its Horncrest Lodge prefab. The Windows startup, ZIP, live database, login enforcement, mailbox authorization and 732/732 navigation agent checks passed. No authenticated gameplay session was run.
+
+The switch verified `/var/backups/rpg-clone/registry33-switch-20261224T035510Z/20261224T035510Z.sqlite`. With an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261223-registry33/Api/switch_registry.sh rollback` restores Grounding 32 with the live database. Use the matching clients. The forward command takes `highlands`.
+
+### Previous Grounding 32 deployment
+
+Release `dedicated-20261223-grounding32`, game protocol 32. [Windows client](D:/Unity/RPGCloneBuilds/Grounding32/Client/RPG%20Clone.exe) and [Windows ZIP](D:/Unity/RPGCloneBuilds/Grounding32/RPG-Clone-Windows-2026-12-23-Grounding32.zip).
 
 Check all [nine trade NPCs](../Docs/Highlands29.md#at-oathfire) after entering the zone. Durgan and Velara had the largest drop from their original positions. Select each vendor, turn them by talking from different sides and check that the boots and targeting ring remain on the ground. All four vendors and five profession trainers now use the same placement routine. Their models align with the terrain independently of the interaction capsules.
 

@@ -148,7 +148,7 @@ namespace RPGClone.Vfx
 
         internal static Texture3D Turbulence => noise;
 
-        public enum Density { Flame, Blast, Aether, Heat, Cold, Violet, Dust, Fury, Blood, Bronze, Compression, Wind, Spray, Momentum, Hoarfrost }
+        public enum Density { Flame, Blast, Aether, Heat, Cold, Violet, Dust, Fury, Blood, Bronze, Compression, Wind, Spray, Momentum, Hoarfrost, Smoke }
         public void Plume(Vector3 origin, Vector3 axis, float width, Density mode, float time, float alpha, float seed = 0)
         {
             float length = axis.magnitude;

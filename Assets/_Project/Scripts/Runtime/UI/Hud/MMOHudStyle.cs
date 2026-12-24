@@ -223,7 +223,7 @@ namespace RPGClone.UI
             Draw(post.transform, Shape.Button);
             var envelope = Draw(post.transform, Shape.Letter);
             Place(envelope.transform, Center, 0, 0, 36, 36);
-            post.gameObject.AddComponent<MMOHudHint>().Title = "New mail at the Oathfire mailbox";
+            post.gameObject.AddComponent<MMOHudHint>().Title = "New mail at any mailbox";
             post.gameObject.SetActive(false);
             var plaque = Draw(root, Shape.Plaque);
             Place(plaque.transform, Top, -5, -213, 212, 34);

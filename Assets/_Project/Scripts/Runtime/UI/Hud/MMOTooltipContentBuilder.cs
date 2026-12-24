@@ -219,6 +219,8 @@ namespace RPGClone.UI
                         ? $" Stacks up to {effect.StackLimit} times."
                         : string.Empty;
                     return $"Deals {amountText} {school} damage over {FormatDuration(effect.DurationSeconds)}{area}.{stackText}";
+                case MMOAbilityEffectType.Petrify:
+                    return $"{school} • Up to {FormatDuration(effect.DurationSeconds)}. Repeated casts are shorter and more likely to miss.";
                 case MMOAbilityEffectType.TemporaryStatModifier:
                     return BuildTemporaryModifierSummary(effect);
                 default:

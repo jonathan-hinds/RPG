@@ -26,7 +26,7 @@ namespace RPGClone.Multiplayer
         private const int MaximumAbilityIdentifierLength = 128;
         private const int MaximumRememberedConsumableRequests = 4096;
         private const int MaximumJsonPayloadBytes = 2 * 1024 * 1024;
-        private const int RuntimeSnapshotWriterCapacity = (MaximumRuntimeIdentifierLength * 2) + 80;
+        private const int RuntimeSnapshotWriterCapacity = (MaximumRuntimeIdentifierLength * 2) + 88;
         private const NetworkDelivery SharedSessionDelivery = NetworkDelivery.ReliableFragmentedSequenced;
         private const NetworkDelivery RuntimeSnapshotDelivery = NetworkDelivery.UnreliableSequenced;
         private static NetworkManager registeredManager;
@@ -409,6 +409,12 @@ namespace RPGClone.Multiplayer
             }
 
             ApplyParticipantRuntimeSnapshot(snapshot);
+            if (MMOGameplaySessionService.Players.TryGetParticipantByCharacterId(snapshot.characterId, out var player) && player.IsValid)
+            {
+                var buffs = player.Identity.GetComponent<Buffs.MMOCharacterBuffController>();
+                if (!buffs && snapshot.petrifySeconds > 0) buffs = player.Identity.gameObject.AddComponent<Buffs.MMOCharacterBuffController>();
+                if (buffs) buffs.ProjectPetrify(snapshot.petrifySeconds, snapshot.poseSequence);
+            }
             if (MMOCharacterSession.HasSelectedCharacter
                 && MMOCharacterSession.SelectedCharacter.characterId == snapshot.characterId
                 && MMOGameplaySessionService.LocalPlayer.TryGetComponent(out Player.MMOPlayerMotor motor))
@@ -870,6 +876,7 @@ namespace RPGClone.Multiplayer
             writer.WriteValueSafe(snapshot.inputOrigin);
             writer.WriteValueSafe(snapshot.poseSequence);
             writer.WriteValueSafe(snapshot.chargeElapsed);
+            writer.WriteValueSafe(snapshot.petrifySeconds);
             writer.WriteValueSafe(snapshot.updatedUtcTicks);
             return writer;
         }
@@ -893,6 +900,8 @@ namespace RPGClone.Multiplayer
                 reader.ReadValueSafe(out Vector3 inputOrigin);
                 reader.ReadValueSafe(out uint poseSequence);
                 reader.ReadValueSafe(out float chargeElapsed);
+                reader.ReadValueSafe(out float petrifySeconds);
+                if (!IsFinite(petrifySeconds) || petrifySeconds < 0 || petrifySeconds > 20) return false;
                 if (!IsFinite(inputOrigin) || float.IsNaN(chargeElapsed) || float.IsInfinity(chargeElapsed)) return false;
                 reader.ReadValueSafe(out long updatedUtcTicks);
 
@@ -909,6 +918,7 @@ namespace RPGClone.Multiplayer
                     inputOrigin = inputOrigin,
                     poseSequence = poseSequence,
                     chargeElapsed = chargeElapsed,
+                    petrifySeconds = petrifySeconds,
                     updatedUtcTicks = updatedUtcTicks
                 };
                 return IsValidRuntimeSnapshot(snapshot);
@@ -963,6 +973,7 @@ namespace RPGClone.Multiplayer
             writer.WriteValueSafe(snapshot.castDurationSeconds);
             writer.WriteValueSafe(snapshot.castNormalizedProgress);
             writer.WriteValueSafe(snapshot.corpseRemainingSeconds);
+            writer.WriteValueSafe(snapshot.petrifySeconds);
             writer.WriteValueSafe(snapshot.respawnRemainingSeconds);
             writer.WriteValueSafe(snapshot.updatedUtcTicks);
             // Only human spawns need this extension to the normal enemy message.
@@ -999,6 +1010,8 @@ namespace RPGClone.Multiplayer
                 reader.ReadValueSafe(out float castDurationSeconds);
                 reader.ReadValueSafe(out float castNormalizedProgress);
                 reader.ReadValueSafe(out float corpseRemainingSeconds);
+                reader.ReadValueSafe(out float petrifySeconds);
+                if (!IsFinite(petrifySeconds) || petrifySeconds < 0 || petrifySeconds > 20) return false;
                 reader.ReadValueSafe(out float respawnRemainingSeconds);
                 reader.ReadValueSafe(out long updatedUtcTicks);
 
@@ -1023,6 +1036,7 @@ namespace RPGClone.Multiplayer
                     castDurationSeconds = castDurationSeconds,
                     castNormalizedProgress = castNormalizedProgress,
                     corpseRemainingSeconds = corpseRemainingSeconds,
+                    petrifySeconds = petrifySeconds,
                     respawnRemainingSeconds = respawnRemainingSeconds,
                     updatedUtcTicks = updatedUtcTicks
                 };

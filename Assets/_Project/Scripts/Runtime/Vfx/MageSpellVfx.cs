@@ -23,7 +23,7 @@ namespace RPGClone.Vfx
             var d = ability.VisualEffects;
             return ability.AbilityId switch
             {
-                "mage_fireball" => prefab == d.CastingPrefab ? Phase.Gather : prefab == d.CastPrefab ? Phase.Bolt : Phase.Impact,
+                "mage_fireball" or "mage_fireball_rank2" => prefab == d.CastingPrefab ? Phase.Gather : prefab == d.CastPrefab ? Phase.Bolt : Phase.Impact,
                 "mage_fire_blast" => Phase.Blast,
                 "mage_arcane_missile" => Phase.Channel,
                 "mage_mage_armor" => Phase.Ward,

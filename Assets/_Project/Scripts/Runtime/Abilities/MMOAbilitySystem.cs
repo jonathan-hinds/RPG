@@ -171,7 +171,7 @@ namespace RPGClone.Abilities
                 return Fail(ability, target, $"{identity.DisplayName} does not know {ability.DisplayName}.", out failureReason);
             }
 
-            if (combatant == null || !combatant.IsAlive)
+            if (combatant == null || !combatant.IsAlive || combatant.IsPetrified)
             {
                 return Fail(ability, target, $"{identity.DisplayName} cannot act.", out failureReason);
             }
@@ -221,7 +221,7 @@ namespace RPGClone.Abilities
                 return Fail(ability, null, $"{identity.DisplayName} does not know {ability.DisplayName}.", out failureReason);
             }
 
-            if (combatant == null || !combatant.IsAlive)
+            if (combatant == null || !combatant.IsAlive || combatant.IsPetrified)
             {
                 return Fail(ability, null, $"{identity.DisplayName} cannot act.", out failureReason);
             }
@@ -683,6 +683,12 @@ namespace RPGClone.Abilities
             return FindKnownAbility(abilityId);
         }
 
+        internal void InterruptForPetrify()
+        {
+            activeCharge = null; // RunCharge restores the motor and skips its pending impact.
+            CancelActiveCast("Petrified.");
+        }
+
         public void CancelActiveCast(string reason)
         {
             if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
@@ -700,6 +706,7 @@ namespace RPGClone.Abilities
         {
             EnsureInitialized();
             failureReason = string.Empty;
+            if (!combatant || !combatant.IsAlive || combatant.IsPetrified) { failureReason = "Cannot act."; return false; }
             if (request == null || string.IsNullOrWhiteSpace(request.abilityId))
             {
                 failureReason = "Invalid combat request.";
@@ -845,6 +852,17 @@ namespace RPGClone.Abilities
             bool appliedTemporaryModifiers = false;
             foreach (MMOAbilityEffectDefinition effect in ability.Effects)
             {
+                if (effect.EffectType == MMOAbilityEffectType.Petrify)
+                {
+                    if (MMOGameplaySessionService.IsHostAuthority)
+                    {
+                        var buffs = target.GetComponent<MMOCharacterBuffController>() ??
+                            target.gameObject.AddComponent<MMOCharacterBuffController>();
+                        buffs.TryPetrify(combatant, ability, effect, UnityEngine.Random.value);
+                    }
+                    continue;
+                }
+
                 if (effect.EffectType == MMOAbilityEffectType.TemporaryStatModifier)
                 {
                     if (!appliedTemporaryModifiers)

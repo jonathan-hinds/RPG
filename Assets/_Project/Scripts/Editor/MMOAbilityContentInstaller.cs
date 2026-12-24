@@ -26,6 +26,7 @@ namespace RPGClone.EditorTools
         public static void InstallStarterAbilityContent()
         {
             EnsureFolders();
+            InstallMageSpells();
 
             MMOAbilityDefinition thunderclap = GetOrCreateThunderclap();
             MMOAbilityDefinition frostbolt = GetOrCreateFrostbolt();
@@ -66,6 +67,41 @@ namespace RPGClone.EditorTools
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log("Starter ability content installed without modifying scene content.");
+        }
+
+        public static void InstallMageSpells()
+        {
+            var first = AssetDatabase.LoadAssetAtPath<MMOAbilityDefinition>(AbilityFolder + "/Mage_Fireball.asset");
+            var second = GetOrCreateAbility("Mage_Fireball_Rank2");
+            var damage = new MMOAbilityEffectDefinition();
+            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Fire, 46f, 1f);
+            second.Configure("mage_fireball_rank2", "Fireball (Rank 2)", first.Description,
+                MMOAbilityTargetType.Hostile, false, false, first.Range, 0f, 40, 2.7f, true, false, new[] { damage });
+            second.SetIcon(first.Icon);
+            second.SetAnimationStyle(first.AnimationStyle);
+            second.SetVisualEffects(first.VisualEffects);
+            second.ConfigureProjectile(first.Projectile);
+            EditorUtility.SetDirty(second);
+
+            var stone = GetOrCreateAbility("Mage_Petrify");
+            var effect = new MMOAbilityEffectDefinition();
+            effect.ConfigurePetrify();
+            stone.Configure("mage_petrify", "Petrify",
+                "Turns one enemy to stone, preventing movement and actions while rapidly restoring health and mana. Damage or petrifying another enemy breaks the effect.",
+                MMOAbilityTargetType.Hostile, false, false, 30f, 0f, 30, 2f, true, false, new[] { effect });
+            stone.SetIcon(AssetDatabase.LoadAssetAtPath<Sprite>(AbilityIconFolder + "/Active/abilities_mage_petrify_256.png"));
+            stone.SetAnimationStyle(MMOAbilityAnimationStyle.SpellCast);
+            EditorUtility.SetDirty(stone);
+
+            UpdateAbilityCatalog(new[] { second, stone });
+            var catalog = AssetDatabase.LoadAssetAtPath<MMOTrainerOfferCatalog>(TrainerOfferCatalogPath);
+            if (!catalog) return;
+            var offers = new List<MMOTrainerOfferEntry>(catalog.Offers);
+            offers.RemoveAll(entry => entry.Ability == second || entry.Ability == stone);
+            AddOffer(offers, second, MMOPlayableClass.Mage, 8, 250);
+            AddOffer(offers, stone, MMOPlayableClass.Mage, 10, 300);
+            catalog.Configure(offers);
+            EditorUtility.SetDirty(catalog);
         }
 
         private static MMOAbilityDefinition GetOrCreateThunderclap()
@@ -447,6 +483,8 @@ namespace RPGClone.EditorTools
             AddOffer(offers, arcaneMissile, MMOPlayableClass.Mage, 7, 200);
             AddOffer(offers, frostWave, MMOPlayableClass.Mage, 8, 250);
             AddOffer(offers, flamestrike, MMOPlayableClass.Mage, 9, 125);
+            AddOffer(offers, "Mage_Fireball_Rank2", MMOPlayableClass.Mage, 8, 250);
+            AddOffer(offers, "Mage_Petrify", MMOPlayableClass.Mage, 10, 300);
             AddOffer(offers, "Shaman_Water_Shield", MMOPlayableClass.Shaman, 3, 75);
             AddOffer(offers, "Shaman_Lightning_Bolt", MMOPlayableClass.Shaman, 3, 75);
             AddOffer(offers, frostShock, MMOPlayableClass.Shaman, 5, 125);

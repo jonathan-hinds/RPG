@@ -30,7 +30,7 @@ namespace RPGClone.Buffs
             {
                 foreach (MMOActiveBuff buff in activeBuffs)
                 {
-                    if (buff.PreventsMovement)
+                    if (buff.PreventsMovement && !buff.IsExpired)
                     {
                         return true;
                     }
@@ -58,6 +58,7 @@ namespace RPGClone.Buffs
                     ApplyBuff(WellFed(food.Meal, 900f));
                 }
             }
+            TickPetrify();
             TickPeriodicBuffs();
             if (changed)
             {
@@ -181,6 +182,7 @@ namespace RPGClone.Buffs
                     continue;
                 }
 
+                ForgetPetrify(activeBuffs[i]);
                 activeBuffs.RemoveAt(i);
                 removed++;
             }
@@ -233,6 +235,7 @@ namespace RPGClone.Buffs
                     continue;
                 }
 
+                ForgetPetrify(activeBuffs[i]);
                 activeBuffs.RemoveAt(i);
                 removed = true;
                 if (stopAfterFirst)
@@ -266,6 +269,7 @@ namespace RPGClone.Buffs
                     continue;
                 }
 
+                ForgetPetrify(activeBuffs[i]);
                 activeBuffs.RemoveAt(i);
                 changed = true;
             }
@@ -316,12 +320,19 @@ namespace RPGClone.Buffs
             });
         }
 
+        private readonly List<MMOActiveBuff> pendingTicks = new();
+
         private void TickPeriodicBuffs()
         {
             if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly) return;
-            foreach (MMOActiveBuff buff in activeBuffs)
+            // Damage can remove Petrify (or end a duel) during this iteration.
+            if (activeBuffs.Count == 0) return;
+            pendingTicks.Clear();
+            foreach (var active in activeBuffs)
+                if (active.IsTickReady) pendingTicks.Add(active);
+            foreach (MMOActiveBuff buff in pendingTicks)
             {
-                if (!buff.IsTickReady)
+                if (!activeBuffs.Contains(buff) || !buff.IsTickReady)
                 {
                     continue;
                 }

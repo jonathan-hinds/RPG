@@ -191,7 +191,7 @@ namespace RPGClone.Combat
         public bool StartAutoAttack(MMOCharacterIdentity target, MMOAbilityDefinition requested = null)
         {
             EnsureInitialized();
-            if (!combatant || !combatant.IsAlive || !abilitySystem || !autoAttackAbility || !target || target == combatant.Identity)
+            if (!combatant || !combatant.IsAlive || combatant.IsPetrified || !abilitySystem || !autoAttackAbility || !target || target == combatant.Identity)
                 return false;
             bool routed = Multiplayer.MMORealmCommands.ShouldRoute(this);
             var next = requested != null && requested.IsWandShot ? requested : null;

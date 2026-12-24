@@ -146,7 +146,7 @@ namespace RPGClone.Player
                 jumpBufferedUntil = float.NegativeInfinity;
             }
 
-            UpdateFacing(input, config);
+            if (!movementPrevented || !buffController.IsPetrified) UpdateFacing(input, config);
             var water = MMOWaterBody.At(transform.position, MMOWaterBody.FloatDepth - .035f);
             if (realmActor == null) trail.Update(transform.position, CurrentPlanarSpeed);
             if (water && (IsSwimming || verticalVelocity <= 0))

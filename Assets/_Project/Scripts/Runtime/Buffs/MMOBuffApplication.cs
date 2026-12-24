@@ -44,7 +44,9 @@ namespace RPGClone.Buffs
             {
                 BuffId = ability.AbilityId,
                 DisplayName = ability.DisplayName,
-                Description = ability.AbilityId == "mage_frostbolt"
+                Description = effect.EffectType == MMOAbilityEffectType.Petrify
+                    ? "Unable to move or act. Damage breaks Petrify."
+                    : ability.AbilityId == "mage_frostbolt"
                     ? $"Movement speed reduced by {(1f - effect.MovementSpeedMultiplier) * 100f:0}%."
                     : ability.AbilityId == "bristleback_invader_thunderclap"
                         ? $"Attack and casting speed reduced by {(1f - effect.AttackSpeedMultiplier) * 100f:0}%."

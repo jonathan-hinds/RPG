@@ -60,7 +60,7 @@ namespace RPGClone.Multiplayer
         {
             var world = MMOPatrolWorld.Instance;
             return actor && MMORealmServer.TryGetActor(actor.ClientId, out var owner) && owner == actor &&
-                world && world.Mailbox && (actor.transform.position - world.Mailbox.position).sqrMagnitude <= 25 &&
+                world && world.NearMailbox(actor.transform.position) &&
                 actor.GetComponent<MMOCharacterIdentity>().Health.CurrentValue > 0 &&
                 !actor.IsInteracting && !actor.GetComponent<Combat.MMOCombatant>().IsInCombat &&
                 !actor.GetComponent<Crafting.MMOCrafting>().Busy &&

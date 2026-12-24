@@ -203,6 +203,7 @@ namespace RPGClone.Combat
         public string castTargetCharacterId;
         public float castDurationSeconds;
         public float castNormalizedProgress;
+        public float petrifySeconds;
         public float corpseRemainingSeconds;
         public float respawnRemainingSeconds;
         public long updatedUtcTicks;

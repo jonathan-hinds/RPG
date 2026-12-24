@@ -166,6 +166,11 @@ namespace RPGClone.Enemies
             if (IsMovementPrevented())
             {
                 StopMoving();
+                if (buffController.IsPetrified)
+                {
+                    leashState.RecordCombatActivity(transform.position, Time.time);
+                    return;
+                }
             }
 
             if (leashState.IsReturningHome)
@@ -248,6 +253,7 @@ namespace RPGClone.Enemies
                 swingSequence = bandit ? bandit.SwingSequence : 0,
                 swingDuration = bandit ? bandit.SwingDuration : 0f,
                 currentTargetCharacterId = currentTargetCharacterId,
+                petrifySeconds = buffController ? buffController.PetrifySeconds : 0f,
                 inCombat = IsInCombat,
                 leashing = leashState.IsReturningHome,
                 leashAnchorPosition = new Vector3SaveData(leashState.AnchorPosition),
@@ -283,6 +289,9 @@ namespace RPGClone.Enemies
             ApplyResourceSnapshot(identity.Mana, Mathf.Max(0, snapshot.maxMana), snapshot.currentMana);
             corpseActive = snapshot.runtimeState == EnemyRuntimeState.Corpse;
             respawning = snapshot.runtimeState == EnemyRuntimeState.Respawning;
+            if (snapshot.petrifySeconds > 0 && !buffController)
+                buffController = gameObject.AddComponent<MMOCharacterBuffController>();
+            if (buffController) buffController.ProjectPetrify(snapshot.petrifySeconds);
             currentTarget = ResolveSnapshotTarget(snapshot);
             leashState.ApplyReplicatedState(
                 snapshot.inCombat,
@@ -713,6 +722,15 @@ namespace RPGClone.Enemies
             {
                 EnterCombat(bestTarget);
             }
+        }
+
+        internal void EngagePetrify(MMOCharacterIdentity caster)
+        {
+            // A control opener attracts attention, without damage credit or a forced taunt.
+            if (!currentTarget) EnterCombat(caster);
+            attackThreat.TryAdd(caster, 0f);
+            StopMoving();
+            leashState.RecordCombatActivity(transform.position, Time.time);
         }
 
         internal bool HoldsThreat(MMOCharacterIdentity player) =>

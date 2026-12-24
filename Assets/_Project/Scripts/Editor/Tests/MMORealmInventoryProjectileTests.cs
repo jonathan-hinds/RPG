@@ -191,7 +191,8 @@ namespace RPGClone.EditorTests
         {
             MMORealmContent content = Resources.Load<MMORealmContent>("RPGClone/Realm/Content");
             var projectiles = content.abilities.Where(ability => ability.Projectile.Enabled).ToArray();
-            Assert.That(projectiles.Length, Is.EqualTo(4));
+            Assert.That(projectiles.Length, Is.EqualTo(5));
+            Assert.That(projectiles.Any(ability => ability.AbilityId == "mage_fireball_rank2"), Is.True);
             Assert.That(projectiles.Any(ability => ability.AbilityId == "mage_frostbolt"), Is.True);
             Assert.That(projectiles.Single(ability => ability.IsWandShot).AbilityId, Is.EqualTo("mage_shoot"));
             Assert.That(projectiles.Any(ability => ability.name == "Mage_Fireball"), Is.True);

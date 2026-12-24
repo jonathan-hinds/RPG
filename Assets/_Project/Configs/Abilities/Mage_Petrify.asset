@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a4c6e6fb7e37634a9d9ad2a12dc7533, type: 3}
+  m_Name: Mage_Petrify
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Abilities.MMOAbilityDefinition
+  projectile:
+    enabled: 0
+    speed: 18
+    lifetime: 4
+    minimumTravelSeconds: 0
+    maximumTravelSeconds: 0
+    originOffset: {x: 0, y: 0, z: 0}
+    impactOffset: {x: 0, y: 0, z: 0}
+  abilityId: mage_petrify
+  displayName: Petrify
+  description: Turns one enemy to stone, preventing movement and actions while rapidly
+    restoring health and mana. Damage or petrifying another enemy breaks the effect.
+  icon: {fileID: 21300000, guid: 13e62897735e90649ac641d979140861, type: 3}
+  targetType: 2
+  autoAttack: 0
+  toggled: 0
+  range: 30
+  cooldownSeconds: 0
+  manaCost: 30
+  manaCostSource: 0
+  maximumManaCostPercent: 0
+  castTimeSeconds: 2
+  channeled: 0
+  interruptOnMovement: 1
+  castOnSelfWhenFriendlyTargetInvalid: 0
+  resetCooldownOnCriticalHit: 0
+  animationStyle: 3
+  visualEffects: {fileID: 0}
+  areaRadius: 0
+  areaTargetFilter: 0
+  effects:
+  - effectType: 5
+    amountSource: 0
+    damageSchool: 5
+    flatAmount: 0
+    coefficient: 0
+    durationSeconds: 20
+    attackPowerBonus: 0
+    attackPowerMultiplier: 1
+    attackSpeedMultiplier: 1
+    healthRegenMultiplier: 1
+    manaRegenMultiplier: 1
+    movementSpeedMultiplier: 1
+    damageTakenAsManaPercent: 0
+    meleeDamageFromMaximumManaPercent: 0
+    preventsMovement: 1
+    harmfulEffect: 1
+    tickSeconds: 1
+    stackLimit: 1
+    chargeSpeed: 18
+    chargeStopDistance: 2.5
+    chargeImpactDelaySeconds: 0.18

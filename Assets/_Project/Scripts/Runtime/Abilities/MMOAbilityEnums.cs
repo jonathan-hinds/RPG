@@ -15,7 +15,8 @@ namespace RPGClone.Abilities
         Heal = 1,
         TemporaryStatModifier = 2,
         Charge = 3,
-        PeriodicDamage = 4
+        PeriodicDamage = 4,
+        Petrify = 5
     }
 
     public enum MMOAbilityAmountSource

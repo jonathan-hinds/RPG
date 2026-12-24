@@ -98,6 +98,16 @@ namespace RPGClone.Vfx
                 return;
             }
 
+            if (ability.AbilityId == Buffs.MMOCharacterBuffController.PetrifyId)
+            {
+                StopCastingVfx(true);
+                var focus = new GameObject("Petrify • seal");
+                focus.transform.SetParent(transform, false);
+                focus.AddComponent<PetrifyFocus>().Begin(source, anchors);
+                activeCastingInstances.Add(focus);
+                return;
+            }
+
             MMOAbilityVfxDefinition definition = ability.VisualEffects;
             if (definition == null || definition.CastingPrefab == null)
             {

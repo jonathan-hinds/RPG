@@ -118,9 +118,9 @@ namespace RPGClone.UI
             }
 
             SetResource(hit.collider.GetComponent<Crafting.MMOGatheringView>());
-            if (MMOPatrolWorld.Instance && hit.transform == MMOPatrolWorld.Instance.Mailbox)
+            if (MMOPatrolWorld.Instance && MMOPatrolWorld.Instance.TryGetMailbox(hit.transform, out var mailbox, out _))
             {
-                ApplyTooltip(new HoverTooltipData { Name = "Oathfire Mailbox", Title = "Right-click to check or send mail" });
+                ApplyTooltip(new HoverTooltipData { Name = mailbox.name, Title = "Right-click to check or send mail" });
                 return;
             }
             if (hoveredResource)

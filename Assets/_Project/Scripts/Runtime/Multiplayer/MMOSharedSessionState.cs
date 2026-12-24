@@ -92,6 +92,7 @@ namespace RPGClone.Multiplayer
         [NonSerialized] public uint acknowledgedInput;
         [NonSerialized] public Vector3 inputOrigin;
         [NonSerialized] public uint poseSequence;
+        [NonSerialized] public float petrifySeconds;
         [NonSerialized] public float chargeElapsed = -1f;
         public Player.MMOGroundPose groundPose;
         public string sessionId;
@@ -260,7 +261,7 @@ namespace RPGClone.Multiplayer
             int currentMana,
             Player.MMOGroundPose groundPose = Player.MMOGroundPose.Standing,
             uint acknowledgedInput = 0, Vector3 inputOrigin = default,
-            uint poseSequence = 0, float chargeElapsed = -1f)
+            uint poseSequence = 0, float chargeElapsed = -1f, float petrifySeconds = 0)
         {
             if (string.IsNullOrWhiteSpace(sessionId) || string.IsNullOrWhiteSpace(characterId))
             {
@@ -272,6 +273,7 @@ namespace RPGClone.Multiplayer
                 acknowledgedInput = acknowledgedInput,
                 inputOrigin = inputOrigin,
                 poseSequence = poseSequence,
+                petrifySeconds = petrifySeconds,
                 chargeElapsed = chargeElapsed,
                 groundPose = groundPose,
                 sessionId = sessionId,
@@ -2491,6 +2493,7 @@ namespace RPGClone.Multiplayer
             destination.castAbilityId = source.castAbilityId;
             destination.castTargetCharacterId = source.castTargetCharacterId;
             destination.castDurationSeconds = source.castDurationSeconds;
+            destination.petrifySeconds = source.petrifySeconds;
             destination.castNormalizedProgress = source.castNormalizedProgress;
             destination.corpseRemainingSeconds = source.corpseRemainingSeconds;
             destination.respawnRemainingSeconds = source.respawnRemainingSeconds;

@@ -33,9 +33,13 @@ namespace RPGClone.Characters
         private GameObject prefab;
         private bool connected;
         public int Count => patrols.Count;
-        public Transform Mailbox { get; private set; }
-        public static readonly Vector3 MailboxLocation = new(2078, 0, 469);
-        public Transform Banker { get; private set; }
+        private readonly List<(string town, Transform banker, Transform mailbox)> branches = new();
+        public static readonly Vector3 OathfireMailboxLocation = new(2078, 0, 469);
+        // The registry's wooden floor is 56 cm above the terrain.
+        public static readonly Vector3 RedwaterBankerLocation = new(1099.62f, 33.582f, 1135);
+        public static readonly Vector3 RedwaterMailboxLocation = new(1101.55f, 0, 1135.1f);
+        public const float BankRangeSquared = (TalkRange + .5f) * (TalkRange + .5f);
+        public const float MailRangeSquared = TalkRange * TalkRange;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
@@ -52,20 +56,7 @@ namespace RPGClone.Characters
             Instance = root.AddComponent<MMOPatrolWorld>();
             Instance.terrain = Terrain.activeTerrain;
             root.AddComponent<Crafting.MMOGatheringWorld>();
-            if (Instance.terrain)
-            {
-                var site = MailboxLocation;
-                site.y = Instance.terrain.SampleHeight(site) + Instance.terrain.transform.position.y;
-                Instance.Mailbox = Instantiate(Resources.Load<GameObject>("RPGClone/Cinderpost"),
-                    site, Quaternion.Euler(0, -100, 0), root.transform).transform;
-                Vector3 point = OathfireBankerLocation;
-                point.y = Instance.terrain.SampleHeight(point) + Instance.terrain.transform.position.y;
-                Instance.Banker = Instance.CreateVisual(new MMOHighlandPatrols.Walker(38, "Branna", "Banker", "",
-                    "hair_copper", "reedbank_jerkin", "threadbare_cloth_gloves", "heatherwind_breeches",
-                    "reedbank_treads", null), point);
-                Instance.Banker.GetComponent<MMOStandardNpcIdentity>().Configure(null, "Branna", MMONpcIdentityRole.Banker, true);
-                Instance.Banker.rotation = Quaternion.Euler(0, -100, 0);
-            }
+            if (Instance.terrain) Instance.PlaceBranches();
             Instance.PlaceTrainer(Crafting.MMOProfession.Herbalism, OathfireHerbalistLocation,
                 new MMOHighlandPatrols.Walker(35, "Nema", "Herbalism Trainer", "", "hair_chestnut",
                     "reedbank_jerkin", "heatherwind_handwraps", "heatherwind_breeches", "reedbank_treads", null));
@@ -113,6 +104,11 @@ namespace RPGClone.Characters
             toward.y = 0;
             npc.SetPositionAndRotation(site, Quaternion.LookRotation(toward));
 
+            AlignBoots(npc);
+        }
+
+        private static void AlignBoots(Transform npc)
+        {
             // Measured lowest soles over the idle cycle, relative to the model pivot.
             // Use absolute offsets so configuring an existing vendor again cannot accumulate lift.
             var model = npc.GetComponentInChildren<Animator>(true);
@@ -121,6 +117,62 @@ namespace RPGClone.Characters
             var offset = model.transform.localPosition;
             offset.y = boots && boots.name == "EV_Trailbreakers_Boots_Cloth" ? .005f : -.011f;
             model.transform.localPosition = offset;
+        }
+
+        private void PlaceBranches()
+        {
+            Vector3 point = OathfireBankerLocation;
+            point.y = terrain.SampleHeight(point) + terrain.transform.position.y;
+            PlaceBranch("Oathfire", point, -100, OathfireMailboxLocation, -100,
+                new MMOHighlandPatrols.Walker(38, "Branna", "Banker", "", "hair_copper",
+                    "reedbank_jerkin", "threadbare_cloth_gloves", "heatherwind_breeches", "reedbank_treads", null));
+            PlaceBranch("Redwater", RedwaterBankerLocation, -90, RedwaterMailboxLocation, 90,
+                new MMOHighlandPatrols.Walker(39, "Vessa", "Banker", "", "hair_dark_brown",
+                    "heatherwind_tunic", "heatherwind_handwraps", "reedbank_leggings", "reedbank_treads", null));
+        }
+
+        private void PlaceBranch(string town, Vector3 desk, float facing, Vector3 site, float postFacing,
+            MMOHighlandPatrols.Walker clerk)
+        {
+            Transform banker = CreateVisual(clerk, desk);
+            banker.GetComponent<MMOStandardNpcIdentity>().Configure(null, clerk.Name, MMONpcIdentityRole.Banker, true);
+            banker.rotation = Quaternion.Euler(0, facing, 0);
+            AlignBoots(banker);
+            site.y = terrain.SampleHeight(site) + terrain.transform.position.y;
+            var mailbox = Instantiate(Resources.Load<GameObject>("RPGClone/Cinderpost"),
+                site, Quaternion.Euler(0, postFacing, 0), transform).transform;
+            mailbox.name = town + " Mailbox";
+            branches.Add((town, banker, mailbox));
+        }
+
+        public bool NearBanker(Vector3 position)
+        {
+            foreach (var branch in branches)
+                if (branch.banker && (branch.banker.position - position).sqrMagnitude <= BankRangeSquared)
+                    return true;
+            return false;
+        }
+
+        public bool NearMailbox(Vector3 position)
+        {
+            foreach (var branch in branches)
+                if (branch.mailbox && (branch.mailbox.position - position).sqrMagnitude <= MailRangeSquared)
+                    return true;
+            return false;
+        }
+
+        public bool TryGetMailbox(Transform hit, out Transform mailbox, out string town)
+        {
+            foreach (var branch in branches)
+                if (branch.mailbox && hit.IsChildOf(branch.mailbox))
+                {
+                    mailbox = branch.mailbox;
+                    town = branch.town;
+                    return true;
+                }
+            mailbox = null;
+            town = null;
+            return false;
         }
 
         private void PlaceTrainer(Crafting.MMOProfession job, Vector3 position, MMOHighlandPatrols.Walker trainer)
@@ -239,15 +291,18 @@ namespace RPGClone.Characters
             Camera camera = MMORuntimeSceneReferences.MainCamera;
             if (camera == null || !Physics.Raycast(camera.ScreenPointToRay(pointer), out var hit,
                 250f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide)) return;
-            if (Mailbox && hit.transform.IsChildOf(Mailbox))
+            if (TryGetMailbox(hit.transform, out var post, out var town))
             {
-                MMOMailPresenter.Open(Mailbox, player);
+                MMOMailPresenter.Open(post, player, town);
                 return;
             }
-            if (Banker && hit.transform.IsChildOf(Banker))
+            foreach (var branch in branches)
             {
-                MMOBankPresenter.Open(Banker, player);
-                return;
+                if (branch.banker && hit.transform.IsChildOf(branch.banker))
+                {
+                    MMOBankPresenter.Open(branch.banker, player, branch.town);
+                    return;
+                }
             }
             foreach (var patrol in patrols.Values)
             {

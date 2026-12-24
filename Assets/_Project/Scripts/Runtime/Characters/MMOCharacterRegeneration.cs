@@ -48,6 +48,12 @@ namespace RPGClone.Characters
                 if (identity.Mana.CurrentValue < identity.Mana.MaxValue)
                     identity.Mana.SetCurrent(identity.Mana.CurrentValue + pulse);
             }
+            // Holding a target in stone is continuous combat, even without damage events.
+            if (combatant.PetrifiedTarget && combatant.PetrifiedTarget.IsPetrified)
+            {
+                nextAllowedRegenTime = Time.time + outOfCombatDelaySeconds;
+                return;
+            }
             if (!combatant.IsAlive || Time.time < nextAllowedRegenTime || Time.time < nextRegenTime)
             {
                 return;

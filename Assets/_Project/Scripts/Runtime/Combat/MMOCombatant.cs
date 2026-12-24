@@ -39,6 +39,8 @@ namespace RPGClone.Combat
         public event Action<MMOCombatant, bool> CombatStateChanged;
         public static IReadOnlyCollection<MMOCombatant> ActiveCombatants => ActiveCombatantSet;
         public bool IsInCombat => inCombat;
+        internal MMOCharacterBuffController PetrifiedTarget { get; set; }
+        internal bool IsPetrified => TryGetComponent(out MMOCharacterBuffController buffs) && buffs.IsPetrified;
 
         public MMOCharacterIdentity Identity
         {
@@ -148,6 +150,8 @@ namespace RPGClone.Combat
             {
                 appliedAmount = duelAmount;
             }
+            if (appliedAmount > 0 && MMOGameplaySessionService.IsHostAuthority && IsPetrified)
+                GetComponent<MMOCharacterBuffController>().RemoveBuff(MMOCharacterBuffController.PetrifyId);
             identity.Health.SetCurrent(identity.Health.CurrentValue - appliedAmount);
             source?.RegisterCombatActivity(this);
             RegisterCombatActivity(source);
@@ -202,6 +206,8 @@ namespace RPGClone.Combat
                 appliedAmount = duelAmount;
             }
 
+            if (appliedAmount > 0 && MMOGameplaySessionService.IsHostAuthority && IsPetrified)
+                GetComponent<MMOCharacterBuffController>().RemoveBuff(MMOCharacterBuffController.PetrifyId);
             identity.Health.SetCurrent(identity.Health.CurrentValue - appliedAmount);
             // Replicated results remain authoritative even when their local playback is
             // delayed, but a queued hit must not recreate combat after a duel has ended.
@@ -376,6 +382,8 @@ namespace RPGClone.Combat
         {
             if (!opponent || !opponent.isActiveAndEnabled || !opponent.IsAlive) return true;
             if (Time.time - lastCombatActivityTime < combatDropDelaySeconds) return false;
+            if ((PetrifiedTarget && PetrifiedTarget.HeldBy(this, opponent)) ||
+                (opponent.PetrifiedTarget && opponent.PetrifiedTarget.HeldBy(opponent, this))) return false;
             // An interrupted charge or blocked opener can leave a live opponent
             // without any aggro. Keep each actual threat link until the AI resets.
             if (identity.Faction == MMOEntityFaction.Player)
@@ -387,6 +395,8 @@ namespace RPGClone.Combat
 
         private void ForceLeaveCombat()
         {
+            if (PetrifiedTarget && PetrifiedTarget.HeldBy(this)) PetrifiedTarget.RemoveBuff(MMOCharacterBuffController.PetrifyId);
+            PetrifiedTarget = null;
             if (combatOpponents.Count > 0)
             {
                 foreach (MMOCombatant opponent in combatOpponents)
