@@ -20,9 +20,22 @@ namespace RPGClone.UI
         private int skill, known, queued;
         private string error;
 
-        public static void Open(Transform parent, MMOCrafting player, MMOProfession profession)
+        public static void Open(Transform parent, MMOCrafting player, MMOProfession profession, bool disenchant = false)
         {
-            if (!player || player.Get(profession) == null) return;
+            if (!player || !profession || player.Get(profession) == null) return;
+            MMOEnchantTarget.Cancel();
+            if (disenchant)
+            {
+                if (window) window.Close();
+                if (player.Get(profession).recipes.Contains("disenchant"))
+                    MMOEnchantTarget.Begin(parent, player, profession.Find("disenchant"));
+                return;
+            }
+            if (profession.gathering && profession.trackingAbility)
+            {
+                player.GetComponent<Abilities.MMOAbilitySystem>()?.TryUseAbility(profession.trackingAbility, null, out _);
+                return;
+            }
             if (!window)
             {
                 var panel = MMOWindowPrefabResolver.Instantiate(MMOWindowPrefabId.Generic, parent, "Crafting Window");
@@ -35,7 +48,9 @@ namespace RPGClone.UI
             window.job = profession;
             window.recipeList = null;
             window.bags = player.GetComponent<MMOInventoryContainer>();
-            window.selection = profession.recipes.Find(r => player.Get(profession).recipes.Contains(r.Id));
+            window.selection =
+                profession.recipes.Find(r => r.Targeted && !r.Disenchant && player.Get(profession).recipes.Contains(r.Id))
+                ?? profession.recipes.Find(r => !r.Disenchant && player.Get(profession).recipes.Contains(r.Id));
             window.quantity = 1;
             window.error = null;
             window.GetComponent<MMOStandardWindow>().SetTitle(profession.displayName);
@@ -60,7 +75,7 @@ namespace RPGClone.UI
         public void Refresh()
         {
             var progress = owner ? owner.Get(job) : null;
-            if (progress == null || selection == null) { Close(); return; }
+            if (progress == null || (!job.gathering && selection == null)) { Close(); return; }
             int left = owner.Activity?.crafts ?? 0;
             if (!dirty && skill == progress.skill && known == progress.recipes.Count && queued == left) return;
             skill = progress.skill;
@@ -86,13 +101,24 @@ namespace RPGClone.UI
             Label(track.transform, $"Apprentice {job.displayName}     {skill} / {job.cap}", 0, 0, 398, 23,
                 Color.white, TextAnchor.MiddleCenter);
 
+            if (job.gathering)
+            {
+                Label(content, job.instructions, 5, 45, 390, 160, MMOWindowStyle.Body);
+                return;
+            }
             int row = 0;
             RectTransform recipes = content;
             if (MMOWindowStyle.Active)
                 recipes = MMOWindowStyle.List(MMOUiFactory.CreateRect("Recipes", content), 34, 288);
+            string group = null;
             foreach (var recipe in job.recipes)
             {
-                if (!progress.recipes.Contains(recipe.Id)) continue;
+                if (recipe.Disenchant || !progress.recipes.Contains(recipe.Id)) continue;
+                if (MMOWindowStyle.Active && !string.IsNullOrEmpty(recipe.category) && group != recipe.category)
+                {
+                    group = recipe.category;
+                    Label(recipes, group, 6, 30 * row++, 385, 28, MMOWindowStyle.Accent);
+                }
                 int count = recipe.Available(bags);
                 float chance = recipe.Chance(skill, job.cap);
                 Color color = chance == 1 ? new Color(1, .53f, .12f) : chance > .5f ? Color.yellow :
@@ -105,14 +131,14 @@ namespace RPGClone.UI
                     Place((RectTransform)button.transform, 0, 30 * row++, 395, 27);
                 }
                 else Place((RectTransform)button.transform, 4, 30 + 23 * row++, 398, 22);
-                button.onClick.AddListener(() => { selection = recipe; quantity = 1; error = null; dirty = true; });
+                button.onClick.AddListener(() => { MMOEnchantTarget.Cancel(); selection = recipe; quantity = 1; error = null; dirty = true; });
                 var icon = MMOUiFactory.CreateImage("Icon", button.transform, Color.white, false);
-                icon.sprite = recipe.output.Icon;
+                icon.sprite = recipe.Icon;
                 Place(icon.rectTransform, 2, 1, 20, 20);
                 if (MMOWindowStyle.Active) Place(icon.rectTransform, 5, 3, 21, 21);
-                Label(button.transform, recipe.output.DisplayName, 30, 0, 278, 22, color);
-                Label(button.transform, $"[{count}]", 308, 0, 80, 22, count > 0 ? Color.white : Color.gray, TextAnchor.MiddleRight);
-                MMOItemTooltipTrigger.Bind(button.gameObject, recipe.output);
+                Label(button.transform, recipe.Targeted && !recipe.Disenchant ? recipe.effectText : recipe.Title, 30, 0, 278, 22, color);
+                if (!recipe.Disenchant) Label(button.transform, $"[{count}]", 308, 0, 80, 22, count > 0 ? Color.white : Color.gray, TextAnchor.MiddleRight);
+                if (recipe.output) MMOItemTooltipTrigger.Bind(button.gameObject, recipe.output);
             }
 
             if (MMOWindowStyle.Active)
@@ -121,14 +147,27 @@ namespace RPGClone.UI
                 MMOWindowStyle.Height(recipes, row * 30);
                 recipes.anchoredPosition = new(0, offset);
             }
+            if (selection.Targeted)
+            {
+                DrawEnchanting();
+                return;
+            }
             var item = selection.output;
             Icon(item, 6, 268, 42);
             Label(content, $"{item.DisplayName}   •   {selection.seconds:0.#} sec", 56, 266, 344, 22, MMONpcWindowFrame.TitleColor);
-            Label(content, $"{item.RestoreHealthAmount} health   •   Well Fed   +{item.WellFedBonus} Stamina and Spirit",
+            string summary = item.BrewEffect == MMOBrewEffect.None ? item.BrewDescription :
+                $"{item.BrewSummary} ({item.BrewDuration})";
+            Label(content, MMOEnchanting.IsImprint(item) ? "Rebuild an imprint from residue. No skill gain." : item.IsBrew ? summary : $"{item.RestoreHealthAmount} health   •   Well Fed   +{item.WellFedBonus} Stamina and Spirit",
                 56, 288, 348, 21, MMONpcWindowFrame.BodyColor);
             Label(content, "Reagents", 5, 315, 130, 18, MMONpcWindowFrame.TitleColor);
             Label(content, $"Skill gain  {selection.Chance(skill, job.cap) * 100:0}%", 140, 315, 258, 18,
                 MMONpcWindowFrame.BodyColor, TextAnchor.MiddleRight);
+            DrawIngredients();
+            DrawBatch();
+        }
+
+        private void DrawIngredients()
+        {
             int i = 0;
             foreach (var part in selection.ingredients)
             {
@@ -140,6 +179,10 @@ namespace RPGClone.UI
                 i++;
             }
 
+        }
+
+        private void DrawBatch()
+        {
             int available = selection.Available(bags);
             quantity = Mathf.Clamp(quantity, 1, Mathf.Max(1, available));
             bool canMake = selection.TryMake(bags, false, out string reason);
@@ -160,6 +203,24 @@ namespace RPGClone.UI
             Action("Create", 272, 127, canMake, () => StartBatch(quantity));
         }
 
+        private void DrawEnchanting()
+        {
+            Label(content, selection.Title, 5, 266, 255, 25, MMONpcWindowFrame.TitleColor);
+            Label(content, $"Skill gain  {selection.Chance(skill, job.cap) * 100:0}%", 263, 266, 135, 25,
+                MMOWindowStyle.Body, TextAnchor.MiddleRight);
+            Label(content, "Right-click matching gear in your bags or character window.", 5, 293, 395, 42, Color.white);
+            DrawIngredients();
+            bool ready = selection.Available(bags) > 0;
+            Label(content, error ?? (queued > 0 ? "Working… Stand still and stay out of combat." :
+                ready ? owner.Activity?.status : "Missing reagents."), 5, 405, 390, 66, MMOWindowStyle.Body);
+            if (queued > 0) Action("Cancel", 250, 149, true, () => MMORealmCommands.Send("craft.cancel"));
+            else Action("Apply enchant", 220, 179, ready, () =>
+            {
+                error = null;
+                MMOEnchantTarget.Begin(transform.parent, owner, selection);
+            });
+        }
+
         private void StartBatch(int count)
         {
             error = null;
@@ -167,10 +228,10 @@ namespace RPGClone.UI
                 OnError("Waiting for the realm.");
         }
 
-        private void Action(string caption, int x, int width, bool enabled, UnityEngine.Events.UnityAction click)
+        private void Action(string caption, int x, int width, bool enabled, UnityEngine.Events.UnityAction click, int y = 479)
         {
             var button = MMOStandardWindow.CreateQuestActionButton(caption, content, caption);
-            Place((RectTransform)button.transform, x, 479, width, 29);
+            Place((RectTransform)button.transform, x, y, width, 29);
             button.interactable = enabled;
             button.onClick.AddListener(click);
         }

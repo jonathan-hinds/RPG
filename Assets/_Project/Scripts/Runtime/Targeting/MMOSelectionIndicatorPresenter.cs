@@ -443,7 +443,7 @@ namespace RPGClone.Targeting
             Bounds bounds = default;
             foreach (Collider collider in colliders)
             {
-                if (collider == null || collider.isTrigger || !collider.enabled)
+                if (collider == null || !collider.enabled || (collider.isTrigger && !collider.TryGetComponent<MMOStandardNpcIdentity>(out _)))
                 {
                     continue;
                 }
@@ -491,7 +491,7 @@ namespace RPGClone.Targeting
             combinedBounds = default;
             foreach (TCollider collider in colliders)
             {
-                if (collider == null || collider.isTrigger || !collider.enabled)
+                if (collider == null || !collider.enabled || (collider.isTrigger && !collider.TryGetComponent<MMOStandardNpcIdentity>(out _)))
                 {
                     continue;
                 }

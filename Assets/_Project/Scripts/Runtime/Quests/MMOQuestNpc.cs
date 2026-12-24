@@ -78,7 +78,7 @@ namespace RPGClone.Quests
             FaceMarkerToCamera();
 
             Mouse mouse = Mouse.current;
-            if (mouse == null || !mouse.rightButton.wasPressedThisFrame)
+            if (mouse == null || !mouse.rightButton.wasPressedThisFrame || RPGClone.UI.MMOEnchantTarget.BlocksClick)
             {
                 return;
             }
@@ -153,7 +153,7 @@ namespace RPGClone.Quests
             }
 
             Ray ray = camera.ScreenPointToRay(pointerPosition);
-            if (!Physics.Raycast(ray, out RaycastHit hit, 250f, interactionMask, QueryTriggerInteraction.Collide)
+            if (!Targeting.MMOTargetSelectionController.RaycastUnit(ray, out RaycastHit hit, 250f, interactionMask)
                 || hit.collider == null
                 || hit.collider.GetComponentInParent<MMOQuestNpc>() != this)
             {

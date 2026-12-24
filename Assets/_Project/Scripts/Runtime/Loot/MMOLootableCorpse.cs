@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RPGClone.Animation;
 using RPGClone.Characters;
 using RPGClone.Crafting;
 using RPGClone.Enemies;
@@ -44,7 +45,7 @@ namespace RPGClone.Loot
         private void Update()
         {
             Mouse mouse = Mouse.current;
-            if (mouse == null || !mouse.rightButton.wasPressedThisFrame)
+            if (mouse == null || !mouse.rightButton.wasPressedThisFrame || RPGClone.UI.MMOEnchantTarget.BlocksClick)
             {
                 return;
             }
@@ -509,6 +510,91 @@ namespace RPGClone.Loot
             return string.Empty;
         }
 
+        private readonly List<(SkinnedMeshRenderer skin, MeshCollider hit, Mesh mesh)> surfaces = new();
+        private float nextBake, settleAt;
+        private bool picking;
+
+        // The standing character colliders cannot follow a skeletal death animation.
+        // Keep the same physics picking path for hover, loot and skinning.
+        internal void SetCorpsePicking(bool dead, Collider[] standing)
+        {
+            if (dead && picking)
+            {
+                foreach (var body in standing) if (body) body.enabled = false;
+                return;
+            }
+            if (dead == picking) return;
+            if (!dead) { ReleaseSurfaces(); return; }
+            foreach (var skin in GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                if (!skin.enabled || !skin.sharedMesh || skin.sharedMesh.vertexCount == 0) continue;
+                var child = new GameObject("Corpse surface") { layer = gameObject.layer };
+                child.transform.SetParent(skin.transform, false);
+                surfaces.Add((skin, child.AddComponent<MeshCollider>(), new Mesh { name = "Fallen body" }));
+            }
+            // Rigid props (including the training dummies) move with the renderer transform.
+            if (surfaces.Count == 0)
+            {
+                foreach (var filter in GetComponentsInChildren<MeshFilter>())
+                {
+                    if (!filter.sharedMesh || !filter.TryGetComponent(out MeshRenderer renderer) || !renderer.enabled ||
+                        filter.GetComponentInParent<ParticleSystem>()) continue;
+                    var child = new GameObject("Corpse surface") { layer = gameObject.layer };
+                    child.transform.SetParent(filter.transform, false);
+                    var hit = child.AddComponent<MeshCollider>();
+                    hit.sharedMesh = filter.sharedMesh;
+                    surfaces.Add((null, hit, null));
+                }
+            }
+            if (surfaces.Count == 0) return;
+            picking = true;
+            foreach (var body in standing) if (body) body.enabled = false;
+            settleAt = Time.time + 3f;
+            nextBake = 0;
+        }
+
+        private void LateUpdate()
+        {
+            if (!picking || Time.time < nextBake) return;
+            nextBake = Time.time >= settleAt ? float.PositiveInfinity : Time.time + .12f;
+            Bounds bounds = default;
+            bool first = true;
+            foreach (var (skin, hit, mesh) in surfaces)
+            {
+                if (!hit) continue;
+                if (skin)
+                {
+                    hit.sharedMesh = null;
+                    // The child collider inherits the entire rig scale (including FBX units).
+                    // Compensate when baking so that scale is applied exactly once.
+                    skin.BakeMesh(mesh, true);
+                    mesh.RecalculateBounds();
+                    hit.sharedMesh = mesh;
+                }
+                if (first) bounds = hit.bounds;
+                else bounds.Encapsulate(hit.bounds);
+                first = false;
+            }
+            if (first) return;
+            if (TryGetComponent(out MMOCreatureAnimator driver))
+                bounds.center += Vector3.up * driver.GroundCorpse(bounds);
+            if (sparkle) sparkle.transform.position = bounds.center + Vector3.up * bounds.extents.y * .48f;
+        }
+
+        private void OnDestroy() => ReleaseSurfaces();
+
+        private void ReleaseSurfaces()
+        {
+            foreach (var (_, hit, mesh) in surfaces)
+            {
+                if (hit) { hit.enabled = false; Destroy(hit.gameObject); }
+                if (mesh) Destroy(mesh);
+            }
+            surfaces.Clear();
+            picking = false;
+            if (sparkle) sparkle.transform.localPosition = Vector3.up * .32f;
+        }
+
         private bool IsPointerOverThisCorpse(Vector2 pointerPosition)
         {
             Camera camera = MMORuntimeSceneReferences.MainCamera;
@@ -552,23 +638,8 @@ namespace RPGClone.Loot
                 sparkle = sparkleObject.AddComponent<ParticleSystem>();
             }
 
-            ParticleSystem.MainModule main = sparkle.main;
-            main.loop = true;
-            main.startLifetime = 1.05f;
-            main.startSpeed = 0.65f;
-            main.startSize = 0.16f;
-            main.startColor = new Color(1f, 0.86f, 0.32f, 0.95f);
-            main.maxParticles = 48;
-
-            ParticleSystem.EmissionModule emission = sparkle.emission;
-            emission.rateOverTime = 34f;
-
-            ParticleSystem.ShapeModule shape = sparkle.shape;
-            shape.shapeType = ParticleSystemShapeType.Sphere;
-            shape.radius = 0.62f;
-
-            Color sparkleColor = new(1f, 0.86f, 0.32f, 0.95f);
-            MMOParticleMaterialUtility.ApplyParticleMaterial(sparkle, sparkleColor);
+            sparkle.transform.localPosition = new Vector3(0, .32f, 0);
+            Color sparkleColor = new(1f, .86f, .49f, .98f);
             MMOWorldSparkleEffect sparkleEffect = sparkle.gameObject.GetComponent<MMOWorldSparkleEffect>()
                 ?? sparkle.gameObject.AddComponent<MMOWorldSparkleEffect>();
             sparkleEffect.Configure(sparkleColor, 0.52f);

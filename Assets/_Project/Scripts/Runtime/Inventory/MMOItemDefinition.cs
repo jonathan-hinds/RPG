@@ -5,7 +5,7 @@ using RPGClone.Characters;
 namespace RPGClone.Inventory
 {
     [CreateAssetMenu(menuName = "RPG Clone/Inventory/Item", fileName = "Item")]
-    public sealed class MMOItemDefinition : ScriptableObject
+    public sealed partial class MMOItemDefinition : ScriptableObject
     {
         [SerializeField] private string itemId = "item";
         [SerializeField] private string displayName = "Item";
@@ -26,6 +26,42 @@ namespace RPGClone.Inventory
         [SerializeField, Min(0)] private int experienceRewardAmount;
         [SerializeField, Min(0.1f)] private float consumeDurationSeconds = 10f;
         [SerializeField] private bool requiresStationary = true;
+        [SerializeField] private MMOBrewEffect brewEffect;
+        public MMOBrewEffect BrewEffect => brewEffect;
+        public bool IsBrew => IsConsumable && consumableType is MMOConsumableType.Potion or MMOConsumableType.Elixir;
+        public float CooldownSeconds => consumableType switch
+        {
+            MMOConsumableType.Potion => 120f,
+            MMOConsumableType.Elixir => 3f,
+            _ => 0f
+        };
+        public const float GalestrideBonus = .5f;
+        public string BrewSummary => brewEffect switch
+        {
+            MMOBrewEffect.Regeneration => "2 health every 5 sec, even in combat",
+            MMOBrewEffect.Speed => $"+{GalestrideBonus * 100:0}% movement speed",
+            MMOBrewEffect.Threat => "+10% threat from attacks",
+            MMOBrewEffect.Armor => "+50 armor",
+            MMOBrewEffect.Healing => "+10 healing power",
+            MMOBrewEffect.Thorns => "Melee attackers take 2 Nature damage",
+            MMOBrewEffect.Quickening => "+15% melee and casting speed",
+            MMOBrewEffect.GuardianSpirit => "Direct heals shield allies for 10 damage",
+            _ when RestoreManaAmount == 0 => $"Restores {RestoreHealthAmount} health instantly",
+            _ when RestoreHealthAmount == 0 => $"Restores {RestoreManaAmount} mana instantly",
+            _ => $"Restores {RestoreHealthAmount} health and {RestoreManaAmount} mana"
+        };
+        public string BrewDuration => consumeDurationSeconds >= 60
+            ? $"{consumeDurationSeconds / 60:0} min" : $"{consumeDurationSeconds:0} sec";
+        public string BrewDescription => brewEffect switch
+        {
+            MMOBrewEffect.None => BrewSummary + ".",
+            MMOBrewEffect.Thorns => $"For {BrewDuration}, return 2 Nature damage to melee attackers, generating threat.",
+            MMOBrewEffect.GuardianSpirit => $"For {BrewDuration}, direct heals shield the recipient for 8 sec. Absorbs up to 10 damage. Refreshes without stacking.",
+            _ => $"{BrewSummary} for {BrewDuration}."
+        };
+        public string BrewTooltip => $"Use: {BrewDescription} " + (consumableType == MMOConsumableType.Potion
+            ? "Shares a 2 min cooldown with other potions." : "Shares a 3 sec cooldown with other elixirs.");
+
         [Header("Equipment")]
         [SerializeField] private MMOEquipmentSlotType equipmentSlot = MMOEquipmentSlotType.Chest;
         [SerializeField] private MMOArmorWeight armorWeight = MMOArmorWeight.Cloth;
@@ -130,10 +166,12 @@ namespace RPGClone.Inventory
             int newRestoreManaAmount,
             float newConsumeDurationSeconds,
             bool newRequiresStationary = true,
-            Sprite newIcon = null)
+            Sprite newIcon = null,
+            MMOBrewEffect newBrewEffect = MMOBrewEffect.None)
         {
             Configure(newItemId, newDisplayName, newDescription, MMOItemType.Consumable, newQuality, newMaxStackSize, newVendorValueCopper, newIcon);
             consumableType = newConsumableType;
+            brewEffect = newBrewEffect;
             restoreHealthAmount = Mathf.Max(0, newRestoreHealthAmount);
             restoreManaAmount = Mathf.Max(0, newRestoreManaAmount);
             experienceRewardAmount = 0;

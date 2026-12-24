@@ -377,6 +377,15 @@ namespace RPGClone.Inventory
             return true;
         }
 
+        public bool CanAddStacks(IEnumerable<MMOItemStack> incoming)
+        {
+            EnsureSlotList();
+            var simulated = slots.ConvertAll(slot => slot.Clone());
+            foreach (var stack in incoming)
+                if (!CanAddItemToSimulatedSlots(simulated, stack.Item, stack.Quantity)) return false;
+            return true;
+        }
+
         public bool TryAddStack(MMOItemStack stack, out int remainingQuantity)
         {
             return stack != null

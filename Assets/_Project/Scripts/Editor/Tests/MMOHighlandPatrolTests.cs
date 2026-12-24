@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using UnityEditor.SceneManagement;
 using NUnit.Framework;
 using RPGClone.Characters;
 using RPGClone.Combat;
@@ -29,6 +31,29 @@ namespace RPGClone.EditorTests
             Assert.AreEqual(start + 2, joined.Elapsed(start + 43));
             joined.Face("first", Vector3.left, start + 44);
             Assert.AreEqual(start + 3, joined.Elapsed(start + 75));
+        }
+
+        [Test]
+        public void WalkerTriggerIsSelectableThroughUnrelatedTriggerButNotWall()
+        {
+            var walker = Object.Instantiate(Resources.Load<GameObject>("RPGClone/HighlandWalker"), Vector3.up * 500, Quaternion.identity);
+            var wall = new GameObject("Occluder");
+            try
+            {
+                var ray = new Ray(walker.transform.position + Vector3.up - Vector3.forward * 4, Vector3.forward);
+                wall.transform.position = ray.GetPoint(2);
+                var box = wall.AddComponent<BoxCollider>();
+                box.isTrigger = true;
+                Physics.SyncTransforms();
+                Assert.IsTrue(Targeting.MMOTargetSelectionController.RaycastUnit(ray, out var hit, 10, ~0));
+                Assert.AreEqual(walker, hit.collider.gameObject);
+                Assert.IsTrue(walker.GetComponent<MMOCharacterIdentity>().Selectable);
+                box.isTrigger = false;
+                Physics.SyncTransforms();
+                Assert.IsTrue(Targeting.MMOTargetSelectionController.RaycastUnit(ray, out hit, 10, ~0));
+                Assert.AreEqual(box, hit.collider);
+            }
+            finally { Object.DestroyImmediate(walker); Object.DestroyImmediate(wall); }
         }
 
         [Test]
@@ -70,6 +95,92 @@ namespace RPGClone.EditorTests
             finally
             {
                 PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        [Test]
+        public void TradeCourtBootsAndCapsulesMeetTerrainThroughoutIdle()
+        {
+            var scene = SceneManager.GetSceneByPath(MMORealmConfiguration.WorldScenePath);
+            bool opened = !scene.isLoaded;
+            if (opened) scene = EditorSceneManager.OpenScene(MMORealmConfiguration.WorldScenePath, OpenSceneMode.Additive);
+            var mesh = new Mesh();
+            try
+            {
+                var roots = scene.GetRootGameObjects();
+                var terrain = roots.SelectMany(r => r.GetComponentsInChildren<Terrain>()).First();
+                var vendors = roots.SelectMany(r => r.GetComponentsInChildren<Vendors.MMOVendorNpc>(true)).ToArray();
+                int count = 0;
+                foreach (var vendor in vendors)
+                {
+                    var site = MMOPatrolWorld.VendorSite(vendor.VendorId);
+                    if (site == default) continue;
+                    Check(vendor.gameObject, site);
+                    count++;
+                }
+                Assert.AreEqual(4, count);
+                var walker = Resources.Load<GameObject>("RPGClone/HighlandWalker");
+                Check(walker, MMOPatrolWorld.OathfireSkinnerLocation, "duskhide_treads");
+                Check(walker, MMOPatrolWorld.OathfireCookLocation, "reedbank_treads");
+                Check(walker, MMOPatrolWorld.OathfireEnchanterLocation, "reedbank_treads");
+                Check(walker, MMOPatrolWorld.OathfireHerbalistLocation, "reedbank_treads");
+                Check(walker, MMOPatrolWorld.OathfireAlchemistLocation, "reedbank_treads");
+
+                void Check(GameObject source, Vector3 site, string boots = null)
+                {
+                    var actor = Object.Instantiate(source);
+                    try
+                    {
+                        if (boots != null)
+                        {
+                            var visual = actor.GetComponent<MMONpcVisualAuthoring>();
+                            var content = Resources.Load<MMORealmContent>("RPGClone/Realm/Content");
+                            visual.Configure(visual.AppearanceCatalog, "hair_1", "hair_black", "face_1",
+                                null, null, null, content.FindItem(boots).EquipmentVisual);
+                        }
+                        // Move from the authored height without synchronizing physics in between.
+                        Physics.SyncTransforms();
+                        MMOPatrolWorld.PlaceTradeNpc(actor.transform, terrain, site);
+                        MMOPatrolWorld.PlaceTradeNpc(actor.transform, terrain, site);
+                        Physics.SyncTransforms();
+                        float floor = terrain.SampleHeight(site) + terrain.transform.position.y;
+                        Assert.AreEqual(floor, actor.GetComponent<Collider>().bounds.min.y, .001f, source.name);
+                        var model = actor.GetComponentInChildren<Animator>(true).gameObject;
+                        var animator = new SerializedObject(actor.GetComponent<MMOPlayerLocomotionAnimator>());
+                        var idle = ((MMOPlayerLocomotionAnimationSet)animator.FindProperty("animationSet").objectReferenceValue).Idle;
+                        var skins = actor.GetComponentsInChildren<SkinnedMeshRenderer>().Where(s => s.enabled && s.sharedMesh).ToArray();
+                        float lowest = float.MaxValue, highest = float.MinValue;
+                        var vertices = new List<Vector3>();
+                        for (int i = 0; i < 16; i++)
+                        {
+                            idle.SampleAnimation(model, idle.length * i / 16);
+                            float gap = float.MaxValue;
+                            foreach (var skin in skins)
+                            {
+                                skin.BakeMesh(mesh);
+                                mesh.GetVertices(vertices);
+                                var matrix = skin.localToWorldMatrix;
+                                foreach (var vertex in vertices)
+                                {
+                                    Vector3 p = matrix.MultiplyPoint3x4(vertex);
+                                    if (p.y > floor + .2f) continue;
+                                    gap = Mathf.Min(gap, p.y - terrain.SampleHeight(p) - terrain.transform.position.y);
+                                }
+                            }
+                            lowest = Mathf.Min(lowest, gap);
+                            highest = Mathf.Max(highest, gap);
+                        }
+                        Debug.Log($"Trade court soles {source.name} {site} clearance {lowest:F4} to {highest:F4} m");
+                        Assert.GreaterOrEqual(lowest, -.001f, source.name);
+                        Assert.Less(highest, .012f, source.name);
+                    }
+                    finally { Object.DestroyImmediate(actor); }
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(mesh);
+                if (opened) EditorSceneManager.CloseScene(scene, true);
             }
         }
 

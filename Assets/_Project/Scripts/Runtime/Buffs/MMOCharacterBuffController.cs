@@ -4,12 +4,13 @@ using RPGClone.Abilities;
 using RPGClone.Characters;
 using RPGClone.Combat;
 using RPGClone.Player;
+using RPGClone.Inventory;
 using UnityEngine;
 
 namespace RPGClone.Buffs
 {
     [RequireComponent(typeof(MMOCharacterIdentity))]
-    public sealed class MMOCharacterBuffController : MonoBehaviour
+    public sealed partial class MMOCharacterBuffController : MonoBehaviour
     {
         [SerializeField, Min(0f)] private float stationarySpeedThreshold = 0.05f;
 
@@ -252,8 +253,14 @@ namespace RPGClone.Buffs
                 MMOActiveBuff buff = activeBuffs[i];
                 bool leftGround = motor != null && !motor.IsGrounded
                     && (buff.BuffId == "consumable_food" || buff.BuffId == "consumable_water");
-                bool interrupted = buff.Meal && combatant &&
-                    (!combatant.IsAlive || buff.BuffId == "consumable_food" && combatant.IsInCombat);
+                if (buff.Brew && Services.MMOGameplaySessionService.IsHostAuthority &&
+                    identity.Health.CurrentValue > 0 && buff.Brew.BrewEffect == Inventory.MMOBrewEffect.Regeneration)
+                {
+                    int heal = buff.ConsumeRegeneration(buff.DurationSeconds - buff.RemainingSeconds);
+                    if (heal > 0) identity.Health.SetCurrent(identity.Health.CurrentValue + heal);
+                }
+                bool interrupted = buff.Brew && identity.Health.CurrentValue <= 0 || buff.Meal && combatant &&
+                    (!combatant.IsAlive || (buff.BuffId == "consumable_food" || buff.BuffId == "consumable_water") && combatant.IsInCombat);
                 if (!buff.IsExpired && !interrupted && !leftGround && (!buff.BreakOnMovement || !moving))
                 {
                     continue;
@@ -351,21 +358,39 @@ namespace RPGClone.Buffs
             int attackPowerBonus = 0;
             float attackPowerMultiplier = 1f;
             float attackSpeedMultiplier = 1f;
+            float castingSpeed = 1f;
             float healthRegenMultiplier = 1f;
             float manaRegenMultiplier = 1f;
             float movementSpeedMultiplier = 1f;
+            int armor = 0, healing = 0;
+            float threat = 0f, speed = 0f, haste = 0f;
 
             foreach (MMOActiveBuff buff in activeBuffs)
             {
+                if (buff.Brew)
+                {
+                    switch (buff.Brew.BrewEffect)
+                    {
+                        case MMOBrewEffect.Armor: armor = 50; break;
+                        case MMOBrewEffect.Healing: healing = 10; break;
+                        case MMOBrewEffect.Threat: threat = .1f; break;
+                        case MMOBrewEffect.Speed: speed = MMOItemDefinition.GalestrideBonus; break;
+                        case MMOBrewEffect.Quickening: haste = .15f; break;
+                    }
+                }
                 attackPowerBonus += buff.AttackPowerBonus;
                 attackPowerMultiplier *= buff.AttackPowerMultiplier;
                 attackSpeedMultiplier *= buff.AttackSpeedMultiplier;
+                if (buff.BuffId == "bristleback_invader_thunderclap")
+                    castingSpeed *= buff.AttackSpeedMultiplier;
                 healthRegenMultiplier *= buff.HealthRegenMultiplier;
                 manaRegenMultiplier *= buff.ManaRegenMultiplier;
                 movementSpeedMultiplier *= buff.MovementSpeedMultiplier;
             }
 
+            identity.SetBrewBonuses(armor, healing, threat, speed, haste);
             identity.SetWellFed(FindBuff("well_fed")?.Meal?.WellFedBonus ?? 0);
+            identity.Stats.castingSpeedDebuff = castingSpeed;
             identity.Stats.SetRuntimeModifiers(attackPowerBonus, attackPowerMultiplier, attackSpeedMultiplier, healthRegenMultiplier, manaRegenMultiplier, movementSpeedMultiplier);
         }
 

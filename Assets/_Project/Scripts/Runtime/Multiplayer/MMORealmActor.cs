@@ -116,6 +116,9 @@ namespace RPGClone.Multiplayer
             return true;
         }
 
+        public MMORealmMail Mail { get; } = new();
+        public Inventory.MMOBank Bank { get; private set; }
+
         public void Initialize(ulong clientId, MMORealmAdmission admission, Vector3 spawn)
         {
             ClientId = clientId;
@@ -124,9 +127,17 @@ namespace RPGClone.Multiplayer
             combatant = GetComponent<Combat.MMOCombatant>();
             motor = GetComponent<MMOPlayerMotor>();
             abilities = GetComponent<Abilities.MMOAbilitySystem>();
-            buffs = GetComponent<Buffs.MMOCharacterBuffController>();
+            buffs = GetComponent<Buffs.MMOCharacterBuffController>() ?? gameObject.AddComponent<Buffs.MMOCharacterBuffController>();
             persistence = GetComponent<MMOCharacterPersistenceAgent>();
+            Bank = new Inventory.MMOBank(admission.characterData.bank, MMORealmContent.Current.FindItem);
+            // Public participant snapshots must never contain the contents of the vault.
+            admission.characterData.bank = null;
             persistence.ApplyRealmState(admission.characterData, true);
+            if (buffs && admission.characterData.brews != null)
+            {
+                long elapsed = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - admission.characterData.brewSavedAt;
+                buffs.RestoreBrews(admission.characterData.brews, Mathf.Max(0, elapsed / 1000f));
+            }
             crafting = GetComponent<Crafting.MMOCrafting>();
             persistence.enabled = false;
             bool sameWorld = admission.characterData.sceneName == MMORealmConfiguration.WorldScene;
@@ -142,17 +153,32 @@ namespace RPGClone.Multiplayer
             if (!TryGetComponent(out MMOSharedSessionReplicator _)) gameObject.AddComponent<MMOSharedSessionReplicator>();
         }
 
-        public MMOCharacterSaveData Capture() => persistence.CaptureCurrentCharacterData();
+        // Only realm checkpoints use wall time. Clients receive durations with the activity sequence.
+        public MMOCharacterSaveData Capture()
+        {
+            var data = persistence.CaptureCurrentCharacterData();
+            data.bank = Bank.Capture();
+            data.brews = buffs ? buffs.CaptureBrews() : null;
+            data.brewSavedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            return data;
+        }
 
         public void PublishCharacter()
         {
-            MMOCharacterSaveData state = Capture();
+            MMOCharacterSaveData state = persistence.CaptureCurrentCharacterData();
+            state.bank = null;
             var activity = new Crafting.MMOActivitySnapshot { sequence = ++activitySequence };
             crafting.Capture(activity);
-            if (buffs) buffs.CaptureMeals(activity);
+            if (buffs)
+            {
+                buffs.CaptureMeals(activity);
+                activity.brews = buffs.CaptureBrews();
+            }
             MMOSharedSessionState.UpsertParticipant(new MMOSessionParticipantSnapshot
             {
                 participantId = state.accountId, accountId = state.accountId, characterId = CharacterId,
+                inCombat = combatant.IsInCombat,
+                attacking = GetComponent<Combat.MMOAutoAttackController>()?.IsAutoAttacking == true,
                 shootingWand = GetComponent<Combat.MMOAutoAttackController>()?.IsShooting == true,
                 activity = activity, characterData = state, sceneName = MMORealmConfiguration.WorldScene,
                 sessionId = MMORealmConfiguration.RealmId, isHost = false

@@ -25,7 +25,9 @@ namespace RPGClone.Multiplayer
         public long runtimeUtcTicks;
         public MMOCharacterSaveData characterData = new();
         public Crafting.MMOActivitySnapshot activity;
+        public bool attacking;
         public bool shootingWand;
+        public bool inCombat;
     }
 
     [Serializable]
@@ -42,12 +44,14 @@ namespace RPGClone.Multiplayer
         public Vector3SaveData targetPosition;
         public bool hasGroundTarget;
         public float castDurationSeconds;
+        public float castProgress;
         public long createdUtcTicks;
         public List<string> appliedCharacterIds = new();
     }
 
     public static class MMOSharedAbilityEventTypes
     {
+        public const string CastTimingChanged = "cast_timing_changed";
         public const string CastStarted = "cast_started";
         public const string CastInterrupted = "cast_interrupted";
         public const string CastCompleted = "cast_completed";
@@ -411,6 +415,13 @@ namespace RPGClone.Multiplayer
                 initiallyAppliedCharacterId);
         }
 
+        public static void PublishCastTiming(string sessionId, string casterId, string abilityId,
+            float duration, float progress)
+        {
+            PublishAbilityEvent(sessionId, MMOSharedAbilityEventTypes.CastTimingChanged,
+                casterId, "", "", abilityId, 0, Vector3.zero, false, duration, "", progress);
+        }
+
         public static void PublishAbilityReleasedEvent(
             string sessionId,
             string casterCharacterId,
@@ -612,7 +623,8 @@ namespace RPGClone.Multiplayer
             Vector3 targetPosition,
             bool hasGroundTarget,
             float castDurationSeconds,
-            string initiallyAppliedCharacterId)
+            string initiallyAppliedCharacterId,
+            float castProgress = 0f)
         {
             if (string.IsNullOrWhiteSpace(sessionId)
                 || string.IsNullOrWhiteSpace(casterCharacterId)
@@ -634,6 +646,7 @@ namespace RPGClone.Multiplayer
                 targetPosition = new Vector3SaveData(targetPosition),
                 hasGroundTarget = hasGroundTarget,
                 castDurationSeconds = Mathf.Max(0f, castDurationSeconds),
+                castProgress = castProgress,
                 createdUtcTicks = DateTime.UtcNow.Ticks
             };
             if (!string.IsNullOrWhiteSpace(initiallyAppliedCharacterId))
@@ -2301,6 +2314,7 @@ namespace RPGClone.Multiplayer
                     targetPosition = source.targetPosition,
                     hasGroundTarget = source.hasGroundTarget,
                     castDurationSeconds = source.castDurationSeconds,
+                    castProgress = source.castProgress,
                     createdUtcTicks = source.createdUtcTicks,
                     appliedCharacterIds = new List<string>(source.appliedCharacterIds ?? new List<string>())
                 };
@@ -2348,6 +2362,7 @@ namespace RPGClone.Multiplayer
                     healAmount = source.healAmount,
                     blockedAmount = source.blockedAmount,
                     absorbedAsManaAmount = source.absorbedAsManaAmount,
+                    shieldAbsorbed = source.shieldAbsorbed,
                     hasTargetResourceSnapshot = source.hasTargetResourceSnapshot,
                     targetCurrentHealth = source.targetCurrentHealth,
                     targetMaxHealth = source.targetMaxHealth,
@@ -2557,7 +2572,9 @@ namespace RPGClone.Multiplayer
             destination.updatedUtcTicks = source.updatedUtcTicks;
             destination.runtimeUtcTicks = source.runtimeUtcTicks;
             destination.activity = source.activity;
+            destination.attacking = source.attacking;
             destination.shootingWand = source.shootingWand;
+            destination.inCombat = source.inCombat;
             destination.characterData = CloneCharacter(source.characterData);
         }
 
@@ -2685,6 +2702,7 @@ namespace RPGClone.Multiplayer
                     {
                         slotIndex = slot.slotIndex,
                         bindingType = slot.bindingType,
+                        professionId = slot.professionId,
                         abilityId = slot.abilityId,
                         itemId = slot.itemId,
                         key = slot.key

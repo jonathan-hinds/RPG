@@ -38,6 +38,7 @@ namespace RPGClone.Vendors
 
         private void Awake()
         {
+            placedAtCourt = TryPlaceAtCourt();
             ApplyGeneralGoodsStock();
             EnsureIdentity();
             RegisterInteractionFacing();
@@ -60,8 +61,22 @@ namespace RPGClone.Vendors
                 stock.Add(new MMOVendorStockEntry(item, quantity, price));
         }
 
+        private bool placedAtCourt;
+
+        private bool TryPlaceAtCourt()
+        {
+            var site = MMOPatrolWorld.VendorSite(VendorId);
+            if (site == default || gameObject.scene.name != "Experimental_ClassicInspiredWorld") return false;
+            var ground = Terrain.activeTerrain;
+            if (!ground) return false;
+            MMOPatrolWorld.PlaceTradeNpc(transform, ground, site);
+            return true;
+        }
+
         private void Start()
         {
+            // Terrain can register after this vendor's Awake.
+            if (placedAtCourt || TryPlaceAtCourt()) return;
             if (snapToGroundOnStart)
             {
                 MMOGroundingUtility.SnapTransformToGround(transform, GetComponent<Collider>());
@@ -71,7 +86,7 @@ namespace RPGClone.Vendors
         private void Update()
         {
             Mouse mouse = Mouse.current;
-            if (mouse == null || !mouse.rightButton.wasPressedThisFrame)
+            if (mouse == null || !mouse.rightButton.wasPressedThisFrame || RPGClone.UI.MMOEnchantTarget.BlocksClick)
             {
                 return;
             }
@@ -99,6 +114,7 @@ namespace RPGClone.Vendors
             displayNameOverride = newDisplayName;
             title = string.IsNullOrWhiteSpace(newTitle) ? "General Goods Merchant" : newTitle;
             stock = newStock != null ? new List<MMOVendorStockEntry>(newStock) : new List<MMOVendorStockEntry>();
+            placedAtCourt = TryPlaceAtCourt();
             ApplyGeneralGoodsStock();
             buysTrash = newBuysTrash;
             EnsureIdentity();
@@ -129,7 +145,8 @@ namespace RPGClone.Vendors
                 return false;
             }
 
-            if (wallet.Copper < entry.PriceCopper || !inventory.CanAddItem(entry.Item, entry.Quantity))
+            var purchase = entry.Item.AsVendorPurchase();
+            if (wallet.Copper < entry.PriceCopper || !inventory.CanAddItem(purchase, entry.Quantity))
             {
                 return false;
             }
@@ -139,7 +156,7 @@ namespace RPGClone.Vendors
                 return false;
             }
 
-            bool added = inventory.TryAddItem(entry.Item, entry.Quantity, out int remaining) && remaining <= 0;
+            bool added = inventory.TryAddItem(purchase, entry.Quantity, out int remaining) && remaining <= 0;
             if (!added)
             {
                 wallet.AddCopper(entry.PriceCopper);
@@ -240,7 +257,7 @@ namespace RPGClone.Vendors
             }
 
             Ray ray = camera.ScreenPointToRay(pointerPosition);
-            if (!Physics.Raycast(ray, out RaycastHit hit, 250f, interactionMask, QueryTriggerInteraction.Collide)
+            if (!Targeting.MMOTargetSelectionController.RaycastUnit(ray, out RaycastHit hit, 250f, interactionMask)
                 || hit.collider == null
                 || hit.collider.GetComponentInParent<MMOVendorNpc>() != this)
             {

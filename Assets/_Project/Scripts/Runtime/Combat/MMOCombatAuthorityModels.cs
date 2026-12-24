@@ -146,6 +146,7 @@ namespace RPGClone.Combat
         public int healAmount;
         public int blockedAmount;
         public int absorbedAsManaAmount;
+        public int shieldAbsorbed;
         public bool hasTargetResourceSnapshot;
         public int targetCurrentHealth;
         public int targetMaxHealth;

@@ -37,10 +37,13 @@ namespace RPGClone.CharacterSelection
         public Vector3SaveData position;
         public Vector3SaveData rotationEuler;
         public int copper;
+        public MMOBankData bank;
         public List<MMOInventorySlotSaveData> inventory = new();
         public List<string> equippedBagItemIds = new();
         public List<MMOEquipmentSlotSaveData> equipment = new();
         public List<MMOWeaponSkillSaveEntry> weaponSkills = new();
+        public Buffs.MMOBrewTimers brews;
+        public long brewSavedAt;
         public List<Crafting.MMOProfessionProgress> professions = new();
         public List<string> learnedAbilityIds = new();
         public List<MMOActionBarSlotSaveData> actionBarSlots = new();
@@ -71,6 +74,7 @@ namespace RPGClone.CharacterSelection
     {
         public int slotIndex;
         public MMOActionBarSlotBindingType bindingType;
+        public string professionId;
         public string abilityId;
         public string itemId;
         public Key key = Key.None;

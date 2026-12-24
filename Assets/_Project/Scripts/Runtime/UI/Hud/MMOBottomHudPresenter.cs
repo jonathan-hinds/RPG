@@ -24,7 +24,6 @@ namespace RPGClone.UI
         private RectTransform castRect;
         private float layoutWidth;
         private int layoutRows;
-        private Text spellVfxNotice;
 
         private void Start()
         {
@@ -61,32 +60,10 @@ namespace RPGClone.UI
 
         private void Update()
         {
-            Keyboard keyboard = Keyboard.current;
+            Keyboard keyboard = MMOMailPresenter.Typing ? null : Keyboard.current;
             if (keyboard == null)
             {
                 return;
-            }
-
-            bool shaman = keyboard.f5Key.wasPressedThisFrame;
-            bool warrior = keyboard.f7Key.wasPressedThisFrame;
-            if (shaman || warrior || keyboard.f6Key.wasPressedThisFrame)
-            {
-                bool original;
-                string label = shaman ? "Shaman effects" : warrior ? "Warrior effects" : "Mage effects";
-                if (shaman) original = Vfx.ShamanSpellVfx.Original = !Vfx.ShamanSpellVfx.Original;
-                else if (warrior) original = Vfx.WarriorSpellVfx.Original = !Vfx.WarriorSpellVfx.Original;
-                else original = Vfx.MageSpellVfx.Original = !Vfx.MageSpellVfx.Original;
-                if (spellVfxNotice != null) Destroy(spellVfxNotice.gameObject);
-                Canvas canvas = GetComponentInParent<Canvas>();
-                Text notice = MMOUiFactory.CreateText(label, canvas ? canvas.transform : transform, 20, FontStyle.Bold, TextAnchor.MiddleCenter);
-                spellVfxNotice = notice;
-                notice.rectTransform.anchorMin = notice.rectTransform.anchorMax = new Vector2(.5f, .78f);
-                notice.rectTransform.sizeDelta = new Vector2(460, 48);
-                notice.rectTransform.anchoredPosition = Vector2.zero;
-                notice.text = original ? label + "  •  Original" :
-                    (shaman ? Vfx.ShamanSpellVfx.Supported() : Vfx.MageSpellRenderer.Supported()) ? label + "  •  Reworked" : label + "  •  Original (graphics fallback)";
-                notice.gameObject.AddComponent<Outline>();
-                Destroy(notice.gameObject, 2f);
             }
 
             if (keyboard.cKey.wasPressedThisFrame)

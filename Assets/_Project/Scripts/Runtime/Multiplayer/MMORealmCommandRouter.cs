@@ -37,13 +37,28 @@ namespace RPGClone.Multiplayer
             }
             switch (command.kind)
             {
+                case "bank.open":
+                case "bank.deposit":
+                case "bank.withdraw":
+                case "bank.move":
+                case "bank.equip":
+                case "bank.remove":
+                case "bank.unlock":
+                    var patrolWorld = Characters.MMOPatrolWorld.Instance;
+                    if (!patrolWorld || !patrolWorld.Banker || !Near(actor, patrolWorld.Banker, 5f))
+                    { failure = "Move closer to the banker."; return false; }
+                    if (actor.IsInteracting || crafting.Busy || actor.GetComponent<Combat.MMOCombatant>().IsInCombat ||
+                        PlayerInteraction.MMOPlayerInteractionState.FindCurrentTrade(actor.CharacterId) != null)
+                    { failure = "Finish combat, trading or crafting before banking."; return false; }
+                    return command.kind == "bank.open" || actor.Bank.TryApply(command, inventory, wallet, out failure);
                 case "resource.gather":
                     var resources = Crafting.MMOGatheringWorld.Instance;
                     return resources && crafting.StartGathering(resources.At(command.index), command.otherIndex, out failure);
                 case "craft.start":
                     var job = Crafting.MMOProfession.FindProfession(command.id);
                     return job && !actor.IsInteracting &&
-                        crafting.StartBatch(job, command.choice, command.index, out failure);
+                        crafting.StartBatch(job, command.choice, command.index, out failure,
+                            command.otherIndex, command.target, command.flag);
                 case "craft.cancel":
                     if (!crafting.Busy) return false;
                     crafting.StopBatch("Cancelled.");
@@ -86,6 +101,21 @@ namespace RPGClone.Multiplayer
                     MMOItemStack stack = inventory.GetSlot(command.index);
                     if (stack == null || stack.IsEmpty || !stack.Item.IsConsumable) return false;
                     MMOItemDefinition item = stack.Item;
+                    if (command.id != item.ItemId)
+                    {
+                        failure = "That stack has changed. Check your bags.";
+                        return false;
+                    }
+                    if (item.IsBrew)
+                    {
+                        if (abilities.IsCasting || actor.IsInteracting)
+                        {
+                            failure = "You are busy.";
+                            return false;
+                        }
+                        return actor.GetComponent<Buffs.MMOCharacterBuffController>()
+                            .TryDrinkBrew(inventory, command.index, item, out failure);
+                    }
                     if (item.ConsumableType == MMOConsumableType.Experience)
                     {
                         MMOExperienceComponent experience = actor.GetComponent<MMOExperienceComponent>();
@@ -101,14 +131,16 @@ namespace RPGClone.Multiplayer
                         failure = "Stand still on land to eat or drink.";
                         return false;
                     }
-                    if (item.ConsumableType == MMOConsumableType.Food &&
+                    if ((item.ConsumableType == MMOConsumableType.Food || item.ConsumableType == MMOConsumableType.Water) &&
                         (actor.GetComponent<MMOCombatant>().IsInCombat || abilities.IsCasting))
                     {
-                        failure = "You cannot eat in combat or while casting.";
+                        failure = "You cannot eat or drink in combat or while casting.";
                         return false;
                     }
                     if (!actor.GetComponent<MMOConsumableEffectController>().TryConsume(item)) return false;
-                    actor.GetComponent<MMOAutoAttackController>()?.CancelShooting();
+                    if (item.ConsumableType is MMOConsumableType.Food or MMOConsumableType.Water)
+                        actor.GetComponent<MMOAutoAttackController>()?.StopAutoAttack();
+                    else actor.GetComponent<MMOAutoAttackController>()?.CancelShooting();
                     return inventory.TryRemoveItem(item, 1);
                 case "quest.accept":
                 case "quest.complete":

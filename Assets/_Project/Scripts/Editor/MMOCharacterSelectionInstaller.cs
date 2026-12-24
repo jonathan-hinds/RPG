@@ -98,10 +98,10 @@ namespace RPGClone.EditorTools
                 OrcRacial = GetOrCreateBuffAbility("Orc_Blood_Fury", "orc_blood_fury", "Blood Fury", "Increases attack power and attack speed for a short time.", 120f, 15f, 20, 1.15f, 1.1f, 1f),
                 TrollRacial = GetOrCreateBuffAbility("Troll_Regeneration", "troll_regeneration", "Regeneration", "Greatly increases health regeneration for a short time.", 120f, 10f, 0, 1f, 1f, 4f),
                 Bash = GetOrCreateDamageAbility("Warrior_Bash", "warrior_bash", "Bash", "A close-range shield bash that deals physical damage.", MMOAbilityTargetType.Hostile, false, false, 3f, 8f, 0, 0f, false, false, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 12f, 0.25f),
-                Fireball = GetOrCreateDamageAbility("Mage_Fireball", "mage_fireball", "Fireball", "Hurls a fiery projectile at a hostile target.", MMOAbilityTargetType.Hostile, false, false, 30f, 0f, 16, 2.5f, true, false, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Fire, 24f, 0.85f),
+                Fireball = GetOrCreateDamageAbility("Mage_Fireball", "mage_fireball", "Fireball", "Hurls a fiery projectile at a hostile target.", MMOAbilityTargetType.Hostile, false, false, 30f, 0f, 20, 2.5f, true, false, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Fire, 24f, 0.85f),
                 HealingBeam = GetOrCreateHealAbility("Shaman_Healing_Beam", "shaman_healing_beam", "Healing Beam", "Channels restorative energy into a friendly target. Hostile targets redirect the heal to self.", 30f, 0f, 18, 2f, true, true, 30f, 0.8f),
                 Berzerkitis = GetOrCreateBuffAbility("Warrior_Berzerkitis", "warrior_berzerkitis", "Berzerkitis", "Increases attack speed by 50%.", 60f, 15f, 0, 1f, 1.5f, 1f),
-                Charge = GetOrCreateChargeAbility("Warrior_Charge", "warrior_charge", "Charge", "Charges a hostile target if a valid path exists, then strikes with physical force.", 25f, 15f, 18f, 2.5f, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 10f, 0.35f),
+                Charge = GetOrCreateChargeAbility("Warrior_Charge", "warrior_charge", "Charge", "Charges a hostile target if a valid path exists, then strikes with physical force.", 25f, 15f, 18f, 2.5f, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 5f, 0.35f),
                 MageArmor = GetOrCreateBuffAbility("Mage_Mage_Armor", "mage_mage_armor", "Mage Armor", "Increases out of combat mana regeneration by 50%.", 0f, 1800f, 0, 1f, 1f, 1f, 1.5f, 0f),
                 FireBlast = GetOrCreateDamageAbility("Mage_Fire_Blast", "mage_fire_blast", "Fire Blast", "Blasts a hostile target with instant fire damage.", MMOAbilityTargetType.Hostile, false, false, 20f, 8f, 12, 0f, false, false, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Fire, 18f, 0.45f),
                 WaterShield = GetOrCreateBuffAbility("Shaman_Water_Shield", "shaman_water_shield", "Water Shield", "Absorbs 20% of incoming damage and restores that amount as mana.", 0f, 600f, 0, 1f, 1f, 1f, 1f, 0.2f),
@@ -241,7 +241,11 @@ namespace RPGClone.EditorTools
                 AssetDatabase.CreateAsset(catalog, path);
             }
 
-            catalog.Configure(abilities);
+            // Preserve trained spells added by the ability installer.
+            var combined = new List<MMOAbilityDefinition>(abilities);
+            foreach (var ability in catalog.Abilities)
+                if (ability && !combined.Contains(ability)) combined.Add(ability);
+            catalog.Configure(combined);
             EditorUtility.SetDirty(catalog);
             return catalog;
         }

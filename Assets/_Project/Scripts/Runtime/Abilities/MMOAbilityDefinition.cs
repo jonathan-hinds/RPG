@@ -50,6 +50,8 @@ namespace RPGClone.Abilities
         public MMOAbilityManaCostSource ManaCostSource => manaCostSource;
         public float MaximumManaCostPercent => Mathf.Clamp01(maximumManaCostPercent);
         public float CastTimeSeconds => castTimeSeconds;
+        public float CastTimeFor(MMOCharacterIdentity caster) =>
+            caster ? CastTimeSeconds / caster.Stats.CastSpeedMultiplier : CastTimeSeconds;
         public bool IsChanneled => channeled && castTimeSeconds > 0f;
         public bool InterruptOnMovement => interruptOnMovement;
         public bool CastOnSelfWhenFriendlyTargetInvalid => castOnSelfWhenFriendlyTargetInvalid;

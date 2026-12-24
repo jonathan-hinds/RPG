@@ -191,7 +191,8 @@ namespace RPGClone.EditorTests
         {
             MMORealmContent content = Resources.Load<MMORealmContent>("RPGClone/Realm/Content");
             var projectiles = content.abilities.Where(ability => ability.Projectile.Enabled).ToArray();
-            Assert.That(projectiles.Length, Is.EqualTo(3));
+            Assert.That(projectiles.Length, Is.EqualTo(4));
+            Assert.That(projectiles.Any(ability => ability.AbilityId == "mage_frostbolt"), Is.True);
             Assert.That(projectiles.Single(ability => ability.IsWandShot).AbilityId, Is.EqualTo("mage_shoot"));
             Assert.That(projectiles.Any(ability => ability.name == "Mage_Fireball"), Is.True);
             Assert.That(projectiles.Any(ability => ability.name == "Shaman_Frost_Shock"), Is.True);
@@ -200,6 +201,55 @@ namespace RPGClone.EditorTests
             var flight = new MMOProjectileFlight(frost.Projectile, Vector3.zero, Vector3.right * 25);
             Assert.That(flight.Advance(Vector3.right * 25, 0.1f), Is.EqualTo(MMOProjectileResult.Flying));
             Assert.That(flight.Advance(Vector3.right * 25, 0.101f), Is.EqualTo(MMOProjectileResult.Impact));
+        }
+
+        [Test]
+        public void Frostbolt_RealmAndTrainerUseTheSameSpellAndFlight()
+        {
+            var content = Resources.Load<MMORealmContent>("RPGClone/Realm/Content");
+            var spell = content.FindAbility("mage_frostbolt");
+            var fire = content.FindAbility("mage_fireball");
+            var offers = Resources.Load<Trainers.MMOTrainerOfferCatalog>("RPGClone/Starter_Trainer_Offer_Catalog")
+                .Offers.Where(o => o.RequiredClass == Characters.MMOPlayableClass.Mage);
+            Assert.That(offers.Single(o => o.Ability == spell).RequiredLevel, Is.EqualTo(5));
+            Assert.That(offers.Single(o => o.Ability == content.FindAbility("mage_flamestrike")).RequiredLevel, Is.EqualTo(9));
+            Assert.That(spell.Icon, Is.Not.Null);
+            Assert.That(spell.CastTimeSeconds, Is.EqualTo(1.6f));
+            Assert.That(spell.CooldownSeconds, Is.Zero);
+            Assert.That(spell.ManaCost, Is.EqualTo(15));
+            Assert.That(fire.ManaCost, Is.EqualTo(20));
+            Assert.That(spell.Range, Is.EqualTo(fire.Range));
+            Assert.That(spell.Projectile.TravelSeconds(30), Is.LessThan(fire.Projectile.TravelSeconds(30)));
+            var fx = spell.VisualEffects;
+            Assert.That(fx.CastPrefabControlsHitTiming, Is.True);
+            Assert.That(fx.CastPrefab.GetComponent<Vfx.MMOAbilityVfxProjectile>().Speed, Is.EqualTo(spell.Projectile.Speed));
+            foreach (var prefab in new[] { fx.CastingPrefab, fx.CastPrefab, fx.HitPrefab })
+                Assert.That(prefab.GetComponent<Vfx.MageSpellVfx>(), Is.Not.Null);
+            var damage = spell.Effects.Single(e => e.EffectType == MMOAbilityEffectType.Damage);
+            Assert.That(damage.DamageSchool, Is.EqualTo(MMODamageSchool.Frost));
+            Assert.That(damage.FlatAmount, Is.LessThan(fire.Effects[0].FlatAmount));
+            Assert.That(damage.Coefficient, Is.LessThan(fire.Effects[0].Coefficient));
+        }
+
+        [Test]
+        public void Frostbolt_RepeatedHitsRefreshOneSixSecondSlow()
+        {
+            var spell = Resources.Load<MMORealmContent>("RPGClone/Realm/Content").FindAbility("mage_frostbolt");
+            var target = Own(new GameObject("Frostbolt target"));
+            var buffs = target.AddComponent<Buffs.MMOCharacterBuffController>();
+            var stats = target.GetComponent<Characters.MMOCharacterIdentity>().Stats;
+            for (int i = 0; i < 2; ++i)
+            {
+                Assert.That(buffs.ApplyTemporaryModifiers(spell, null), Is.True);
+                var slow = buffs.ActiveBuffs.Single();
+                Assert.That(slow.DurationSeconds, Is.EqualTo(6));
+                Assert.That(slow.IsHarmful, Is.True);
+                Assert.That(slow.Description, Does.Contain("Movement speed reduced by 50%"));
+                Assert.That(stats.MovementSpeedMultiplier, Is.EqualTo(.5f));
+                Assert.That(buffs.IsMovementPrevented, Is.False);
+            }
+            buffs.RemoveBuff(spell.AbilityId);
+            Assert.That(stats.MovementSpeedMultiplier, Is.EqualTo(1));
         }
 
         private T Own<T>(T value) where T : Object { owned.Add(value); return value; }

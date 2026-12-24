@@ -1,6 +1,6 @@
 # Herbalism in the Razorcrag Highlands
 
-Train with **Nema** on the east side of Oathfire, south of Kavra and Quartermaster Grakka. Apprentice Herbalism costs 10 copper and occupies one of the two primary profession slots. A character can have Skinning, Herbalism and Cooking together. The trainer grants **Track Herbs** with the profession.
+Train with **Nema** in the Oathfire Trade District (X 2042, Z 452). Apprentice Herbalism costs 10 copper and occupies one of the two primary profession slots. A character can have Skinning, Herbalism and Cooking together. The trainer grants **Track Herbs** with the profession.
 
 Click Track Herbs in the spellbook or drag the ability to the action bar. The active ability shows nearby available plants as gold circles on the minimap. Point at one for its name and required skill. Press the same ability again to turn tracking off. Like [Find Herbs](https://www.wowhead.com/classic/spell%3D8387/find-herbs), the ability is a toggle for a single resource category. The spell is learned permanently. Its active state lasts for the current realm session. Only one type of resource can be tracked at once.
 
@@ -18,7 +18,7 @@ Click Track Herbs in the spellbook or drag the ability to the action bar. The ac
 
 The [Classic Herbalism guide](https://www.icy-veins.com/wow-classic/classic-herbalism-profession-and-leveling-guide) informed the habitats, thresholds, shared plants and tracking behavior. Right-click a plant within five metres, stand still and wait for the [five-second gathering cast](https://www.wowhead.com/classic/spell%3D2366/herb-gathering). No tool is needed. Movement, jumping, combat or Escape interrupts the cast. An unsuccessful pick leaves the plant intact for a retry.
 
-The Highlands uses its own tuning. Success gives one to three of the herb directly to the character’s bags and starts a four-minute respawn. Failure starts at 15% at the minimum skill and falls to zero at yellow. A successful harvest awards at most one skill point. Orange gives 100%, yellow gives 65%, green gives 25% and gray gives none. Skill caps at 75. Red indicates insufficient skill.
+The Highlands uses its own tuning. Success gives one to three of the herb directly to the character’s bags and starts a shared 10–15 minute respawn. The realm rolls one delay per successful harvest. Failure starts at 15% at the minimum skill and falls to zero at yellow. A successful harvest awards at most one skill point. Orange gives 100%, yellow gives 65%, green gives 25% and gray gives none. Skill caps at 75. Red indicates insufficient skill.
 
 ## Assets and reuse
 

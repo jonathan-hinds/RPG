@@ -1,6 +1,6 @@
 # Apprentice Cooking in Oathfire
 
-Right-click Morga, the Cooking Trainer beside Quartermaster Grakka. All classes can spend 10 copper to learn Cooking and two starter recipes. Click **Cooking** in the spellbook, select a dish and choose **Create** or **Create All**. No fire or tool is needed. Each serving takes three seconds on the realm. Escape, Cancel, movement, leaving the ground or combat stops the batch. Completed dishes stay in the bag. The unfinished serving costs nothing.
+Right-click Morga, the Cooking Trainer by the food rack in the Oathfire Trade District (X 2055, Z 450). All classes can spend 10 copper to learn Cooking and two starter recipes. Click **Cooking** in the spellbook, select a dish and choose **Create** or **Create All**. No fire or tool is needed. Each serving takes three seconds on the realm. Escape, Cancel, movement, leaving the ground or combat stops the batch. Completed dishes stay in the bag. The unfinished serving costs nothing.
 
 Boars drop Boar Meat, wolves drop Wolf Ribs, and both regular and Sunscale Orjin drop Orjin Meat. Each animal has a 75% chance to yield one or two cuts. These are common crafting materials. Sell Trash leaves them in the bag. The existing Wolf Meat collection quest keeps its own drops. Grakka sells Highland Sage and Rock Salt for 10 copper per five.
 

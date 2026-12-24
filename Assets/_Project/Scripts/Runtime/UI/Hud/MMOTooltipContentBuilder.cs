@@ -65,6 +65,53 @@ namespace RPGClone.UI
             return content;
         }
 
+        public static MMOTooltipContent BuildComparison(MMOItemDefinition item, MMOCharacterEquipment gear,
+            int? viewerLevel = null)
+        {
+            if (!gear || !item || !item.IsEquipment) return null;
+            var worn = gear.ItemsReplacedBy(item);
+            if (worn.Count == 0) return null;
+            var theme = MMOTooltipTheme.LoadDefault();
+            var panel = new MMOTooltipContent("Currently Equipped", theme.DescriptionText);
+            foreach (var old in worn)
+            {
+                var details = BuildItem(old, theme: theme, viewerLevel: viewerLevel);
+                panel.Add(details.Title, theme.TitleFontSize, FontStyle.Bold, details.TitleColor, theme.SectionSpacing);
+                foreach (var line in details.Lines)
+                    panel.AddDouble(line.Text, line.RightText, line.FontSize, line.Style, line.Color, line.SpacingBefore);
+            }
+            panel.Add("Stat Changes if Equipped", theme.BodyFontSize, FontStyle.Bold, theme.DescriptionText, theme.SectionSpacing);
+            bool any = false;
+            void Delta(string name, System.Func<MMOItemDefinition, float> value, string unit = "")
+            {
+                float change = value(item);
+                foreach (var old in worn) change -= value(old);
+                if (Mathf.Abs(change) < .005f) return;
+                any = true;
+                panel.Add($"{change:+0.##;-0.##}{unit} {name}", theme.BodyFontSize, FontStyle.Normal,
+                    change > 0 ? theme.PositiveText : theme.NegativeText);
+            }
+            // Use the actual variants, including permanent enchants and both hands.
+            Delta("Damage per second", i => i.WeaponDps);
+            Delta("Armor", i => i.StatBonuses.BaseArmor);
+            Delta("Block", i => i.ShieldBlockValue);
+            Delta("Block Chance", i => i.StatBonuses.BlockChanceBonus, "%");
+            Delta("Melee Crit", i => i.StatBonuses.enchantMeleeCrit, "%");
+            Delta("Stamina", i => i.StatBonuses.Stamina);
+            Delta("Strength", i => i.StatBonuses.Strength);
+            Delta("Agility", i => i.StatBonuses.Agility);
+            Delta("Intellect", i => i.StatBonuses.Intellect);
+            Delta("Spirit", i => i.StatBonuses.Spirit);
+            Delta("Attack Power", i => i.StatBonuses.BaseAttackPower);
+            Delta("Spell Damage", i => i.StatBonuses.SpellDamage);
+            Delta("Healing Power", i => i.StatBonuses.HealingPower);
+            Delta("Mana per 5 sec", i => i.StatBonuses.ManaPerFive);
+            Delta("Attack Speed", i => i.StatBonuses.enchantHaste, "%");
+            Delta("Movement Speed", i => i.StatBonuses.enchantMovement, "%");
+            if (!any) panel.Add("No stat changes", theme.BodyFontSize, FontStyle.Normal, theme.SecondaryText);
+            return panel;
+        }
+
         public static MMOTooltipContent BuildAbility(
             MMOAbilityDefinition ability,
             MMOCharacterIdentity caster,
@@ -85,7 +132,7 @@ namespace RPGClone.UI
                 FontStyle.Normal,
                 theme.PrimaryText);
             content.AddDouble(
-                FormatCastTime(ability),
+                FormatCastTime(ability, caster),
                 ability.CooldownSeconds > 0f ? $"{FormatDuration(ability.CooldownSeconds)} cooldown" : string.Empty,
                 theme.BodyFontSize,
                 FontStyle.Normal,
@@ -199,13 +246,13 @@ namespace RPGClone.UI
                     FontStyle.Normal,
                     theme.PrimaryText);
                 content.AddDouble(
-                    $"{item.WeaponMinDamage:0}-{item.WeaponMaxDamage:0}{(item.IsWand ? " " + item.WandSchool : "")} Damage",
+                    $"{item.Intrinsic.WeaponMinDamage:0}-{item.Intrinsic.WeaponMaxDamage:0}{(item.IsWand ? " " + item.WandSchool : "")} Damage",
                     $"Speed {item.WeaponSpeedSeconds:0.00}",
                     theme.BodyFontSize,
                     FontStyle.Normal,
                     theme.PrimaryText);
                 content.Add(
-                    $"({item.WeaponDps:0.0} damage per second)",
+                    $"({item.Intrinsic.WeaponDps:0.0} damage per second)",
                     theme.BodyFontSize,
                     FontStyle.Normal,
                     theme.PrimaryText);
@@ -250,7 +297,11 @@ namespace RPGClone.UI
             }
 
             bool hasStats = false;
-            foreach (string statLine in BuildStatLines(item.StatBonuses, item.IsShield))
+            if (item.Enchantment != null)
+                content.Add("Enchanted  " + item.Enchantment.effectText, theme.BodyFontSize, FontStyle.Bold, new Color(.73f,.59f,1f));
+            if (item.VendorPurchase)
+                content.Add("Vendor gear • Cannot disenchant", theme.BodyFontSize, FontStyle.Normal, theme.PrimaryText);
+            foreach (string statLine in BuildStatLines(item.Intrinsic.StatBonuses, item.IsShield))
             {
                 content.Add(
                     statLine,
@@ -432,6 +483,7 @@ namespace RPGClone.UI
 
         private static string BuildConsumableEffectText(MMOItemDefinition item)
         {
+            if (item.IsBrew) return item.BrewTooltip;
             if (item.ExperienceRewardAmount > 0)
             {
                 return $"Use: Grants {item.ExperienceRewardAmount} experience.";
@@ -488,15 +540,15 @@ namespace RPGClone.UI
             }
         }
 
-        private static string FormatCastTime(MMOAbilityDefinition ability)
+        private static string FormatCastTime(MMOAbilityDefinition ability, MMOCharacterIdentity caster)
         {
             if (ability.IsChanneled)
             {
-                return $"{ability.CastTimeSeconds:0.#} sec channel";
+                return $"{ability.CastTimeFor(caster):0.#} sec channel";
             }
 
             return ability.CastTimeSeconds > 0f
-                ? $"{ability.CastTimeSeconds:0.#} sec cast"
+                ? $"{ability.CastTimeFor(caster):0.#} sec cast"
                 : "Instant";
         }
 

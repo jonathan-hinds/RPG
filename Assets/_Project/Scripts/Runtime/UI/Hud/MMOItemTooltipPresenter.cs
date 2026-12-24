@@ -197,8 +197,8 @@ namespace RPGClone.UI
                 if (item.IsWeapon)
                 {
                     AddLine($"{FormatWeaponHand(item)} {MMOUiFactory.FormatEnumLabel(item.WeaponType)}", 11, FontStyle.Normal, Color.white);
-                    AddLine($"{item.WeaponMinDamage:0}-{item.WeaponMaxDamage:0}{(item.IsWand ? " " + item.WandSchool : "")} Damage     Speed {item.WeaponSpeedSeconds:0.00}", 11, FontStyle.Normal, Color.white);
-                    AddLine($"({item.WeaponDps:0.0} damage per second)", 11, FontStyle.Normal, Color.white);
+                    AddLine($"{item.Intrinsic.WeaponMinDamage:0}-{item.Intrinsic.WeaponMaxDamage:0}{(item.IsWand ? " " + item.WandSchool : "")} Damage     Speed {item.WeaponSpeedSeconds:0.00}", 11, FontStyle.Normal, Color.white);
+                    AddLine($"({item.Intrinsic.WeaponDps:0.0} damage per second)", 11, FontStyle.Normal, Color.white);
                 }
                 else if (item.IsShield)
                 {
@@ -222,7 +222,10 @@ namespace RPGClone.UI
                     AddLine($"Requires Level {item.RequiredLevel}", 11, FontStyle.Normal, Color.white);
                 }
 
-                foreach (string statLine in BuildStatLines(item.StatBonuses, item.IsShield))
+                if (item.Enchantment != null)
+                    AddLine("Enchanted  " + item.Enchantment.effectText, 11, FontStyle.Bold, new Color(.73f,.59f,1f));
+                if (item.VendorPurchase) AddLine("Vendor gear • Cannot disenchant", 11, FontStyle.Normal, Color.gray);
+                foreach (string statLine in BuildStatLines(item.Intrinsic.StatBonuses, item.IsShield))
                 {
                     AddLine(statLine, 11, FontStyle.Normal, new Color(0.18f, 1f, 0.18f, 1f));
                 }
@@ -316,6 +319,7 @@ namespace RPGClone.UI
 
         private static string BuildConsumableEffectText(MMOItemDefinition item)
         {
+            if (item.IsBrew) return item.BrewTooltip;
             if (item.ExperienceRewardAmount > 0)
             {
                 return $"Use: Grants {item.ExperienceRewardAmount} experience instantly.";
@@ -674,12 +678,12 @@ namespace RPGClone.UI
 
             if (ability.IsChanneled)
             {
-                details += $"\nChannel: {ability.CastTimeSeconds:0.#} sec";
+                details += $"\nChannel: {ability.CastTimeFor(caster):0.#} sec";
             }
             else
             {
                 details += ability.CastTimeSeconds > 0f
-                    ? $"\nCast: {ability.CastTimeSeconds:0.#} sec"
+                    ? $"\nCast: {ability.CastTimeFor(caster):0.#} sec"
                     : "\nCast: Instant";
             }
 

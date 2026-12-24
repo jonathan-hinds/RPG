@@ -1,6 +1,6 @@
 # Skinning at Oathfire
 
-Kavra stands just southwest of Quartermaster Grakka, beside the barrel of spears. All classes can train Apprentice Skinning for 10 copper from character level 1, the same starting point as Cooking. Grakka sells a reusable Skinning Knife for [82 copper](https://classicdb.ch/?item=7005). Keep it in your bags. He also carries food, water, bags, cooking supplies and the existing testing coin. Other vendors keep their original inventories.
+Kavra stands west of Quartermaster Grakka in the Oathfire Trade District (X 2046, Z 450). All classes can train Apprentice Skinning for 10 copper from character level 1, the same starting point as Cooking. Grakka sells a reusable Skinning Knife for [82 copper](https://classicdb.ch/?item=7005). Keep it in your bags. He also carries food, water, bags, cooking supplies and the existing testing coin. Other vendors keep their original inventories.
 
 The trainer and spellbook show how many of the character’s two primary profession slots are occupied. Skinning uses one. Cooking is secondary and remains available even with both slots full. Learning recipes costs no additional slots. Profession definitions default to primary. Mark a new secondary profession with `secondary` on its asset. The realm checks the limit before charging the wallet. The spellbook automatically lists trained professions and treats gathering skills as passive.
 

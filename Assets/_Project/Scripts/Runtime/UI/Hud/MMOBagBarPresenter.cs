@@ -106,7 +106,9 @@ namespace RPGClone.UI
             ReflowOpenWindows();
         }
 
-        public void ToggleAllBags()
+        public void ToggleAllBags() => SetAllBags(false);
+        public void OpenAllBags() => SetAllBags(true);
+        private void SetAllBags(bool forceOpen)
         {
             EnsureWindowPool();
             List<MMOInventoryPresenter> eligibleWindows = GetEligibleWindows();
@@ -119,7 +121,7 @@ namespace RPGClone.UI
             suppressReflow = true;
             for (int i = 0; i < eligibleWindows.Count; i++)
             {
-                eligibleWindows[i].gameObject.SetActive(!allOpen);
+                eligibleWindows[i].gameObject.SetActive(forceOpen || !allOpen);
             }
 
             suppressReflow = false;
@@ -218,7 +220,8 @@ namespace RPGClone.UI
             // Reserve the minimap corner and the lower controls. Shrink only if all columns won't fit.
             const float gap = 8;
             float height = Mathf.Max(1, lastViewportSize.y - hudInset - 270);
-            float width = Mathf.Max(1, lastViewportSize.x - 40);
+            float reserved = MMOBankPresenter.IsOpen || MMOMailPresenter.IsOpen ? MMOStandardWindow.WindowSize.x + 40 : 0;
+            float width = Mathf.Max(1, lastViewportSize.x - 40 - reserved);
             float scale = 1;
             for (int i = 0; i < openWindowOrder.Count; i++)
             {

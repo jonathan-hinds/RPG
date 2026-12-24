@@ -13,11 +13,11 @@ namespace RPGClone.Player
 
         private void Update()
         {
-            Keyboard keyboard = Keyboard.current;
+            Keyboard keyboard = MMOMailPresenter.Typing ? null : Keyboard.current;
             Mouse mouse = Mouse.current;
 
             bool leftMouseHeld = mouse != null && mouse.leftButton.isPressed;
-            bool rightMouseHeld = mouse != null && mouse.rightButton.isPressed;
+            bool rightMouseHeld = mouse != null && !RPGClone.UI.MMOEnchantTarget.BlocksClick && mouse.rightButton.isPressed;
             bool gameplayMouseBlocked = IsGameplayMouseInputBlocked();
             if (gameplayMouseBlocked)
             {

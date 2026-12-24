@@ -9,7 +9,7 @@ namespace RPGClone.UI
         // Switch to false to use the authored HUD on the next launch. Never reskin prefab authoring.
         private const bool UseResponsiveHud = true;
         internal static bool Enabled => UseResponsiveHud && Application.isPlaying;
-        internal const int ActionRows = 1;
+        internal const int ActionRows = 2;
         internal const int Columns = MMOActionBarPresenter.DefaultSlotCount;
         internal const float ActionSize = 52;
         internal const float ActionStride = ActionSize + 4;
@@ -126,12 +126,12 @@ namespace RPGClone.UI
             float offset = Mathf.Min(0, (width - TrayWidth * scale) * .5f - 266 * scale - 20);
             float height = rows * ActionStride + 12;
             Vector2 bottom = new(.5f, 0);
-            Place(bar, bottom, offset, 14, TrayWidth, height);
+            Place(bar, bottom, offset, 9 + 21 * scale, TrayWidth, height);
             menu.localScale = bags.localScale = bar.localScale = Vector3.one * scale;
-            float top = 14 + (height + 4) * scale;
+            float top = 9 + (height + 25) * scale;
             if (xp != null)
             {
-                Place(xp, bottom, offset, top, TrayWidth - 24, 17);
+                Place(xp, bottom, offset, 9, TrayWidth - 24, 17);
                 xp.localScale = Vector3.one * scale;
             }
             if (cast != null) cast.anchoredPosition = new(0, Mathf.Max(142, top + 31));
@@ -218,6 +218,13 @@ namespace RPGClone.UI
             ButtonIcon(zoomIn, Shape.Plus, "Zoom in", 19);
             ButtonIcon(zoomOut, Shape.Minus, "Zoom out", 19);
             ButtonIcon(map, Shape.Map, "World map  (M)", 22);
+            var post = MMOUiFactory.CreateImage("Unread mail", root, Color.clear);
+            Place(post.transform, Top, -89, -37, 39, 35);
+            Draw(post.transform, Shape.Button);
+            var envelope = Draw(post.transform, Shape.Letter);
+            Place(envelope.transform, Center, 0, 0, 36, 36);
+            post.gameObject.AddComponent<MMOHudHint>().Title = "New mail at the Oathfire mailbox";
+            post.gameObject.SetActive(false);
             var plaque = Draw(root, Shape.Plaque);
             Place(plaque.transform, Top, -5, -213, 212, 34);
             Place(zone.transform, Top, -5, -213, 186, 34);

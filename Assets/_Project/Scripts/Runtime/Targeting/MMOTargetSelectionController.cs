@@ -49,6 +49,7 @@ namespace RPGClone.Targeting
 
         private void Update()
         {
+            if (CurrentTarget && !CurrentTarget.isActiveAndEnabled) ClearTarget();
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
             {
@@ -181,6 +182,22 @@ namespace RPGClone.Targeting
             }
         }
 
+        // A friendly NPC can be walk-through. Only its identity-bearing trigger
+        // participates in picking, and solid geometry still occludes it.
+        public static bool RaycastUnit(Ray ray, out RaycastHit hit, float range, int mask)
+        {
+            hit = default;
+            bool found = false;
+            foreach (var candidate in Physics.RaycastAll(ray, range, mask, QueryTriggerInteraction.Collide))
+            {
+                if (found && candidate.distance >= hit.distance) continue;
+                if (candidate.collider.isTrigger && !candidate.collider.GetComponentInParent<MMOStandardNpcIdentity>()) continue;
+                hit = candidate;
+                found = true;
+            }
+            return found;
+        }
+
         private void TrySelectFromPointer(Vector2 pointerPosition)
         {
             ResolveSelectionCamera();
@@ -190,7 +207,7 @@ namespace RPGClone.Targeting
             }
 
             Ray ray = selectionCamera.ScreenPointToRay(pointerPosition);
-            if (!Physics.Raycast(ray, out RaycastHit hit, maxSelectionDistance, selectionMask, QueryTriggerInteraction.Ignore))
+            if (!RaycastUnit(ray, out RaycastHit hit, maxSelectionDistance, selectionMask))
             {
                 return;
             }

@@ -133,7 +133,12 @@ namespace RPGClone.UI
                 {
                     shown.Add((entry.id, entry.skill));
                     var job = Crafting.MMOProfession.FindProfession(entry.id);
-                    if (job && entry.skill > 0) CreateAbilityButton(null, next++, job, entry.skill);
+                    if (job && entry.skill > 0)
+                    {
+                        CreateAbilityButton(null, next++, job, entry.skill);
+                        if (job == Crafting.MMOProfession.Enchanting && entry.recipes.Contains("disenchant"))
+                            CreateAbilityButton(null, next++, job, entry.skill, true);
+                    }
                 }
             emptyText.gameObject.SetActive(next == 0);
             if (MMOWindowStyle.Active) MMOWindowStyle.Height(abilityGrid, ((next + 1) / 2) * 64);
@@ -149,7 +154,7 @@ namespace RPGClone.UI
             }
         }
 
-        private void CreateAbilityButton(MMOAbilityDefinition ability, int index, Crafting.MMOProfession job = null, int skill = 0)
+        private void CreateAbilityButton(MMOAbilityDefinition ability, int index, Crafting.MMOProfession job = null, int skill = 0, bool disenchant = false)
         {
             GameObject buttonObject = new($"Ability {index + 1}", typeof(RectTransform));
             buttonObject.transform.SetParent(abilityGrid, false);
@@ -178,10 +183,10 @@ namespace RPGClone.UI
             MMOSlotView sharedSlotView = MMOSlotView.Attach(icon.gameObject);
             var tracker = Crafting.MMOProfession.Tracker(ability);
             bool active = tracker && tracker == shownTracking;
-            sharedSlotView.Present(ability ? MMOAbilitySlotAdapter.Present(ability, active: active) : new MMOSlotPresentation(icon: job.icon));
+            sharedSlotView.Present(ability ? MMOAbilitySlotAdapter.Present(ability, active: active) : new MMOSlotPresentation(icon: disenchant ? job.Find("disenchant").Icon : job.icon));
 
             Text label = MMOUiFactory.CreateText("Name", buttonObject.transform, 12, FontStyle.Bold, TextAnchor.MiddleLeft);
-            label.text = ability ? ability.DisplayName + (active ? "\nTracking" : "") : $"{job.displayName}\nApprentice  {skill}/{job.cap}";
+            label.text = ability ? ability.DisplayName + (active ? "\nTracking" : "") : disenchant ? "Disenchant" : $"{job.displayName}\nApprentice  {skill}/{job.cap}";
             label.rectTransform.anchorMin = Vector2.zero;
             label.rectTransform.anchorMax = Vector2.one;
             label.rectTransform.offsetMin = new Vector2(50f, 5f);
@@ -196,11 +201,12 @@ namespace RPGClone.UI
 
             if (!ability)
             {
-                buttonObject.AddComponent<MMOProfessionTooltipTrigger>().Configure(job, professions);
-                if (job.gathering) return;
+                buttonObject.AddComponent<MMOProfessionTooltipTrigger>().Configure(job, professions, disenchant);
+                buttonObject.AddComponent<MMOProfessionDrag>().Configure(job, disenchant);
+                if (job.gathering && !job.trackingAbility) return;
                 button.onClick.AddListener(() =>
                 {
-                    MMOCraftingPresenter.Open(transform.parent, professions, job);
+                    MMOCraftingPresenter.Open(transform.parent, professions, job, disenchant);
                     gameObject.SetActive(false);
                 });
                 return;

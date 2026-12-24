@@ -15,12 +15,6 @@ namespace RPGClone.Vfx
     // Resolution, buffs and damage stay under session authority.
     public sealed partial class ShamanSpellVfx : MonoBehaviour, IMMOAbilityVfxInstance, IMMOAbilityVfxReleaseHandler
     {
-        const string Preference="RPGClone.ShamanVfx.Original";
-        public static bool Original
-        {
-            get => PlayerPrefs.GetInt(Preference,0)!=0;
-            set { PlayerPrefs.SetInt(Preference,value ? 1 : 0); PlayerPrefs.Save(); }
-        }
         public static bool Supported() => SupportsShaman();
 
         enum Phase { None, Gather, Bolt, Strike, Mend, Beam, Flight, Freeze, Quake, Shield, Weapon }
@@ -31,7 +25,7 @@ namespace RPGClone.Vfx
             var d=ability.VisualEffects;
             Phase phase=ability.AbilityId switch
             {
-                "shaman_lightning_bolt" => prefab==d.CastingPrefab ? Phase.Gather : prefab==d.CastPrefab ? Phase.Bolt : Phase.Strike,
+                "shaman_lightning_bolt" or "trog_lightning_bolt" => prefab==d.CastingPrefab ? Phase.Gather : prefab==d.CastPrefab ? Phase.Bolt : Phase.Strike,
                 "shaman_healing_beam" => prefab==d.CastingPrefab ? Phase.Mend : Phase.Beam,
                 "shaman_frost_shock" => prefab==d.CastPrefab ? Phase.Flight : Phase.Freeze,
                 "shaman_earthquake" => Phase.Quake,
@@ -39,13 +33,27 @@ namespace RPGClone.Vfx
                 "shaman_empower_weapon" => Phase.Weapon,
                 _ => Phase.None
             };
-            if (phase==Phase.None || Original || !Supported()) return false;
+            if (phase==Phase.None || !Supported()) return false;
             instance=new GameObject("Shaman • "+phase);
             instance.transform.SetPositionAndRotation(position,rotation);
             instance.AddComponent<ShamanSpellVfx>().phase=phase;
             return true;
         }
 
+        // Share the confirmed ankle frost without replaying Frost Shock's impact.
+        internal static void ShowFrostSlow(MMOAbilityVfxContext context)
+        {
+            if (!context.Target || !Supported()) return;
+            foreach (var fx in context.Target.GetComponentsInChildren<ShamanSpellVfx>())
+                if (fx.phase == Phase.Freeze && fx.owner == context.Target && fx.ctx.Ability == context.Ability
+                    && float.IsPositiveInfinity(fx.stop) && fx.observed) return;
+            var slow = new GameObject("Frost slow").AddComponent<ShamanSpellVfx>();
+            slow.phase = Phase.Freeze;
+            slow.slowOnly = true;
+            slow.Initialize(context);
+        }
+
+        bool slowOnly;
         Phase phase;
         MMOAbilityVfxContext ctx;
         MageSpellRenderer draw;
@@ -113,7 +121,7 @@ namespace RPGClone.Vfx
                     transform.SetParent(owner,true);
                     foreach(var old in owner.GetComponentsInChildren<ShamanSpellVfx>())
                     {
-                        if(old==this || old.owner!=owner || old.phase!=phase) continue;
+                        if(old==this || old.owner!=owner || old.phase!=phase || old.ctx.Ability!=ctx.Ability) continue;
                         old.enabled=false;
                         Destroy(old.gameObject);
                     }
@@ -234,7 +242,7 @@ namespace RPGClone.Vfx
                 case Phase.Beam: Heal(t,fade); break;
                 case Phase.Flight: Launch(t); break;
                 case Phase.Freeze:
-                    Shatter(t);
+                    if(!slowOnly) Shatter(t);
                     if(observed) Slow(t,remaining,t-releasedAt);
                     break;
                 case Phase.Quake: Quake(t-.14f); break;

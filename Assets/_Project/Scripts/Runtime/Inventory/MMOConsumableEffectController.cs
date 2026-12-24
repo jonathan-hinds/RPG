@@ -22,7 +22,7 @@ namespace RPGClone.Inventory
 
         public bool TryConsume(MMOItemDefinition item)
         {
-            if (item == null || !item.IsConsumable || identity == null)
+            if (item == null || !item.IsConsumable || item.IsBrew || identity == null)
             {
                 return false;
             }

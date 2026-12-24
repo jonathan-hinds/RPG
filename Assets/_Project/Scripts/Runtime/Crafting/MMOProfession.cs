@@ -35,6 +35,8 @@ namespace RPGClone.Crafting
             foreach (var job in catalog) if (job && job.id == id) return job;
             return null;
         }
+        public static MMOProfession Enchanting => FindProfession("enchanting");
+        public static MMOProfession Alchemy => FindProfession("alchemy");
         public static MMOProfession Cooking => FindProfession("cooking");
         public static MMOProfession Skinning => FindProfession("skinning");
     }
@@ -53,7 +55,15 @@ namespace RPGClone.Crafting
         public int required, yellow, green, gray, trainingCopper;
         public float seconds = 3;
         public List<MMOIngredient> ingredients = new();
-        public string Id => output.ItemId;
+        public string actionId, category, effectText;
+        public Sprite actionIcon;
+        public MMOEnchantEffect effect;
+        public int magnitude;
+        public bool Targeted => !string.IsNullOrEmpty(actionId);
+        public bool Disenchant => actionId == "disenchant";
+        public string Id => Targeted ? actionId : output.ItemId;
+        public string Title => !Targeted ? output.DisplayName : Disenchant ? "Disenchant" : $"{category}  {effectText}";
+        public Sprite Icon => Targeted ? actionIcon : output.Icon;
 
         public float Chance(int skill, int cap) =>
             skill < required || skill >= cap || skill >= gray ? 0 :
@@ -61,7 +71,8 @@ namespace RPGClone.Crafting
 
         public int Available(MMOInventoryContainer bags)
         {
-            if (!bags || !output || ingredients.Count == 0) return 0;
+            if (!bags || (!Targeted && !output)) return 0;
+            if (ingredients.Count == 0) return Disenchant ? 1 : 0;
             int count = int.MaxValue;
             foreach (var part in ingredients)
             {
@@ -75,7 +86,7 @@ namespace RPGClone.Crafting
         public bool TryMake(MMOInventoryContainer bags, bool commit, out string failure)
         {
             failure = "Missing ingredients.";
-            if (Available(bags) == 0) return false;
+            if (Targeted || Available(bags) == 0) return false;
             var slots = new List<MMOItemStack>();
             foreach (var slot in bags.Slots) slots.Add(slot.Clone());
             foreach (var part in ingredients)

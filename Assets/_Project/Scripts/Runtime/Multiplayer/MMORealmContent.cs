@@ -21,7 +21,7 @@ namespace RPGClone.Multiplayer
             if (Current == null) Debug.LogError("Realm build content is missing. Run the dedicated build preparation command.");
         }
 
-        public MMOItemDefinition FindItem(string id) => items.Find(item => item != null && item.ItemId == id);
+        public MMOItemDefinition FindItem(string id) => MMOItemDefinition.ResolveVariant(items, id);
         public MMOAbilityDefinition FindAbility(string id) => abilities.Find(ability => ability != null && ability.AbilityId == id);
     }
 }

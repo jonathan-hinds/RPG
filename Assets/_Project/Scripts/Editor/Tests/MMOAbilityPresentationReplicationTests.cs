@@ -14,6 +14,53 @@ namespace RPGClone.EditorTests
     public sealed class MMOAbilityPresentationReplicationTests
     {
         [Test]
+        public void TimingUpdatesReachOwnerAndObserverWithoutRestartingGroundCast()
+        {
+            var go = new GameObject("Caster");
+            MMOSharedSessionState.Reset();
+            try
+            {
+                var system = go.AddComponent<MMOAbilitySystem>();
+                var spell = Resources.Load<MMORealmContent>("RPGClone/Realm/Content").FindAbility("mage_flamestrike");
+                int starts = 0;
+                system.CastStarted += (_, _, _, _) => starts++;
+                system.PlayReplicatedCastStarted(spell, null, 2, Vector3.forward, true);
+                system.ApplyReplicatedCastSnapshot(spell, null, 2, .75f);
+                MMOSharedSessionState.PublishCastTiming("realm", "caster", spell.AbilityId, 3, .5f);
+                foreach (var id in new[] { "caster", "observer" })
+                {
+                    var update = MMOSharedSessionState.GetPendingEvents("realm", id)[0];
+                    Assert.AreEqual(MMOSharedAbilityEventTypes.CastTimingChanged, update.eventType);
+                    system.ApplyReplicatedCastSnapshot(spell, null, update.castDurationSeconds, update.castProgress);
+                    Assert.AreEqual(.5f, system.CurrentCastNormalized, .001f);
+                    Assert.AreEqual(3f, system.CurrentCastDuration);
+                    Assert.AreEqual(Vector3.forward, system.CurrentCastGroundTargetPosition);
+                }
+                Assert.AreEqual(1, starts);
+            }
+            finally { MMOSharedSessionState.Reset(); Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void InvaderSlowChangesCastRateAndExpires()
+        {
+            var go = new GameObject("Caster");
+            try
+            {
+                var buffs = go.AddComponent<MMOCharacterBuffController>();
+                var caster = go.GetComponent<MMOCharacterIdentity>();
+                var spell = Resources.Load<MMORealmContent>("RPGClone/Realm/Content").FindAbility("mage_frostbolt");
+                var clap = UnityEditor.AssetDatabase.LoadAssetAtPath<MMOAbilityDefinition>(
+                    "Assets/_Project/Configs/Abilities/BristlebackInvader_Thunderclap.asset");
+                Assert.IsTrue(buffs.ApplyTemporaryModifiers(clap, null));
+                Assert.AreEqual(1.6f / .75f, spell.CastTimeFor(caster), .001f);
+                buffs.RemoveBuff(clap.AbilityId);
+                Assert.AreEqual(1.6f, spell.CastTimeFor(caster), .001f);
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
         public void ReplicatedChargeLifecycle_ForwardsAllPresentationEvents()
         {
             GameObject casterObject = new("Replicated Charge Caster");

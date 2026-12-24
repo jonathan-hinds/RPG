@@ -10,7 +10,10 @@ import json
 import re
 import secrets
 import sqlite3
+import threading
 import time
+
+import realm_mail
 
 
 class RealmError(Exception):
@@ -22,6 +25,8 @@ class RealmError(Exception):
 class RealmStore:
     def __init__(self, path):
         self.path = str(path)
+        self._mail_lock = threading.Lock()
+        self._mail_reader = None
         with self.connect() as db:
             db.executescript("""
                 PRAGMA journal_mode=WAL;
@@ -41,10 +46,38 @@ class RealmStore:
                     account TEXT PRIMARY KEY, character TEXT NOT NULL UNIQUE,
                     lease TEXT NOT NULL UNIQUE, expires REAL NOT NULL);
             """)
+            realm_mail.initialize(db)
             # Simulation never survives an API restart: old leases must not
             # authorize a second server instance to write stale state.
             db.execute("DELETE FROM leases")
             db.execute("DELETE FROM tickets")
+
+    @contextlib.contextmanager
+    def mail_reader(self):
+        # The HTTP server uses short-lived request threads. Reuse one read-only
+        # handle across them, never a writer. Release its WAL snapshot per query.
+        if not self._mail_lock.acquire(timeout=.25):
+            raise RealmError("The post is busy. Try again.", 503)
+        try:
+            if self._mail_reader is None:
+                db = sqlite3.connect(self.path, timeout=.25, isolation_level=None, check_same_thread=False)
+                db.row_factory = sqlite3.Row
+                db.execute("PRAGMA query_only=ON")
+                self._mail_reader = db
+            db = self._mail_reader
+            db.execute("BEGIN")
+            try:
+                yield db
+            finally:
+                db.rollback()
+        finally:
+            self._mail_lock.release()
+
+    def close(self):
+        with self._mail_lock:
+            if self._mail_reader is not None:
+                self._mail_reader.close()
+                self._mail_reader = None
 
     @contextlib.contextmanager
     def connect(self):
@@ -131,6 +164,9 @@ class RealmStore:
                 except sqlite3.IntegrityError as exc:
                     raise RealmError("Character name or ID already exists", 409) from exc
             for cid in existing.keys() - set(ids):
+                if db.execute("SELECT 1 FROM mail WHERE recipient=? OR (sender=? AND final=0 AND "
+                              "(copper>0 OR stacks<>'[]')) LIMIT 1", (cid, cid)).fetchone():
+                    raise RealmError("Clear your mailbox and outstanding parcels before deleting this character.", 409)
                 db.execute("DELETE FROM characters WHERE id=? AND account=?", (cid, account))
 
     def ticket(self, account, character):
@@ -160,6 +196,9 @@ class RealmStore:
             character = db.execute("SELECT state,revision FROM characters WHERE id=?", (row["character"],)).fetchone()
             return {"lease": lease, "characterData": json.loads(character["state"]), "revision": character["revision"]}
 
+    def mail(self, request):
+        return realm_mail.lookup(self, request, RealmError)
+
     def checkpoint(self, request):
         checkpoint_id = request.get("checkpointId", "")
         actors = request.get("actors", [])
@@ -186,10 +225,14 @@ class RealmStore:
                 for key in ("characterName", "normalizedCharacterName", "race", "characterClass"):
                     if state.get(key) != previous.get(key):
                         raise RealmError("Canonical character identity changed", 409)
+                if (actor.get("mail") or {}).get("kind"):
+                    realm_mail.commit(db, state, actor["mail"], now, RealmError)
                 db.execute("UPDATE characters SET state=?, revision=revision+1 WHERE id=?", (json.dumps(state), cid))
                 db.execute("UPDATE leases SET expires=? WHERE lease=?", (now + 60, actor["lease"]))
             db.execute("INSERT INTO checkpoints VALUES(?,?)", (checkpoint_id, now))
             db.execute("DELETE FROM checkpoints WHERE created_at<?", (now - 86400,))
+            realm_mail.expire(db, now)
+            return [realm_mail.status(db, a["characterData"]["characterId"], now) for a in actors]
 
     def release(self, lease):
         with self.connect() as db:

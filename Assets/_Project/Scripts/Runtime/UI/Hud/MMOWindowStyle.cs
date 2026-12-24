@@ -71,7 +71,8 @@ namespace RPGClone.UI
 
         internal static void Frame(RectTransform root, RectTransform content, Text title, Button close)
         {
-            Shape icon = root.GetComponent<MMOVendorPresenter>() ? Shape.Coins
+            Shape icon = root.GetComponent<MMOMailPresenter>() ? Shape.Letter
+                : root.GetComponent<MMOVendorPresenter>() ? Shape.Coins
                 : root.GetComponent<MMOClassTrainerPresenter>() ? Shape.Blade
                 : root.GetComponent<MMOCharacterPanelPresenter>() ? Shape.Shield
                 : root.GetComponent<MMOSpellBookPresenter>() ? Shape.Book

@@ -35,11 +35,12 @@ namespace RPGClone.Trainers
         public string Title => string.IsNullOrWhiteSpace(titleOverride) ? $"{trainerClass} Trainer" : titleOverride;
         public Crafting.MMOProfession Profession { get; private set; }
 
-        public void ConfigureProfession(string id, string npcName, Crafting.MMOProfession job)
+        public void ConfigureProfession(string id, string npcName, Crafting.MMOProfession job, bool alreadyGrounded = false)
         {
+            if (alreadyGrounded) snapToGroundOnStart = false;
             Profession = job;
             var lessons = new List<MMOTrainerOfferEntry> { new(job) };
-            foreach (var recipe in job.recipes)
+            foreach (var recipe in System.Linq.Enumerable.OrderBy(job.recipes, r => r.required))
                 if (recipe.required > 1 || recipe.trainingCopper > 0) lessons.Add(new(job, recipe));
             Configure(id, npcName, job.displayName + " Trainer", default, lessons);
         }
@@ -72,7 +73,7 @@ namespace RPGClone.Trainers
         private void Update()
         {
             Mouse mouse = Mouse.current;
-            if (mouse == null || !mouse.rightButton.wasPressedThisFrame)
+            if (mouse == null || !mouse.rightButton.wasPressedThisFrame || RPGClone.UI.MMOEnchantTarget.BlocksClick)
             {
                 return;
             }
@@ -207,7 +208,7 @@ namespace RPGClone.Trainers
             foreach (MMOAbilityDefinition ability in abilitySystem.KnownAbilities)
             {
                 string abilityId = ability != null ? ability.AbilityId : string.Empty;
-                if (abilityId == "mage_fireball" || abilityId == "mage_mage_armor" || abilityId == "mage_fire_blast" || abilityId == "mage_flamestrike")
+                if (abilityId == "mage_fireball" || abilityId == "mage_frostbolt" || abilityId == "mage_mage_armor" || abilityId == "mage_fire_blast" || abilityId == "mage_flamestrike")
                 {
                     playerClass = MMOPlayableClass.Mage;
                     return true;
@@ -295,7 +296,7 @@ namespace RPGClone.Trainers
             }
 
             Ray ray = camera.ScreenPointToRay(pointerPosition);
-            if (!Physics.Raycast(ray, out RaycastHit hit, 250f, interactionMask, QueryTriggerInteraction.Collide)
+            if (!Targeting.MMOTargetSelectionController.RaycastUnit(ray, out RaycastHit hit, 250f, interactionMask)
                 || hit.collider == null
                 || hit.collider.GetComponentInParent<MMOClassTrainerNpc>() != this)
             {

@@ -2,7 +2,99 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261223-party21`, game protocol 21. Launch `D:/Unity/RPGCloneBuilds/Party21/Client/RPG Clone.exe` or extract the full `RPG-Clone-Windows-2026-12-23-Party21.zip` from that release folder. Everyone joining the realm needs the new client.
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261223-grounding32`, game protocol 32. Everyone needs the matching [Windows client](D:/Unity/RPGCloneBuilds/Grounding32/Client/RPG%20Clone.exe) or the extracted [Windows ZIP](D:/Unity/RPGCloneBuilds/Grounding32/RPG-Clone-Windows-2026-12-23-Grounding32.zip).
+
+Check all [nine trade NPCs](../Docs/Highlands29.md#at-oathfire) after entering the zone. Durgan and Velara had the largest drop from their original positions. Select each vendor, turn them by talking from different sides and check that the boots and targeting ring remain on the ground. All four vendors and five profession trainers now use the same placement routine. Their models align with the terrain independently of the interaction capsules.
+
+Both strict builds passed. The release check matched 2,064 compiled methods. All 235 focused Unity tests and 20 backend tests passed. Across 16 sampled idle poses per site the soles cleared the terrain by 0.5–9 mm. Windows startup, ZIP integrity, live database and login checks, mail authorization and 732/732 navigation agents passed. No authenticated gameplay session was run.
+
+The empty-realm switch verified `/var/backups/rpg-clone/grounding32-switch-20261224T024301Z/20261224T024301Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261223-grounding32/Api/switch_grounding.sh rollback` restores Oathfire 31 with the live database. Use the matching clients. The forward command takes `highlands`.
+
+### Previous Oathfire 31 deployment
+
+Release `dedicated-20261223-oathfire31`, game protocol 31. Everyone needs the matching [Windows client](D:/Unity/RPGCloneBuilds/Oathfire31/Client/RPG%20Clone.exe) or the extracted [Windows ZIP](D:/Unity/RPGCloneBuilds/Oathfire31/RPG-Clone-Windows-2026-12-23-Oathfire31.zip).
+
+Oathfire's shops and trainers remain under the western canopy. Check that the district pin is absent on both maps. Eight of the [27 enchantments](../Docs/Oathfire-enchanting.md) have new effects and reagent costs. Equipped gear and learned lessons retain their identifiers. Check Shield +2% Block Chance at skill 32 and 2H Weapon +2% Melee Crit at skill 50 with Shift comparison, then equip and reconnect.
+
+Both strict builds passed. The release comparison matched 2,051 compiled methods and all 27 packaged enchantments. The 224 focused Unity tests and 20 backend tests passed. An expanded 233-test run had one failure opening the unshipped Orcish Starter Valley scene, which references a missing Horncrest Lodge prefab. The Windows startup, ZIP integrity, database, login enforcement, mail authorization and 732/732 navigation agent checks passed. No authenticated playtest was run.
+
+The empty-realm switch verified `/var/backups/rpg-clone/oathfire31-switch-20261223T233615Z/20261223T233615Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261223-oathfire31/Api/switch_oathfire.sh rollback` restores Enchantments 30 with the live database. The previous client and server interpret the same eight IDs using their former bonuses. The forward command takes `highlands`.
+
+### Previous Enchantments 30 deployment
+
+Release `dedicated-20261223-enchantments30`, game protocol 30. All players need the matching [Windows client](D:/Unity/RPGCloneBuilds/Enchantments30/Client/RPG%20Clone.exe) or the extracted [Windows ZIP](D:/Unity/RPGCloneBuilds/Enchantments30/RPG-Clone-Windows-2026-12-23-Enchantments30.zip).
+
+Ilyra's [enchanting guide](../Docs/Oathfire-enchanting.md) lists all 27 enchants. The ten lessons missing from Highlands 29 retain their saved IDs and now target obtainable equipment. A character who already learned a lesson can select it under the new slot. To check a new lesson, train Wand +1 Intellect at skill 8, spend one Glimmer Dust on a wand, then reconnect and check the tooltip.
+
+Both strict builds passed. The client and server matched on 2,027 compiled methods and all 27 packaged enchants. All 155 targeted Unity tests and 20 backend tests passed. The Windows startup and ZIP checks passed. Both services, database integrity, login enforcement, mail authorization and 732/732 navigation agents passed live checks. No authenticated gameplay session was run.
+
+The empty-realm switch verified `/var/backups/rpg-clone/enchantments30-switch-20261223T231625Z/20261223T231625Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261223-enchantments30/Api/switch_enchantments.sh rollback` restores Highlands 29 with the live database. Protocol 29 lacks the ten restored recipes. Check for affected items before rollback and keep affected characters offline until their items can be resolved. The forward command takes `highlands`.
+
+### Previous Highlands 29 deployment
+
+Release `dedicated-20261223-highlands29`, game protocol 29. Everyone needs the matching [Windows client](D:/Unity/RPGCloneBuilds/Highlands29/Client/RPG%20Clone.exe) or the full [Windows ZIP](D:/Unity/RPGCloneBuilds/Highlands29/RPG-Clone-Windows-2026-12-23-Highlands29.zip).
+
+The [Highlands 29 playtest guide](../Docs/Highlands29.md) covers casting, combat exit, enemy visuals, NPC selection, the western Oathfire Trade District, enchanting, Shift comparisons, Frostbolt and Galestride.
+
+Both strict builds passed. The release check matched 1,985 compiled methods. All 145 targeted EditMode tests and 20 backend tests passed. The packaged data checks covered 17 enchantments, the slow and the potion duration. Windows startup and ZIP integrity passed. Both live services, login enforcement, SQLite integrity, mail authorization and 732/732 navigation agents passed verification. No authenticated gameplay session was run.
+
+The empty-realm switch verified `/var/backups/rpg-clone/highlands29-switch-20261223T222843Z/20261223T222843Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261223-highlands29/Api/switch_highlands.sh rollback` restores Mail 28 with the live database. Use matching Mail 28 clients. The forward command takes `highlands`.
+
+### Previous Mail 28 deployment
+
+Release `dedicated-20261223-mail28`, game protocol 28. Use the [Windows client](D:/Unity/RPGCloneBuilds/Mail28/Client/RPG%20Clone.exe) or extract the full [Windows ZIP](D:/Unity/RPGCloneBuilds/Mail28/RPG-Clone-Windows-2026-12-23-Mail28.zip). All players need the matching client.
+
+Right-click the [Oathfire mailbox](../Docs/Oathfire-mail.md) near Branna at X 2078, Z 469. The realm stores mail for logged-out characters, including alts. For an end-to-end check, send an item and coins to an alt, switch characters, verify the unread indicator, Shift-click the inbox row and check the balances again after reconnecting.
+
+Both strict builds passed. The comparison matched 1,155 compiled methods and both packages contained the mailbox prefab. All 24 targeted Unity tests and 20 backend tests passed. The Windows startup and archive checks passed. The live services passed database integrity, name-index coverage, login and mail authorization checks with 732/732 navigation agents on the mesh. No authenticated mail exchange was run.
+
+The migration rehearsal preserved the roster. The empty-realm switch verified `/var/backups/rpg-clone/mail28-switch-20261223T202517Z/20261223T202518Z.sqlite`. The previous release is Frostbolt 27. Emergency rollback on an empty realm uses `sudo /opt/rpg-clone/releases/dedicated-20261223-mail28/Api/switch_mail.sh rollback` with matching clients. Protocol 27 cannot access pending mail or enforce mail-related character deletion checks. The switch script's lease check uses a numbered SQLite parameter that needs updating before a Python 3.14 upgrade.
+
+### Previous Frostbolt 27 deployment
+
+Release `dedicated-20261223-frostbolt27`, game protocol 27. [Windows client](D:/Unity/RPGCloneBuilds/Frostbolt27/Client/RPG%20Clone.exe) and [Windows ZIP](D:/Unity/RPGCloneBuilds/Frostbolt27/RPG-Clone-Windows-2026-12-23-Frostbolt27.zip).
+
+Izra Cinderlight teaches Frostbolt at level 5 and Flamestrike at level 9 for 125 copper each. Existing learned spells stay with the character. Frostbolt costs 15 mana and casts in 1.6 seconds. It deals 15 plus 50% of spell damage and refreshes a six-second 20% slow on impact. Fireball costs 20 mana. See the [Frostbolt visual study](../Docs/SpellVFX.md#frostbolt).
+
+Both strict builds passed. The release comparison matched 878 compiled methods and the packed data checks verified flight, damage, mana, cast times, slow and trainer progression on both platforms. The Windows package also passed shader, prefab, icon, startup and ZIP checks. All 112 targeted Unity tests and ten backend tests passed. No authenticated combat session was run.
+
+The empty-realm switch verified a backup in `/var/backups/rpg-clone/frostbolt27-switch-20261223T194631Z`. Both services, login enforcement, SQLite integrity and 732/732 navigation agents passed live checks. For emergency rollback on an empty realm, run `sudo /opt/rpg-clone/releases/dedicated-20261223-frostbolt27/Api/switch_frostbolt.sh rollback` with matching Corpse 26 clients. Protocol 26 cannot resolve a learned Frostbolt. Keep affected characters offline on the older release to preserve their spell and action bar data.
+
+### Previous Corpse 26 deployment
+
+Release `dedicated-20261223-corpse26`, game protocol 26. [Windows client](D:/Unity/RPGCloneBuilds/Corpse26/Client/RPG%20Clone.exe).
+
+Corpse picking now compensates for imported model scale and places fallen creatures against the ground under the torso. The regression test sampled 36 rays at each of 708 Highlands placements with creature death animations, including 147 wolves. Each placement returned at least 25 body hits before the terrain. All 87 targeted EditMode tests and ten backend tests passed. The strict client and server builds matched across 540 checked methods. Loot generation, transfer, skinning and interaction range matched the previous compiled release. Client startup and ZIP integrity passed. No authenticated gameplay session was run.
+
+The empty-realm deployment verified a backup under `/var/backups/rpg-clone/corpse26-switch-20261223T182958Z`. Both services, authentication enforcement, database integrity and 732/732 navigation agents passed live checks. For an empty-realm rollback to Bank 25 use `sudo /opt/rpg-clone/releases/dedicated-20261223-corpse26/Api/switch_corpse.sh rollback` and the matching Bank 25 clients.
+
+### Previous Bank 25 deployment
+
+Release `dedicated-20261223-bank25`, protocol 25. [Bank 25 client](D:/Unity/RPGCloneBuilds/Bank25/Client/RPG%20Clone.exe).
+
+See [Oathfire bank and interaction changes](../Docs/Oathfire-bank.md) for Branna, bank bags, action bars, crafting targets, herb timers, loot and Charge. The matching strict builds include 210 items, 25 abilities and 44 quests. All 86 targeted EditMode checks, ten backend tests and a separate database test for private storage and reconnect passed. The release comparison matched 509 compiled methods, including the Charge coroutine. Client startup and archive checks passed. Both live services, authentication enforcement, SQLite integrity and 732/732 navigation agents were verified. No authenticated gameplay session was run.
+
+The empty-realm switch verified a backup under `/var/backups/rpg-clone/bank25-switch-20261223T180418Z`. The deployment script `/opt/rpg-clone/releases/dedicated-20261223-bank25/Api/switch_bank.sh` refuses rollback to protocol 24 if characters have purchased bank slots or stored items. Preserve protocol 25 bank data and profession shortcuts when deploying follow-up builds.
+
+### Previous Enchanting 24 deployment
+
+Release `dedicated-20261223-enchanting24`, game protocol 24. Launch `D:/Unity/RPGCloneBuilds/Enchanting24/Client/RPG Clone.exe` or extract the full `RPG-Clone-Windows-2026-12-23-Enchanting24.zip` from that folder. Everyone joining the realm needs this client.
+
+[Oathfire Enchanting](../Docs/Oathfire-enchanting.md) covers Ilyra, training, disenchanting, imprints and all 27 permanent enchantments. Both strict builds contain 210 items, 25 abilities and 44 quests. The packed Enchanting data and 325 compiled methods matched. All 12 Enchanting EditMode cases and ten backend tests passed. Windows startup, package integrity, service health, login enforcement, database integrity and 732/732 navigation agents were verified. No authenticated play session was run.
+
+The empty-realm switch verified a backup in `/var/backups/rpg-clone/enchanting24-switch-20261223T171214Z`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261223-enchanting24/Api/switch_enchanting.sh rollback` restores Alchemy 22. Use `enchanting` to switch forward. Both directions retain the live database. Keep players offline during rollback because Alchemy 22 cannot resolve the new materials or equipment IDs. Older saves have no vendor provenance. Purchases starting with protocol 24 retain their vendor origin through trading and enchanting.
+
+### Previous Alchemy 22 deployment
+
+Release `dedicated-20261223-alchemy22` used protocol 22. Its matching client remains in `D:/Unity/RPGCloneBuilds/Alchemy22/Client/`.
+
+[Oathfire Alchemy](../Docs/Oathfire-alchemy.md) lists the ten recipes, trainer location and connected gameplay checks. Both strict builds include 203 items, 25 abilities and 44 quests. The packed brew settings and 308 compiled methods matched. All 62 targeted EditMode tests and ten backend tests passed. Windows startup, release hashes, both services, login enforcement, database integrity and 732/732 navigation agents were verified. Deployment checks did not include an authenticated play session.
+
+The empty-realm switch verified a backup in `/var/backups/rpg-clone/alchemy22-switch-20261223T152500Z`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261223-alchemy22/Api/switch_alchemy.sh rollback` restores Party 21. Use `alchemy` to switch forward. Both directions retain the live database. Keep players offline during rollback because Party 21 cannot resolve Alchemy items.
+
+### Previous Party 21 deployment
+
+Release `dedicated-20261223-party21` used protocol 21. Its matching client remains in `D:/Unity/RPGCloneBuilds/Party21/Client/`.
 
 [Party 21 gameplay changes and connected acceptance](PARTY21.md) covers bag deletion, shortcut removal, melee dueling, player steering, Charge and party rewards. Strict builds succeeded with 283 matching compiled methods. All eight new EditMode checks and ten backend tests passed. The suite passed 383 of 397 checks with the same 14 failures as Armor 20. Windows startup, release hashes, both services, login enforcement and 732/732 navigation agents were verified. No authenticated multiplayer session was run during deployment.
 

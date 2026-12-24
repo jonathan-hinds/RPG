@@ -54,6 +54,7 @@ namespace RPGClone.Animation
         private MMOEnemyController enemy;
         private MMOEnemyGrounding grounding;
         private float restHeight;
+        private float corpseLift;
 
         private void Awake()
         {
@@ -164,10 +165,35 @@ namespace RPGClone.Animation
             if (!enemy || !visualRoot || visualRoot == transform || !animationSet
                 || Multiplayer.MMORealmConfiguration.IsServerProcess) return;
             Vector3 local = visualRoot.localPosition;
-            float height = restHeight + grounding.Sample(transform) + animationSet.EnemyGroundOffset;
+            float height = GroundedHeight() + corpseLift;
             if (Mathf.Abs(local.y - height) <= .0001f) return;
             local.y = height;
             visualRoot.localPosition = local;
+        }
+
+        private float GroundedHeight() => restHeight + grounding.Sample(transform) + animationSet.EnemyGroundOffset;
+
+        // Death clips can roll the torso away from the feet and below the floor.
+        // Sample under the fallen body and move only the visual rig and its pick surface.
+        internal float GroundCorpse(Bounds body)
+        {
+            if (!dead || !visualRoot || visualRoot == transform || !animationSet) return 0f;
+            Vector3 probe = body.center;
+            probe.y = transform.position.y;
+            if (!MMOEnemyGrounding.TryGround(probe, out var ground)) return 0f;
+
+            // Allow some floor contact and cap the correction for tall bosses.
+            // Solve from rest every time so repeated bakes don't accumulate height.
+            float clearance = Mathf.Min(.25f, body.extents.y * .72f);
+            float previous = visualRoot.position.y;
+            float desiredY = previous + ground.point.y + clearance - body.center.y;
+            Vector3 local = visualRoot.localPosition;
+            float baseline = GroundedHeight();
+            float scale = transform.lossyScale.y;
+            corpseLift = Mathf.Clamp((desiredY - transform.position.y) / scale - baseline, 0f, .55f / scale);
+            local.y = baseline + corpseLift;
+            visualRoot.localPosition = local;
+            return visualRoot.position.y - previous;
         }
 
         public void Configure(MMOCreatureAnimationSet newAnimationSet, Animator newAnimator, Transform newVisualRoot)
@@ -493,6 +519,7 @@ namespace RPGClone.Animation
         private void ResetAfterRespawn()
         {
             dead = false;
+            corpseLift = 0f;
             layeredMovementState.Reset();
             nextAttackIndex = 0;
             attackPriorityUntil = 0f;

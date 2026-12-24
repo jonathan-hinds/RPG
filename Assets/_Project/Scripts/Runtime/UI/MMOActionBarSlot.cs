@@ -9,7 +9,9 @@ namespace RPGClone.UI
     {
         Empty,
         Ability,
-        Item
+        Item,
+        Profession,
+        Disenchant
     }
 
     [Serializable]
@@ -18,12 +20,23 @@ namespace RPGClone.UI
         public MMOActionBarSlotBindingType bindingType = MMOActionBarSlotBindingType.Empty;
         public MMOAbilityDefinition ability;
         public MMOItemDefinition item;
+        public Crafting.MMOProfession profession;
+        public bool Disenchant => bindingType == MMOActionBarSlotBindingType.Disenchant;
+        public void SetProfession(Crafting.MMOProfession job, bool disenchant)
+        {
+            ClearBinding();
+            if (!job) return;
+            profession = job;
+            bindingType = disenchant ? MMOActionBarSlotBindingType.Disenchant : MMOActionBarSlotBindingType.Profession;
+        }
+
         public Key key = Key.None;
 
-        public bool IsEmpty => bindingType == MMOActionBarSlotBindingType.Empty || (ability == null && item == null);
+        public bool IsEmpty => bindingType == MMOActionBarSlotBindingType.Empty || (ability == null && item == null && !profession);
 
         public void SetAbility(MMOAbilityDefinition newAbility)
         {
+            profession = null;
             ability = newAbility;
             item = null;
             bindingType = ability != null ? MMOActionBarSlotBindingType.Ability : MMOActionBarSlotBindingType.Empty;
@@ -31,6 +44,7 @@ namespace RPGClone.UI
 
         public void SetItem(MMOItemDefinition newItem)
         {
+            profession = null;
             item = newItem;
             ability = null;
             bindingType = item != null ? MMOActionBarSlotBindingType.Item : MMOActionBarSlotBindingType.Empty;
@@ -47,10 +61,12 @@ namespace RPGClone.UI
             bindingType = source.bindingType;
             ability = source.ability;
             item = source.item;
+            profession = source.profession;
         }
 
         public void ClearBinding()
         {
+            profession = null;
             bindingType = MMOActionBarSlotBindingType.Empty;
             ability = null;
             item = null;

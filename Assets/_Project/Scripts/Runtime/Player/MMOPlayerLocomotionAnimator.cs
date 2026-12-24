@@ -161,6 +161,26 @@ namespace RPGClone.Player
         private float movingLandingReturnTime = float.PositiveInfinity;
 
         public bool IsSwimming => locomotionSource != null && locomotionSource.IsSwimming;
+        private float remoteChargeUntil;
+        private bool fastRun;
+        private float previousSpeed;
+        internal bool Charging => (motor && motor.PlayingCharge) || Time.unscaledTime < remoteChargeUntil;
+        internal void SetRemoteCharge(bool active) => remoteChargeUntil = active ? Time.unscaledTime + 4.1f : 0;
+
+        private void SetFastRun(bool active)
+        {
+            if (active == fastRun || !animator) return;
+            fastRun = active;
+            if (active)
+            {
+                previousSpeed = animator.speed;
+                animator.speed = 2.35f;
+                ResetJumpTriggers();
+                animator.CrossFadeInFixedTime(LocomotionStateHash, .04f, 0);
+            }
+            else animator.speed = previousSpeed;
+        }
+
         public float CurrentPlanarSpeed => locomotionSource != null
             ? Mathf.Max(0f, locomotionSource.CurrentPlanarSpeed)
             : motor != null ? Mathf.Max(0f, motor.CurrentPlanarSpeed) : 0f;
@@ -195,6 +215,15 @@ namespace RPGClone.Player
                     ResetJumpTriggers();
                     animator.CrossFadeInFixedTime(LocomotionStateHash, .12f, 0);
                 }
+            }
+            SetFastRun(Charging);
+            if (fastRun)
+            {
+                animator.SetFloat(MoveSpeedHash, 1f);
+                interaction.Request(MMOGroundPose.Standing);
+                interaction.Tick(animator, true, false, Time.deltaTime);
+                UpdateVisualYaw(0);
+                return;
             }
             bool moving = swimming || locomotionSource.IsGrounded;
             float planarSpeed = moving ? locomotionSource.CurrentPlanarSpeed : 0f;
@@ -234,6 +263,7 @@ namespace RPGClone.Player
         {
             UnsubscribeFromMotor();
             ClearUpperBodyCounterYaw();
+            SetFastRun(false);
             interaction.Reset();
             if (visualRoot != null) visualRoot.localPosition -= swimOffset;
             swimOffset = Vector3.zero;
@@ -555,6 +585,7 @@ namespace RPGClone.Player
 
             UnsubscribeFromMotor();
             locomotionSource = newLocomotionSource;
+            SetFastRun(false);
             interaction.Reset();
             ApplyClipOverrides();
             currentVisualYaw = 0f;

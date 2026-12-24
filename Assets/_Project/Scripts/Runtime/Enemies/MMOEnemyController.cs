@@ -72,6 +72,7 @@ namespace RPGClone.Enemies
         private Vector3 lastChaseTargetPosition;
         private Coroutine despawnRoutine;
         private MMOCombatant lastDamageSource;
+        private readonly Dictionary<MMOCharacterIdentity, float> attackThreat = new();
         private Renderer[] renderers;
         private Collider[] colliders;
         private bool respawning;
@@ -173,7 +174,7 @@ namespace RPGClone.Enemies
                 return;
             }
 
-            if (leashState.Phase == MMOEnemyLeashPhase.Engaged && currentTarget == null)
+            if (leashState.Phase == MMOEnemyLeashPhase.Engaged && !IsValidTarget(currentTarget) && !TryRetarget())
             {
                 BeginReturnHome();
                 return;
@@ -318,6 +319,7 @@ namespace RPGClone.Enemies
                 snapshot.castNormalizedProgress);
 
             SetPresentationActive(snapshot.runtimeState != EnemyRuntimeState.Respawning);
+            if (lootableCorpse) lootableCorpse.SetCorpsePicking(IsCorpse, colliders);
             if (bandit) bandit.ApplyRemote(snapshot, currentTarget);
             identity.SetSelectable(snapshot.runtimeState == EnemyRuntimeState.Alive);
             if (agent != null)
@@ -713,6 +715,9 @@ namespace RPGClone.Enemies
             }
         }
 
+        internal bool HoldsThreat(MMOCharacterIdentity player) =>
+            IsInCombat && (currentTarget == player || attackThreat.ContainsKey(player));
+
         private void EnterCombat(MMOCharacterIdentity target)
         {
             if (!IsValidTarget(target) || !leashState.BeginEngagement(transform.position, Time.time))
@@ -747,8 +752,25 @@ namespace RPGClone.Enemies
             SetReturnDestination();
         }
 
+        private bool TryRetarget()
+        {
+            float highest = 0;
+            MMOCharacterIdentity next = null;
+            foreach (var pair in attackThreat)
+            {
+                if (pair.Value <= highest || !IsValidTarget(pair.Key)) continue;
+                highest = pair.Value;
+                next = pair.Key;
+            }
+            if (!next) return false;
+            if (!ReferenceEquals(currentTarget, null)) attackThreat.Remove(currentTarget);
+            EnterCombat(next);
+            return currentTarget == next;
+        }
+
         private void ClearCombat(bool evading)
         {
+            attackThreat.Clear();
             shoreArrival = shoreApproach = -1;
             committedUntil = 0f;
             StopMoving();
@@ -837,11 +859,17 @@ namespace RPGClone.Enemies
                 return;
             }
 
+            if (!IsAuthorityOwner || amount <= 0) return;
             lastDamageSource = source;
-            bool acquired = currentTarget != source.Identity;
-            EnterCombat(source.Identity);
-            if (amount > 0 && IsAuthorityOwner && CanReceiveHostileActions)
+            if (CanReceiveHostileActions && IsValidTarget(source.Identity))
             {
+                // Credit stays with the actual damage source. Threat is accumulated at impact.
+                attackThreat.TryGetValue(source.Identity, out float score);
+                score += amount * source.Identity.Stats.AttackThreatMultiplier;
+                attackThreat[source.Identity] = score;
+                bool acquired = currentTarget != source.Identity;
+                if (!currentTarget || !attackThreat.TryGetValue(currentTarget, out float held) || score > held)
+                    EnterCombat(source.Identity);
                 leashState.RecordCombatActivity(transform.position, Time.time);
                 // The AI update may already have run this tick. Start the approach
                 // at impact without releasing an ability inside a damage callback.

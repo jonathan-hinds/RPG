@@ -52,9 +52,26 @@ namespace RPGClone.UI
             Refresh();
         }
 
+        private MMOInventoryContainer subscribed;
+        private bool inventoryDirty;
+        private void InventoryChanged() => inventoryDirty = true;
+        private void OnDisable()
+        {
+            if (subscribed) subscribed.Changed -= InventoryChanged;
+            subscribed = null;
+        }
+
         private void Update()
         {
-            Keyboard keyboard = Keyboard.current;
+            if (!inventory && abilitySystem) inventory = abilitySystem.GetComponent<MMOInventoryContainer>();
+            if (subscribed != inventory)
+            {
+                if (subscribed) subscribed.Changed -= InventoryChanged;
+                subscribed = inventory;
+                if (subscribed) subscribed.Changed += InventoryChanged;
+                inventoryDirty = true;
+            }
+            Keyboard keyboard = MMOMailPresenter.Typing ? null : Keyboard.current;
             for (int i = 0; keyboard != null && i < slots.Count; i++)
             {
                 Key key = slots[i].key;
@@ -64,7 +81,7 @@ namespace RPGClone.UI
                 }
             }
 
-            if (shownTracking != Tracking || displayedAttack != autoAttackController?.ActiveAttack
+            if (inventoryDirty || shownTracking != Tracking || displayedAttack != autoAttackController?.ActiveAttack
                 || displayedOutOfReach != AutoAttackOutOfReach)
                 Refresh();
             else
@@ -101,6 +118,13 @@ namespace RPGClone.UI
 
             MMOAbilityDefinition ability = slots[index].ability;
             MMOItemDefinition item = slots[index].item;
+            if (slots[index].profession && abilitySystem)
+            {
+                var canvas = GetComponentInParent<Canvas>();
+                if (canvas) MMOCraftingPresenter.Open(canvas.rootCanvas.transform, abilitySystem.GetComponent<Crafting.MMOCrafting>(),
+                    slots[index].profession, slots[index].Disenchant);
+                return;
+            }
             if (ability == null && item == null)
             {
                 return;
@@ -146,7 +170,7 @@ namespace RPGClone.UI
 
                 for (int i = 0; i < slots.Count; i++)
                 {
-                    if (slots[i].ability != null)
+                    if (!slots[i].IsEmpty)
                     {
                         continue;
                     }
@@ -195,6 +219,8 @@ namespace RPGClone.UI
             }
 
             MMOGameTooltipPresenter.HideTooltip();
+            if (slot.profession)
+                return MMOProfessionDrag.Begin(slot.profession, slot.Disenchant, eventData, owner, this, index);
             string label = slot.bindingType == MMOActionBarSlotBindingType.Item
                 ? slot.item.DisplayName
                 : slot.ability.DisplayName;
@@ -218,10 +244,10 @@ namespace RPGClone.UI
             return payload.IsValid
                 && targetIndex >= 0
                 && targetIndex < slots.Count
-                && payload.Category is MMOSlotContentCategory.Ability
+                && (payload.Profession || (payload.Category is MMOSlotContentCategory.Ability
                     or MMOSlotContentCategory.Item
                     or MMOSlotContentCategory.Equipment
-                && (payload.Ability != null || payload.Item != null);
+                && (payload.Ability != null || payload.Item != null)));
         }
 
         public void ClearDraggedBinding(int index, MMOSlotDragPayload payload)
@@ -229,7 +255,7 @@ namespace RPGClone.UI
             if (!payload.IsValid || payload.SourceActionBar != this || payload.SourceSlotIndex != index
                 || index < 0 || index >= slots.Count) return;
             var slot = slots[index];
-            if (slot.ability != payload.Ability || slot.item != payload.Item) return;
+            if (slot.ability != payload.Ability || slot.item != payload.Item || slot.profession != payload.Profession) return;
             slot.ClearBinding();
             BindingChanged();
         }
@@ -260,7 +286,8 @@ namespace RPGClone.UI
             }
             else
             {
-                if (payload.Item != null)
+                if (payload.Profession) slots[targetIndex].SetProfession(payload.Profession, payload.Disenchant);
+                else if (payload.Item != null)
                 {
                     slots[targetIndex].SetItem(payload.Item);
                 }
@@ -322,17 +349,10 @@ namespace RPGClone.UI
 
             MMOActionBarSlot first = slots[firstIndex];
             MMOActionBarSlot second = slots[secondIndex];
-            MMOActionBarSlotBindingType firstType = first.bindingType;
-            MMOAbilityDefinition firstAbility = first.ability;
-            MMOItemDefinition firstItem = first.item;
-
-            first.bindingType = second.bindingType;
-            first.ability = second.ability;
-            first.item = second.item;
-
-            second.bindingType = firstType;
-            second.ability = firstAbility;
-            second.item = firstItem;
+            var temp = new MMOActionBarSlot();
+            temp.CopyBindingFrom(first);
+            first.CopyBindingFrom(second);
+            second.CopyBindingFrom(temp);
         }
 
         private void BuildIfNeeded()
@@ -343,7 +363,7 @@ namespace RPGClone.UI
             RectTransform root = (RectTransform)transform;
             if (!hasAuthoredLayout && !MMOHudStyle.Enabled)
             {
-                Vector2 requiredSize = new((48f * slotCount) + (4f * (slotCount - 1)) + 12f, 56f);
+                Vector2 requiredSize = new(52f * DefaultSlotCount + 8f, slotCount > DefaultSlotCount ? 108f : 56f);
                 root.sizeDelta = new Vector2(
                     Mathf.Max(root.sizeDelta.x, requiredSize.x),
                     Mathf.Max(root.sizeDelta.y, requiredSize.y));
@@ -398,7 +418,7 @@ namespace RPGClone.UI
                 rectTransform.anchorMin = new Vector2(0f, 0.5f);
                 rectTransform.anchorMax = new Vector2(0f, 0.5f);
                 rectTransform.pivot = new Vector2(0f, 0.5f);
-                rectTransform.anchoredPosition = new Vector2(6f + index * 52f, 0f);
+                rectTransform.anchoredPosition = new Vector2(6f + (index % DefaultSlotCount) * 52f, slotCount > DefaultSlotCount ? -26f + index / DefaultSlotCount * 52f : 0f);
                 rectTransform.sizeDelta = new Vector2(48f, 48f);
             }
 
@@ -446,6 +466,7 @@ namespace RPGClone.UI
         private void Refresh()
         {
             BuildIfNeeded();
+            inventoryDirty = false;
             shownTracking = Tracking;
             displayedAttack = autoAttackController?.ActiveAttack;
             displayedOutOfReach = AutoAttackOutOfReach;
@@ -459,10 +480,18 @@ namespace RPGClone.UI
                 string keybinding = slots[i].key == Key.None ? string.Empty : GetKeyLabel(slots[i].key);
                 bool active = hasAbility && (ability == shownTracking || ability == displayedAttack);
                 MMOSlotPresentation presentation;
-                if (hasItem)
+                var jobTooltip = buttons[i].GetComponent<MMOProfessionTooltipTrigger>();
+                if (slot.profession && !jobTooltip) jobTooltip = buttons[i].gameObject.AddComponent<MMOProfessionTooltipTrigger>();
+                if (jobTooltip) jobTooltip.Configure(slot.profession, abilitySystem ? abilitySystem.GetComponent<Crafting.MMOCrafting>() : null, slot.Disenchant);
+                if (slot.profession)
+                {
+                    presentation = new MMOSlotPresentation(icon: slot.Disenchant ? slot.profession.Find("disenchant").Icon : slot.profession.icon,
+                        secondaryText: keybinding);
+                }
+                else if (hasItem)
                 {
                     int quantity = inventory != null ? inventory.CountItem(item) : 0;
-                    presentation = MMOItemSlotAdapter.Present(item, quantity, false, keybinding);
+                    presentation = MMOItemSlotAdapter.Present(item, quantity, false, keybinding, quantity == 0, item.MaxStackSize > 1 || quantity != 1);
                 }
                 else if (hasAbility)
                 {
@@ -493,8 +522,14 @@ namespace RPGClone.UI
         private void UpdateCooldowns()
         {
             int count = Mathf.Min(slots.Count, sharedSlotViews.Count);
+            var buffs = inventory ? inventory.GetComponent<Buffs.MMOCharacterBuffController>() : null;
             for (int i = 0; i < count; i++)
             {
+                if (slots[i].bindingType == MMOActionBarSlotBindingType.Item)
+                {
+                    sharedSlotViews[i].SetItemCooldown(buffs, slots[i].item);
+                    continue;
+                }
                 MMOAbilityDefinition ability = slots[i].ability;
                 bool isAutoAttack = ability != null && ability.IsAutoAttack && autoAttackController != null && ability == autoAttackController.ActiveAttack;
                 float remaining = abilitySystem == null
@@ -526,6 +561,7 @@ namespace RPGClone.UI
                 slots.Add(new MMOActionBarSlot());
             }
 
+            for (int i = DefaultSlotCount; i < slots.Count; i++) if (slots[i] != null) slots[i].key = Key.None;
             foreach (MMOActionBarSlot slot in slots)
             {
                 if (slot == null)
@@ -533,6 +569,8 @@ namespace RPGClone.UI
                     continue;
                 }
 
+                if (slot.profession && slot.bindingType is MMOActionBarSlotBindingType.Profession or MMOActionBarSlotBindingType.Disenchant)
+                    continue;
                 if (slot.bindingType == MMOActionBarSlotBindingType.Empty)
                 {
                     if (slot.ability != null)
@@ -571,7 +609,7 @@ namespace RPGClone.UI
             return value.StartsWith("Digit") ? value["Digit".Length..] : value;
         }
 
-        private static string FormatCooldown(float seconds)
+        internal static string FormatCooldown(float seconds)
         {
             return seconds >= 10f ? Mathf.CeilToInt(seconds).ToString() : seconds.ToString("0.0");
         }

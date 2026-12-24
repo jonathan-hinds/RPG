@@ -12,7 +12,7 @@ namespace RPGClone.Characters
 
         private MMOCharacterIdentity identity;
         private MMOCombatant combatant;
-        private float nextRegenTime;
+        private float nextRegenTime, nextManaPulse;
         private float nextAllowedRegenTime;
 
         private void Awake()
@@ -38,7 +38,17 @@ namespace RPGClone.Characters
         {
             if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly) return;
             EnsureReferences();
-            if (identity == null || combatant == null || !combatant.IsAlive || Time.time < nextAllowedRegenTime || Time.time < nextRegenTime)
+            if (!identity || !combatant) return;
+            int pulse = identity.Stats?.ManaPerFive ?? 0;
+            if (!combatant.IsAlive || pulse <= 0) nextManaPulse = 0;
+            else if (nextManaPulse == 0) nextManaPulse = Time.time + 5f;
+            else if (Time.time >= nextManaPulse)
+            {
+                nextManaPulse += 5f;
+                if (identity.Mana.CurrentValue < identity.Mana.MaxValue)
+                    identity.Mana.SetCurrent(identity.Mana.CurrentValue + pulse);
+            }
+            if (!combatant.IsAlive || Time.time < nextAllowedRegenTime || Time.time < nextRegenTime)
             {
                 return;
             }

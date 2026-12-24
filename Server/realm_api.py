@@ -108,9 +108,10 @@ class RealmApplication:
                 raise RealmError("Method not allowed", 405)
             if path == "/internal/consume":
                 return self.store.consume(body.get("ticket", ""))
+            if path == "/internal/mail":
+                return self.store.mail(body)
             if path == "/internal/checkpoint":
-                self.store.checkpoint(body)
-                return {"ok": True}
+                return {"ok": True, "unread": self.store.checkpoint(body)}
             if path == "/internal/release":
                 self.store.release(body.get("lease", ""))
                 return {"ok": True}
@@ -216,7 +217,10 @@ def main():
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     context.minimum_version = ssl.TLSVersion.TLSv1_2
     context.load_cert_chain(config / "realm.crt", config / "realm.key")
-    Server(("0.0.0.0", 8443), app, context).serve_forever(poll_interval=0.5)
+    try:
+        Server(("0.0.0.0", 8443), app, context).serve_forever(poll_interval=0.5)
+    finally:
+        app.store.close()
 
 
 if __name__ == "__main__":

@@ -27,12 +27,18 @@ namespace RPGClone.UI
         private Func<MMOTooltipContent> liveContentProvider;
         private float nextLiveRefreshTime;
         private int displayedContentHash;
+        private MMOGameTooltipPresenter comparison;
+        private bool isComparison;
+        private bool shiftHeld;
+        private const float PanelGap = 7f;
+        private static bool Comparing => Keyboard.current?.shiftKey.isPressed == true;
 
         public static MMOGameTooltipPresenter Instance { get; private set; }
         public Vector2 CurrentSize => root != null ? root.sizeDelta : Vector2.zero;
 
         private void Awake()
         {
+            if (isComparison) return;
             Instance = this;
             canvas = GetComponentInParent<Canvas>();
             theme ??= MMOTooltipTheme.LoadDefault();
@@ -50,13 +56,15 @@ namespace RPGClone.UI
 
         private void Update()
         {
-            if (!gameObject.activeSelf)
+            if (isComparison || !gameObject.activeSelf)
             {
                 return;
             }
 
             FollowCursor();
-            if (liveContentProvider == null || Time.unscaledTime < nextLiveRefreshTime)
+            bool changed = shiftHeld != Comparing;
+            shiftHeld = Comparing;
+            if (liveContentProvider == null || (!changed && Time.unscaledTime < nextLiveRefreshTime))
             {
                 return;
             }
@@ -81,15 +89,19 @@ namespace RPGClone.UI
             displayedContentHash = contentHash;
         }
 
-        public static void ShowItem(MMOItemDefinition item, Vector2 screenPosition)
+        public static void ShowItem(MMOItemDefinition item, Vector2 screenPosition, bool compare = true)
         {
             MMOQuestLog questLog = null;
             MMOGameplaySessionService.LocalPlayer.TryGetComponent(out questLog);
             MMOCharacterIdentity viewer = MMOGameplaySessionService.LocalPlayer.Identity;
-            Func<MMOTooltipContent> provider = () => MMOTooltipContentBuilder.BuildItem(
-                item,
-                questLog,
-                viewerLevel: viewer != null ? viewer.Level : null);
+            Func<MMOTooltipContent> provider = () =>
+            {
+                int? level = viewer ? viewer.Level : null;
+                var content = MMOTooltipContentBuilder.BuildItem(item, questLog, viewerLevel: level);
+                if (compare && content != null && Comparing && viewer && item.IsEquipment)
+                    content.Comparison = MMOTooltipContentBuilder.BuildComparison(item, viewer.GetComponent<MMOCharacterEquipment>(), level);
+                return content;
+            };
             ResolvePresenter()?.Show(
                 provider.Invoke(),
                 screenPosition,
@@ -165,6 +177,7 @@ namespace RPGClone.UI
             theme ??= MMOTooltipTheme.LoadDefault();
             BuildIfNeeded();
             liveContentProvider = liveProvider;
+            shiftHeld = Comparing;
             lastScreenPosition = screenPosition;
             gameObject.SetActive(true);
             BuildContent(content);
@@ -269,6 +282,25 @@ namespace RPGClone.UI
 
         private void BuildContent(MMOTooltipContent content)
         {
+            if (content.Comparison != null)
+            {
+                if (!comparison)
+                {
+                    var panel = MMOUiFactory.CreateRect("Equipped Comparison", root);
+                    panel.gameObject.SetActive(false);
+                    comparison = panel.gameObject.AddComponent<MMOGameTooltipPresenter>();
+                    comparison.isComparison = true;
+                    comparison.canvas = canvas;
+                    comparison.theme = theme;
+                    comparison.BuildIfNeeded();
+                    panel.anchorMin = panel.anchorMax = panel.pivot = Vector2.up;
+                }
+                comparison.gameObject.SetActive(true);
+                comparison.BuildContent(content.Comparison);
+                comparison.ResizeToContent();
+            }
+            else if (comparison) comparison.gameObject.SetActive(false);
+
             MMOUiFactory.DestroyChildren(contentRoot);
             renderedLines.Clear();
             AddLine(new MMOTooltipLine(
@@ -411,7 +443,7 @@ namespace RPGClone.UI
 
             root.sizeDelta = new Vector2(
                 resolvedWidth,
-                Mathf.Clamp(totalHeight, 48f, theme.MaximumHeight));
+                isComparison ? Mathf.Max(48f, totalHeight) : Mathf.Clamp(totalHeight, 48f, theme.MaximumHeight));
             Canvas.ForceUpdateCanvases();
         }
 
@@ -481,23 +513,35 @@ namespace RPGClone.UI
             root.anchorMin = new Vector2(0.5f, 0.5f);
             root.anchorMax = new Vector2(0.5f, 0.5f);
             root.pivot = new Vector2(0f, 1f);
-            root.anchoredPosition = ClampToCanvas(localPosition + cursorOffset, canvasRect);
+            bool paired = comparison && comparison.gameObject.activeSelf;
+            Vector2 size = root.sizeDelta;
+            if (paired)
+            {
+                size.x += PanelGap + comparison.CurrentSize.x;
+                size.y = Mathf.Max(size.y, comparison.CurrentSize.y);
+            }
+            Rect rect = canvasRect.rect;
+            float padding = theme.HorizontalPadding;
+            float scale = Mathf.Clamp01(Mathf.Min((rect.width - 2 * padding) / size.x, (rect.height - 2 * padding) / size.y));
+            root.localScale = Vector3.one * scale;
+            size *= scale;
+            bool left = localPosition.x + cursorOffset.x + size.x > rect.xMax - padding;
+            float x = left ? localPosition.x - cursorOffset.x - size.x : localPosition.x + cursorOffset.x;
+            x = Mathf.Clamp(x, rect.xMin + padding, rect.xMax - size.x - padding);
+            float y = Mathf.Clamp(localPosition.y + cursorOffset.y, rect.yMin + size.y + padding, rect.yMax - padding);
+            if (paired)
+            {
+                float offset = left ? -comparison.CurrentSize.x - PanelGap : root.sizeDelta.x + PanelGap;
+                comparison.root.anchoredPosition = new Vector2(offset, 0);
+                if (left) x -= offset * scale;
+            }
+            root.anchoredPosition = new Vector2(x, y);
         }
 
         private static Vector2 GetCurrentPointerPosition()
         {
             Mouse mouse = Mouse.current;
             return mouse != null ? mouse.position.ReadValue() : (Vector2)Input.mousePosition;
-        }
-
-        private Vector2 ClampToCanvas(Vector2 position, RectTransform canvasRect)
-        {
-            Rect rect = canvasRect.rect;
-            Vector2 size = root.sizeDelta;
-            float padding = theme.HorizontalPadding;
-            position.x = Mathf.Clamp(position.x, rect.xMin + padding, rect.xMax - size.x - padding);
-            position.y = Mathf.Clamp(position.y, rect.yMin + size.y + padding, rect.yMax - padding);
-            return position;
         }
 
         private sealed class RenderedLine
@@ -534,6 +578,7 @@ namespace RPGClone.UI
             TitleColor = titleColor;
         }
 
+        public MMOTooltipContent Comparison { get; internal set; }
         public string Title { get; }
         public Color TitleColor { get; }
         public IReadOnlyList<MMOTooltipLine> Lines => lines;
@@ -542,7 +587,7 @@ namespace RPGClone.UI
         {
             unchecked
             {
-                int hash = 17;
+                int hash = Comparison?.CalculateContentHash() ?? 17;
                 hash = hash * 31 + (Title != null ? Title.GetHashCode() : 0);
                 hash = hash * 31 + TitleColor.GetHashCode();
                 foreach (MMOTooltipLine line in lines)

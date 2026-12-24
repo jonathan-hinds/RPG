@@ -269,7 +269,7 @@ namespace RPGClone.UI
             CreateAbilityIcon(rowRect, offer);
 
             Text name = MMOUiFactory.CreateText("Name", rowRect, 12, FontStyle.Bold, TextAnchor.MiddleLeft);
-            name.text = ability ? ability.DisplayName : offer.Recipe?.output.DisplayName ?? $"Apprentice {offer.Profession.displayName}";
+            name.text = ability ? ability.DisplayName : offer.Recipe?.Title ?? $"Apprentice {offer.Profession.displayName}";
             bool known = IsKnown(offer);
             if (offer.Profession && known) name.text += "  (Learned)";
             name.color = GetRowTextColor(offer);
@@ -301,7 +301,7 @@ namespace RPGClone.UI
                 if (known && !offer.Profession) name.text += "  (Learned)";
             }
 
-            if (offer.Recipe != null) MMOItemTooltipTrigger.Bind(row.gameObject, offer.Recipe.output);
+            if (offer.Recipe?.output) MMOItemTooltipTrigger.Bind(row.gameObject, offer.Recipe.output);
             else if (offer.Profession) row.gameObject.AddComponent<MMOProfessionTooltipTrigger>()
                 .Configure(offer.Profession, player.GetComponent<Crafting.MMOCrafting>());
             if (ability != null)
@@ -353,7 +353,7 @@ namespace RPGClone.UI
             if (offer.Profession)
             {
                 MMOSlotView.Attach(icon.gameObject).Present(new MMOSlotPresentation(
-                    icon: offer.Recipe?.output.Icon ?? offer.Profession.icon, selected: offer == selectedOffer, usable: CanTrain(offer)));
+                    icon: offer.Recipe?.Icon ?? offer.Profession.icon, selected: offer == selectedOffer, usable: CanTrain(offer)));
                 return;
             }
             MMOAbilityDefinition ability = offer != null ? offer.Ability : null;

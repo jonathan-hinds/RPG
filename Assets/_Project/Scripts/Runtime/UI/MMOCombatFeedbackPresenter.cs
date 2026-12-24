@@ -202,7 +202,8 @@ namespace RPGClone.UI
             }
 
             Color color = target.Identity == playerIdentity ? incomingDamageColor : outgoingDamageColor;
-            SpawnWorldText(target.transform, amount.ToString(), color, floatingTextLifetime);
+            if (amount == 0) SpawnWorldText(target.transform, "Absorb", blockColor, floatingTextLifetime);
+            else SpawnWorldText(target.transform, amount.ToString(), color, floatingTextLifetime);
         }
 
         private void OnCombatantHealed(MMOCombatant source, MMOCombatant target, MMOAbilityDefinition ability, int amount)

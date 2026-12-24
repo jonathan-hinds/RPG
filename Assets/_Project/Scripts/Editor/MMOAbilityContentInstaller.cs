@@ -28,6 +28,7 @@ namespace RPGClone.EditorTools
             EnsureFolders();
 
             MMOAbilityDefinition thunderclap = GetOrCreateThunderclap();
+            MMOAbilityDefinition frostbolt = GetOrCreateFrostbolt();
             MMOAbilityDefinition flamestrike = GetOrCreateFlamestrike();
             MMOAbilityDefinition frostShock = GetOrCreateFrostShock();
             MMOAbilityDefinition gouge = GetOrCreateGouge();
@@ -40,6 +41,7 @@ namespace RPGClone.EditorTools
             UpdateAbilityCatalog(new[]
             {
                 thunderclap,
+                frostbolt,
                 flamestrike,
                 frostShock,
                 gouge,
@@ -51,6 +53,7 @@ namespace RPGClone.EditorTools
             });
             UpdateTrainerOfferCatalog(
                 thunderclap,
+                frostbolt,
                 flamestrike,
                 frostShock,
                 gouge,
@@ -91,6 +94,26 @@ namespace RPGClone.EditorTools
                 MMOAbilityAreaTargetFilter.Hostile,
                 new[] { damage, attackSpeedDebuff });
             ability.SetAnimationStyle(MMOAbilityAnimationStyle.WeaponAttack);
+            EditorUtility.SetDirty(ability);
+            return ability;
+        }
+
+        private static MMOAbilityDefinition GetOrCreateFrostbolt()
+        {
+            var ability = GetOrCreateAbility("Mage_Frostbolt");
+            MMOAbilityEffectDefinition damage = new();
+            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Frost, 15f, 0.5f);
+            MMOAbilityEffectDefinition snare = new();
+            snare.ConfigureTemporaryStatModifier(6f, 0, 1f, 1f, 1f, 1f, 0f, 0.5f, true);
+            ability.Configure("mage_frostbolt", "Frostbolt", "Hurls a shard of ice that slows the target on impact.",
+                MMOAbilityTargetType.Hostile, false, false, 30f, 0f, 15, 1.6f, true, false, new[] { damage, snare });
+            ability.SetAnimationStyle(MMOAbilityAnimationStyle.SpellCast);
+            ability.SetIcon(AssetDatabase.LoadAssetAtPath<Sprite>(AbilityIconFolder + "/Active/abilities_mage_frostbolt_256.png"));
+            var visual = AssetDatabase.LoadAssetAtPath<MMOAbilityVfxDefinition>(RootFolder + "/VFX/Definitions/Mage_Frostbolt_VFX.asset");
+            var bolt = visual.CastPrefab.GetComponent<MMOAbilityVfxProjectile>();
+            ability.SetVisualEffects(visual);
+            ability.ConfigureProjectile(new MMOProjectileSettings(bolt.Speed, bolt.MaximumLifetime,
+                visual.CastOriginLocalOffset, visual.HitLocalOffset));
             EditorUtility.SetDirty(ability);
             return ability;
         }
@@ -395,6 +418,7 @@ namespace RPGClone.EditorTools
 
         private static void UpdateTrainerOfferCatalog(
             MMOAbilityDefinition thunderclap,
+            MMOAbilityDefinition frostbolt,
             MMOAbilityDefinition flamestrike,
             MMOAbilityDefinition frostShock,
             MMOAbilityDefinition gouge,
@@ -419,9 +443,10 @@ namespace RPGClone.EditorTools
             AddOffer(offers, pressTheAttack, MMOPlayableClass.Warrior, 8, 250);
             AddOffer(offers, "Mage_Mage_Armor", MMOPlayableClass.Mage, 3, 75);
             AddOffer(offers, "Mage_Fire_Blast", MMOPlayableClass.Mage, 3, 75);
-            AddOffer(offers, flamestrike, MMOPlayableClass.Mage, 5, 125);
+            AddOffer(offers, frostbolt, MMOPlayableClass.Mage, 5, 125);
             AddOffer(offers, arcaneMissile, MMOPlayableClass.Mage, 7, 200);
             AddOffer(offers, frostWave, MMOPlayableClass.Mage, 8, 250);
+            AddOffer(offers, flamestrike, MMOPlayableClass.Mage, 9, 125);
             AddOffer(offers, "Shaman_Water_Shield", MMOPlayableClass.Shaman, 3, 75);
             AddOffer(offers, "Shaman_Lightning_Bolt", MMOPlayableClass.Shaman, 3, 75);
             AddOffer(offers, frostShock, MMOPlayableClass.Shaman, 5, 125);

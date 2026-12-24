@@ -34,6 +34,7 @@ namespace RPGClone.Abilities
         public event Action<MMOAbilitySystem, MMOAbilityDefinition, MMOCharacterIdentity> AbilityUsed;
         public event Action<MMOAbilitySystem, MMOAbilityDefinition, MMOCharacterIdentity, float> CastStarted;
         public event Action<MMOAbilitySystem, MMOAbilityDefinition, MMOCharacterIdentity, float> CastProgressed;
+        public event Action<MMOAbilitySystem, MMOAbilityDefinition, MMOCharacterIdentity, float> CastTimingChanged;
         public event Action<MMOAbilitySystem, MMOAbilityDefinition, MMOCharacterIdentity, string> CastInterrupted;
         public event Action<MMOAbilitySystem, MMOAbilityDefinition, MMOCharacterIdentity> CastCompleted;
         public event Action<MMOAbilitySystem, MMOAbilityDefinition, MMOCharacterIdentity, Vector3, bool> AbilityReleased;
@@ -54,7 +55,7 @@ namespace RPGClone.Abilities
                 : transform.position;
         public float CurrentCastDuration => activeCast != null ? activeCast.Duration : replicatedCast != null ? replicatedCast.Duration : 0f;
         public float CurrentCastNormalized => activeCast != null
-            ? Mathf.Clamp01((Time.time - activeCast.StartTime) / activeCast.Duration)
+            ? Mathf.Clamp01((Time.time - activeCast.StartTime + activeCast.LostChannelTime) / activeCast.Duration)
             : replicatedCast != null
                 ? Mathf.Clamp01((Time.time - replicatedCast.StartTime) / replicatedCast.Duration)
                 : 0f;
@@ -87,8 +88,8 @@ namespace RPGClone.Abilities
             EnsureInitialized();
             if (combatant != null)
             {
-                combatant.Damaged -= OnDamaged;
-                combatant.Damaged += OnDamaged;
+                combatant.DirectHit -= OnDamaged;
+                combatant.DirectHit += OnDamaged;
                 combatant.CriticalDamageDealt -= OnCriticalDamageDealt;
                 combatant.CriticalDamageDealt += OnCriticalDamageDealt;
             }
@@ -98,7 +99,7 @@ namespace RPGClone.Abilities
         {
             if (combatant != null)
             {
-                combatant.Damaged -= OnDamaged;
+                combatant.DirectHit -= OnDamaged;
                 combatant.CriticalDamageDealt -= OnCriticalDamageDealt;
             }
         }
@@ -243,9 +244,10 @@ namespace RPGClone.Abilities
                 return TryStartChargeAbility(ability, resolvedTarget, targetCombatant, chargeEffect, out failureReason);
             }
 
-            if (ability.CastTimeSeconds > 0f)
+            float duration = ability.CastTimeFor(identity);
+            if (duration > 0f)
             {
-                activeCast = new ActiveCast(ability, resolvedTarget, targetCombatant, transform.position, Time.time, ability.CastTimeSeconds, ability.IsChanneled);
+                activeCast = new ActiveCast(ability, resolvedTarget, targetCombatant, transform.position, Time.time, duration, ability.IsChanneled);
                 if (ability.IsChanneled)
                 {
                     SpendResourceCost(ability);
@@ -266,8 +268,8 @@ namespace RPGClone.Abilities
                         CombatActionRequestKind.ChannelStart);
                 }
 
-                CastStarted?.Invoke(this, ability, resolvedTarget, ability.CastTimeSeconds);
-                PublishAuthorityEnemyCastEvent(CombatEventType.CastStarted, ability, resolvedTarget, ability.CastTimeSeconds);
+                CastStarted?.Invoke(this, ability, resolvedTarget, duration);
+                PublishAuthorityEnemyCastEvent(CombatEventType.CastStarted, ability, resolvedTarget, duration);
                 return true;
             }
 
@@ -283,9 +285,10 @@ namespace RPGClone.Abilities
                 return Fail(ability, null, "Charge abilities require a target.", out failureReason);
             }
 
-            if (ability.CastTimeSeconds > 0f)
+            float duration = ability.CastTimeFor(identity);
+            if (duration > 0f)
             {
-                activeCast = new ActiveCast(ability, null, null, transform.position, Time.time, ability.CastTimeSeconds, ability.IsChanneled, targetPosition, true);
+                activeCast = new ActiveCast(ability, null, null, transform.position, Time.time, duration, ability.IsChanneled, targetPosition, true);
                 if (ability.IsChanneled)
                 {
                     SpendResourceCost(ability);
@@ -301,8 +304,8 @@ namespace RPGClone.Abilities
                         CombatActionRequestKind.ChannelStart);
                 }
 
-                CastStarted?.Invoke(this, ability, null, ability.CastTimeSeconds);
-                PublishAuthorityEnemyCastEvent(CombatEventType.CastStarted, ability, null, ability.CastTimeSeconds);
+                CastStarted?.Invoke(this, ability, null, duration);
+                PublishAuthorityEnemyCastEvent(CombatEventType.CastStarted, ability, null, duration);
                 return true;
             }
 
@@ -647,6 +650,9 @@ namespace RPGClone.Abilities
                 return;
             }
 
+            StartCooldown(ability);
+            if (TryGetComponent(out MMOPlayerLocomotionAnimator motion) && (!TryGetComponent(out MMOPlayerMotor motor) || !motor.enabled))
+                motion.SetRemoteCharge(true);
             ChargeStarted?.Invoke(this, ability, target);
             AbilityUsed?.Invoke(this, ability, target);
         }
@@ -658,6 +664,7 @@ namespace RPGClone.Abilities
         {
             if (ability != null)
             {
+                if (TryGetComponent(out MMOPlayerLocomotionAnimator motion)) motion.SetRemoteCharge(false);
                 ChargeImpactStarted?.Invoke(this, ability, target, Mathf.Max(0f, impactDelaySeconds));
             }
         }
@@ -666,6 +673,7 @@ namespace RPGClone.Abilities
         {
             if (ability != null)
             {
+                if (TryGetComponent(out MMOPlayerLocomotionAnimator motion)) motion.SetRemoteCharge(false);
                 ChargeCompleted?.Invoke(this, ability, target);
             }
         }
@@ -1059,11 +1067,26 @@ namespace RPGClone.Abilities
 
                 Vector3 planarDirection = toDestination.normalized;
                 float step = charge.Effect.ChargeSpeed * Time.deltaTime;
-                Vector3 delta = planarDirection * Mathf.Min(step, toDestination.magnitude);
-                float targetY = cornerIndex < charge.Corners.Length ? charge.Corners[cornerIndex].y : transform.position.y;
-                delta.y = targetY - transform.position.y;
-
-                MoveChargeStep(characterController, delta);
+                // Corners describe the route. Their elevation can be an entire hillside away.
+                float travel = Mathf.Min(step, toDestination.magnitude, toTarget.magnitude - stopDistance);
+                int groundMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask(MMOCharacterCollisionPolicy.CharacterLayerName);
+                bool blocked = false;
+                while (travel > .001f)
+                {
+                    float stride = Mathf.Min(.35f, travel);
+                    Vector3 delta = planarDirection * stride;
+                    Vector3 probe = transform.position + delta + Vector3.up * .75f;
+                    if (!Physics.Raycast(probe, Vector3.down, out var ground, 1.6f, groundMask,
+                            QueryTriggerInteraction.Ignore) || ground.normal.y < .5f)
+                    {
+                        blocked = true;
+                        break;
+                    }
+                    delta.y = ground.point.y - transform.position.y - .05f;
+                    MoveChargeStep(characterController, delta);
+                    travel -= stride;
+                }
+                if (blocked) break;
                 FaceChargeDirection(planarDirection);
                 yield return null;
             }
@@ -1140,6 +1163,18 @@ namespace RPGClone.Abilities
                 return;
             }
 
+            // Preserve work already done when a casting slow is applied or expires.
+            if (!activeCast.IsChanneled)
+            {
+                float duration = Mathf.Max(.01f, activeCast.Ability.CastTimeFor(identity));
+                if (!Mathf.Approximately(duration, activeCast.Duration))
+                {
+                    activeCast.StartTime = Time.time - CurrentCastNormalized * duration;
+                    activeCast.Duration = duration;
+                    CastTimingChanged?.Invoke(this, activeCast.Ability, activeCast.Target, duration);
+                }
+            }
+
             if (activeCast.IsChanneled)
             {
                 if (!TryValidateChannel(activeCast, out string channelFailureReason))
@@ -1150,7 +1185,7 @@ namespace RPGClone.Abilities
 
                 TickChanneledEffects(activeCast);
                 CastProgressed?.Invoke(this, activeCast.Ability, activeCast.Target, CurrentCastNormalized);
-                if (Time.time - activeCast.StartTime < activeCast.Duration)
+                if (Time.time - activeCast.StartTime + activeCast.LostChannelTime < activeCast.Duration)
                 {
                     return;
                 }
@@ -1255,7 +1290,8 @@ namespace RPGClone.Abilities
             for (int i = 0; i < channel.Ability.Effects.Count; i++)
             {
                 MMOAbilityEffectDefinition effect = channel.Ability.Effects[i];
-                if (effect == null || effect.EffectType != MMOAbilityEffectType.PeriodicDamage || Time.time < channel.NextEffectTickTimes[i])
+                if (effect == null || effect.EffectType != MMOAbilityEffectType.PeriodicDamage || Time.time < channel.NextEffectTickTimes[i]
+                    || (channel.LostChannelTime > 0f && channel.NextEffectTickTimes[i] > channel.StartTime + channel.Duration - channel.LostChannelTime))
                 {
                     continue;
                 }
@@ -1266,7 +1302,7 @@ namespace RPGClone.Abilities
                     ApplyChanneledTick(channel, effect, tickAmount);
                 }
 
-                channel.NextEffectTickTimes[i] = Time.time + effect.TickSeconds;
+                channel.NextEffectTickTimes[i] = Time.time + effect.TickSeconds * channel.TickScale;
             }
         }
 
@@ -1278,7 +1314,7 @@ namespace RPGClone.Abilities
                 return 0;
             }
 
-            float elapsedAfterTick = Mathf.Clamp(Time.time - channel.StartTime + effect.TickSeconds, 0f, channel.Duration);
+            float elapsedAfterTick = Mathf.Clamp(Time.time - channel.StartTime + effect.TickSeconds * channel.TickScale, 0f, channel.Duration);
             int expectedTotal = Mathf.RoundToInt(totalAmount * (elapsedAfterTick / channel.Duration));
             int tickAmount = Mathf.Max(0, expectedTotal - channel.AppliedChannelAmounts[effectIndex]);
             channel.AppliedChannelAmounts[effectIndex] += tickAmount;
@@ -1303,7 +1339,7 @@ namespace RPGClone.Abilities
                 return;
             }
 
-            channel.TargetCombatant.ApplyDamage(combatant, channel.Ability, amount, damageSchool: effect.DamageSchool);
+            channel.TargetCombatant.ApplyDamage(combatant, channel.Ability, amount, damageSchool: effect.DamageSchool, periodic: true);
         }
 
         private MMOAbilityDefinition FindKnownAbility(string abilityId)
@@ -1454,27 +1490,24 @@ namespace RPGClone.Abilities
 
         private void OnDamaged(MMOCombatant source, MMOCombatant target, MMOAbilityDefinition ability, int amount)
         {
-            if (activeCast == null || amount <= 0 || castKnockbackSeconds <= 0f)
-            {
-                return;
-            }
+            var cast = activeCast;
+            if (cast == null || !source || amount <= 0 || castKnockbackSeconds <= 0f ||
+                cast.PushbackHits >= 2 || CurrentCastNormalized >= 1f) return;
 
-            float remainingKnockbackBudget = Mathf.Max(0f, maxCastKnockbackSeconds - activeCast.AppliedKnockbackSeconds);
-            if (remainingKnockbackBudget <= 0f)
+            // Direct hits erase completed work. For channels remove time from the tail
+            // without advancing the tick schedule or redistributing skipped damage.
+            cast.PushbackHits++;
+            if (cast.IsChanneled)
+                cast.LostChannelTime += cast.Duration * .25f;
+            else
             {
-                return;
+                float budget = Mathf.Max(0f, maxCastKnockbackSeconds - cast.AppliedKnockbackSeconds);
+                float loss = Mathf.Min(castKnockbackSeconds, budget, Mathf.Max(0f, Time.time - cast.StartTime));
+                cast.StartTime += loss;
+                cast.AppliedKnockbackSeconds += loss;
             }
-
-            float elapsed = Mathf.Max(0f, Time.time - activeCast.StartTime);
-            float knockback = Mathf.Min(castKnockbackSeconds, remainingKnockbackBudget, elapsed);
-            if (knockback <= 0f)
-            {
-                return;
-            }
-
-            activeCast.StartTime += knockback;
-            activeCast.AppliedKnockbackSeconds += knockback;
-            CastProgressed?.Invoke(this, activeCast.Ability, activeCast.Target, CurrentCastNormalized);
+            CastProgressed?.Invoke(this, cast.Ability, cast.Target, CurrentCastNormalized);
+            CastTimingChanged?.Invoke(this, cast.Ability, cast.Target, cast.Duration);
         }
 
         private void InterruptCast(string reason)
@@ -1547,7 +1580,10 @@ namespace RPGClone.Abilities
             public readonly Vector3 GroundTargetPosition;
             public readonly bool HasGroundTarget;
             public readonly bool IsChanneled;
-            public readonly float Duration;
+            public float Duration;
+            public int PushbackHits;
+            public float LostChannelTime;
+            public readonly float TickScale;
             public readonly float[] NextEffectTickTimes;
             public readonly int[] AppliedChannelAmounts;
             public float StartTime;
@@ -1591,13 +1627,15 @@ namespace RPGClone.Abilities
                 IsChanneled = isChanneled;
                 StartTime = startTime;
                 Duration = Mathf.Max(0.01f, duration);
+                // Snapshot haste at cast start so the channel and its ticks finish together.
+                TickScale = isChanneled && ability && ability.CastTimeSeconds > 0f ? Duration / ability.CastTimeSeconds : 1f;
                 int effectCount = ability != null ? ability.Effects.Count : 0;
                 NextEffectTickTimes = new float[effectCount];
                 AppliedChannelAmounts = new int[effectCount];
                 for (int i = 0; i < effectCount; i++)
                 {
                     MMOAbilityEffectDefinition effect = ability.Effects[i];
-                    NextEffectTickTimes[i] = startTime + (effect != null ? effect.TickSeconds : 1f);
+                    NextEffectTickTimes[i] = startTime + (effect != null ? effect.TickSeconds * TickScale : 1f);
                 }
             }
         }

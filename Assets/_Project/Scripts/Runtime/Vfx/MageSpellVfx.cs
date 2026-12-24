@@ -13,14 +13,11 @@ namespace RPGClone.Vfx
     public sealed partial class MageSpellVfx : MonoBehaviour, IMMOAbilityVfxInstance,
         IMMOAbilityVfxReleaseHandler, IMMOGroundTargetingVfx
     {
-        const string Preference = "RPGClone.MageVfx.Original";
-        public static bool Original
-        {
-            get => PlayerPrefs.GetInt(Preference, 0) != 0;
-            set { PlayerPrefs.SetInt(Preference, value ? 1 : 0); PlayerPrefs.Save(); }
-        }
 
-        enum Phase { None, Gather, Bolt, Impact, Blast, Channel, Ward, Wave, Invocation, Inferno, Aim }
+        // Frostbolt has no legacy variant. Its three prefabs carry the renderer
+        // directly.
+        enum Phase { None, Gather, Bolt, Impact, Blast, Channel, Ward, Wave, Invocation, Inferno, Aim,
+            Condense = 20, IceLance = 21, Splinter = 22 }
         static Phase Resolve(MMOAbilityDefinition ability, GameObject prefab)
         {
             var d = ability.VisualEffects;
@@ -39,7 +36,7 @@ namespace RPGClone.Vfx
         public static GameObject Spawn(MMOAbilityDefinition ability, GameObject prefab, Vector3 position, Quaternion rotation, Transform parent)
         {
             Phase phase = Resolve(ability, prefab);
-            if (phase == Phase.None || Original || !Supported())
+            if (phase == Phase.None || !Supported())
                 return MMOAbilityVfxPool.Spawn(prefab, position, rotation, parent);
 
             GameObject obj = new("Mage • " + phase);
@@ -58,7 +55,7 @@ namespace RPGClone.Vfx
             return obj;
         }
 
-        Phase phase;
+        [SerializeField] Phase phase;
         MMOAbilityVfxContext ctx;
         MMOCombatant victim;
         MMOAbilityVfxAnchors targetAnchors, hands;
@@ -80,7 +77,25 @@ namespace RPGClone.Vfx
         public void Initialize(MMOAbilityVfxContext context)
         {
             ctx = context;
+            start = Time.time;
             center = transform.position;
+            if (phase is Phase.Condense or Phase.IceLance or Phase.Splinter)
+            {
+                if (phase != Phase.Condense) transform.SetParent(null, true);
+                if (phase == Phase.Splinter && ctx.Target)
+                {
+                    center = ctx.Ability.Projectile.Target(ctx.Target);
+                    transform.position = center;
+                    ShamanSpellVfx.ShowFrostSlow(ctx);
+                }
+                if (!Supported() && !SupportsFacets())
+                {
+                    // The separate projectile driver must still deliver its hit.
+                    if (phase == Phase.IceLance) enabled = false;
+                    else Destroy(gameObject);
+                    return;
+                }
+            }
             if (ctx.Target) targetAnchors = ctx.Target.GetComponent<MMOAbilityVfxAnchors>();
             if (ctx.Source) hands = ctx.Source.GetComponent<MMOAbilityVfxAnchors>();
             duration = ctx.SourceSystem && ctx.SourceSystem.CurrentCastDuration > 0
@@ -95,6 +110,8 @@ namespace RPGClone.Vfx
                     if (effect.EffectType == MMOAbilityEffectType.PeriodicDamage)
                     {
                         interval = effect.TickSeconds;
+                        if (phase == Phase.Channel && ctx.Ability.CastTimeSeconds > 0f)
+                            interval *= duration / ctx.Ability.CastTimeSeconds;
                         if (phase == Phase.Inferno) duration = effect.DurationSeconds;
                     }
                     if (phase == Phase.Wave && effect.PreventsMovement) duration = effect.DurationSeconds;
@@ -118,7 +135,8 @@ namespace RPGClone.Vfx
                 Phase.Ward => 1.58f,
                 Phase.Wave => duration + WaveTime + .4f,
                 Phase.Inferno => duration + .7f,
-                Phase.Bolt => float.PositiveInfinity, // released by MMOAbilityVfxProjectile
+                Phase.Splinter => .94f,
+                Phase.Bolt or Phase.IceLance => float.PositiveInfinity, // released by MMOAbilityVfxProjectile
                 _ => duration + 1
             };
         }
@@ -181,7 +199,7 @@ namespace RPGClone.Vfx
         {
             // Snapshots can start midway through a cast. Use the progress already
             // resolved by the session, including pushback, until release.
-            if (!released && (phase == Phase.Channel || phase == Phase.Gather || phase == Phase.Invocation)
+            if (!released && (phase is Phase.Channel or Phase.Gather or Phase.Invocation or Phase.Condense)
                 && ctx.SourceSystem && ctx.SourceSystem.CurrentCastAbility == ctx.Ability)
             {
                 duration = Max(.01f, ctx.SourceSystem.CurrentCastDuration);
@@ -219,6 +237,9 @@ namespace RPGClone.Vfx
                 case Phase.Channel: Barrage(t,fade); break;
                 case Phase.Ward: Ward(t); break;
                 case Phase.Wave: Freeze(t); break;
+                case Phase.Condense: Condense(p,t,fade); break;
+                case Phase.IceLance: IceLance(p,transform.forward,t); break;
+                case Phase.Splinter: Splinter(center,t); break;
             }
             draw.Finish();
         }

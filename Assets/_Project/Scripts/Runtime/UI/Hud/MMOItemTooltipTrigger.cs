@@ -44,7 +44,7 @@ namespace RPGClone.UI
                 return;
             }
 
-            MMOGameTooltipPresenter.ShowItem(item, eventData.position);
+            MMOGameTooltipPresenter.ShowItem(item, eventData.position, !GetComponentInParent<MMOEquipmentSlotInteraction>());
         }
 
         public void OnPointerExit(PointerEventData eventData)

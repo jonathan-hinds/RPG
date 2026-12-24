@@ -36,7 +36,7 @@ MonoBehaviour:
   - effectType: 3
     amountSource: 2
     damageSchool: 0
-    flatAmount: 10
+    flatAmount: 5
     coefficient: 0.35
     durationSeconds: 0
     attackPowerBonus: 0

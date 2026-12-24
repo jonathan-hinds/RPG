@@ -131,6 +131,45 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
+        public void OutOfReachAttackAndRetargetingDoNotCreateCombat()
+        {
+            var combat = mage.GetComponent<MMOCombatant>();
+            Assert.True(attacks.StartAutoAttack(foe));
+            Assert.False(combat.IsInCombat);
+            Assert.False(foe.GetComponent<MMOCombatant>().IsInCombat);
+            combat.EngageCombatWith(foe.GetComponent<MMOCombatant>());
+            attacks.StopAutoAttack();
+            Assert.True(combat.IsInCombat, "Stopping a swing must not drop enemy aggro.");
+            foe.GetComponent<MMOCombatant>().DisengageFromAllCombat();
+            Assert.False(combat.IsInCombat);
+        }
+
+        [Test]
+        public void PushbackRewindsOnlyFirstTwoDirectHits()
+        {
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var combat = mage.GetComponent<MMOCombatant>();
+            var attacker = foe.GetComponent<MMOCombatant>();
+            var fire = content.FindAbility("mage_fireball");
+            typeof(MMOAbilitySystem).GetMethod("OnEnable", flags).Invoke(abilities, null);
+            abilities.LearnAbility(fire);
+            mage.Mana.Configure(100, 100);
+            Assert.True(abilities.TryUseAbility(fire, foe, out var reason), reason);
+            var cast = typeof(MMOAbilitySystem).GetField("activeCast", flags).GetValue(abilities);
+            cast.GetType().GetField("StartTime").SetValue(cast, Time.time - 1.5f);
+            int updates = 0;
+            abilities.CastTimingChanged += (_, _, _, _) => updates++;
+            combat.ApplyDamage(attacker, null, 1, periodic: true, publishToCombatEventStream: false);
+            Assert.AreEqual(.6f, abilities.CurrentCastNormalized, .001f);
+            combat.ApplyDamage(attacker, null, 1, publishToCombatEventStream: false);
+            Assert.AreEqual(.4f, abilities.CurrentCastNormalized, .001f);
+            combat.ApplyDamage(attacker, null, 1, publishToCombatEventStream: false);
+            combat.ApplyDamage(attacker, null, 1, publishToCombatEventStream: false);
+            Assert.AreEqual(.2f, abilities.CurrentCastNormalized, .001f);
+            Assert.AreEqual(2, updates);
+        }
+
+        [Test]
         public void WandStaysDrawnDuringRecoveryAtMeleeRangeAndStowsForCasting()
         {
             foe.transform.position = Vector3.forward;

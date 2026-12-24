@@ -182,7 +182,7 @@ namespace RPGClone.UI
                 var recipe = job?.Find(active.recipe);
                 workDuration = Mathf.Max(.01f, active.duration);
                 string name = !string.IsNullOrEmpty(active.gathering) ? $"Gathering {active.gathering}" :
-                    recipe?.output.DisplayName ?? job?.displayName;
+                    recipe?.Title ?? job?.displayName;
                 label.text = shownCrafts > 1 ? $"{name}  ({shownCrafts} left)" : name;
             }
             SetVisible(true);

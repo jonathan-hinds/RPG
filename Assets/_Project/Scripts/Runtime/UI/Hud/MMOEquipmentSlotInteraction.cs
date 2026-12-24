@@ -9,6 +9,7 @@ namespace RPGClone.UI
         private MMOCharacterEquipment equipment;
         private MMOInventoryContainer inventory;
         private MMOEquipmentSlotType slotType;
+        internal int TargetIndex => ~(int)slotType;
 
         public void Configure(MMOCharacterEquipment newEquipment, MMOInventoryContainer newInventory, MMOEquipmentSlotType newSlotType)
         {

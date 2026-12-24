@@ -14,12 +14,15 @@ namespace RPGClone.Buffs
         private readonly int periodicDamagePerStackTotal;
 
         public Inventory.MMOItemDefinition Meal { get; }
+        public Inventory.MMOItemDefinition Brew { get; }
         public bool Served { get; internal set; }
         public bool CanGrantWellFed(float elapsed) => BuffId == "consumable_food" &&
             !Served && Meal && Meal.WellFedBonus > 0 && elapsed >= 10f;
         public string BuffId { get; }
         public string DisplayName { get; }
-        public string Description { get; }
+        private readonly string description;
+        public int ShieldPoints { get; internal set; }
+        public string Description => ShieldPoints > 0 ? $"Absorbs up to {ShieldPoints} more damage." : description;
         public Sprite Icon { get; }
         public float DurationSeconds { get; }
         public bool BreakOnMovement { get; }
@@ -52,9 +55,11 @@ namespace RPGClone.Buffs
         public MMOActiveBuff(MMOBuffApplication application)
         {
             Meal = application.Meal;
+            Brew = application.Brew;
             BuffId = string.IsNullOrWhiteSpace(application.BuffId) ? "buff" : application.BuffId;
             DisplayName = string.IsNullOrWhiteSpace(application.DisplayName) ? BuffId : application.DisplayName;
-            Description = application.Description;
+            description = application.Description;
+            ShieldPoints = application.ShieldPoints;
             Icon = application.Icon;
             DurationSeconds = Mathf.Max(0.1f, application.DurationSeconds);
             BreakOnMovement = application.BreakOnMovement;
@@ -96,6 +101,15 @@ namespace RPGClone.Buffs
             expiresAt = Time.time + DurationSeconds;
             nextTickAt = Time.time + TickSeconds;
             appliedPeriodicDamage = 0;
+        }
+
+        // Count complete intervals only, including the final interval on expiry.
+        public int ConsumeRegeneration(float elapsed)
+        {
+            int total = 2 * Mathf.FloorToInt(Mathf.Clamp(elapsed, 0, DurationSeconds) / TickSeconds);
+            int amount = Mathf.Max(0, total - restoredHealth);
+            restoredHealth += amount;
+            return amount;
         }
 
         public int ConsumeHealthTick()

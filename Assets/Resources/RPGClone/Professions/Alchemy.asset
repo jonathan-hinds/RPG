@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e45ff5135a3e01347a0c2a39c026b942, type: 3}
+  m_Name: Alchemy
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Crafting.MMOProfession
+  id: alchemy
+  displayName: Alchemy
+  icon: {fileID: 21300000, guid: 38caf1171377379419e68060b0c17ae7, type: 3}
+  secondary: 0
+  gathering: 0
+  trackingAbility: {fileID: 0}
+  instructions: Brew potions and elixirs from gathered herbs and creature drops.
+    Stand still out of combat to brew. Return to Velra in Oathfire for new recipes.
+  cap: 75
+  trainingCopper: 10
+  recipes:
+  - output: {fileID: 11400000, guid: e454740b8e02bdf40b2e0b2bf0bb34ab, type: 2}
+    required: 1
+    yellow: 16
+    green: 26
+    gray: 36
+    trainingCopper: 0
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 616251eaa3b17a24c9e31315e88bb598, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: 2f210ed471c9b714f8e60f24b50d4b94, type: 2}
+    required: 1
+    yellow: 16
+    green: 26
+    gray: 36
+    trainingCopper: 0
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 26aab3d297954e84c9306f5f98a71064, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: 80c2255e0ef657a42b18d4a45ba359aa, type: 2}
+    required: 10
+    yellow: 25
+    green: 35
+    gray: 45
+    trainingCopper: 10
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 616251eaa3b17a24c9e31315e88bb598, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 26aab3d297954e84c9306f5f98a71064, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: 14a1601e9f9e1e944b782e906efb66f9, type: 2}
+    required: 18
+    yellow: 33
+    green: 43
+    gray: 53
+    trainingCopper: 18
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 616251eaa3b17a24c9e31315e88bb598, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 2855e1fd60e93c448b9515500e7501f0, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: f59846f2fb5d4814a8eab60374ab71a6, type: 2}
+    required: 25
+    yellow: 40
+    green: 50
+    gray: 60
+    trainingCopper: 25
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 26aab3d297954e84c9306f5f98a71064, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 4c6aaf2c1e3584849808c246b428f994, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: 39b667225a892874896fedd21b18ddb6, type: 2}
+    required: 35
+    yellow: 50
+    green: 60
+    gray: 70
+    trainingCopper: 35
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 616251eaa3b17a24c9e31315e88bb598, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 4c6aaf2c1e3584849808c246b428f994, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: f28a4534d24c0e043bfd88119b7bd838, type: 2}
+    required: 40
+    yellow: 55
+    green: 65
+    gray: 75
+    trainingCopper: 40
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 4c6aaf2c1e3584849808c246b428f994, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: f007315ebd70e1c4498d4530602e9e5a, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: c24ae6f3c4bb46d458281ec9a5a8fd41, type: 2}
+    required: 45
+    yellow: 60
+    green: 70
+    gray: 80
+    trainingCopper: 45
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 26aab3d297954e84c9306f5f98a71064, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 7b2bafddd0175a54ebc705492a327c02, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: c15f2bbda956bc747bc51d765351b798, type: 2}
+    required: 55
+    yellow: 70
+    green: 80
+    gray: 90
+    trainingCopper: 55
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 616251eaa3b17a24c9e31315e88bb598, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 26aab3d297954e84c9306f5f98a71064, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: acc71229da2746b4d9148903c32ff05b, type: 2}
+      quantity: 1
+  - output: {fileID: 11400000, guid: ade248ce74783b34fa996b59db21c0b0, type: 2}
+    required: 65
+    yellow: 80
+    green: 90
+    gray: 100
+    trainingCopper: 65
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 616251eaa3b17a24c9e31315e88bb598, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 26aab3d297954e84c9306f5f98a71064, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 4c6aaf2c1e3584849808c246b428f994, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: acc71229da2746b4d9148903c32ff05b, type: 2}
+      quantity: 1

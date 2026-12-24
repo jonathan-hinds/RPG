@@ -40,6 +40,8 @@ namespace RPGClone.UI
         public readonly MMOSlotDragOperation RequestedOperation;
 
         public bool IsValid => Content != null && Category != MMOSlotContentCategory.None;
+        public Crafting.MMOProfession Profession => Content as Crafting.MMOProfession;
+        public bool Disenchant => Profession && Quantity == 1;
         public MMOAbilityDefinition Ability => Content as MMOAbilityDefinition;
         public MMOItemDefinition Item => Content as MMOItemDefinition;
         public MMOActionBarPresenter SourceActionBar => SourceContext as MMOActionBarPresenter;

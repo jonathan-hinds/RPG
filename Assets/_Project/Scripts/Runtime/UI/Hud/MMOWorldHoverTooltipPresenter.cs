@@ -118,6 +118,11 @@ namespace RPGClone.UI
             }
 
             SetResource(hit.collider.GetComponent<Crafting.MMOGatheringView>());
+            if (MMOPatrolWorld.Instance && hit.transform == MMOPatrolWorld.Instance.Mailbox)
+            {
+                ApplyTooltip(new HoverTooltipData { Name = "Oathfire Mailbox", Title = "Right-click to check or send mail" });
+                return;
+            }
             if (hoveredResource)
             {
                 ApplyTooltip(new HoverTooltipData
@@ -125,7 +130,7 @@ namespace RPGClone.UI
                     Name = hoveredResource.Resource.item.DisplayName,
                     Title = hoveredResource.Requirement()
                 });
-                if (mouse.rightButton.wasPressedThisFrame) hoveredResource.Gather();
+                if (!RPGClone.UI.MMOEnchantTarget.BlocksClick && mouse.rightButton.wasPressedThisFrame) hoveredResource.Gather();
                 return;
             }
 
@@ -510,7 +515,7 @@ namespace RPGClone.UI
                 return string.Empty;
             }
 
-            return standardNpc.Role == MMONpcIdentityRole.Vendor || standardNpc.Role == MMONpcIdentityRole.Trainer
+            return standardNpc.Role is MMONpcIdentityRole.Vendor or MMONpcIdentityRole.Trainer or MMONpcIdentityRole.Banker
                 ? standardNpc.Title
                 : string.Empty;
         }

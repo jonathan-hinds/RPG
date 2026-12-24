@@ -240,7 +240,7 @@ namespace RPGClone.Combat
             }
 
             int shieldSkill = GetWeaponSkill(target, MMOWeaponType.Shield);
-            float blockChance = BaseBlockChance + (shieldSkill - attackerWeaponSkill) * 0.1f;
+            float blockChance = BaseBlockChance + (target.Stats?.BlockChanceBonus ?? 0) + (shieldSkill - attackerWeaponSkill) * 0.1f;
             blockChance = Mathf.Clamp(blockChance, 0f, 75f);
             if (Random.value >= blockChance / 100f)
             {

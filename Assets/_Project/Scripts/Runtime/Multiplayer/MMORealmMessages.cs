@@ -22,6 +22,10 @@ namespace RPGClone.Multiplayer
         public int index;
         public int otherIndex;
         public int quantity;
+        public int stackCount;
+        public int bankRevision;
+        public long mailSequence;
+        public MMOLetter letter;
         public bool flag;
         public Vector3SaveData position;
         public List<MMOActionBarSlotSaveData> actionBarSlots;
@@ -62,7 +66,10 @@ namespace RPGClone.Multiplayer
         private static bool jumpQueued;
         private static readonly Dictionary<ulong, RateLimit> Limits = new();
         private static readonly Dictionary<string, TaskCompletionSource<bool>> PendingResults = new();
+        public static event Action<string, string, MMOMailResult> MailResult;
+        public static bool HasUnreadMail { get; private set; }
         public static event Action<string> CommandFailed;
+        public static event Action<string, string, Inventory.MMOBankData> BankResult;
 
         public static void Initialize()
         {
@@ -93,6 +100,7 @@ namespace RPGClone.Multiplayer
                 registered.OnClientDisconnectCallback -= OnDisconnected;
             }
             registered = null;
+            HasUnreadMail = false;
             BreathSeconds = Water.MMOBreath.Capacity;
             foreach (TaskCompletionSource<bool> completion in PendingResults.Values) completion.TrySetResult(false);
             PendingResults.Clear();
@@ -105,6 +113,7 @@ namespace RPGClone.Multiplayer
         private static void OnDisconnected(ulong id)
         {
             Limits.Remove(id);
+            HasUnreadMail = false;
             if (!MMORealmConfiguration.IsServerProcess) MMORealmGroups.Reset();
         }
 
@@ -178,6 +187,11 @@ namespace RPGClone.Multiplayer
             {
                 if (string.IsNullOrWhiteSpace(command.requestId) || command.requestId.Length != 32
                     || !actor.RememberCommand(command.requestId)) return;
+                if (command.kind?.StartsWith("mail.", StringComparison.Ordinal) == true)
+                {
+                    _ = actor.Mail.Execute(actor, command);
+                    return;
+                }
                 if (command.kind == "resources.sync")
                 {
                     var limit = Limits[clientId];
@@ -201,12 +215,41 @@ namespace RPGClone.Multiplayer
                 Debug.LogError($"Realm command '{command.kind}' failed: {exception}");
                 failure = "The realm could not perform that action.";
             }
-            Send(ResultMessage, clientId, new CommandResult { requestId = command.requestId, error = failure }, NetworkDelivery.ReliableFragmentedSequenced);
+            Send(ResultMessage, clientId, new CommandResult
+            {
+                requestId = command.requestId, error = failure,
+                bank = command.kind?.StartsWith("bank.", StringComparison.Ordinal) == true && failure == null
+                    ? JsonUtility.ToJson(actor.Bank.Capture()) : null
+            }, NetworkDelivery.ReliableFragmentedSequenced);
+        }
+
+        public static void MailReply(MMORealmActor actor, string request, string error,
+            MMOMailResult mail = null, bool unread = false)
+        {
+            try
+            {
+                Send(ResultMessage, actor.ClientId, new CommandResult { isMail = true, requestId = request,
+                    error = error, mail = mail, unread = unread }, NetworkDelivery.ReliableFragmentedSequenced);
+            }
+            catch (Exception e)
+            {
+                // A client disconnect during notification must never abort a durable checkpoint.
+                Debug.LogWarning("Could not deliver mail update: " + e.Message);
+            }
         }
 
         private static void OnResult(ulong clientId, FastBufferReader reader)
         {
             if (NetworkManager.Singleton.IsServer || clientId != NetworkManager.ServerClientId || !TryRead(reader, out CommandResult result)) return;
+            if (result.isMail)
+            {
+                if (string.IsNullOrEmpty(result.requestId)) HasUnreadMail = result.unread;
+                MailResult?.Invoke(result.requestId, result.error, result.mail);
+                return;
+            }
+            if (!string.IsNullOrEmpty(result.bank) || !string.IsNullOrEmpty(result.error))
+                BankResult?.Invoke(result.requestId, result.error, string.IsNullOrEmpty(result.bank)
+                    ? null : JsonUtility.FromJson<Inventory.MMOBankData>(result.bank));
             if (!string.IsNullOrWhiteSpace(result.requestId) && PendingResults.TryGetValue(result.requestId, out TaskCompletionSource<bool> completion))
                 completion.TrySetResult(string.IsNullOrEmpty(result.error));
             if (!string.IsNullOrEmpty(result.error))
@@ -316,7 +359,7 @@ namespace RPGClone.Multiplayer
         }
         private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
         private sealed class RateLimit { public float window; public int inputs; public int commands; public float nextPatrolSync, nextResourceSync; }
-        [Serializable] private sealed class CommandResult { public string requestId; public string error; }
+        [Serializable] private sealed class CommandResult { public bool isMail, unread; public MMOMailResult mail; public string bank; public string requestId; public string error; }
     }
 
     /// <summary>Routes intentions; projection restores never submit commands.</summary>

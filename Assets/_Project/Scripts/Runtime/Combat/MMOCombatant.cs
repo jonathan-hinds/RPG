@@ -27,6 +27,7 @@ namespace RPGClone.Combat
         public static event Action<MMOCombatant> CombatantEnabled;
         public static event Action<MMOCombatant> CombatantDisabled;
         public event Action<MMOCombatant, MMOCombatant, MMOAbilityDefinition, int> Damaged;
+        internal event Action<MMOCombatant, MMOCombatant, MMOAbilityDefinition, int> DirectHit;
         public event Action<MMOCombatant, MMOCombatant, MMOAbilityDefinition, int> DamageDealt;
         public event Action<MMOCombatant, MMOCombatant, MMOAbilityDefinition, int> CriticallyDamaged;
         public event Action<MMOCombatant, MMOCombatant, MMOAbilityDefinition, int> CriticalDamageDealt;
@@ -93,6 +94,9 @@ namespace RPGClone.Combat
                 return;
             }
 
+            if (Multiplayer.MMONetcodeSessionService.IsClientOnly && identity.Faction == MMOEntityFaction.Player)
+                return;
+
             PruneCombatOpponents();
             if (combatOpponents.Count == 0 && Time.time - lastCombatActivityTime >= combatDropDelaySeconds)
             {
@@ -105,11 +109,11 @@ namespace RPGClone.Combat
         {
             // Periodic effects are bleeds or spells. Only a direct physical impact checks armor.
             ApplyHit(source, ability, amount, isCritical, publishToCombatEventStream,
-                !periodic && damageSchool == MMODamageSchool.Physical);
+                !periodic && damageSchool == MMODamageSchool.Physical, periodic: periodic);
         }
 
         internal int ApplyHit(MMOCombatant source, MMOAbilityDefinition ability, float amount, bool isCritical,
-            bool publishToCombatEventStream, bool applyArmor, int? weaponSkill = null, int elementalBonus = 0)
+            bool publishToCombatEventStream, bool applyArmor, int? weaponSkill = null, int elementalBonus = 0, bool periodic = false)
         {
             if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly && publishToCombatEventStream) return 0;
             if (!IsAlive || amount <= 0 || !CanReceiveHostileActions()
@@ -131,6 +135,13 @@ namespace RPGClone.Combat
             }
 
             MMOCharacterBuffController buffController = GetComponent<MMOCharacterBuffController>();
+            bool resolveBrews = publishToCombatEventStream && MMOGameplaySessionService.IsHostAuthority && buffController;
+            bool melee = weaponSkill.HasValue || (applyArmor && ability && !ability.HasArea && !ability.IsWandShot &&
+                source && ability.Range > 0 && ability.Range <= source.Identity.Stats.MeleeRange);
+            int retaliation = resolveBrews && melee && source && source != this && mitigatedAmount > 0
+                ? buffController.MeleeRetaliationDamage : 0;
+            int shieldAbsorbed = resolveBrews ? buffController.AbsorbGuardianDamage(mitigatedAmount) : 0;
+            mitigatedAmount -= shieldAbsorbed;
             int absorbedAmount = buffController != null ? buffController.AbsorbDamageAsMana(mitigatedAmount) : 0;
             int appliedAmount = Mathf.Max(0, mitigatedAmount - absorbedAmount);
             if (MMOPlayerInteractionAuthority.TryResolveDuelDamage(source, this, appliedAmount, out int duelAmount))
@@ -140,6 +151,7 @@ namespace RPGClone.Combat
             identity.Health.SetCurrent(identity.Health.CurrentValue - appliedAmount);
             source?.RegisterCombatActivity(this);
             RegisterCombatActivity(source);
+            if (!periodic && appliedAmount > 0) DirectHit?.Invoke(source, this, ability, appliedAmount);
             Damaged?.Invoke(source, this, ability, appliedAmount);
             if (appliedAmount > 0)
             {
@@ -154,7 +166,7 @@ namespace RPGClone.Combat
 
             if (publishToCombatEventStream)
             {
-                PublishDamageEvent(source, ability, appliedAmount, absorbedAmount, isCritical, identity.Health.CurrentValue <= 0);
+                PublishDamageEvent(source, ability, appliedAmount, absorbedAmount, isCritical, identity.Health.CurrentValue <= 0, shieldAbsorbed);
             }
 
             MMOPlayerInteractionAuthority.CompleteDuelAfterDamage(source, this);
@@ -167,6 +179,11 @@ namespace RPGClone.Combat
                 {
                     PublishDeathEvent(source, ability);
                 }
+            }
+            else if (retaliation > 0 && source && source.IsAlive)
+            {
+                // Resolve through ordinary damage and threat. Nature damage cannot trigger Thorns.
+                source.ApplyDamage(this, null, retaliation, damageSchool: MMODamageSchool.Nature);
             }
             return appliedAmount;
         }
@@ -267,6 +284,12 @@ namespace RPGClone.Combat
                 return;
             }
 
+            // A direct heal can shield even a full-health ally. Clients only replay the result.
+            if (publishToCombatEventStream && MMOGameplaySessionService.IsHostAuthority && source && ability &&
+                source.TryGetComponent(out MMOCharacterBuffController healer) &&
+                TryGetComponent(out MMOCharacterBuffController recipient))
+                recipient.ApplyGuardianShieldFrom(healer, ability);
+
             int missingHealth = identity.Health.MaxValue - identity.Health.CurrentValue;
             int appliedAmount = Mathf.Min(missingHealth, amount);
             if (appliedAmount <= 0)
@@ -287,6 +310,8 @@ namespace RPGClone.Combat
 
         public void RegisterCombatActivity(MMOCombatant opponent = null)
         {
+            if (Multiplayer.MMONetcodeSessionService.IsClientOnly && Identity.Faction == MMOEntityFaction.Player)
+                return;
             lastCombatActivityTime = Time.time;
             AddCombatOpponent(opponent);
             SetInCombat(true);
@@ -344,7 +369,20 @@ namespace RPGClone.Combat
 
         private void PruneCombatOpponents()
         {
-            combatOpponents.RemoveWhere(opponent => opponent == null || !opponent.IsAlive || !opponent.isActiveAndEnabled);
+            combatOpponents.RemoveWhere(ExpiredOpponent);
+        }
+
+        private bool ExpiredOpponent(MMOCombatant opponent)
+        {
+            if (!opponent || !opponent.isActiveAndEnabled || !opponent.IsAlive) return true;
+            if (Time.time - lastCombatActivityTime < combatDropDelaySeconds) return false;
+            // An interrupted charge or blocked opener can leave a live opponent
+            // without any aggro. Keep each actual threat link until the AI resets.
+            if (identity.Faction == MMOEntityFaction.Player)
+                return !opponent.TryGetComponent(out MMOEnemyController enemy) || !enemy.HoldsThreat(identity);
+            if (opponent.Identity.Faction == MMOEntityFaction.Player)
+                return !TryGetComponent(out MMOEnemyController self) || !self.HoldsThreat(opponent.Identity);
+            return false;
         }
 
         private void ForceLeaveCombat()
@@ -367,6 +405,12 @@ namespace RPGClone.Combat
             }
 
             SetInCombat(false);
+        }
+
+        internal void ProjectPlayerCombat(bool engaged)
+        {
+            if (!Multiplayer.MMONetcodeSessionService.IsClientOnly) return;
+            SetInCombat(engaged && IsAlive);
         }
 
         internal void ApplyEnemyPresentationState(bool engaged)
@@ -404,9 +448,10 @@ namespace RPGClone.Combat
             int appliedAmount,
             int absorbedAsManaAmount,
             bool isCritical,
-            bool killedTarget)
+            bool killedTarget,
+            int shieldAbsorbed = 0)
         {
-            if (appliedAmount <= 0 && absorbedAsManaAmount <= 0)
+            if (appliedAmount <= 0 && absorbedAsManaAmount <= 0 && shieldAbsorbed <= 0)
             {
                 return;
             }
@@ -414,6 +459,7 @@ namespace RPGClone.Combat
             CombatEventRecord record = CreateCombatEvent(CombatEventType.DamageResolved, source, ability);
             record.damageAmount = appliedAmount;
             record.absorbedAsManaAmount = absorbedAsManaAmount;
+            record.shieldAbsorbed = shieldAbsorbed;
             record.isCritical = isCritical;
             record.killedTarget = killedTarget;
             MMOCombatEventStream.PublishCombatEvent(record, source, this, ability);

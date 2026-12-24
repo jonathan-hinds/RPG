@@ -33,6 +33,9 @@ namespace RPGClone.Characters
         private GameObject prefab;
         private bool connected;
         public int Count => patrols.Count;
+        public Transform Mailbox { get; private set; }
+        public static readonly Vector3 MailboxLocation = new(2078, 0, 469);
+        public Transform Banker { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
@@ -49,9 +52,29 @@ namespace RPGClone.Characters
             Instance = root.AddComponent<MMOPatrolWorld>();
             Instance.terrain = Terrain.activeTerrain;
             root.AddComponent<Crafting.MMOGatheringWorld>();
+            if (Instance.terrain)
+            {
+                var site = MailboxLocation;
+                site.y = Instance.terrain.SampleHeight(site) + Instance.terrain.transform.position.y;
+                Instance.Mailbox = Instantiate(Resources.Load<GameObject>("RPGClone/Cinderpost"),
+                    site, Quaternion.Euler(0, -100, 0), root.transform).transform;
+                Vector3 point = OathfireBankerLocation;
+                point.y = Instance.terrain.SampleHeight(point) + Instance.terrain.transform.position.y;
+                Instance.Banker = Instance.CreateVisual(new MMOHighlandPatrols.Walker(38, "Branna", "Banker", "",
+                    "hair_copper", "reedbank_jerkin", "threadbare_cloth_gloves", "heatherwind_breeches",
+                    "reedbank_treads", null), point);
+                Instance.Banker.GetComponent<MMOStandardNpcIdentity>().Configure(null, "Branna", MMONpcIdentityRole.Banker, true);
+                Instance.Banker.rotation = Quaternion.Euler(0, -100, 0);
+            }
             Instance.PlaceTrainer(Crafting.MMOProfession.Herbalism, OathfireHerbalistLocation,
                 new MMOHighlandPatrols.Walker(35, "Nema", "Herbalism Trainer", "", "hair_chestnut",
                     "reedbank_jerkin", "heatherwind_handwraps", "heatherwind_breeches", "reedbank_treads", null));
+            Instance.PlaceTrainer(Crafting.MMOProfession.Enchanting, OathfireEnchanterLocation,
+                new MMOHighlandPatrols.Walker(37, "Ilyra", "Enchanting Trainer", "", "hair_chestnut",
+                    "heatherwind_tunic", "heatherwind_handwraps", "heatherwind_breeches", "reedbank_treads", null));
+            Instance.PlaceTrainer(Crafting.MMOProfession.Alchemy, OathfireAlchemistLocation,
+                new MMOHighlandPatrols.Walker(36, "Velra", "Alchemy Trainer", "", "hair_black",
+                    "heatherwind_tunic", "heatherwind_handwraps", "reedbank_leggings", "reedbank_treads", null));
             Instance.PlaceTrainer(Crafting.MMOProfession.Cooking, OathfireCookLocation,
                 new MMOHighlandPatrols.Walker(33, "Morga", "Cooking Trainer", "", "hair_copper",
                     "heatherwind_tunic", "threadbare_cloth_gloves", "reedbank_leggings", "reedbank_treads", null));
@@ -62,20 +85,52 @@ namespace RPGClone.Characters
                 Instance.patrols.Add(walker.Id, new Patrol { Walker = walker, Schedule = new MMOPatrolSchedule { id = walker.Id } });
         }
 
-        public static readonly Vector3 OathfireHerbalistLocation = new(2078, 0, 451);
-        public static readonly Vector3 OathfireCookLocation = new(2078, 0, 460);
+        public static readonly Vector3 OathfireBankerLocation = new(2078, 0, 466);
+        public static readonly Vector3 OathfireHerbalistLocation = new(2042, 0, 452);
+        public static readonly Vector3 OathfireEnchanterLocation = new(2054, 0, 455);
+        public static readonly Vector3 OathfireAlchemistLocation = new(2042, 0, 456);
+        public static readonly Vector3 OathfireCookLocation = new(2055, 0, 450);
 
-        public static readonly Vector3 OathfireSkinnerLocation = new(2077, 0, 454.9f);
+        public static readonly Vector3 OathfireSkinnerLocation = new(2046, 0, 450);
+
+        // Around the existing western timber canopy, clear of the east road.
+        public static readonly Vector3 TradeCourt = new(2049, 0, 455);
+        public static Vector3 VendorSite(string id) => id switch
+        {
+            "quartermaster_grakka" => new(2050, 0, 450),
+            "blacksmith_durgan" => new(2050, 0, 460),
+            "tailor_velara" => new(2042, 0, 460),
+            "huntsman_roka" => new(2046, 0, 462),
+            _ => default
+        };
+
+        // These nine sites are on bare, level terrain. Anchor the capsule and selection ring
+        // directly to it. Physics bounds can still describe the old site until the next sync.
+        public static void PlaceTradeNpc(Transform npc, Terrain ground, Vector3 site)
+        {
+            site.y = ground.SampleHeight(site) + ground.transform.position.y;
+            Vector3 toward = TradeCourt - site;
+            toward.y = 0;
+            npc.SetPositionAndRotation(site, Quaternion.LookRotation(toward));
+
+            // Measured lowest soles over the idle cycle, relative to the model pivot.
+            // Use absolute offsets so configuring an existing vendor again cannot accumulate lift.
+            var model = npc.GetComponentInChildren<Animator>(true);
+            if (!model || model.transform.parent != npc) return;
+            var boots = npc.GetComponent<MMONpcVisualAuthoring>()?.Boots;
+            var offset = model.transform.localPosition;
+            offset.y = boots && boots.name == "EV_Trailbreakers_Boots_Cloth" ? .005f : -.011f;
+            model.transform.localPosition = offset;
+        }
 
         private void PlaceTrainer(Crafting.MMOProfession job, Vector3 position, MMOHighlandPatrols.Walker trainer)
         {
             if (!terrain || !job) return;
-            position.y = terrain.SampleHeight(position) + terrain.transform.position.y;
             Transform visual = CreateVisual(trainer, position);
-            visual.rotation = Quaternion.Euler(0, -100, 0);
+            PlaceTradeNpc(visual, terrain, position);
             visual.gameObject.SetActive(false);
             visual.gameObject.AddComponent<Trainers.MMOClassTrainerNpc>()
-                .ConfigureProfession("oathfire_" + job.id, trainer.Name, job);
+                .ConfigureProfession("oathfire_" + job.id, trainer.Name, job, alreadyGrounded: true);
             visual.gameObject.SetActive(true);
         }
 
@@ -133,7 +188,7 @@ namespace RPGClone.Characters
             }
 
             Mouse mouse = Mouse.current;
-            if (mouse != null && mouse.rightButton.wasPressedThisFrame &&
+            if (mouse != null && !RPGClone.UI.MMOEnchantTarget.BlocksClick && mouse.rightButton.wasPressedThisFrame &&
                 (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
                 TryTalk(player, mouse.position.ReadValue());
         }
@@ -184,9 +239,19 @@ namespace RPGClone.Characters
             Camera camera = MMORuntimeSceneReferences.MainCamera;
             if (camera == null || !Physics.Raycast(camera.ScreenPointToRay(pointer), out var hit,
                 250f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide)) return;
+            if (Mailbox && hit.transform.IsChildOf(Mailbox))
+            {
+                MMOMailPresenter.Open(Mailbox, player);
+                return;
+            }
+            if (Banker && hit.transform.IsChildOf(Banker))
+            {
+                MMOBankPresenter.Open(Banker, player);
+                return;
+            }
             foreach (var patrol in patrols.Values)
             {
-                if (patrol.Visual == null || hit.collider.transform != patrol.Visual) continue;
+                if (patrol.Visual == null || !hit.collider.transform.IsChildOf(patrol.Visual)) continue;
                 if ((player.position - patrol.Visual.position).sqrMagnitude <= TalkRange * TalkRange)
                     MMOQuestDialogPresenter.OpenGreeting(patrol.Walker, patrol.Visual, player);
                 return;

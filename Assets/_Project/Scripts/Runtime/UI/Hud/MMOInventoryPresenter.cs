@@ -22,6 +22,7 @@ namespace RPGClone.UI
         [SerializeField] private MMOCurrencyWallet wallet;
         [SerializeField] private int displayedBagIndex = -1;
 
+        private readonly System.Collections.Generic.List<(MMOSlotView view, MMOItemDefinition item)> cooldownSlots = new();
         private RectTransform slotGrid;
         private Text moneyText;
         private Text titleText;
@@ -257,6 +258,15 @@ namespace RPGClone.UI
                 spaceText = MMOHudStyle.Inventory(transform, titleText, moneyText, closeButton, slotGrid);
         }
 
+        private void Update() => RefreshCooldowns();
+
+        private void RefreshCooldowns()
+        {
+            if (cooldownSlots.Count == 0 || !inventory) return;
+            var buffs = inventory.GetComponent<Buffs.MMOCharacterBuffController>();
+            foreach (var slot in cooldownSlots) slot.view.SetItemCooldown(buffs, slot.item);
+        }
+
         private void Refresh()
         {
             BuildIfNeeded();
@@ -284,6 +294,7 @@ namespace RPGClone.UI
             ((RectTransform)transform).sizeDelta = MMOHudStyle.Enabled
                 ? new Vector2(MMOHudStyle.BagWidth, 92 + rows * MMOHudStyle.BagStride)
                 : new Vector2(authoredPanelSize.x, authoredPanelSize.y + (rows - BackpackRows) * SlotStride);
+            cooldownSlots.Clear();
             int free = 0;
             for (int i = 0; i < slotCount; i++)
             {
@@ -293,6 +304,7 @@ namespace RPGClone.UI
                 CreateSlot(i, globalSlotIndex, stack);
             }
 
+            RefreshCooldowns();
             if (spaceText != null) spaceText.text = $"{free} free";
 
             for (int i = 0; i < slotGrid.childCount; i++)
@@ -375,6 +387,7 @@ namespace RPGClone.UI
             }
 
             MMOItemIconView.AddToSlot(rectTransform, itemStack.Item, itemStack.Quantity);
+            if (itemStack.Item.CooldownSeconds > 0) cooldownSlots.Add((view, itemStack.Item));
         }
     }
 }

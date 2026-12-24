@@ -74,11 +74,14 @@ namespace RPGClone.Player
             RestoreBaseBody();
         }
 
+        private MMOPlayerLocomotionAnimator locomotion;
+
         private void LateUpdate()
         {
             EnsureReferences();
             stowForCasting = combatAnimator != null && combatAnimator.UsesCastingPose;
-            useAttackGrip = combatAnimator != null && combatAnimator.UsesWeaponAttackPose;
+            if (!locomotion) locomotion = GetComponent<MMOPlayerLocomotionAnimator>();
+            useAttackGrip = (locomotion && locomotion.Charging) || (combatAnimator && combatAnimator.UsesWeaponAttackPose);
             SubscribeToEquipment();
             SubscribeToCombatant();
             int equipmentSignature = CalculateEquipmentSignature();

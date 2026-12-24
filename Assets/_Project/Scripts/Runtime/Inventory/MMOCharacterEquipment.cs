@@ -266,6 +266,9 @@ namespace RPGClone.Inventory
             }
         }
 
+        public List<MMOItemDefinition> ItemsReplacedBy(MMOItemDefinition item) =>
+            GetEquippedItems(GetSlotsDisplacedBy(item));
+
         private List<MMOEquipmentSlotType> GetSlotsDisplacedBy(MMOItemDefinition item)
         {
             List<MMOEquipmentSlotType> slots = new();

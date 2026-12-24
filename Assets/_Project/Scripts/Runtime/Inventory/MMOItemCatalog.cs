@@ -22,15 +22,7 @@ namespace RPGClone.Inventory
                 return null;
             }
 
-            foreach (MMOItemDefinition item in items)
-            {
-                if (item != null && item.ItemId == itemId)
-                {
-                    return item;
-                }
-            }
-
-            return null;
+            return MMOItemDefinition.ResolveVariant(items, itemId);
         }
 
         public static MMOItemDefinition FindLoadedById(string itemId)

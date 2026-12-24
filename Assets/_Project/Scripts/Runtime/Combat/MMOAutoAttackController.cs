@@ -41,13 +41,13 @@ namespace RPGClone.Combat
         private Vector3 aimPosition;
         internal bool ReleasingShot { get; private set; }
         private bool remoteWand;
-        private bool confirmedShoot;
+        private bool confirmedAttack;
         private long wandSequence;
         public bool IsShooting => remoteWand || (shoot != null && currentTarget != null);
 
         // The draw state lasts for the entire auto-repeat, independently of the swing clip.
         // The server sends it alongside the ordered participant activity, including on late join.
-        internal void ProjectWand(bool active, long sequence)
+        internal void ProjectWand(bool active, long sequence, bool attacking = false)
         {
             if (sequence <= wandSequence) return;
             wandSequence = sequence;
@@ -56,9 +56,9 @@ namespace RPGClone.Combat
                 remoteWand = active;
                 return;
             }
-            if (!shoot) return;
-            if (active) confirmedShoot = true;
-            else if (confirmedShoot) ClearAttack();
+            if (!currentTarget) return;
+            if (attacking && active == (shoot != null)) confirmedAttack = true;
+            else if (confirmedAttack) ClearAttack();
         }
 
         internal void ShowRemoteWeapon(bool wand)
@@ -211,7 +211,7 @@ namespace RPGClone.Combat
                 return true;
             }
             shoot = next;
-            confirmedShoot = false;
+            confirmedAttack = false;
             firingWand = wand;
             aimPosition = transform.position;
             if (routed)
@@ -228,7 +228,7 @@ namespace RPGClone.Combat
                 nextSwingTime = Mathf.Max(nextSwingTime, Time.time + WandLead);
             }
             currentTarget = target;
-            combatant.EngageCombatWith(target.GetComponent<MMOCombatant>());
+            // Arming an attack is not a hit. Damage and enemy aggro own combat membership.
             swingWindupStarted = false;
             if (combatant.Identity.Faction == MMOEntityFaction.Player)
             {
@@ -259,7 +259,7 @@ namespace RPGClone.Combat
                 kind = wand ? "ability.use" : "attack.start", id = wand ? MMOAbilityDefinition.ShootId : null,
                 target = Multiplayer.MMORealmCommandRouter.TargetId(target)
             });
-            if (this && request == attackRequest && currentTarget == target && !accepted && !confirmedShoot)
+            if (this && request == attackRequest && currentTarget == target && !accepted && !confirmedAttack)
                 ClearAttack();
         }
 
@@ -273,9 +273,7 @@ namespace RPGClone.Combat
         private void ClearAttack()
         {
             attackRequest++;
-            confirmedShoot = remoteWand = false;
-            MMOCombatant targetCombatant = currentTarget != null ? currentTarget.GetComponent<MMOCombatant>() : null;
-            combatant?.DisengageCombatWith(targetCombatant);
+            confirmedAttack = remoteWand = false;
             currentTarget = null;
             shoot = null;
             firingWand = null;
@@ -322,7 +320,7 @@ namespace RPGClone.Combat
             }
 
             Mouse mouse = Mouse.current;
-            if (mouse == null || !mouse.rightButton.wasPressedThisFrame)
+            if (mouse == null || !mouse.rightButton.wasPressedThisFrame || RPGClone.UI.MMOEnchantTarget.BlocksClick)
             {
                 return;
             }
@@ -358,6 +356,13 @@ namespace RPGClone.Combat
             }
 
             if (combatant == null || !combatant.IsAlive || !IsValidAttackTarget(combatant.Identity, currentTarget))
+            {
+                StopAutoAttack();
+                return;
+            }
+
+            if (combatant.Identity.Faction == MMOEntityFaction.Player &&
+                currentTarget.TryGetComponent(out Enemies.MMOEnemyController enemy) && !enemy.CanReceiveHostileActions)
             {
                 StopAutoAttack();
                 return;
@@ -490,7 +495,7 @@ namespace RPGClone.Combat
             }
 
             Ray ray = interactionCamera.ScreenPointToRay(pointerPosition);
-            return Physics.Raycast(ray, out RaycastHit hit, maxInteractionDistance, interactionMask, QueryTriggerInteraction.Ignore)
+            return MMOTargetSelectionController.RaycastUnit(ray, out RaycastHit hit, maxInteractionDistance, interactionMask)
                 ? hit.collider.GetComponentInParent<MMOCharacterIdentity>()
                 : null;
         }

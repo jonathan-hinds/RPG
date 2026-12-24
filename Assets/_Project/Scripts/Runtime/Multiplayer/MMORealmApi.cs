@@ -10,6 +10,8 @@ namespace RPGClone.Multiplayer
 {
     public static class MMORealmApi
     {
+        private static readonly Lazy<string> SimulationSecret = new(() => MMORealmConfiguration.ReadServerFile("simulation.secret"));
+
         public static async Task<T> SendAsync<T>(string path, object body = null)
         {
             using UnityWebRequest request = new(MMORealmConfiguration.ApiUrl + path, body == null ? "GET" : "POST");
@@ -18,7 +20,7 @@ namespace RPGClone.Multiplayer
             request.timeout = 20;
             request.redirectLimit = 0;
             if (path.StartsWith("/internal/", StringComparison.Ordinal))
-                request.SetRequestHeader("X-Realm-Secret", MMORealmConfiguration.ReadServerFile("simulation.secret"));
+                request.SetRequestHeader("X-Realm-Secret", SimulationSecret.Value);
             else if (path != "/health")
                 request.SetRequestHeader("Authorization", "Bearer " + AuthenticationService.Instance.AccessToken);
             if (body != null)

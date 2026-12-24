@@ -644,6 +644,7 @@ namespace RPGClone.CharacterSelection
                 {
                     slotIndex = i,
                     bindingType = slot.bindingType,
+                    professionId = slot.profession ? slot.profession.id : null,
                     abilityId = slot.ability != null ? slot.ability.AbilityId : null,
                     itemId = slot.item != null ? slot.item.ItemId : null,
                     key = slot.key
@@ -920,11 +921,17 @@ namespace RPGClone.CharacterSelection
                 }
 
                 MMOActionBarSlot slot = restoredSlots[savedSlot.slotIndex];
-                slot.key = savedSlot.key;
+                slot.key = savedSlot.slotIndex < MMOActionBarPresenter.DefaultSlotCount ? savedSlot.key : UnityEngine.InputSystem.Key.None;
                 if (savedSlot.bindingType == MMOActionBarSlotBindingType.Ability)
                 {
                     MMOAbilityDefinition ability = ResolveAbility(savedSlot.abilityId);
                     slot.SetAbility(ability != null && abilitySystem != null && abilitySystem.KnowsAbility(ability) ? ability : null);
+                }
+                else if (savedSlot.bindingType is MMOActionBarSlotBindingType.Profession or MMOActionBarSlotBindingType.Disenchant)
+                {
+                    var job = Crafting.MMOProfession.FindProfession(savedSlot.professionId);
+                    bool disenchant = savedSlot.bindingType == MMOActionBarSlotBindingType.Disenchant;
+                    slot.SetProfession(job && (!disenchant || job.Find("disenchant") != null) ? job : null, disenchant);
                 }
                 else if (savedSlot.bindingType == MMOActionBarSlotBindingType.Item)
                 {

@@ -9,6 +9,7 @@ namespace RPGClone.UI
     {
         private MMOInventoryContainer inventory;
         private int slotIndex;
+        internal int SlotIndex => slotIndex;
 
         public void Configure(MMOInventoryContainer newInventory, int newSlotIndex)
         {
@@ -23,6 +24,8 @@ namespace RPGClone.UI
                 return;
             }
 
+            if (MMOMailPresenter.Attach(inventory, slotIndex)) return;
+            if (MMOBankPresenter.Deposit(inventory, slotIndex)) return;
             if (MMOPlayerInteractionService.TryHandleInventoryRightClickForTrade(inventory, slotIndex))
             {
                 return;
@@ -71,7 +74,9 @@ namespace RPGClone.UI
                 return;
             }
 
-            if (payload.FromInventory && payload.SourceInventory == inventory)
+            if (payload.SourceContext is MMOBankPresenter bank)
+                bank.Send("bank.withdraw", payload.SourceSlotIndex, slotIndex, payload.Item, payload.Quantity);
+            else if (payload.FromInventory && payload.SourceInventory == inventory)
             {
                 inventory.TryMoveSlot(payload.SourceSlotIndex, slotIndex);
             }
@@ -94,7 +99,7 @@ namespace RPGClone.UI
                 return MMOSlotDropState.Invalid;
             }
 
-            if (payload.FromInventory && payload.SourceInventory == inventory)
+            if (payload.SourceContext is MMOBankPresenter || payload.FromInventory && payload.SourceInventory == inventory)
             {
                 return MMOSlotDropState.Valid;
             }

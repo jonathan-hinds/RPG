@@ -47,6 +47,9 @@ namespace RPGClone.Crafting
 
         private MMOProfession profession;
         private MMORecipe current;
+        private int targetIndex;
+        private string targetId;
+        private bool confirmed;
         private Vector3 origin;
         private float finish;
         private int remaining;
@@ -105,7 +108,8 @@ namespace RPGClone.Crafting
             return true;
         }
 
-        public bool StartBatch(MMOProfession job, string id, int count, out string failure)
+        public bool StartBatch(MMOProfession job, string id, int count, out string failure,
+            int index = 0, string expected = null, bool confirm = false)
         {
             failure = "That recipe is unavailable.";
             var recipe = job.Find(id);
@@ -113,9 +117,19 @@ namespace RPGClone.Crafting
             if (Busy || recipe == null || progress == null || progress.skill < recipe.required ||
                 !progress.recipes.Contains(id) || count < 1) return false;
             var bags = GetComponent<MMOInventoryContainer>();
-            if (!Ready(out failure) || !recipe.TryMake(bags, false, out failure)) return false;
+            if (!Ready(out failure)) return false;
+            if (recipe.Targeted)
+            {
+                if (job != MMOProfession.Enchanting || count != 1 ||
+                    !MMOEnchanting.Check(bags, recipe, index, expected, confirm, out failure)) return false;
+                targetIndex = index;
+                targetId = expected;
+                confirmed = confirm;
+            }
+            else if (!recipe.TryMake(bags, false, out failure)) return false;
             profession = job;
             current = recipe;
+            GetComponent<MMOAutoAttackController>()?.StopAutoAttack();
             origin = transform.position;
             remaining = Mathf.Min(count, recipe.Available(bags));
             finish = Time.time + recipe.seconds;
@@ -132,6 +146,7 @@ namespace RPGClone.Crafting
             profession = MMOProfession.Skinning;
             skinTarget = corpse;
             skinKillId = killId;
+            GetComponent<MMOAutoAttackController>()?.StopAutoAttack();
             origin = transform.position;
             finish = Time.time + MMOSkinningTable.Seconds;
             remaining = 1;
@@ -148,6 +163,7 @@ namespace RPGClone.Crafting
             resource = node;
             resourceVersion = revision;
             profession = node.Type.profession;
+            GetComponent<MMOAutoAttackController>()?.StopAutoAttack();
             origin = transform.position;
             finish = Time.time + node.Type.seconds;
             remaining = 1;
@@ -169,7 +185,7 @@ namespace RPGClone.Crafting
         {
             var motor = GetComponent<MMOPlayerMotor>();
             var combat = GetComponent<MMOCombatant>();
-            if (!combat.IsAlive || combat.IsInCombat || GetComponent<MMOAutoAttackController>().IsAutoAttacking)
+            if (!combat.IsAlive || combat.IsInCombat)
                 failure = "You cannot work in combat.";
             else if (!motor.IsGrounded || motor.CurrentPlanarSpeed > .05f || Busy && (transform.position - origin).sqrMagnitude > .04f)
                 failure = "Stand still on land.";
@@ -186,6 +202,8 @@ namespace RPGClone.Crafting
         public void StopBatch(string reason)
         {
             current = null;
+            targetId = null;
+            confirmed = false;
             resource = null;
             skinTarget = null;
             skinKillId = null;
@@ -212,6 +230,20 @@ namespace RPGClone.Crafting
                     MMORealmMessages.BroadcastResources();
                 }
             }
+            else if (current?.Targeted == true)
+            {
+                if (PlayerInteraction.MMOPlayerInteractionState.FindCurrentTrade(actor.CharacterId) != null)
+                    StopBatch("Finish trading first.");
+                else if (!MMOEnchanting.Finish(GetComponent<MMOInventoryContainer>(), current, targetIndex, targetId,
+                    confirmed, out reason, out bool skillRoll)) StopBatch(reason);
+                else
+                {
+                    Status = reason;
+                    if (skillRoll) AwardSkill(current.Chance(Get(profession).skill, profession.cap));
+                    StopBatch(Status);
+                    MMORealmServer.RequestCheckpoint();
+                }
+            }
             else if (skinKillId != null)
             {
                 if (!skinTarget) StopBatch("The corpse is gone.");
@@ -233,7 +265,7 @@ namespace RPGClone.Crafting
                     var progress = Get(profession);
                     float chance = current.Chance(progress.skill, profession.cap);
                     Status = $"Created {current.output.DisplayName}.";
-                    AwardSkill(chance);
+                    if (!MMOEnchanting.IsImprint(current.output)) AwardSkill(chance);
                     if (--remaining == 0) StopBatch(Status);
                     else if (!current.TryMake(bags, false, out reason)) StopBatch(reason);
                     else finish = Time.time + current.seconds;
@@ -269,7 +301,11 @@ namespace RPGClone.Crafting
             Activity = state;
             Tracked = string.IsNullOrEmpty(state.tracking) ? null : MMOProfession.FindProfession(state.tracking);
             if (finishedGathering && !string.IsNullOrEmpty(state.status)) GatheringNotice?.Invoke(state.status);
-            GetComponent<MMOCharacterBuffController>()?.ProjectMeals(state);
+            if (TryGetComponent(out MMOCharacterBuffController buffs))
+            {
+                buffs.ProjectMeals(state);
+                buffs.ProjectBrews(state, age);
+            }
         }
     }
 
@@ -282,5 +318,6 @@ namespace RPGClone.Crafting
         public float duration;
         public int crafts;
         public float craftSeconds, eatingSeconds, wellFedSeconds;
+        public MMOBrewTimers brews;
     }
 }

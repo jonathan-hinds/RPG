@@ -75,6 +75,8 @@ namespace RPGClone.Player
         private readonly MMOChargePlayback charge = new();
         private uint lastPose;
 
+        internal bool PlayingCharge => charge.Active;
+
         internal void ResetForCharge()
         {
             reconciliation.ResetPrediction();

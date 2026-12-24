@@ -98,7 +98,7 @@ namespace RPGClone.Quests
             }
 
             Mouse mouse = Mouse.current;
-            if (mouse == null || !mouse.rightButton.wasPressedThisFrame)
+            if (mouse == null || !mouse.rightButton.wasPressedThisFrame || RPGClone.UI.MMOEnchantTarget.BlocksClick)
             {
                 return;
             }
@@ -434,23 +434,8 @@ namespace RPGClone.Quests
                 sparkle = sparkleObject.AddComponent<ParticleSystem>();
             }
 
-            ParticleSystem.MainModule main = sparkle.main;
-            main.loop = true;
-            main.startLifetime = 1.05f;
-            main.startSpeed = 0.65f;
-            main.startSize = 0.16f;
-            main.startColor = new Color(1f, 0.86f, 0.32f, 0.95f);
-            main.maxParticles = 48;
-
-            ParticleSystem.EmissionModule emission = sparkle.emission;
-            emission.rateOverTime = 34f;
-
-            ParticleSystem.ShapeModule shape = sparkle.shape;
-            shape.shapeType = ParticleSystemShapeType.Sphere;
-            shape.radius = 0.62f;
-
-            Color sparkleColor = new(1f, 0.86f, 0.32f, 0.95f);
-            MMOParticleMaterialUtility.ApplyParticleMaterial(sparkle, sparkleColor);
+            sparkle.transform.localPosition = new Vector3(0, .32f, 0);
+            Color sparkleColor = new(1f, .86f, .49f, .98f);
             MMOWorldSparkleEffect sparkleEffect = sparkle.gameObject.GetComponent<MMOWorldSparkleEffect>()
                 ?? sparkle.gameObject.AddComponent<MMOWorldSparkleEffect>();
             sparkleEffect.Configure(sparkleColor, 0.52f);

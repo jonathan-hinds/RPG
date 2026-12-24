@@ -95,7 +95,9 @@ namespace RPGClone.Crafting
             {
                 if (!bags.TryAddItem(Type.item, amount, out _)) { message = "Your bags are full."; return false; }
                 ++Version;
-                returnAt = Time.time + Type.respawnSeconds;
+                // Roll once on the realm, only after a successful harvest.
+                returnAt = Time.time + (Type.profession == MMOProfession.Herbalism
+                    ? UnityEngine.Random.Range(600f, 900f) : Type.respawnSeconds);
             }
             message = $"Received {Type.item.DisplayName} ×{amount}.";
             return true;

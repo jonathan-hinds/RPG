@@ -102,15 +102,16 @@ namespace RPGClone.Enemies
             if (sampled && sampledAt == position) return offset;
             sampled = true;
             sampledAt = position;
+            offset = TryGround(position, out var hit) ? root.InverseTransformPoint(hit.point).y : 0f;
+            return offset;
+        }
+
+        internal static bool TryGround(Vector3 position, out RaycastHit hit)
+        {
             if (groundMask == 0)
                 groundMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask(Characters.MMOCharacterCollisionPolicy.CharacterLayerName);
-
-            offset = 0;
-            if (Physics.Raycast(position + Vector3.up * .45f, Vector3.down, out RaycastHit hit,
-                1.25f, groundMask, QueryTriggerInteraction.Ignore) && hit.normal.y >= .55f)
-                offset = root.InverseTransformPoint(hit.point).y;
-
-            return offset;
+            return Physics.Raycast(position + Vector3.up * .45f, Vector3.down, out hit,
+                1.25f, groundMask, QueryTriggerInteraction.Ignore) && hit.normal.y >= .55f;
         }
     }
 }

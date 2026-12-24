@@ -120,18 +120,6 @@ namespace RPGClone.UI
             foreach (Image overlay in new[] { icon, cooldown, disabledOverlay, unavailableOverlay, attentionOverlay, procGlow })
                 SetInset(overlay.rectTransform, 3);
 
-            // Unity's radial Image fill needs a sprite even for a flat color sweep.
-            if (sweepSprite == null)
-            {
-                var white = Texture2D.whiteTexture;
-                sweepSprite = Sprite.Create(white, new Rect(0, 0, white.width, white.height), new Vector2(.5f, .5f));
-                sweepSprite.hideFlags = HideFlags.HideAndDontSave;
-            }
-            cooldown.sprite = sweepSprite;
-            cooldown.type = Image.Type.Filled;
-            cooldown.fillMethod = Image.FillMethod.Radial360;
-            cooldown.fillOrigin = 2;
-            cooldown.fillClockwise = false;
             attentionOverlay.sprite = procGlow.sprite = null;
             procGlow.color = new Color(1, .7f, .2f, .25f);
             MMOHudStyle.Lettering(primaryText, 15, Color.white);
@@ -146,6 +134,14 @@ namespace RPGClone.UI
             presentation = newPresentation;
             EnsureVisualTree();
             ApplyPresentation();
+        }
+
+        public void SetItemCooldown(Buffs.MMOCharacterBuffController buffs, Inventory.MMOItemDefinition item)
+        {
+            float left = buffs ? buffs.RemainingCooldown(item) : 0;
+            if (left <= 0 && presentation.CooldownNormalized <= 0) return;
+            SetCooldown(left > 0 ? left / item.CooldownSeconds : 0,
+                left > 0 ? MMOActionBarPresenter.FormatCooldown(left) : null);
         }
 
         public void SetCooldown(float normalizedRemaining, string label)
@@ -310,14 +306,22 @@ namespace RPGClone.UI
                 SetInset(icon.rectTransform, IconInset);
             }
 
+            // Unity's radial Image fill needs a sprite even for a flat color sweep.
+            if (sweepSprite == null)
+            {
+                var white = Texture2D.whiteTexture;
+                sweepSprite = Sprite.Create(white, new Rect(0, 0, white.width, white.height), new Vector2(.5f, .5f));
+                sweepSprite.hideFlags = HideFlags.HideAndDontSave;
+            }
+            cooldown.sprite = sweepSprite;
+            cooldown.type = Image.Type.Filled;
+            cooldown.fillMethod = Image.FillMethod.Radial360;
+            cooldown.fillOrigin = 2;
+            cooldown.fillClockwise = false;
             if (createdCooldown)
             {
                 SetInset(cooldown.rectTransform, IconInset);
                 cooldown.color = new Color(0f, 0f, 0f, 0.68f);
-                cooldown.type = Image.Type.Filled;
-                cooldown.fillMethod = Image.FillMethod.Radial360;
-                cooldown.fillOrigin = 2;
-                cooldown.fillClockwise = false;
             }
 
             if (createdDisabledOverlay)

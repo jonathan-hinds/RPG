@@ -44,6 +44,12 @@ namespace RPGClone.Characters
         [NonSerialized] private MMOPlayableClass derivedStatClass = MMOPlayableClass.Warrior;
 
         [NonSerialized] internal int wellFed;
+        [NonSerialized] internal int enchantMovement, enchantHaste, manaPerFive, enchantBlock, enchantMeleeCrit;
+        public int BlockChanceBonus => enchantBlock;
+        public int ManaPerFive => manaPerFive;
+        [NonSerialized] internal int bonusArmor, bonusHealing;
+        [NonSerialized] internal float bonusAttackThreat, bonusMovement, bonusHaste;
+        public float AttackThreatMultiplier => 1f + bonusAttackThreat;
         public int Stamina => stamina + wellFed;
         public int Strength => strength;
         public int Agility => agility;
@@ -52,25 +58,27 @@ namespace RPGClone.Characters
         public int BaseArmor => armor;
         public int BaseAttackPower => attackPower;
         public int BaseSpellPower => spellPower;
-        public int Armor => armor + Agility * 2;
+        public int Armor => armor + Agility * 2 + bonusArmor;
         public int AttackPower => Mathf.RoundToInt(
             (attackPower + Strength * GetAttackPowerPerStrength(derivedStatClass) + runtimeAttackPowerBonus)
             * Mathf.Max(0.1f, runtimeAttackPowerMultiplier));
         public int SpellPower => spellPower;
         public int SpellDamage => spellPower + spellDamage;
-        public int HealingPower => spellPower + healingPower;
+        public int HealingPower => spellPower + healingPower + bonusHealing;
         public float MeleeMinDamage => meleeMinDamage;
         public float MeleeMaxDamage => Mathf.Max(meleeMinDamage, meleeMaxDamage);
-        public float MeleeAttackSpeed => meleeAttackSpeed / Mathf.Max(0.1f, runtimeAttackSpeedMultiplier);
-        public float AttackSpeedMultiplier => Mathf.Max(0.1f, runtimeAttackSpeedMultiplier);
+        public float MeleeAttackSpeed => meleeAttackSpeed / AttackSpeedMultiplier;
+        public float AttackSpeedMultiplier => Mathf.Max(0.1f, runtimeAttackSpeedMultiplier * (1f + bonusHaste + enchantHaste * .01f));
+        [NonSerialized] internal float castingSpeedDebuff = 1f;
+        public float CastSpeedMultiplier => Mathf.Max(.1f, castingSpeedDebuff * (1f + bonusHaste));
         public float MeleeRange => meleeRange;
         public int MaxHealthBonus => Stamina * HealthPerStamina;
         public int MaxManaBonus => Intellect * ManaPerIntellect;
         public float HealthRegenPerSecond => Spirit * HealthRegenPerSpiritPerSecond * Mathf.Max(0.1f, runtimeHealthRegenMultiplier);
         public float ManaRegenPerSecond => (Spirit * ManaRegenPerSpiritPerSecond + Intellect * 0.03f) * Mathf.Max(0.1f, runtimeManaRegenMultiplier);
-        public float MovementSpeedMultiplier => Mathf.Max(0.1f, runtimeMovementSpeedMultiplier);
+        public float MovementSpeedMultiplier => Mathf.Max(0.1f, runtimeMovementSpeedMultiplier * (1f + bonusMovement + enchantMovement * .01f));
         public float CriticalStrikeChance => Mathf.Clamp(
-            BaseMeleeCriticalStrikeChance + Agility / AgilityPerMeleeCriticalPercent,
+            BaseMeleeCriticalStrikeChance + enchantMeleeCrit + Agility / AgilityPerMeleeCriticalPercent,
             0f,
             75f);
         public float SpellCriticalStrikeChance => Mathf.Clamp(
@@ -137,6 +145,11 @@ namespace RPGClone.Characters
                 return;
             }
 
+            enchantMovement = source.enchantMovement;
+            enchantHaste = source.enchantHaste;
+            manaPerFive = source.manaPerFive;
+            enchantBlock = source.enchantBlock;
+            enchantMeleeCrit = source.enchantMeleeCrit;
             Configure(
                 source.stamina,
                 source.strength,
@@ -161,6 +174,11 @@ namespace RPGClone.Characters
                 return;
             }
 
+            enchantMovement += source.enchantMovement;
+            enchantHaste += source.enchantHaste;
+            manaPerFive += source.manaPerFive;
+            enchantBlock += source.enchantBlock;
+            enchantMeleeCrit += source.enchantMeleeCrit;
             SetValues(
                 stamina + source.stamina,
                 strength + source.strength,
@@ -186,6 +204,11 @@ namespace RPGClone.Characters
                 return;
             }
 
+            enchantMovement -= source.enchantMovement;
+            enchantHaste -= source.enchantHaste;
+            manaPerFive -= source.manaPerFive;
+            enchantBlock -= source.enchantBlock;
+            enchantMeleeCrit -= source.enchantMeleeCrit;
             SetValues(
                 stamina - source.stamina,
                 strength - source.strength,

@@ -30,6 +30,15 @@ namespace RPGClone.Vfx
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetPool() => spare.Clear();
 
+        internal static bool SupportsFacets()
+        {
+            if (solid) return true;
+            var shader = Resources.Load<Shader>("Mage/Spellwork");
+            if (!shader || !shader.isSupported) return false;
+            solid = new Material(shader);
+            return true;
+        }
+
         public static bool Supported()
         {
             if (GraphicsSettings.currentRenderPipeline is not UniversalRenderPipelineAsset pipeline ||
@@ -37,8 +46,7 @@ namespace RPGClone.Vfx
             if (volume && ground && solid) return true;
             Shader a = Resources.Load<Shader>("Mage/ElementalVolume");
             Shader b = Resources.Load<Shader>("Mage/Ground");
-            Shader c = Resources.Load<Shader>("Mage/Spellwork");
-            if (!a || !b || !c || !a.isSupported || !b.isSupported || !c.isSupported) return false;
+            if (!a || !b || !a.isSupported || !b.isSupported || !SupportsFacets()) return false;
 
             // Tileable, filtered vector noise. Never consume gameplay's random stream.
             const int size = 32;
@@ -50,7 +58,6 @@ namespace RPGClone.Vfx
             noise.Apply(false, true);
             volume = new Material(a);
             ground = new Material(b);
-            solid = new Material(c);
             volume.SetTexture("_Field", noise);
             ground.SetTexture("_Field", noise);
             cube = new Mesh { name = "Mage density bounds" };
@@ -127,7 +134,7 @@ namespace RPGClone.Vfx
 
         void Box(Material mat, Vector3 center, Quaternion rotation, Vector3 extents, Vector4 shape, Vector4 flow)
         {
-            if (shape.y < .005f || extents.sqrMagnitude < .0001f) return;
+            if (!mat || shape.y < .005f || extents.sqrMagnitude < .0001f) return;
             if (used == boxes.Count) boxes.Add(NewRenderer(cube));
             var renderer = boxes[used++];
             renderer.enabled = true;
@@ -141,7 +148,7 @@ namespace RPGClone.Vfx
 
         internal static Texture3D Turbulence => noise;
 
-        public enum Density { Flame, Blast, Aether, Heat, Cold, Violet, Dust, Fury, Blood, Bronze, Compression, Wind, Spray, Momentum }
+        public enum Density { Flame, Blast, Aether, Heat, Cold, Violet, Dust, Fury, Blood, Bronze, Compression, Wind, Spray, Momentum, Hoarfrost }
         public void Plume(Vector3 origin, Vector3 axis, float width, Density mode, float time, float alpha, float seed = 0)
         {
             float length = axis.magnitude;

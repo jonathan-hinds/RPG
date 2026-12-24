@@ -10,7 +10,8 @@ namespace RPGClone.UI
             int quantity = 0,
             bool selected = false,
             string secondaryText = null,
-            bool disabled = false)
+            bool disabled = false,
+            bool showCount = false)
         {
             if (item == null)
             {
@@ -20,7 +21,7 @@ namespace RPGClone.UI
             bool restricted = MMOItemIconView.IsRestrictedForLocalPlayer(item);
             return new MMOSlotPresentation(
                 icon: item.Icon,
-                primaryText: quantity > 1 ? quantity.ToString() : null,
+                primaryText: showCount || quantity > 1 ? quantity.ToString() : null,
                 secondaryText: secondaryText,
                 centerText: item.Icon == null ? MMOItemIconView.GetFallbackLabel(item) : null,
                 iconTint: MMOItemIconView.GetIconTint(item),

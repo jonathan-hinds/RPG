@@ -134,7 +134,26 @@ namespace RPGClone.EditorTests
                 Assert.IsEmpty(hits.Where(c => !(c is TerrainCollider)).Select(c => c.name).ToArray());
                 var grakka = roots.SelectMany(r => r.GetComponentsInChildren<MMOVendorNpc>(true))
                     .Single(v => v.VendorId == "quartermaster_grakka");
-                Assert.That(Vector3.Distance(grakka.transform.position, point), Is.InRange(2f, 5f));
+                var sites = new System.Collections.Generic.List<Vector3> {
+                    MMOPatrolWorld.OathfireSkinnerLocation, MMOPatrolWorld.OathfireHerbalistLocation,
+                    MMOPatrolWorld.OathfireCookLocation, MMOPatrolWorld.OathfireAlchemistLocation,
+                    MMOPatrolWorld.OathfireEnchanterLocation
+                };
+                foreach (var vendor in roots.SelectMany(r => r.GetComponentsInChildren<MMOVendorNpc>(true)))
+                {
+                    var site = MMOPatrolWorld.VendorSite(vendor.VendorId);
+                    if (site != default) sites.Add(site);
+                }
+                Assert.AreEqual(9, sites.Count);
+                Assert.That(Vector3.Distance(MMOPatrolWorld.VendorSite(grakka.VendorId), sites[0]), Is.InRange(2f, 5f));
+                foreach (var site in sites)
+                {
+                    Assert.That(sites.Count(other => Vector3.Distance(other, site) < 2), Is.EqualTo(1), site.ToString());
+                    var standing = site + Vector3.up * (terrain.SampleHeight(site) + terrain.transform.position.y);
+                    var obstacles = Physics.OverlapCapsule(standing + Vector3.up * .55f, standing + Vector3.up * 1.62f,
+                        .37f, ~0, QueryTriggerInteraction.Ignore);
+                    Assert.IsEmpty(obstacles.Where(c => !(c is TerrainCollider)).Select(c => c.name).ToArray(), site.ToString());
+                }
                 var animals = roots.SelectMany(r => r.GetComponentsInChildren<Enemies.MMOEnemyController>(true))
                     .Where(e => table.wildlife.Contains(e.Definition)).ToList();
                 Assert.IsTrue(animals.Any(e => e.Definition.Level >= 8));

@@ -11,7 +11,7 @@ namespace RPGClone.UI
         {
             Tray, Window, Socket, Outline, Experience, Compass, Plaque, Button,
             Shield, Book, Scroll, Friends, Exit, Pack, Close, Plus, Minus, Map,
-            Panel, Sheet, Card, SelectedCard, Action, Coins, Blade, Hammer, Crest
+            Panel, Sheet, Card, SelectedCard, Action, Coins, Blade, Hammer, Crest, Letter
         }
 
         [SerializeField] private Shape shape;
@@ -157,6 +157,19 @@ namespace RPGClone.UI
             }
             switch (shape)
             {
+                case Shape.Letter:
+                    var parchment = new Rect(At(-11,-7.5f), new Vector2(22,15)*s);
+                    Plate(parchment, 1.6f*s, Ink, Ink);
+                    Plate(Inset(parchment, 1.1f*s), s, new Color32(209,137,55,255), new Color32(255,244,190,255));
+                    foreach (int side in new[]{-1,1})
+                    {
+                        Line(At(side*9,-6), At(0,1), .9f*s, Brass);
+                        Line(At(side*10,6), At(0,-1), 1.6f*s, new Color32(109,49,28,255));
+                    }
+                    Diamond(At(0,-1), 4*s, new Color32(113,23,19,255));
+                    Diamond(At(0,-.6f), 3*s, new Color32(237,56,25,255));
+                    Diamond(At(0,0), 1.1f*s, Light);
+                    break;
                 case Shape.Coins:
                     Ring(At(-3,-2), 7*s, 2*s, color);
                     Diamond(At(-3,-2), 2.5f*s, color);

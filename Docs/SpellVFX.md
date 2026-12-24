@@ -5,6 +5,7 @@ The December 2026 mage revision is the style reference for future spells and cla
 | Ability | What to carry forward |
 | --- | --- |
 | [Fireball](SpellVFX/Fireball.jpg) | A concentrated turbulent core, a tapering wake, small drifting embers and reflected heat beneath the projectile. Keep the wake continuous with the flame. |
+| [Frostbolt](SpellVFX/Frostbolt.jpg) | Fragments gather at the hands and align into a pointed lance. A hollow, luminous heel keeps the projectile readable from behind. The [impact](SpellVFX/FrostboltImpact.jpg) scatters ice across the incoming path. Only the confirmed slow leaves frost at the feet. |
 | [Fire Blast](SpellVFX/FireBlast.jpg) | A short flare at the palm and an immediate eruption at the target. Leave the space between them clear. |
 | [Flamestrike](SpellVFX/Flamestrike.jpg) | A strong vertical opening settles into scattered jets and glowing cracks. Preserve the visible boundary and let players see through the sustained phase. |
 | [Frost Wave](SpellVFX/FrostWave.jpg) | A travelling front leaves fractured ice on the terrain. Uneven clusters of faceted crystals break the silhouette. |
@@ -20,13 +21,23 @@ The December 2026 mage revision is the style reference for future spells and cla
 
 ## Implementation
 
-Start with [mage phase routing](../Assets/_Project/Scripts/Runtime/Vfx/MageSpellVfx.cs), [fire](../Assets/_Project/Scripts/Runtime/Vfx/MageSpellVfx.Fire.cs), [arcane and ice](../Assets/_Project/Scripts/Runtime/Vfx/MageSpellVfx.Magic.cs), [pooled rendering](../Assets/_Project/Scripts/Runtime/Vfx/MageSpellRenderer.cs) and [the shaders](../Assets/Resources/Mage). The mage's F6 preference switches subsequent effects locally. Keep the original assets available when trying a new direction.
+Start with [mage phase routing](../Assets/_Project/Scripts/Runtime/Vfx/MageSpellVfx.cs), [fire](../Assets/_Project/Scripts/Runtime/Vfx/MageSpellVfx.Fire.cs), [arcane and ice](../Assets/_Project/Scripts/Runtime/Vfx/MageSpellVfx.Magic.cs), [pooled rendering](../Assets/_Project/Scripts/Runtime/Vfx/MageSpellRenderer.cs) and [the shaders](../Assets/Resources/Mage). The revised effects are the default. Keep referenced prefab assets for phase mapping, timing data and graphics fallback.
 
 Follow [multiplayer parity](../MULTIPLAYER_REMOTE_PARITY.md). Drive presentation from existing cast progress, projectile flight and confirmed events. Generate detail locally, reuse renderers, reduce distant detail and keep targeting cues legible. Check the packaged player for shader inclusion. A visual preview alone cannot validate remote gameplay.
 
+## Frostbolt
+
+The [Frostbolt renderer](../Assets/_Project/Scripts/Runtime/Vfx/MageSpellVfx.Frostbolt.cs) uses the same dynamic mesh and volume pool as Fireball. The three prefabs carry the revised renderer directly. The projectile driver owns the arrival callback. Foot frost comes from Frost Shock's slow renderer and follows the Frostbolt buff. A second hit refreshes the slow without spawning another set of ankle effects.
+
+The visual study used stills as references for shape, contrast and scale. The timing comes from the game's cast, projectile and buff events.
+
+- [World of Warcraft Retail](https://www.wowhead.com/spell=228597/frostbolt) and [Guild Wars 2](https://forum-en.gw2archive.eu/forum/game/gw2/OK-about-Meteorlogicus) show how a bright blue leading shape stays readable against scattered particles. Keep the chips smaller and dimmer as the wake disperses.
+- [Final Fantasy XIII](https://jegged.com/Games/Final-Fantasy-XIII/Datalog/Primers-Battle.html) and [Black Desert Online](https://www.tw.playblackdesert.com/zh-TW/News/Detail?countryType=zh-TW&groupContentNo=1599) informed the concentrated contact flash and the wider spray of fragments. The cloud clears first so individual shards remain visible.
+- [Dark Souls III](https://pgr.hatenablog.com/entry/2016/03/27/183824) and [Elden Ring](https://www.sportskeeda.com/esports/elden-ring-spells-skills-inflict-frostbite) informed the compact charge and uneven crystal silhouette. Check the point from the side and the rotating fins from the caster's view.
+
 ## Warrior
 
-F7 changes the local warrior preference for subsequent casts. F6 remains independent. Both use the original prefab path when the graphics requirements are unavailable.
+Bristleback Invaders use the same Thunderclap renderer as warriors. Both read the original timing profile and use the caster's ability radius.
 
 - Avoid repeating a thin glowing crescent across abilities. The first warrior pass used a shared beveled mesh for a hit, a wound, a movement skill and a stance. Players read it as a pasted-on slash sprite. Check each effect from the side and behind the attacker, both at contact and during decay.
 - Bash is blunt. A compact blue-white compression rolls outward from the target and throws tumbling metal and sparks. Gouge opens a dark crimson wound, with an uneven spray that falls and breaks apart. Keep the hand accent small. A confirmed tick reopens the wound.
@@ -37,7 +48,7 @@ See [warrior events](../Assets/_Project/Scripts/Runtime/Vfx/WarriorSpellVfx.cs),
 
 ## Shaman
 
-F5 switches subsequent shaman effects locally. Recast persistent spells to compare them. F6 and F7 still control mage and warrior effects independently. Keep all original prefabs intact for both the preference and the graphics fallback.
+Trog Lightning Bolt shares the shaman renderer and follows the Trog's own casting clock. The former F5, F6 and F7 visual switches are retired.
 
 Do not put a common circular ground texture under these spells. A player should be able to tell them apart by where the motion starts, what carries the energy and what remains when it ends. Check the caster, recipient and lingering phase independently from both sides.
 

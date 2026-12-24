@@ -235,6 +235,18 @@ namespace RPGClone.Characters
                 false);
         }
 
+        internal void SetBrewBonuses(int armor, int healing, float threat, float speed, float haste)
+        {
+            if (stats.bonusArmor == armor && stats.bonusHealing == healing &&
+                stats.bonusAttackThreat == threat && stats.bonusMovement == speed && stats.bonusHaste == haste) return;
+            stats.bonusArmor = armor;
+            stats.bonusHealing = healing;
+            stats.bonusAttackThreat = threat;
+            stats.bonusMovement = speed;
+            stats.bonusHaste = haste;
+            Changed?.Invoke(this);
+        }
+
         internal void SetWellFed(int amount)
         {
             if (stats.wellFed == amount) return;
@@ -305,7 +317,8 @@ namespace RPGClone.Characters
         Friendly,
         QuestGiver,
         Vendor,
-        Trainer
+        Trainer,
+        Banker
     }
 
     public static class MMONpcIdentityStandards
@@ -360,6 +373,7 @@ namespace RPGClone.Characters
             {
                 MMONpcIdentityRole.Vendor => "General Goods Merchant",
                 MMONpcIdentityRole.Trainer => "Class Trainer",
+                MMONpcIdentityRole.Banker => "Banker",
                 _ => string.Empty
             };
         }

@@ -196,6 +196,13 @@ namespace RPGClone.Multiplayer
 
         public static void RequestCheckpoint() { if (instance != null) instance.checkpointAt = 0; }
 
+        // Coalesce simultaneous mail transfers and bound extra full-realm saves.
+        private float nextMailSave;
+        public static void RequestMailCheckpoint()
+        {
+            if (instance) instance.checkpointAt = Mathf.Min(instance.checkpointAt, instance.nextMailSave);
+        }
+
         private async Task CheckpointAsync()
         {
             List<MMORealmActor> capturedActors = new(actors.Values);
@@ -203,15 +210,22 @@ namespace RPGClone.Multiplayer
             HashSet<MMORealmActor> departuresAtCapture = new(departing);
             if (capturedActors.Count == 0) return;
             checkpointInFlight = true;
+            nextMailSave = Time.unscaledTime + .5f;
             try
             {
                 Checkpoint request = new() { checkpointId = Guid.NewGuid().ToString("N") };
                 foreach (MMORealmActor actor in capturedActors)
-                    request.actors.Add(new ActorCheckpoint { lease = actor.Admission.lease, revision = actor.Admission.revision, characterData = actor.Capture() });
-                await MMORealmApi.SendAsync<OkResponse>("/internal/checkpoint", request);
-                foreach (MMORealmActor actor in capturedActors)
+                    request.actors.Add(new ActorCheckpoint { lease = actor.Admission.lease, revision = actor.Admission.revision, mail = actor.Mail.Pending, characterData = actor.Capture() });
+                var result = await MMORealmApi.SendAsync<OkResponse>("/internal/checkpoint", request);
+                for (int i = 0; i < capturedActors.Count; i++)
                 {
+                    var actor = capturedActors[i];
                     actor.Admission.revision++;
+                    // Retire the transfer even if logout raced the save. The final departure
+                    // checkpoint must not submit the same parcel or claim a second time.
+                    var connected = TryGetActor(actor.ClientId, out var current) && current == actor;
+                    actor.Mail.Saved(connected ? actor : null, request.actors[i].mail,
+                        result.unread?.Length == capturedActors.Count ? result.unread[i] : null);
                     if (!departuresAtCapture.Contains(actor) || !departing.Remove(actor)) continue;
                     await ReleaseAsync(actor.Admission.lease);
                     Destroy(actor.gameObject);
@@ -241,9 +255,9 @@ namespace RPGClone.Multiplayer
 
         private static Task<OkResponse> ReleaseAsync(string lease) => MMORealmApi.SendAsync<OkResponse>("/internal/release", new ReleaseRequest { lease = lease });
         [Serializable] private sealed class ReleaseRequest { public string lease; }
-        [Serializable] private sealed class OkResponse { public bool ok; }
+        [Serializable] private sealed class OkResponse { public bool ok; public string[] unread; }
         [Serializable] private sealed class Checkpoint { public string checkpointId; public List<ActorCheckpoint> actors = new(); }
-        [Serializable] private sealed class ActorCheckpoint { public string lease; public long revision; public MMOCharacterSaveData characterData; }
+        [Serializable] private sealed class ActorCheckpoint { public MMOMailTransfer mail; public string lease; public long revision; public MMOCharacterSaveData characterData; }
         [Serializable] private sealed class HealthReport { public bool ready; public int connectedPlayers; public int enemies; public int worldObjects; public int gameProtocol; public int patrols; public int navigationAgents; public int agentsOnNavMesh; public string updatedUtc; }
     }
 

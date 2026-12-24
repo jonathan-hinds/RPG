@@ -7,6 +7,8 @@ namespace RPGClone.Buffs
     public sealed class MMOBuffApplication
     {
         public Inventory.MMOItemDefinition Meal;
+        public Inventory.MMOItemDefinition Brew;
+        public int ShieldPoints;
         public string BuffId;
         public string DisplayName;
         public string Description;
@@ -42,7 +44,11 @@ namespace RPGClone.Buffs
             {
                 BuffId = ability.AbilityId,
                 DisplayName = ability.DisplayName,
-                Description = ability.Description,
+                Description = ability.AbilityId == "mage_frostbolt"
+                    ? $"Movement speed reduced by {(1f - effect.MovementSpeedMultiplier) * 100f:0}%."
+                    : ability.AbilityId == "bristleback_invader_thunderclap"
+                        ? $"Attack and casting speed reduced by {(1f - effect.AttackSpeedMultiplier) * 100f:0}%."
+                        : ability.Description,
                 Icon = ability.Icon,
                 DurationSeconds = effect.DurationSeconds,
                 IsHarmful = effect.HarmfulEffect,

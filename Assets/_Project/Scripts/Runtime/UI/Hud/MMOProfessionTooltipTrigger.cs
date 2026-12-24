@@ -10,8 +10,10 @@ namespace RPGClone.UI
         private MMOCrafting owner;
         private bool hovered;
 
-        public void Configure(MMOProfession profession, MMOCrafting crafting)
+        private bool disenchant;
+        public void Configure(MMOProfession profession, MMOCrafting crafting, bool destroy = false)
         {
+            disenchant = destroy;
             job = profession;
             owner = crafting;
         }
@@ -20,14 +22,14 @@ namespace RPGClone.UI
         {
             if (!job || !owner) return;
             hovered = true;
-            var content = new MMOTooltipContent(job.displayName, Color.white);
+            var content = new MMOTooltipContent(disenchant ? "Disenchant" : job.displayName, Color.white);
             int skill = owner.Get(job)?.skill ?? 0;
             content.Add($"Apprentice   {skill}/{job.cap}" + (job.gathering ? "    Passive" : ""),
                 12, FontStyle.Bold, Color.white);
             content.Add(job.secondary ? "Secondary profession • No slot required" :
                 $"Primary profession • {owner.PrimaryCount}/{MMOCrafting.PrimaryLimit} slots used",
                 12, FontStyle.Normal, new Color(1f, .82f, .38f));
-            content.Add(job.instructions, 12, FontStyle.Normal, Color.white, 6);
+            content.Add(disenchant ? "Right-click eligible gear or an imprint in your bags to destroy it for materials." : job.instructions, 12, FontStyle.Normal, Color.white, 6);
             MMOGameTooltipPresenter.ShowContent(content, eventData.position);
         }
 

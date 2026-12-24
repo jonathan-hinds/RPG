@@ -16,12 +16,6 @@ namespace RPGClone.Vfx
     // original prefabs. No hit requests, movement, random state or RPCs.
     public sealed partial class WarriorSpellVfx : MonoBehaviour, IMMOAbilityVfxInstance
     {
-        const string Preference = "RPGClone.WarriorVfx.Original";
-        public static bool Original
-        {
-            get => PlayerPrefs.GetInt(Preference, 0) != 0;
-            set { PlayerPrefs.SetInt(Preference, value ? 1 : 0); PlayerPrefs.Save(); }
-        }
 
         enum Phase { None, Bash, Swing, Wound, Rush, Quake, Rage, Press }
         public static GameObject Spawn(MMOAbilityDefinition ability, GameObject prefab, Vector3 position,
@@ -34,13 +28,13 @@ namespace RPGClone.Vfx
                 "warrior_gouge" when prefab == d.CastPrefab => Phase.Swing,
                 "warrior_gouge" when prefab == d.HitPrefab => Phase.Wound,
                 "warrior_charge" when prefab == d.CastPrefab => Phase.Rush,
-                "warrior_thunderclap" when prefab == d.CastPrefab => Phase.Quake,
+                "warrior_thunderclap" or "bristleback_invader_thunderclap" when prefab == d.CastPrefab => Phase.Quake,
                 "warrior_berzerkitis" when prefab == d.HitPrefab => Phase.Rage,
                 "warrior_press_the_attack" when prefab == d.CastPrefab => Phase.Press,
                 _ => Phase.None
             };
             if (phase == Phase.None) return MageSpellVfx.Spawn(ability,prefab,position,rotation,parent);
-            if (Original || !Supported()) return MMOAbilityVfxPool.Spawn(prefab,position,rotation,parent);
+            if (!Supported()) return MMOAbilityVfxPool.Spawn(prefab,position,rotation,parent);
 
             var obj = new GameObject("Warrior • " + phase);
             obj.transform.SetPositionAndRotation(position, rotation);

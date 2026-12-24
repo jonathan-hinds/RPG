@@ -35,6 +35,7 @@ namespace RPGClone.UI
         [SerializeField] private float playerArrowHeadingOffsetDegrees;
 
         private RectTransform root;
+        private Transform unread;
         private RectTransform minimapRoot;
         private RectTransform minimapMask;
         private RectTransform minimapMarkerLayer;
@@ -130,6 +131,9 @@ namespace RPGClone.UI
             BuildIfNeeded();
             BindExistingVisualsIfNeeded();
             EnsureMapCameras();
+            if (!unread && minimapRoot) unread = minimapRoot.Find("Unread mail");
+            if (unread && unread.gameObject.activeSelf != Multiplayer.MMORealmMessages.HasUnreadMail)
+                unread.gameObject.SetActive(Multiplayer.MMORealmMessages.HasUnreadMail);
             HandleInput();
             RefreshMarkers(false);
             UpdateZoneLabels();
@@ -756,7 +760,7 @@ namespace RPGClone.UI
 
         private void HandleInput()
         {
-            Keyboard keyboard = Keyboard.current;
+            Keyboard keyboard = MMOMailPresenter.Typing ? null : Keyboard.current;
             if (keyboard == null)
             {
                 return;

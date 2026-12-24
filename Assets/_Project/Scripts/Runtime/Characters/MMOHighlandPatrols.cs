@@ -44,7 +44,7 @@ namespace RPGClone.Characters
                 "hair_copper", "heatherwind_tunic", "heatherwind_handwraps", "heatherwind_breeches", "heatherwind_slippers",
                 new MMOPatrolRoute(1.28f,
                     new(2081.8f, 444.7f, 23, 2084, 445), new(2074, 448), new(2073, 455),
-                    new(2075.9f, 456.7f, 39, 2078, 457), new(2070, 458), new(2063, 457),
+                    new(2075.9f, 456.7f, 39, 2078, 454), new(2070, 458), new(2063, 457),
                     new(2059, 454), new(2060, 449), new(2057.6f, 446.7f, 29, 2056, 448), new(2062, 445),
                     new(2065, 441, 17, 2063, 441), new(2073, 442)), 25),
             // Redwater. Kanruk, the western approach and the fire.

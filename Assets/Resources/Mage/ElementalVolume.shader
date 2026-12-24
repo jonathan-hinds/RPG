@@ -96,6 +96,16 @@ Shader "RPGClone/Mage/ElementalVolume"
                         col=lerp(float3(.072,.022,.018),col,saturate(density*4));
                         a=saturate(ds*(density*4+soot*2)*cap);
                     }
+                    else if(mode>13.5) // Cold vapour peels away from the dense head into a broken wake.
+                    {
+                        float envelope=smoothstep(0,.28,h)*(1-smoothstep(.25,1,h));
+                        float core=exp2(-13*r*r);
+                        float frost=.58-r+.9*f-.31*h+.11*sin(h*9-t*3+curl.y*5);
+                        float mist=smoothstep(-.17,.32,frost);
+                        col=lerp(float3(.018,.092,.52),float3(.35,.98,1.54),saturate(.27+f+core));
+                        col+=float3(.29,.58,.93)*core*core;
+                        a=saturate(ds*cap*(mist*1.37+core*.23)*envelope);
+                    }
                     else if(mode>9.5)
                     {
                         float radial=length(p.xz);

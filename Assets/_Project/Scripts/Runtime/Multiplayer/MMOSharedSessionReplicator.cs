@@ -264,9 +264,11 @@ namespace RPGClone.Multiplayer
                     }
                     if (identity.TryGetComponent(out Crafting.MMOCrafting crafting)) crafting.Project(participant.activity);
                     if (MMONetcodeSessionService.IsClientOnly && autoAttackController)
-                        autoAttackController.ProjectWand(participant.shootingWand, participant.activity?.sequence ?? 0);
+                        autoAttackController.ProjectWand(participant.shootingWand, participant.activity?.sequence ?? 0, participant.attacking);
                     identity.Health.SetCurrent(participant.characterData.currentHealth);
                     identity.Mana.SetCurrent(participant.characterData.currentMana);
+                    if (identity.TryGetComponent(out MMOCombatant ownerCombat))
+                        ownerCombat.ProjectPlayerCombat(participant.inCombat);
                 }
                 if (participant == null || participant.characterData == null || participant.characterId == localCharacterId)
                 {
@@ -814,7 +816,7 @@ namespace RPGClone.Multiplayer
 
                 case CombatEventType.DamageResolved:
                     if (targetCombatant == null
-                        || (combatEvent.damageAmount <= 0 && combatEvent.absorbedAsManaAmount <= 0))
+                        || (combatEvent.damageAmount <= 0 && combatEvent.absorbedAsManaAmount <= 0 && combatEvent.shieldAbsorbed <= 0))
                     {
                         return false;
                     }
@@ -980,6 +982,14 @@ namespace RPGClone.Multiplayer
 
             switch (eventType)
             {
+                case MMOSharedAbilityEventTypes.CastTimingChanged:
+                    // Same reliable event stream as start/finish. Rebase on local arrival,
+                    // retaining the original target and casting visuals.
+                    if (casterAbilitySystem && ability && casterAbilitySystem.CurrentCastAbility == ability)
+                        casterAbilitySystem.ApplyReplicatedCastSnapshot(ability, casterAbilitySystem.CurrentCastTarget,
+                            sharedEvent.castDurationSeconds, sharedEvent.castProgress);
+                    return true;
+
                 case MMOSharedAbilityEventTypes.CastStarted:
                     if (casterAbilitySystem == null || ability == null)
                     {
@@ -1174,7 +1184,9 @@ namespace RPGClone.Multiplayer
             }
 
             abilitySystem.CastStarted -= OnLocalCastStarted;
+            abilitySystem.CastTimingChanged -= OnLocalCastTimingChanged;
             abilitySystem.CastStarted += OnLocalCastStarted;
+            abilitySystem.CastTimingChanged += OnLocalCastTimingChanged;
             abilitySystem.CastInterrupted -= OnLocalCastInterrupted;
             abilitySystem.CastInterrupted += OnLocalCastInterrupted;
             abilitySystem.CastCompleted -= OnLocalCastCompleted;
@@ -1213,6 +1225,7 @@ namespace RPGClone.Multiplayer
             }
 
             abilitySystem.CastStarted -= OnLocalCastStarted;
+            abilitySystem.CastTimingChanged -= OnLocalCastTimingChanged;
             abilitySystem.CastInterrupted -= OnLocalCastInterrupted;
             abilitySystem.CastCompleted -= OnLocalCastCompleted;
             abilitySystem.AbilityReleased -= OnLocalAbilityReleased;
@@ -1227,6 +1240,14 @@ namespace RPGClone.Multiplayer
             {
                 autoAttackController.AutoAttackWindupStarted -= OnLocalAutoAttackWindupStarted;
             }
+        }
+
+        private void OnLocalCastTimingChanged(MMOAbilitySystem source, MMOAbilityDefinition ability,
+            MMOCharacterIdentity target, float duration)
+        {
+            if (TryResolveSharedPlayerAbility(source, ability, target, out var caster, out _, out _))
+                MMOSharedSessionState.PublishCastTiming(MMOGameplaySessionService.SessionId, caster.CharacterId,
+                    ability.AbilityId, duration, source.CurrentCastNormalized);
         }
 
         private void OnLocalCastStarted(MMOAbilitySystem source, MMOAbilityDefinition ability, MMOCharacterIdentity target, float duration)

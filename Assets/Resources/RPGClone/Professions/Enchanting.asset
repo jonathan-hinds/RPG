@@ -1,0 +1,570 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e45ff5135a3e01347a0c2a39c026b942, type: 3}
+  m_Name: Enchanting
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Crafting.MMOProfession
+  id: enchanting
+  displayName: Enchanting
+  icon: {fileID: 21300000, guid: 69203ac367f470b439f0b322598ee8b2, type: 3}
+  secondary: 0
+  gathering: 0
+  trackingAbility: {fileID: 0}
+  instructions: Disenchant unequipped gear with bonus stats for dust, imprints and
+    shards. Choose a slot to enchant worn or bagged gear. Learn more from Ilyra in
+    Oathfire.
+  cap: 75
+  trainingCopper: 10
+  recipes:
+  - output: {fileID: 0}
+    required: 1
+    yellow: 16
+    green: 26
+    gray: 36
+    trainingCopper: 0
+    seconds: 3
+    ingredients: []
+    actionId: disenchant
+    category: Salvage
+    effectText: 
+    actionIcon: {fileID: 21300000, guid: 3eb222ff688af4d409b5732912c643f8, type: 3}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 3d23505ad339e6e4b98ae69874eee800, type: 2}
+    required: 1
+    yellow: 1
+    green: 1
+    gray: 1
+    trainingCopper: 0
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: ad305e7da3352b04abd9162f897dad1a, type: 2}
+      quantity: 3
+    actionId: 
+    category: Reconstruct imprints
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 885c2927d86d98543b506fa58a7091fa, type: 2}
+    required: 1
+    yellow: 1
+    green: 1
+    gray: 1
+    trainingCopper: 0
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: ad305e7da3352b04abd9162f897dad1a, type: 2}
+      quantity: 3
+    actionId: 
+    category: Reconstruct imprints
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: d41c4fc47a28d3b4f9e160a9d0da7682, type: 2}
+    required: 1
+    yellow: 1
+    green: 1
+    gray: 1
+    trainingCopper: 0
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: ad305e7da3352b04abd9162f897dad1a, type: 2}
+      quantity: 3
+    actionId: 
+    category: Reconstruct imprints
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 0}
+    required: 1
+    yellow: 16
+    green: 26
+    gray: 36
+    trainingCopper: 0
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 1
+    actionId: gloves_stamina
+    category: Gloves
+    effectText: +2 Stamina
+    actionIcon: {fileID: 21300000, guid: 69203ac367f470b439f0b322598ee8b2, type: 3}
+    effect: 1
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 16
+    yellow: 31
+    green: 41
+    gray: 51
+    trainingCopper: 16
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 885c2927d86d98543b506fa58a7091fa, type: 2}
+      quantity: 1
+    actionId: shoulders_strength
+    category: Gloves
+    effectText: +4 Attack Power
+    actionIcon: {fileID: 21300000, guid: 7420def575d777d43a046e3c97a8f834, type: 3}
+    effect: 11
+    magnitude: 4
+  - output: {fileID: 0}
+    required: 39
+    yellow: 54
+    green: 64
+    gray: 74
+    trainingCopper: 39
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 3d23505ad339e6e4b98ae69874eee800, type: 2}
+      quantity: 1
+    actionId: gloves_intellect
+    category: Gloves
+    effectText: +3 Intellect
+    actionIcon: {fileID: 21300000, guid: bed7c1eb7fc8c0b468d0c320edba5707, type: 3}
+    effect: 4
+    magnitude: 3
+  - output: {fileID: 0}
+    required: 1
+    yellow: 16
+    green: 26
+    gray: 36
+    trainingCopper: 0
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 1
+    actionId: boots_intellect
+    category: Boots
+    effectText: +2 Intellect
+    actionIcon: {fileID: 21300000, guid: 69203ac367f470b439f0b322598ee8b2, type: 3}
+    effect: 4
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 12
+    yellow: 27
+    green: 37
+    gray: 47
+    trainingCopper: 12
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 1
+    actionId: neck_spirit
+    category: Boots
+    effectText: +1 Spirit
+    actionIcon: {fileID: 21300000, guid: 69203ac367f470b439f0b322598ee8b2, type: 3}
+    effect: 5
+    magnitude: 1
+  - output: {fileID: 0}
+    required: 26
+    yellow: 41
+    green: 51
+    gray: 61
+    trainingCopper: 26
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    actionId: waist_stamina
+    category: Boots
+    effectText: +2 Stamina
+    actionIcon: {fileID: 21300000, guid: 69203ac367f470b439f0b322598ee8b2, type: 3}
+    effect: 1
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 55
+    yellow: 70
+    green: 80
+    gray: 90
+    trainingCopper: 55
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 3
+    - item: {fileID: 11400000, guid: d41c4fc47a28d3b4f9e160a9d0da7682, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 64420314101068844922cf13ba676eac, type: 2}
+      quantity: 1
+    actionId: boots_movement
+    category: Boots
+    effectText: +2% Movement Speed
+    actionIcon: {fileID: 21300000, guid: 843ff08937e5a4f4899b944199ce0e77, type: 3}
+    effect: 9
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 10
+    yellow: 25
+    green: 35
+    gray: 45
+    trainingCopper: 10
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    actionId: chest_spirit
+    category: Chest
+    effectText: +3 Spirit
+    actionIcon: {fileID: 21300000, guid: 69203ac367f470b439f0b322598ee8b2, type: 3}
+    effect: 5
+    magnitude: 3
+  - output: {fileID: 0}
+    required: 20
+    yellow: 35
+    green: 45
+    gray: 55
+    trainingCopper: 20
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 885c2927d86d98543b506fa58a7091fa, type: 2}
+      quantity: 1
+    actionId: chest_strength
+    category: Chest
+    effectText: +2 Strength
+    actionIcon: {fileID: 21300000, guid: 7420def575d777d43a046e3c97a8f834, type: 3}
+    effect: 2
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 23
+    yellow: 38
+    green: 48
+    gray: 58
+    trainingCopper: 23
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 885c2927d86d98543b506fa58a7091fa, type: 2}
+      quantity: 1
+    actionId: wrists_stamina
+    category: Chest
+    effectText: +24 Armor
+    actionIcon: {fileID: 21300000, guid: 7420def575d777d43a046e3c97a8f834, type: 3}
+    effect: 13
+    magnitude: 24
+  - output: {fileID: 0}
+    required: 60
+    yellow: 75
+    green: 85
+    gray: 95
+    trainingCopper: 60
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 3
+    - item: {fileID: 11400000, guid: 3d23505ad339e6e4b98ae69874eee800, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 7d7f85ab5857e7641a533fb0261bac98, type: 2}
+      quantity: 1
+    actionId: chest_spellpower
+    category: Chest
+    effectText: +3 Spell Power
+    actionIcon: {fileID: 21300000, guid: bed7c1eb7fc8c0b468d0c320edba5707, type: 3}
+    effect: 6
+    magnitude: 3
+  - output: {fileID: 0}
+    required: 15
+    yellow: 30
+    green: 40
+    gray: 50
+    trainingCopper: 15
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: d41c4fc47a28d3b4f9e160a9d0da7682, type: 2}
+      quantity: 1
+    actionId: pants_agility
+    category: Pants
+    effectText: +2 Agility
+    actionIcon: {fileID: 21300000, guid: 843ff08937e5a4f4899b944199ce0e77, type: 3}
+    effect: 3
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 35
+    yellow: 50
+    green: 60
+    gray: 70
+    trainingCopper: 35
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 3d23505ad339e6e4b98ae69874eee800, type: 2}
+      quantity: 1
+    actionId: trinket_intellect
+    category: Pants
+    effectText: +2 Mana per 5 sec
+    actionIcon: {fileID: 21300000, guid: bed7c1eb7fc8c0b468d0c320edba5707, type: 3}
+    effect: 10
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 45
+    yellow: 60
+    green: 70
+    gray: 80
+    trainingCopper: 45
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    actionId: pants_stamina
+    category: Pants
+    effectText: +2 Stamina
+    actionIcon: {fileID: 21300000, guid: 69203ac367f470b439f0b322598ee8b2, type: 3}
+    effect: 1
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 5
+    yellow: 20
+    green: 30
+    gray: 40
+    trainingCopper: 5
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 1
+    actionId: shield_stamina
+    category: Shield
+    effectText: +2 Stamina
+    actionIcon: {fileID: 21300000, guid: 69203ac367f470b439f0b322598ee8b2, type: 3}
+    effect: 1
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 32
+    yellow: 47
+    green: 57
+    gray: 67
+    trainingCopper: 32
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 885c2927d86d98543b506fa58a7091fa, type: 2}
+      quantity: 2
+    actionId: ring_spirit
+    category: Shield
+    effectText: +2% Block Chance
+    actionIcon: {fileID: 21300000, guid: 7420def575d777d43a046e3c97a8f834, type: 3}
+    effect: 14
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 48
+    yellow: 63
+    green: 73
+    gray: 83
+    trainingCopper: 48
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 3d23505ad339e6e4b98ae69874eee800, type: 2}
+      quantity: 2
+    actionId: shield_mana
+    category: Shield
+    effectText: +3 Mana per 5 sec
+    actionIcon: {fileID: 21300000, guid: bed7c1eb7fc8c0b468d0c320edba5707, type: 3}
+    effect: 10
+    magnitude: 3
+  - output: {fileID: 0}
+    required: 20
+    yellow: 35
+    green: 45
+    gray: 55
+    trainingCopper: 20
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 3d23505ad339e6e4b98ae69874eee800, type: 2}
+      quantity: 1
+    actionId: back_agility
+    category: 1H Weapon
+    effectText: +3 Healing Power
+    actionIcon: {fileID: 21300000, guid: bed7c1eb7fc8c0b468d0c320edba5707, type: 3}
+    effect: 12
+    magnitude: 3
+  - output: {fileID: 0}
+    required: 25
+    yellow: 40
+    green: 50
+    gray: 60
+    trainingCopper: 25
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 885c2927d86d98543b506fa58a7091fa, type: 2}
+      quantity: 1
+    actionId: 1hweapon_strength
+    category: 1H Weapon
+    effectText: +2 Strength
+    actionIcon: {fileID: 21300000, guid: 7420def575d777d43a046e3c97a8f834, type: 3}
+    effect: 2
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 65
+    yellow: 80
+    green: 90
+    gray: 100
+    trainingCopper: 65
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 3
+    - item: {fileID: 11400000, guid: 885c2927d86d98543b506fa58a7091fa, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 7d7f85ab5857e7641a533fb0261bac98, type: 2}
+      quantity: 1
+    actionId: 1hweapon_damage
+    category: 1H Weapon
+    effectText: +3 Weapon Damage
+    actionIcon: {fileID: 21300000, guid: 7420def575d777d43a046e3c97a8f834, type: 3}
+    effect: 7
+    magnitude: 3
+  - output: {fileID: 0}
+    required: 18
+    yellow: 33
+    green: 43
+    gray: 53
+    trainingCopper: 18
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 885c2927d86d98543b506fa58a7091fa, type: 2}
+      quantity: 1
+    actionId: 2hweapon_strength
+    category: 2H Weapon
+    effectText: +2 Strength
+    actionIcon: {fileID: 21300000, guid: 7420def575d777d43a046e3c97a8f834, type: 3}
+    effect: 2
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 40
+    yellow: 55
+    green: 65
+    gray: 75
+    trainingCopper: 40
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 3d23505ad339e6e4b98ae69874eee800, type: 2}
+      quantity: 2
+    actionId: shirt_spirit
+    category: 2H Weapon
+    effectText: +3 Spell Power
+    actionIcon: {fileID: 21300000, guid: bed7c1eb7fc8c0b468d0c320edba5707, type: 3}
+    effect: 6
+    magnitude: 3
+  - output: {fileID: 0}
+    required: 50
+    yellow: 65
+    green: 75
+    gray: 85
+    trainingCopper: 50
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 3
+    - item: {fileID: 11400000, guid: d41c4fc47a28d3b4f9e160a9d0da7682, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 64420314101068844922cf13ba676eac, type: 2}
+      quantity: 1
+    actionId: tabard_stamina
+    category: 2H Weapon
+    effectText: +2% Melee Crit
+    actionIcon: {fileID: 21300000, guid: 843ff08937e5a4f4899b944199ce0e77, type: 3}
+    effect: 15
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 65
+    yellow: 80
+    green: 90
+    gray: 100
+    trainingCopper: 65
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 3
+    - item: {fileID: 11400000, guid: d41c4fc47a28d3b4f9e160a9d0da7682, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 7d7f85ab5857e7641a533fb0261bac98, type: 2}
+      quantity: 1
+    actionId: 2hweapon_haste
+    category: 2H Weapon
+    effectText: +3% Attack Speed
+    actionIcon: {fileID: 21300000, guid: 843ff08937e5a4f4899b944199ce0e77, type: 3}
+    effect: 8
+    magnitude: 3
+  - output: {fileID: 0}
+    required: 8
+    yellow: 23
+    green: 33
+    gray: 43
+    trainingCopper: 8
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 1
+    actionId: head_intellect
+    category: Wand
+    effectText: +1 Intellect
+    actionIcon: {fileID: 21300000, guid: 69203ac367f470b439f0b322598ee8b2, type: 3}
+    effect: 4
+    magnitude: 1
+  - output: {fileID: 0}
+    required: 30
+    yellow: 45
+    green: 55
+    gray: 65
+    trainingCopper: 30
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 3d23505ad339e6e4b98ae69874eee800, type: 2}
+      quantity: 1
+    actionId: wand_spellpower
+    category: Wand
+    effectText: +2 Spell Power
+    actionIcon: {fileID: 21300000, guid: bed7c1eb7fc8c0b468d0c320edba5707, type: 3}
+    effect: 6
+    magnitude: 2
+  - output: {fileID: 0}
+    required: 58
+    yellow: 73
+    green: 83
+    gray: 93
+    trainingCopper: 58
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5fd8417f6c5dff64fb3a8cbbacc6170a, type: 2}
+      quantity: 3
+    - item: {fileID: 11400000, guid: 885c2927d86d98543b506fa58a7091fa, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 64420314101068844922cf13ba676eac, type: 2}
+      quantity: 1
+    actionId: wand_damage
+    category: Wand
+    effectText: +3 Weapon Damage
+    actionIcon: {fileID: 21300000, guid: 7420def575d777d43a046e3c97a8f834, type: 3}
+    effect: 7
+    magnitude: 3
