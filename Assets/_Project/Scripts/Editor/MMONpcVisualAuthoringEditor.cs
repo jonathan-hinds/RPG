@@ -78,6 +78,7 @@ namespace RPGClone.EditorTools
 
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Armor", EditorStyles.boldLabel);
+                DrawArmorPopup(serializedObject.FindProperty("cloak"), MMOEquipmentSlotType.Back, "Cloak");
                 DrawArmorPopup(chestArmor, MMOEquipmentSlotType.Chest, "Chest Armor");
                 DrawArmorPopup(gloves, MMOEquipmentSlotType.Hands, "Gloves");
                 DrawArmorPopup(pants, MMOEquipmentSlotType.Legs, "Pants");
@@ -218,7 +219,7 @@ namespace RPGClone.EditorTools
                 MMOEquipmentVisualDefinition visual = AssetDatabase.LoadAssetAtPath<MMOEquipmentVisualDefinition>(path);
                 if (visual == null
                     || visual.EquipmentSlot != slot
-                    || visual.BindingMode != MMOEquipmentVisualBindingMode.BodyPart)
+                    || visual.BindingMode != (slot == MMOEquipmentSlotType.Back ? MMOEquipmentVisualBindingMode.AttachmentSocket : MMOEquipmentVisualBindingMode.BodyPart))
                 {
                     continue;
                 }

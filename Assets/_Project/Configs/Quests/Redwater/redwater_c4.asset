@@ -92,4 +92,10 @@ MonoBehaviour:
     experience: 800
     moneyCopper: 160
     guaranteedItems: []
-    choiceItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: 8f6c53e1e347e0443a802275ee6dcb10, type: 2}
+    - {fileID: 11400000, guid: 889976eae5b9f084cb9fbed3677fb0f6, type: 2}
+    - {fileID: 11400000, guid: 52e4c35856efa3e40a640b78c3b58692, type: 2}
+    - {fileID: 11400000, guid: af3b3863d1376864d99d73f0542ad41f, type: 2}
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

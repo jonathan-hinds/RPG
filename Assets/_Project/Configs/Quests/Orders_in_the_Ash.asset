@@ -42,9 +42,18 @@ MonoBehaviour:
     partyCreditBehavior: 0
     consumeRequiredItemsOnTurnIn: 1
     mapHints: []
+    targetRule: 0
+    targets: []
+    eligibleSpawnIds: []
   startItems: []
   rewards:
     experience: 1050
     moneyCopper: 175
     guaranteedItems: []
-    choiceItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: 023c8a30901167d4d988814b68f8a91b, type: 2}
+    - {fileID: 11400000, guid: 1a7a6382cd8193d459c6221021eb3953, type: 2}
+    - {fileID: 11400000, guid: ba0100007b3824343878edbd563b3f30, type: 2}
+    - {fileID: 11400000, guid: f7f6a328a3c0b6349be318bf9a98ca25, type: 2}
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

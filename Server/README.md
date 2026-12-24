@@ -2,7 +2,17 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261224-petrify34`, game protocol 34. Use the matching [Windows client](D:/Unity/RPGCloneBuilds/Petrify34/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Petrify34/RPG-Clone-Windows-2026-12-24-Petrify34.zip).
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261224-cloaks35`, game protocol 35. All players need the matching [Windows client](D:/Unity/RPGCloneBuilds/Cloaks35/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Cloaks35/RPG-Clone-Windows-2026-12-24-Cloaks35.zip).
+
+The [cloak catalog](../Docs/Cloaks.md) lists twelve drops and eight choices across Orders in the Ash and The Long Patrol. Both builds contain the same 20 new item IDs. Existing quest histories are unchanged. The Cinderhook Mystic, Outrunner and Roadman wear cloaks.
+
+Both strict builds passed with 2,373 matching release methods. Eight focused Unity tests, 20 backend tests, the packaged item checks, Windows startup, archive integrity, database integrity and live realm checks passed. The deployment reported 732 of 732 navigation agents on the mesh. No authenticated gameplay session was run. For connected acceptance, check a personal drop, one reward choice, persistence after reconnect and stow/draw transitions from another client's perspective.
+
+The empty-realm switch verified `/var/backups/rpg-clone/cloaks35-switch-20261224T084205Z/20261224T084205Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261224-cloaks35/Api/switch_cloaks.sh rollback` restores Petrify 34 using the live database. The earlier catalog cannot resolve cloak IDs. Review any awarded items before rolling back.
+
+### Previous Petrify 34 deployment
+
+Release `dedicated-20261224-petrify34`, game protocol 34. Use the matching [Windows client](D:/Unity/RPGCloneBuilds/Petrify34/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Petrify34/RPG-Clone-Windows-2026-12-24-Petrify34.zip).
 
 Mage trainers teach Fireball (Rank 2) at level 8 for 250 copper and [Petrify](../Docs/SpellVFX.md#petrify) at level 10 for 300 copper. Rank 1 remains available. Protocol 34 carries the remaining Petrify duration on both player and enemy runtime messages.
 

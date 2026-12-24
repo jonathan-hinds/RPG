@@ -1,0 +1,117 @@
+{
+  "tracks": [
+    {
+      "name": "CharacterTest_CombatIdle",
+      "start": 0,
+      "count": 51
+    },
+    {
+      "name": "CharacterTest_JumpStart",
+      "start": 51,
+      "count": 42
+    },
+    {
+      "name": "CharacterTest_Idle",
+      "start": 93,
+      "count": 45
+    },
+    {
+      "name": "CharacterTest_Run",
+      "start": 138,
+      "count": 38
+    },
+    {
+      "name": "CharacterTest_WalkBackwards",
+      "start": 176,
+      "count": 51
+    },
+    {
+      "name": "CharacterTest_Attack1H",
+      "start": 227,
+      "count": 50
+    },
+    {
+      "name": "CharacterTest_JumpEnd",
+      "start": 277,
+      "count": 51
+    },
+    {
+      "name": "CharacterTest_Casting",
+      "start": 328,
+      "count": 50
+    },
+    {
+      "name": "CharacterTest_Cast",
+      "start": 378,
+      "count": 50
+    },
+    {
+      "name": "CharacterTest_CombatDamage",
+      "start": 428,
+      "count": 35
+    },
+    {
+      "name": "CharacterTest_CombatIdle2H",
+      "start": 463,
+      "count": 66
+    },
+    {
+      "name": "CharacterTest_Attack2H",
+      "start": 529,
+      "count": 50
+    },
+    {
+      "name": "CharacterTest_SwimIdle",
+      "start": 579,
+      "count": 67
+    },
+    {
+      "name": "CharacterTest_Swim",
+      "start": 646,
+      "count": 101
+    },
+    {
+      "name": "CharacterTest_SwimBackwards",
+      "start": 747,
+      "count": 55
+    },
+    {
+      "name": "CharacterTest_Walk",
+      "start": 802,
+      "count": 51
+    },
+    {
+      "name": "CharacterTest_Loot",
+      "start": 853,
+      "count": 27
+    },
+    {
+      "name": "CharacterTest_SitGroundDown",
+      "start": 880,
+      "count": 101
+    },
+    {
+      "name": "CharacterTest_SitGroundUp",
+      "start": 981,
+      "count": 101
+    }
+  ],
+  "weapons": [
+    "EV_Raincallers_Ward",
+    "EV_Recruits_Buckler",
+    "EV_Recruits_Shield",
+    "EV_Reinforced_Mill_Buckler",
+    "EV_Watchmans_Tower_Shield",
+    "EV_Apprentice_Staff",
+    "EV_Butchers_Crook",
+    "EV_Fordstone_Staff",
+    "EV_Recruits_Staff",
+    "EV_Sailsong_Staff",
+    "EV_Cleavers_Stone_Maul",
+    "EV_Fencepost_Maul",
+    "EV_Recruits_Greatsword",
+    "EV_Tollroad_Greatsword",
+    "EV_Valley_Greatsword"
+  ],
+  "frames": 1082
+}

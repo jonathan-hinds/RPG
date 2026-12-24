@@ -75,6 +75,8 @@ MonoBehaviour:
     armor: 20
     attackPower: 30
     spellPower: 0
+    spellDamage: 0
+    healingPower: 0
     meleeMinDamage: 3
     meleeMaxDamage: 6
     meleeAttackSpeed: 2.1
@@ -342,6 +344,7 @@ MonoBehaviour:
   hairColorId: hair_raven_black
   faceId: face_1
   chestArmor: {fileID: 11400000, guid: e1c17b9c982057c40bfb907323f3f515, type: 2}
+  cloak: {fileID: 11400000, guid: 7d58fad44f20e2745af8178c5b031098, type: 2}
   gloves: {fileID: 11400000, guid: a07e245acefc30642806e452e1dafe7e, type: 2}
   pants: {fileID: 11400000, guid: d38935bb53a1ec84280007ee05bdad18, type: 2}
   boots: {fileID: 11400000, guid: 390f9d53f99c14c4fb3512ef0bbd3f16, type: 2}

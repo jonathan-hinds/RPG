@@ -20,6 +20,7 @@ namespace RPGClone.Characters
 
         [Header("Armor (None Uses Default Player Skin)")]
         [SerializeField] private MMOEquipmentVisualDefinition chestArmor;
+        [SerializeField] private MMOEquipmentVisualDefinition cloak;
         [SerializeField] private MMOEquipmentVisualDefinition gloves;
         [SerializeField] private MMOEquipmentVisualDefinition pants;
         [SerializeField] private MMOEquipmentVisualDefinition boots;
@@ -166,6 +167,7 @@ namespace RPGClone.Characters
             if (equipmentVisuals != null)
             {
                 selectedArmor.Clear();
+                AddSelectedArmor(cloak, MMOEquipmentSlotType.Back);
                 AddSelectedArmor(chestArmor, MMOEquipmentSlotType.Chest);
                 AddSelectedArmor(gloves, MMOEquipmentSlotType.Hands);
                 AddSelectedArmor(pants, MMOEquipmentSlotType.Legs);

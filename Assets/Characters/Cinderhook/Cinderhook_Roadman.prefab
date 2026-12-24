@@ -75,6 +75,8 @@ MonoBehaviour:
     armor: 34
     attackPower: 42
     spellPower: 0
+    spellDamage: 0
+    healingPower: 0
     meleeMinDamage: 6
     meleeMaxDamage: 9
     meleeAttackSpeed: 3.3
@@ -342,6 +344,7 @@ MonoBehaviour:
   hairColorId: hair_dark_brown
   faceId: face_3
   chestArmor: {fileID: 11400000, guid: 316c66270c41feb448f6f607e884d580, type: 2}
+  cloak: {fileID: 11400000, guid: f1dd630fa521aa641b98fd5785ce5049, type: 2}
   gloves: {fileID: 11400000, guid: 85b680d2df4668e44864abc8775f9bb2, type: 2}
   pants: {fileID: 11400000, guid: 09f6be5cb43d4c04e9712b0242338dd6, type: 2}
   boots: {fileID: 11400000, guid: 8624a283cfb4f0a4594da471f028511b, type: 2}

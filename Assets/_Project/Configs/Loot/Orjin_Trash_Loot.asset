@@ -101,3 +101,11 @@ MonoBehaviour:
     maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 1127aadde2af5334e954dc45549b73c7, type: 2}
+    dropChance: 0.07
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 4
+    maxEnemyLevel: 5
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0

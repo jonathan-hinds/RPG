@@ -257,6 +257,9 @@ namespace RPGClone.Player
                 }
             }
 
+            // Resolve back items only after both weapon slots and direct NPC visuals are present.
+            foreach (var instance in activeVisualInstances)
+                if (instance && instance.TryGetComponent<MMOCloak>(out var cloak)) cloak.Bind(activeVisualInstances);
             VisualsRebuilt?.Invoke(this);
         }
 
