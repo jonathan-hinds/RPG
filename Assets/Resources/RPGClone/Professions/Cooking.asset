@@ -32,6 +32,12 @@ MonoBehaviour:
     ingredients:
     - item: {fileID: 11400000, guid: 0dfa93bb41edb7145bd0e888ac38e7d1, type: 2}
       quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
   - output: {fileID: 11400000, guid: bd151d166c93ec04a8b24a4f4a5bdab6, type: 2}
     required: 1
     yellow: 13
@@ -40,8 +46,32 @@ MonoBehaviour:
     trainingCopper: 0
     seconds: 3
     ingredients:
-    - item: {fileID: 11400000, guid: 488fc6d13d3bbca4eace7534bb458af7, type: 2}
+    - item: {fileID: 11400000, guid: 8c9851cbebb8c5d4ca3f7bd9de42014f, type: 2}
       quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: bc99f2113a48ed3408eead4fa220f623, type: 2}
+    required: 6
+    yellow: 18
+    green: 28
+    gray: 38
+    trainingCopper: 5
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 8c9851cbebb8c5d4ca3f7bd9de42014f, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: f475bed494441f747be5935ae4618228, type: 2}
+      quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
   - output: {fileID: 11400000, guid: 462c749ca5f47b24b86535fa94ea07dd, type: 2}
     required: 10
     yellow: 22
@@ -54,6 +84,12 @@ MonoBehaviour:
       quantity: 1
     - item: {fileID: 11400000, guid: a7a9a777846dd43438ed33b9e5c13c8e, type: 2}
       quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
   - output: {fileID: 11400000, guid: 8ee9d8dbfc793ed4badcc36890d7d9ff, type: 2}
     required: 18
     yellow: 30
@@ -66,6 +102,12 @@ MonoBehaviour:
       quantity: 1
     - item: {fileID: 11400000, guid: bf933372ab13cef4abf59c5d58e617f5, type: 2}
       quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
   - output: {fileID: 11400000, guid: acf6b6a8ad7b21f4f9edf9a374a8ffe4, type: 2}
     required: 26
     yellow: 38
@@ -78,6 +120,12 @@ MonoBehaviour:
       quantity: 2
     - item: {fileID: 11400000, guid: a7a9a777846dd43438ed33b9e5c13c8e, type: 2}
       quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
   - output: {fileID: 11400000, guid: d6ae3e3638b70a544ac93315fb8b2310, type: 2}
     required: 35
     yellow: 47
@@ -94,6 +142,32 @@ MonoBehaviour:
       quantity: 1
     - item: {fileID: 11400000, guid: 1803f4ec7bf12dd44afd4a1f7198c76b, type: 2}
       quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 8049ae5a16035fb47b8f0418f90905b5, type: 2}
+    required: 40
+    yellow: 52
+    green: 62
+    gray: 72
+    trainingCopper: 30
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 71b7d92b11be2f04d8bfa3d0424ca1d5, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: a8c7757801140214ebd24ef02a9bdb44, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: a7a9a777846dd43438ed33b9e5c13c8e, type: 2}
+      quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
   - output: {fileID: 11400000, guid: cfec09ccd478bdc46af8b617e149b959, type: 2}
     required: 44
     yellow: 56
@@ -108,6 +182,12 @@ MonoBehaviour:
       quantity: 1
     - item: {fileID: 11400000, guid: 2855e1fd60e93c448b9515500e7501f0, type: 2}
       quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
   - output: {fileID: 11400000, guid: 7fd0d5cc3eaccc84cbb6536d5aa47285, type: 2}
     required: 52
     yellow: 64
@@ -126,6 +206,12 @@ MonoBehaviour:
       quantity: 1
     - item: {fileID: 11400000, guid: 757d315c6ad4ea940be9f14e9c902c65, type: 2}
       quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
   - output: {fileID: 11400000, guid: 6600faef765f3114eae059cd7b77b894, type: 2}
     required: 60
     yellow: 72
@@ -140,6 +226,34 @@ MonoBehaviour:
       quantity: 1
     - item: {fileID: 11400000, guid: bf933372ab13cef4abf59c5d58e617f5, type: 2}
       quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 07c3e580f1a675e4e8726d8c87c08d3f, type: 2}
+    required: 64
+    yellow: 76
+    green: 86
+    gray: 96
+    trainingCopper: 45
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5f5c5a27efd7ff8448992c57da38438a, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 065ba77202c5d8f46bec52d4fa72ca26, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: a7a9a777846dd43438ed33b9e5c13c8e, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: bf933372ab13cef4abf59c5d58e617f5, type: 2}
+      quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
   - output: {fileID: 11400000, guid: 3ed437d0713258b4eb901a6da5af223e, type: 2}
     required: 68
     yellow: 80
@@ -160,3 +274,9 @@ MonoBehaviour:
       quantity: 1
     - item: {fileID: 11400000, guid: acc71229da2746b4d9148903c32ff05b, type: 2}
       quantity: 1
+    actionId: 
+    category: 
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0

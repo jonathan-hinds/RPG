@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Inventory.MMOItemDefinition
   itemId: sunscale_orjin_scale
   displayName: Sunscale Orjin Scale
-  description: A sun-reddened scale shed by a Sunscale Orjin.
-  itemType: 0
-  quality: 0
+  description: Steep in hot stock for Sunscale Bisque.
+  itemType: 1
+  quality: 1
   icon: {fileID: 21300000, guid: ad4247b081b0a9946bd1a564ea342bc5, type: 3}
   maxStackSize: 20
   vendorValueCopper: 14
@@ -27,6 +27,7 @@ MonoBehaviour:
   experienceRewardAmount: 0
   consumeDurationSeconds: 10
   requiresStationary: 1
+  brewEffect: 0
   equipmentSlot: 4
   armorWeight: 0
   requiredLevel: 1
@@ -39,6 +40,8 @@ MonoBehaviour:
     armor: 0
     attackPower: 8
     spellPower: 0
+    spellDamage: 0
+    healingPower: 0
     meleeMinDamage: 4
     meleeMaxDamage: 7
     meleeAttackSpeed: 2
@@ -50,3 +53,6 @@ MonoBehaviour:
   weaponSpeedSeconds: 2
   shieldBlockValue: 0
   allowedClasses: 
+  wellFedBonus: 0
+  mealEffect: 0
+  wandSchool: 0

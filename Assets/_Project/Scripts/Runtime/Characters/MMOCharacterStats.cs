@@ -1,4 +1,5 @@
 using System;
+using RPGClone.Inventory;
 using UnityEngine;
 
 namespace RPGClone.Characters
@@ -43,28 +44,29 @@ namespace RPGClone.Characters
         [NonSerialized] private float runtimeMovementSpeedMultiplier = 1f;
         [NonSerialized] private MMOPlayableClass derivedStatClass = MMOPlayableClass.Warrior;
 
-        [NonSerialized] internal int wellFed;
+        [NonSerialized] internal MMOItemDefinition wellFed;
+        private int MealBonus(MMOMealEffect effect) => wellFed && wellFed.MealEffect == effect ? wellFed.WellFedBonus : 0;
         [NonSerialized] internal int enchantMovement, enchantHaste, manaPerFive, enchantBlock, enchantMeleeCrit;
         public int BlockChanceBonus => enchantBlock;
         public int ManaPerFive => manaPerFive;
-        [NonSerialized] internal int bonusArmor, bonusHealing;
+        [NonSerialized] internal int bonusArmor, bonusHealing, bonusSpellPower;
         [NonSerialized] internal float bonusAttackThreat, bonusMovement, bonusHaste;
         public float AttackThreatMultiplier => 1f + bonusAttackThreat;
-        public int Stamina => stamina + wellFed;
+        public int Stamina => stamina + MealBonus(MMOMealEffect.StaminaAndSpirit);
         public int Strength => strength;
-        public int Agility => agility;
+        public int Agility => agility + MealBonus(MMOMealEffect.Agility);
         public int Intellect => intellect;
-        public int Spirit => spirit + wellFed;
+        public int Spirit => spirit + MealBonus(MMOMealEffect.StaminaAndSpirit);
         public int BaseArmor => armor;
         public int BaseAttackPower => attackPower;
         public int BaseSpellPower => spellPower;
-        public int Armor => armor + Agility * 2 + bonusArmor;
+        public int Armor => armor + Agility * 2 + bonusArmor + MealBonus(MMOMealEffect.Armor);
         public int AttackPower => Mathf.RoundToInt(
-            (attackPower + Strength * GetAttackPowerPerStrength(derivedStatClass) + runtimeAttackPowerBonus)
+            (attackPower + Strength * GetAttackPowerPerStrength(derivedStatClass) + runtimeAttackPowerBonus + MealBonus(MMOMealEffect.AttackPower))
             * Mathf.Max(0.1f, runtimeAttackPowerMultiplier));
-        public int SpellPower => spellPower;
-        public int SpellDamage => spellPower + spellDamage;
-        public int HealingPower => spellPower + healingPower + bonusHealing;
+        public int SpellPower => spellPower + bonusSpellPower + MealBonus(MMOMealEffect.SpellPower);
+        public int SpellDamage => SpellPower + spellDamage;
+        public int HealingPower => SpellPower + healingPower + bonusHealing + MealBonus(MMOMealEffect.HealingPower);
         public float MeleeMinDamage => meleeMinDamage;
         public float MeleeMaxDamage => Mathf.Max(meleeMinDamage, meleeMaxDamage);
         public float MeleeAttackSpeed => meleeAttackSpeed / AttackSpeedMultiplier;
@@ -82,7 +84,7 @@ namespace RPGClone.Characters
             0f,
             75f);
         public float SpellCriticalStrikeChance => Mathf.Clamp(
-            BaseSpellCriticalStrikeChance + Intellect / GetIntellectPerSpellCriticalPercent(derivedStatClass),
+            BaseSpellCriticalStrikeChance + MealBonus(MMOMealEffect.SpellCrit) + Intellect / GetIntellectPerSpellCriticalPercent(derivedStatClass),
             0f,
             75f);
         public float DodgeChance => Mathf.Clamp(

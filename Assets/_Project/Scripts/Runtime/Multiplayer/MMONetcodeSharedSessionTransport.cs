@@ -895,7 +895,7 @@ namespace RPGClone.Multiplayer
                 reader.ReadValueSafe(out int currentHealth);
                 reader.ReadValueSafe(out int currentMana);
                 reader.ReadValueSafe(out byte pose);
-                if (pose > (byte)Player.MMOGroundPose.Seated) return false;
+                if (pose > (byte)Player.MMOGroundPose.Using) return false;
                 reader.ReadValueSafe(out uint acknowledgedInput);
                 reader.ReadValueSafe(out Vector3 inputOrigin);
                 reader.ReadValueSafe(out uint poseSequence);

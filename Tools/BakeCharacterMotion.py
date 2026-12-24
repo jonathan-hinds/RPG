@@ -6,6 +6,7 @@ This only evaluates Blender data in memory. The .blend is never saved.
 import json
 from pathlib import Path
 import re
+import sys
 import bpy
 from mathutils import Matrix, Vector
 
@@ -53,8 +54,13 @@ def sample():
 for track in tracks:
     track.is_solo = False
 clips = []
-for name in ('Run', 'Walk', 'SwimIdle', 'Swim', 'SwimBackwards', 'Loot', 'SitGroundDown', 'SitGroundUp'):
+# Pass -- --interactions to bake only the new death/use tracks.
+interactions = '--interactions' in sys.argv
+actions = ('Death', 'UseStandingStart', 'UseStandingLoop') if interactions else (
+    'Walk', 'SwimIdle', 'Swim', 'SwimBackwards', 'Loot', 'SitGroundDown', 'SitGroundUp')
+for name in ('Run', *actions):
     track = tracks[name]
+    track.mute = False
     track.is_solo = True
     frames = int(track.strips[0].frame_end)
     data = []
@@ -71,6 +77,6 @@ for name in ('Run', 'Walk', 'SwimIdle', 'Swim', 'SwimBackwards', 'Loot', 'SitGro
                 raise ValueError('Run calibration failed for ' + path)
     else:
         clips.append(dict(name=name, frames=frames, data=data))
-with open('Library/motion7.json', 'w') as output:
+with open('Library/interactionMotion.json' if interactions else 'Library/motion7.json', 'w') as output:
     json.dump(dict(paths=list(rotations), clips=clips), output)
 

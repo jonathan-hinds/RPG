@@ -30,8 +30,14 @@ namespace RPGClone.Enemies
         private Vector3 restPosition;
         private MMOEnemyGrounding grounding;
         private float groundOffset;
-        private float fall;
+        private static readonly int Death = Animator.StringToHash("Base Layer.CinderhookDeath");
+        private static readonly int Locomotion = Animator.StringToHash("Base Layer.Locomotion");
+        private MMOPlayerLocomotionAnimator movement;
+        private AnimatorCullingMode liveCulling;
         private bool dead;
+        internal bool DeathSettled => dead && rig && rig.isInitialized && !rig.IsInTransition(0)
+            && rig.GetCurrentAnimatorStateInfo(0).fullPathHash == Death
+            && rig.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f;
         private WaterTrail trail;
 
         private void OnEnable()
@@ -39,6 +45,7 @@ namespace RPGClone.Enemies
             enemy = GetComponent<MMOEnemyController>();
             combatant = GetComponent<MMOCombatant>();
             presentation = GetComponent<MMOPlayerCombatAnimator>();
+            movement = GetComponent<MMOPlayerLocomotionAnimator>();
             attack = GetComponent<MMOAutoAttackController>();
             attack.AutoAttackWindupStarted += OnWindup;
             rig = transform.Find("Character Visual").GetComponent<Animator>();
@@ -94,13 +101,13 @@ namespace RPGClone.Enemies
                 npc.ChestArmor, npc.Gloves, npc.Pants, npc.Boots);
         }
 
-        internal void ApplyRemote(EnemySnapshot state, MMOCharacterIdentity target)
+        internal void ApplyRemote(EnemySnapshot state, MMOCharacterIdentity target, bool firstSnapshot)
         {
             bool alive = state.runtimeState == EnemyRuntimeState.Alive;
             combatant.ApplyEnemyPresentationState(alive && state.inCombat);
             if (state.runtimeState == EnemyRuntimeState.Respawning) return;
             ApplyAppearance(state.appearanceSeed);
-            SetDead(!alive);
+            SetDead(!alive, firstSnapshot);
             if (SwingSequence == state.swingSequence) return;
             SwingSequence = state.swingSequence;
             if (alive && state.inCombat && state.swingDuration > 0f)
@@ -114,42 +121,63 @@ namespace RPGClone.Enemies
         {
             // Equipment is rebuilt when a weapon is drawn. Never re-enable hidden body meshes.
             if (!rig || rig.gameObject.activeSelf == visible) return;
-            foreach (Transform child in transform) child.gameObject.SetActive(visible);
+            foreach (Transform child in transform)
+            {
+                // Loot availability alone controls the glints, including on respawn.
+                if (!child.TryGetComponent<Vfx.MMOWorldSparkleEffect>(out _)) child.gameObject.SetActive(visible);
+            }
         }
 
-        internal void SetDead(bool value)
+        internal void SetDead(bool value, bool alreadyFallen = false)
         {
             if (dead == value || MMORealmConfiguration.IsServerProcess) return;
             dead = value;
-            rig.speed = dead ? 0 : 1;
-            if (!dead)
+            // Stop pending swing returns, masked attacks and swim pitch before the
+            // full-body fall. Keep evaluating out of view so picking can settle.
+            if (dead) liveCulling = rig.cullingMode;
+            presentation.enabled = !dead;
+            movement.enabled = !dead;
+            rig.speed = 1f;
+            rig.cullingMode = dead ? AnimatorCullingMode.AlwaysAnimate : liveCulling;
+            rig.transform.localRotation = Quaternion.identity;
+            if (dead)
             {
-                fall = 0;
+                rig.transform.localPosition = restPosition + Vector3.up * groundOffset;
+                if (alreadyFallen) rig.Play(Death, 0, 1f);
+                else rig.CrossFadeInFixedTime(Death, .085f, 0, 0f);
+            }
+            else
+            {
                 groundOffset = 0;
                 rig.transform.localPosition = restPosition;
-                rig.transform.localRotation = Quaternion.identity;
+                if (rig.isActiveAndEnabled) rig.Play(Locomotion, 0, 0f);
             }
+        }
+
+        internal float GroundCorpse(Bounds body)
+        {
+            if (!dead || !rig) return 0;
+            Vector3 probe = body.center;
+            probe.y = transform.position.y;
+            if (!MMOEnemyGrounding.TryGround(probe, out var hit)) return 0;
+            float previous = rig.transform.position.y;
+            float baseline = transform.TransformPoint(restPosition + Vector3.up * groundOffset).y;
+            float desired = Mathf.Clamp(previous + hit.point.y - body.min.y, baseline, baseline + .55f);
+            rig.transform.position += Vector3.up * (desired - previous);
+            return desired - previous;
         }
 
         private void LateUpdate()
         {
-            if (MMORealmConfiguration.IsServerProcess || !rig.gameObject.activeSelf) return;
-            if (!dead)
+            if (dead || MMORealmConfiguration.IsServerProcess || !rig.gameObject.activeSelf) return;
+            // Preserve the swim animation's own pitch and pivot offset.
+            float offset = grounding.Sample(transform, MMOWaterBody.At(transform.position, MMOWaterBody.FloatDepth - .035f));
+            if (offset != groundOffset)
             {
-                // Preserve the swim animation's own pitch and pivot offset.
-                float offset = grounding.Sample(transform, MMOWaterBody.At(transform.position, MMOWaterBody.FloatDepth - .035f));
-                if (offset != groundOffset)
-                {
-                    rig.transform.localPosition += Vector3.up * (offset - groundOffset);
-                    groundOffset = offset;
-                }
-                trail.Update(transform.position, enemy.CurrentWorldSpeed);
-                return;
+                rig.transform.localPosition += Vector3.up * (offset - groundOffset);
+                groundOffset = offset;
             }
-            fall = Mathf.Min(1, fall + Time.deltaTime * 2.3f);
-            float t = Mathf.SmoothStep(0, 1, fall);
-            rig.transform.localRotation = Quaternion.Euler(-90 * t, 0, 0);
-            rig.transform.localPosition = restPosition + Vector3.up * (groundOffset + .21f * t);
+            trail.Update(transform.position, enemy.CurrentWorldSpeed);
         }
     }
 }

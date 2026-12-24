@@ -110,6 +110,12 @@ namespace RPGClone.UI
             RectTransform recipes = content;
             if (MMOWindowStyle.Active)
                 recipes = MMOWindowStyle.List(MMOUiFactory.CreateRect("Recipes", content), 34, 288);
+            else if (known > 10)
+            {
+                var viewport = MMOUiFactory.CreateRect("Recipes", content);
+                recipes = MMOWindowStyle.List(viewport, 0, 0);
+                Place(viewport, 0, 30, Mathf.Min(405, content.rect.width), 230);
+            }
             string group = null;
             foreach (var recipe in job.recipes)
             {
@@ -130,7 +136,7 @@ namespace RPGClone.UI
                     MMOWindowStyle.Row(button, selection == recipe);
                     Place((RectTransform)button.transform, 0, 30 * row++, 395, 27);
                 }
-                else Place((RectTransform)button.transform, 4, 30 + 23 * row++, 398, 22);
+                else Place((RectTransform)button.transform, 4, (recipes == content ? 30 : 0) + 23 * row++, recipes == content ? 398 : 390, 22);
                 button.onClick.AddListener(() => { MMOEnchantTarget.Cancel(); selection = recipe; quantity = 1; error = null; dirty = true; });
                 var icon = MMOUiFactory.CreateImage("Icon", button.transform, Color.white, false);
                 icon.sprite = recipe.Icon;
@@ -141,10 +147,10 @@ namespace RPGClone.UI
                 if (recipe.output) MMOItemTooltipTrigger.Bind(button.gameObject, recipe.output);
             }
 
-            if (MMOWindowStyle.Active)
+            if (recipes != content)
             {
                 recipeList = recipes;
-                MMOWindowStyle.Height(recipes, row * 30);
+                MMOWindowStyle.Height(recipes, row * (MMOWindowStyle.Active ? 30 : 23));
                 recipes.anchoredPosition = new(0, offset);
             }
             if (selection.Targeted)
@@ -157,7 +163,7 @@ namespace RPGClone.UI
             Label(content, $"{item.DisplayName}   •   {selection.seconds:0.#} sec", 56, 266, 344, 22, MMONpcWindowFrame.TitleColor);
             string summary = item.BrewEffect == MMOBrewEffect.None ? item.BrewDescription :
                 $"{item.BrewSummary} ({item.BrewDuration})";
-            Label(content, MMOEnchanting.IsImprint(item) ? "Rebuild an imprint from residue. No skill gain." : item.IsBrew ? summary : $"{item.RestoreHealthAmount} health   •   Well Fed   +{item.WellFedBonus} Stamina and Spirit",
+            Label(content, MMOEnchanting.IsImprint(item) ? "Rebuild an imprint from residue. No skill gain." : item.IsBrew ? summary : $"{item.RestoreHealthAmount} health   •   Well Fed   {item.MealBonusText}",
                 56, 288, 348, 21, MMONpcWindowFrame.BodyColor);
             Label(content, "Reagents", 5, 315, 130, 18, MMONpcWindowFrame.TitleColor);
             Label(content, $"Skill gain  {selection.Chance(skill, job.cap) * 100:0}%", 140, 315, 258, 18,

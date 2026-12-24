@@ -4,6 +4,11 @@ using RPGClone.Characters;
 
 namespace RPGClone.Inventory
 {
+    public enum MMOMealEffect
+    {
+        StaminaAndSpirit, SpellPower, HealingPower, Armor, AttackPower, SpellCrit, Agility
+    }
+
     [CreateAssetMenu(menuName = "RPG Clone/Inventory/Item", fileName = "Item")]
     public sealed partial class MMOItemDefinition : ScriptableObject
     {
@@ -36,6 +41,7 @@ namespace RPGClone.Inventory
             _ => 0f
         };
         public const float GalestrideBonus = .5f;
+        public const int StarflareBonus = 10;
         public string BrewSummary => brewEffect switch
         {
             MMOBrewEffect.Regeneration => "2 health every 5 sec, even in combat",
@@ -43,6 +49,7 @@ namespace RPGClone.Inventory
             MMOBrewEffect.Threat => "+10% threat from attacks",
             MMOBrewEffect.Armor => "+50 armor",
             MMOBrewEffect.Healing => "+10 healing power",
+            MMOBrewEffect.SpellPower => $"+{StarflareBonus} spell power",
             MMOBrewEffect.Thorns => "Melee attackers take 2 Nature damage",
             MMOBrewEffect.Quickening => "+15% melee and casting speed",
             MMOBrewEffect.GuardianSpirit => "Direct heals shield allies for 10 damage",
@@ -78,10 +85,27 @@ namespace RPGClone.Inventory
         [SerializeField] private List<MMOPlayableClass> allowedClasses = new();
 
         [SerializeField, Min(0)] private int wellFedBonus;
+        [SerializeField] private MMOMealEffect mealEffect;
+        public MMOMealEffect MealEffect => mealEffect;
         public int WellFedBonus => wellFedBonus;
-        public void SetWellFedBonus(int amount) => wellFedBonus = Mathf.Max(0, amount);
+        public void SetWellFedBonus(int amount, MMOMealEffect effect = MMOMealEffect.StaminaAndSpirit)
+        {
+            wellFedBonus = Mathf.Max(0, amount);
+            mealEffect = effect;
+        }
+
+        public string MealBonusText => mealEffect switch
+        {
+            MMOMealEffect.SpellPower => $"+{wellFedBonus} Spell Power",
+            MMOMealEffect.HealingPower => $"+{wellFedBonus} Healing Power",
+            MMOMealEffect.Armor => $"+{wellFedBonus} Armor",
+            MMOMealEffect.AttackPower => $"+{wellFedBonus} Attack Power",
+            MMOMealEffect.SpellCrit => $"+{wellFedBonus}% Spell Crit",
+            MMOMealEffect.Agility => $"+{wellFedBonus} Agility",
+            _ => $"+{wellFedBonus} Stamina and Spirit"
+        };
         public string WellFedText => wellFedBonus > 0
-            ? $" Eat for 10 sec to become Well Fed, gaining {wellFedBonus} Stamina and Spirit for 15 min."
+            ? $" Eat for 10 sec to become Well Fed, gaining {MealBonusText} for 15 min."
             : string.Empty;
 
         public string ItemId => string.IsNullOrWhiteSpace(itemId) ? name : itemId;

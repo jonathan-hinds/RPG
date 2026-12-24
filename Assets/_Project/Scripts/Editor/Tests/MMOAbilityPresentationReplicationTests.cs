@@ -13,6 +13,35 @@ namespace RPGClone.EditorTests
 {
     public sealed class MMOAbilityPresentationReplicationTests
     {
+        [TestCase("mage_frostbolt", 1)]
+        [TestCase("mage_flamestrike", 1)]
+        [TestCase("warrior_gouge", 2)]
+        public void ReplicatedDebuff_RefreshesOneIconWithoutLocalDamage(string abilityId, int expectedStacks)
+        {
+            var target = new GameObject("Recipient");
+            var source = new GameObject("Caster");
+            try
+            {
+                var buffs = target.AddComponent<MMOCharacterBuffController>();
+                var caster = source.AddComponent<MMOCombatant>();
+                var spell = Resources.Load<MMORealmContent>("RPGClone/Realm/Content").FindAbility(abilityId);
+                Assert.IsTrue(buffs.ApplyReplicatedBuffs(spell, caster));
+                Assert.IsTrue(buffs.ApplyReplicatedBuffs(spell, caster));
+                Assert.AreEqual(1, buffs.ActiveBuffs.Count);
+                var debuff = buffs.FindBuff(abilityId);
+                Assert.IsTrue(debuff.IsHarmful && debuff.Icon);
+                Assert.AreSame(caster, debuff.Source);
+                Assert.AreEqual(expectedStacks, debuff.StackCount);
+                Assert.AreEqual(0, debuff.PeriodicDamageTotal);
+                Assert.AreEqual(1, buffs.RemoveHarmfulEffectsFrom(caster));
+            }
+            finally
+            {
+                Object.DestroyImmediate(target);
+                Object.DestroyImmediate(source);
+            }
+        }
+
         [Test]
         public void TimingUpdatesReachOwnerAndObserverWithoutRestartingGroundCast()
         {

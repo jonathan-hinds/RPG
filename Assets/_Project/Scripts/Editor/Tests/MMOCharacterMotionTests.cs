@@ -10,7 +10,8 @@ namespace RPGClone.EditorTests
     public class MMOCharacterMotionTests
     {
         const string Prefix = "Assets/Player/Animations/Clips/CharacterTest_";
-        static readonly string[] Keys = { "SwimIdle", "Swim", "SwimBackwards", "Walk", "Loot", "SitGroundDown", "SitGroundUp" };
+        static readonly string[] Keys = { "SwimIdle", "Swim", "SwimBackwards", "Walk", "Loot", "SitGroundDown",
+            "SitGroundUp", "Death", "UseStandingStart", "UseStandingLoop" };
         static AnimationClip Clip(string name) => AssetDatabase.LoadAssetAtPath<AnimationClip>(Prefix + name + ".anim");
         static MMOPlayerLocomotionAnimationSet Set => AssetDatabase.LoadAssetAtPath<MMOPlayerLocomotionAnimationSet>(Prefix+"PlayerLocomotion.asset");
         static GameObject Model() => Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Player/Models/Idle.fbx"));
@@ -39,7 +40,7 @@ namespace RPGClone.EditorTests
                 {
                     var clip = Clip(key);
                     CollectionAssert.AreEqual(runPaths, AnimationUtility.GetCurveBindings(clip).Select(b=>b.path).Distinct().OrderBy(x=>x).ToArray());
-                    bool loop = key.StartsWith("Swim") || key == "Walk";
+                    bool loop = key.StartsWith("Swim") || key == "Walk" || key == "UseStandingLoop";
                     Assert.AreEqual(loop,clip.isLooping,key);
                     if(loop) Match(Pose(key,0), Pose(key,clip.length));
                     for(int i=0;i<=10;i++)
@@ -51,6 +52,10 @@ namespace RPGClone.EditorTests
                 }
                 Match(Pose("SitGroundDown",Clip("SitGroundDown").length),Pose("SitGroundUp",0));
                 Match(Pose("SitGroundUp",Clip("SitGroundUp").length),Pose("SitGroundDown",0));
+                Match(Pose("UseStandingStart",Clip("UseStandingStart").length),Pose("UseStandingLoop",0));
+                Assert.AreEqual(3.2f,Clip("Death").length,.0001f);
+                Assert.AreEqual(.5f,Clip("UseStandingStart").length,.0001f);
+                Assert.AreEqual(.78f,Clip("UseStandingLoop").length,.0001f);
                 Assert.AreEqual(Clip("Walk"),Set.NpcWalk);
                 Assert.AreEqual(Set.Run,Set.Walk);
                 Assert.AreEqual(Clip("WalkBackwards"),Set.WalkBackwards);
@@ -129,6 +134,24 @@ namespace RPGClone.EditorTests
                     }
                 }
                 var hip=model.transform.Find("root/root.x");
+                Step(MMOGroundPose.Using,6,true);
+                Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Locomotion"));
+                Step(MMOGroundPose.Using,12);
+                Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.UseStandingStart"));
+                Step(MMOGroundPose.Standing,10);
+                Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Locomotion"));
+                Step(MMOGroundPose.Using,120);
+                Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.UseStandingLoop"));
+                Assert.Greater(animator.GetCurrentAnimatorStateInfo(0).normalizedTime,2);
+                Step(MMOGroundPose.Standing,10);
+                Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Locomotion"));
+                Step(MMOGroundPose.Using,40);
+                Step(MMOGroundPose.Looting,1);
+                Assert.IsTrue(animator.GetNextAnimatorStateInfo(0).IsName("Base Layer.Loot"));
+                Step(MMOGroundPose.Looting,35);
+                Step(MMOGroundPose.Standing,40);
+                Step(MMOGroundPose.Looting,1);
+                Assert.IsTrue(animator.GetNextAnimatorStateInfo(0).IsName("Base Layer.Loot"));
                 Step(MMOGroundPose.Looting,35);
                 Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Loot"));
                 Assert.Less(hip.position.y,.29f);
@@ -141,7 +164,7 @@ namespace RPGClone.EditorTests
                 Step(MMOGroundPose.Standing,35);
                 Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.SitGroundUp"));
                 Step(MMOGroundPose.Standing,90);
-                foreach(var pose in new[]{MMOGroundPose.Seated,MMOGroundPose.Looting})
+                foreach(var pose in new[]{MMOGroundPose.Seated,MMOGroundPose.Looting,MMOGroundPose.Using})
                 {
                     Step(pose,115);
                     Step(pose,10,true);

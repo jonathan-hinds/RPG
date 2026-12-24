@@ -6,6 +6,7 @@ using RPGClone.Crafting;
 using RPGClone.Enemies;
 using RPGClone.Inventory;
 using RPGClone.Multiplayer;
+using RPGClone.Player;
 using RPGClone.Quests;
 using RPGClone.Services;
 using RPGClone.UI;
@@ -16,6 +17,7 @@ using UnityEngine.InputSystem;
 
 namespace RPGClone.Loot
 {
+    [DefaultExecutionOrder(250)]
     public sealed class MMOLootableCorpse : MonoBehaviour, IMMOLootSource, IMMORemoteLootSource
     {
         [SerializeField] private List<MMOItemStack> loot = new();
@@ -513,6 +515,44 @@ namespace RPGClone.Loot
         private readonly List<(SkinnedMeshRenderer skin, MeshCollider hit, Mesh mesh)> surfaces = new();
         private float nextBake, settleAt;
         private bool picking;
+        private MMOHumanBandit bandit;
+        private MMOPlayerEquipmentVisuals equipment;
+        private bool surfacesDirty;
+        private int equipmentFrame;
+        private CapsuleCollider fallingBody;
+        private Transform hips, head;
+
+        // Follow the animated bones every frame without skinning the entire outfit
+        // on the CPU or moving the animator root to match a transient pose.
+        private bool FollowFall()
+        {
+            if (!fallingBody)
+            {
+                hips = transform.Find("Character Visual/root/root.x");
+                head = hips ? hips.Find("spine_01.x/spine_02.x/neck.x/head.x") : null;
+                if (!head) return false;
+                var child = new GameObject("Falling body") { layer = gameObject.layer };
+                child.transform.SetParent(transform, false);
+                fallingBody = child.AddComponent<CapsuleCollider>();
+                fallingBody.radius = .29f;
+            }
+
+            Vector3 axis = head.position - hips.position;
+            Vector3 center = (head.position + hips.position) * .5f;
+            fallingBody.transform.SetPositionAndRotation(center, Quaternion.FromToRotation(Vector3.up, axis));
+            fallingBody.height = axis.magnitude + .52f;
+            fallingBody.enabled = true;
+            if (sparkle) sparkle.transform.position = center + Vector3.up * .18f;
+            return true;
+        }
+
+        private void EquipmentChanged(MMOPlayerEquipmentVisuals visuals)
+        {
+            // Destroy retires the old armor at the end of this frame.
+            equipmentFrame = Time.frameCount;
+            surfacesDirty = true;
+            nextBake = 0;
+        }
 
         // The standing character colliders cannot follow a skeletal death animation.
         // Keep the same physics picking path for hover, loot and skinning.
@@ -525,6 +565,19 @@ namespace RPGClone.Loot
             }
             if (dead == picking) return;
             if (!dead) { ReleaseSurfaces(); return; }
+            TryGetComponent(out bandit);
+            if (bandit && TryGetComponent(out equipment))
+                equipment.VisualsRebuilt += EquipmentChanged;
+            if (!bandit || bandit.DeathSettled || !FollowFall()) CollectSurfaces();
+            picking = true;
+            foreach (var body in standing) if (body) body.enabled = false;
+            settleAt = Time.time + 3f;
+            nextBake = 0;
+        }
+
+        private void CollectSurfaces()
+        {
+            surfacesDirty = false;
             foreach (var skin in GetComponentsInChildren<SkinnedMeshRenderer>())
             {
                 if (!skin.enabled || !skin.sharedMesh || skin.sharedMesh.vertexCount == 0) continue;
@@ -533,7 +586,7 @@ namespace RPGClone.Loot
                 surfaces.Add((skin, child.AddComponent<MeshCollider>(), new Mesh { name = "Fallen body" }));
             }
             // Rigid props (including the training dummies) move with the renderer transform.
-            if (surfaces.Count == 0)
+            if (surfaces.Count == 0 && !bandit)
             {
                 foreach (var filter in GetComponentsInChildren<MeshFilter>())
                 {
@@ -546,17 +599,22 @@ namespace RPGClone.Loot
                     surfaces.Add((null, hit, null));
                 }
             }
-            if (surfaces.Count == 0) return;
-            picking = true;
-            foreach (var body in standing) if (body) body.enabled = false;
-            settleAt = Time.time + 3f;
-            nextBake = 0;
         }
 
         private void LateUpdate()
         {
             if (!picking || Time.time < nextBake) return;
-            nextBake = Time.time >= settleAt ? float.PositiveInfinity : Time.time + .12f;
+            bool settled = bandit ? bandit.DeathSettled : Time.time >= settleAt;
+            if (bandit && !settled && FollowFall()) return;
+            if (surfacesDirty && equipmentFrame == Time.frameCount) return;
+            if (fallingBody) fallingBody.enabled = false;
+            // Changing grip/appearance replaces the armor renderers and their child hit meshes.
+            if (surfacesDirty || surfaces.Count == 0 || surfaces.Exists(s => !s.hit || s.mesh && (!s.skin || !s.skin.enabled)))
+            {
+                ClearMeshes();
+                CollectSurfaces();
+            }
+            nextBake = settled && surfaces.Count > 0 ? float.PositiveInfinity : Time.time + .12f;
             Bounds bounds = default;
             bool first = true;
             foreach (var (skin, hit, mesh) in surfaces)
@@ -578,6 +636,8 @@ namespace RPGClone.Loot
             if (first) return;
             if (TryGetComponent(out MMOCreatureAnimator driver))
                 bounds.center += Vector3.up * driver.GroundCorpse(bounds);
+            else if (bandit && settled)
+                bounds.center += Vector3.up * bandit.GroundCorpse(bounds);
             if (sparkle) sparkle.transform.position = bounds.center + Vector3.up * bounds.extents.y * .48f;
         }
 
@@ -585,14 +645,21 @@ namespace RPGClone.Loot
 
         private void ReleaseSurfaces()
         {
+            if (equipment) equipment.VisualsRebuilt -= EquipmentChanged;
+            ClearMeshes();
+            if (fallingBody) fallingBody.enabled = false;
+            picking = false;
+            if (sparkle) sparkle.transform.localPosition = Vector3.up * .32f;
+        }
+
+        private void ClearMeshes()
+        {
             foreach (var (_, hit, mesh) in surfaces)
             {
                 if (hit) { hit.enabled = false; Destroy(hit.gameObject); }
                 if (mesh) Destroy(mesh);
             }
             surfaces.Clear();
-            picking = false;
-            if (sparkle) sparkle.transform.localPosition = Vector3.up * .32f;
         }
 
         private bool IsPointerOverThisCorpse(Vector2 pointerPosition)

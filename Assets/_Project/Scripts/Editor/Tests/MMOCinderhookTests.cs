@@ -56,6 +56,7 @@ namespace RPGClone.EditorTests
             Assert.AreEqual(attacks.GetAttackClip(type), visual.AnimationSet.Attack1);
             Assert.AreEqual(moves.NpcWalk, visual.AnimationSet.Walk);
             Assert.AreEqual(moves.Run, visual.AnimationSet.Run);
+            Assert.AreEqual("CharacterTest_Death", visual.AnimationSet.Death.name);
             Assert.AreNotSame(moves.NpcWalk, moves.Run);
             Assert.AreNotEqual(moves.Idle, moves.GetSwimClip(moves.BaseController.animationClips
                 .First(c=>c.name == MMOCreatureAnimationSet.IdlePlaceholderName), 0));
@@ -70,6 +71,22 @@ namespace RPGClone.EditorTests
             Assert.Greater(looks.Select(a=>a.hair).Distinct().Count(),1);
             Assert.Greater(looks.Select(a=>a.face).Distinct().Count(),1);
             Assert.AreEqual(looks[41],MMOHumanBandit.ResolveAppearance(catalog,42));
+        }
+
+        [TestCase(MMOGroundPose.Using)]
+        [TestCase(MMOGroundPose.Looting)]
+        public void InteractionPoseRoundTripsThroughRuntimeCodec(MMOGroundPose pose)
+        {
+            var source = new MMOSessionParticipantRuntimeSnapshot { sessionId="session", characterId="player",
+                groundPose=pose, updatedUtcTicks=45, poseSequence=5 };
+            var codec=typeof(MMONetcodeSharedSessionTransport);
+            const BindingFlags flags=BindingFlags.NonPublic | BindingFlags.Static;
+            using var writer=(FastBufferWriter)codec.GetMethod("CreateParticipantRuntimeWriter",flags)
+                .Invoke(null,new object[] {source});
+            using var reader=new FastBufferReader(writer,Allocator.Temp);
+            object[] args = {reader,null};
+            Assert.IsTrue((bool)codec.GetMethod("TryReadParticipantRuntime",flags).Invoke(null,args));
+            Assert.AreEqual(pose, ((MMOSessionParticipantRuntimeSnapshot)args[1]).groundPose);
         }
 
         [TestCase(0)]

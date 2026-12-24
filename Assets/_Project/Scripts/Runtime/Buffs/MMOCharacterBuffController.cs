@@ -120,6 +120,31 @@ namespace RPGClone.Buffs
             return applied;
         }
 
+        public bool ApplyReplicatedBuffs(MMOAbilityDefinition ability, MMOCombatant source)
+        {
+            bool applied = ApplyTemporaryModifiers(ability, source);
+            if (!ability || ability.IsChanneled)
+            {
+                return applied;
+            }
+
+            foreach (var effect in ability.Effects)
+            {
+                if (effect == null || effect.EffectType != MMOAbilityEffectType.PeriodicDamage)
+                {
+                    continue;
+                }
+
+                // Keep the source for removal and stacking, but only the realm calculates and ticks damage.
+                var application = MMOBuffApplication.FromAbility(ability, effect);
+                application.Source = source;
+                ApplyBuff(application);
+                applied = true;
+            }
+
+            return applied;
+        }
+
         public void RemoveBuff(string buffId)
         {
             if (RemoveBuff(buffId, true))
@@ -280,7 +305,7 @@ namespace RPGClone.Buffs
         private static MMOBuffApplication WellFed(Inventory.MMOItemDefinition meal, float duration) => new()
         {
             BuffId = "well_fed", DisplayName = "Well Fed", Meal = meal, Icon = meal.Icon,
-            Description = $"Stamina and Spirit increased by {meal.WellFedBonus}.",
+            Description = $"{meal.MealBonusText}.",
             DurationSeconds = duration
         };
 
@@ -373,7 +398,7 @@ namespace RPGClone.Buffs
             float healthRegenMultiplier = 1f;
             float manaRegenMultiplier = 1f;
             float movementSpeedMultiplier = 1f;
-            int armor = 0, healing = 0;
+            int armor = 0, healing = 0, spellPower = 0;
             float threat = 0f, speed = 0f, haste = 0f;
 
             foreach (MMOActiveBuff buff in activeBuffs)
@@ -384,6 +409,7 @@ namespace RPGClone.Buffs
                     {
                         case MMOBrewEffect.Armor: armor = 50; break;
                         case MMOBrewEffect.Healing: healing = 10; break;
+                        case MMOBrewEffect.SpellPower: spellPower = MMOItemDefinition.StarflareBonus; break;
                         case MMOBrewEffect.Threat: threat = .1f; break;
                         case MMOBrewEffect.Speed: speed = MMOItemDefinition.GalestrideBonus; break;
                         case MMOBrewEffect.Quickening: haste = .15f; break;
@@ -399,8 +425,8 @@ namespace RPGClone.Buffs
                 movementSpeedMultiplier *= buff.MovementSpeedMultiplier;
             }
 
-            identity.SetBrewBonuses(armor, healing, threat, speed, haste);
-            identity.SetWellFed(FindBuff("well_fed")?.Meal?.WellFedBonus ?? 0);
+            identity.SetBrewBonuses(armor, healing, spellPower, threat, speed, haste);
+            identity.SetWellFed(FindBuff("well_fed")?.Meal);
             identity.Stats.castingSpeedDebuff = castingSpeed;
             identity.Stats.SetRuntimeModifiers(attackPowerBonus, attackPowerMultiplier, attackSpeedMultiplier, healthRegenMultiplier, manaRegenMultiplier, movementSpeedMultiplier);
         }
@@ -415,6 +441,7 @@ namespace RPGClone.Buffs
             if (identity == null)
             {
                 identity = GetComponent<MMOCharacterIdentity>();
+                identity.NotifyBuffControllerReady(this);
             }
 
             if (combatant == null)

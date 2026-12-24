@@ -10,9 +10,9 @@ MMOCloak reads the actual character Animator's current and next base clips and w
 
 ## Motion data
 
-Motion.json maps clip names to contiguous ranges and weapon visual names to pose blocks. All binary data is little-endian float32. Each cut stores free and stowed blocks, each with 1,082 frames of socket-local xyz values in mesh vertex order. Mounts.bytes stores one block per weapon, each frame containing local position xyz and quaternion xyzw. Transforms only apply to matching back attachments while a cloak is equipped. Base weapon assets stay unchanged. The dedicated server stores equipment and rewards without running character presentation.
+Motion.json maps clip names to contiguous ranges and weapon visual names to pose blocks. All binary data is little-endian float32. Each cut stores free and stowed blocks, each with 1,309 frames of socket-local xyz values in mesh vertex order. Mounts.bytes stores one block per weapon, each frame containing local position xyz and quaternion xyzw. Transforms only apply to matching back attachments while a cloak is equipped. Base weapon assets stay unchanged. The dedicated server stores equipment and rewards without running character presentation.
 
-The source project is Cloak Workshop 03 on the art desktop. Its sampled free and stowed geometry, poses and clip lengths feed the bake script under Cloak Integration. Preserve the source mesh topology if regenerating frame data. Adding a weapon requires a matching visual name and a new pose block. Check the two MMOCloakTests and the Creature Inventory exports after any changes.
+The first 1,082 frames of each block come from Cloak Workshop 03 on the art desktop and its bake script under Cloak Integration. Append the 227 frames from `Player Action Review/Cloak Motion` **within each block** when regenerating. Death starts at frame 1,082, UseStandingStart at 1,243 and UseStandingLoop at 1,269, counting from zero. Preserve the source mesh topology. Adding a weapon requires a matching visual name and a new pose block. Check MMOCloakTests and the Creature Inventory exports after any changes.
 
 ## Item catalog
 

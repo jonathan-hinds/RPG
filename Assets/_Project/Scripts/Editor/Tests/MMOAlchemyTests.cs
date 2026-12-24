@@ -44,7 +44,7 @@ namespace RPGClone.EditorTests
                 .Where(t => t.profession == MMOProfession.Herbalism).Select(t => t.item).ToList();
             Assert.IsTrue(job.icon && !job.gathering && !job.secondary);
             Assert.AreEqual(75, job.cap);
-            Assert.AreEqual(10, job.recipes.Select(r => r.output.Icon).Distinct().Count());
+            Assert.AreEqual(11, job.recipes.Select(r => r.output.Icon).Distinct().Count());
             for (int skill = 1; skill < job.cap; ++skill)
                 Assert.IsTrue(job.recipes.Any(r => r.Chance(skill, job.cap) == 1), skill.ToString());
             foreach (var recipe in job.recipes)
@@ -92,9 +92,9 @@ namespace RPGClone.EditorTests
             npc.transform.SetParent(player.transform);
             var trainer = npc.AddComponent<MMOClassTrainerNpc>();
             trainer.ConfigureProfession("oathfire_alchemy", "Velra", job);
-            player.AddComponent<MMOCurrencyWallet>().SetCopper(20);
+            player.AddComponent<MMOCurrencyWallet>().SetCopper(80);
             var craft = player.AddComponent<MMOCrafting>();
-            Assert.AreEqual(9, trainer.Offers.Count);
+            Assert.AreEqual(10, trainer.Offers.Count);
             Assert.IsTrue(trainer.CanTrain(trainer.Offers[0], player, out _));
             Assert.IsTrue(craft.Learn(job, null, out _));
             Assert.AreEqual(1, craft.PrimaryCount);
@@ -102,6 +102,12 @@ namespace RPGClone.EditorTests
             Assert.IsFalse(craft.Learn(job, job.recipes[2], out _));
             craft.Get(job).skill = 10;
             Assert.IsTrue(craft.Learn(job, job.recipes[2], out _));
+            var starflare = job.Find("starflare_elixir");
+            Assert.AreEqual(60, starflare.trainingCopper);
+            craft.Get(job).skill = 59;
+            Assert.IsFalse(craft.CanLearn(job, starflare, out _));
+            craft.Get(job).skill = 60;
+            Assert.IsTrue(craft.Learn(job, starflare, out _));
         }
 
         [Test]
@@ -132,20 +138,20 @@ namespace RPGClone.EditorTests
             foreach (var r in job.recipes.Where(r => r.output.BrewEffect != MMOBrewEffect.None))
                 snapshot.brews.effects.Add(new() {itemId = r.Id, seconds = r.output.ConsumeDurationSeconds});
             buffs.ProjectBrews(JsonUtility.FromJson<MMOActivitySnapshot>(JsonUtility.ToJson(snapshot)), 1);
-            Assert.AreEqual(8, buffs.ActiveBuffs.Count);
+            Assert.AreEqual(9, buffs.ActiveBuffs.Count);
             Assert.AreEqual(2, buffs.MeleeRetaliationDamage);
             Assert.AreEqual(armor + 50, stats.Armor);
-            Assert.AreEqual(healing + 10, stats.HealingPower);
+            Assert.AreEqual(healing + 20, stats.HealingPower, "Dawnsong and Starflare both boost healing.");
             Assert.AreEqual(1.1f, stats.AttackThreatMultiplier);
             Assert.AreEqual(1.5f, stats.MovementSpeedMultiplier);
             snapshot.sequence = 2;
             buffs.ProjectBrews(snapshot, 11);
             Assert.AreEqual(1.5f, stats.MovementSpeedMultiplier);
-            Assert.AreEqual(7, buffs.ActiveBuffs.Count);
+            Assert.AreEqual(8, buffs.ActiveBuffs.Count);
             snapshot.sequence = 3;
             buffs.ProjectBrews(snapshot, 13);
             Assert.AreEqual(1f, stats.MovementSpeedMultiplier);
-            Assert.AreEqual(6, buffs.ActiveBuffs.Count);
+            Assert.AreEqual(7, buffs.ActiveBuffs.Count);
             buffs.ProjectBrews(new MMOActivitySnapshot { sequence = 4 }, 0);
             buffs.ProjectBrews(snapshot, 0);
             Assert.IsEmpty(buffs.ActiveBuffs);
@@ -153,6 +159,34 @@ namespace RPGClone.EditorTests
             Assert.AreEqual(armor, stats.Armor);
             Assert.AreEqual(healing, stats.HealingPower);
             Assert.AreEqual(1, stats.AttackThreatMultiplier);
+        }
+
+        [Test]
+        public void StarflareRefreshesSharedSpellPowerWithoutStackingAndExpiresAfterAnHour()
+        {
+            var item = job.Find("starflare_elixir").output;
+            Assert.AreEqual(MMOConsumableType.Elixir, item.ConsumableType);
+            Assert.AreEqual(3600, item.ConsumeDurationSeconds);
+            Assert.AreEqual("+10 spell power for 60 min.", item.BrewDescription);
+            var stats = player.GetComponent<MMOCharacterIdentity>().Stats;
+            int power = stats.SpellPower, damage = stats.SpellDamage, healing = stats.HealingPower;
+            var snapshot = new MMOActivitySnapshot { sequence = 1, brews = new() {
+                effects = new() { new() { itemId = item.ItemId, seconds = item.ConsumeDurationSeconds } } } };
+            buffs.ProjectBrews(snapshot, 3599);
+            Assert.AreEqual(power + 10, stats.SpellPower);
+            Assert.AreEqual(power, stats.BaseSpellPower);
+            Assert.AreEqual(damage + 10, stats.SpellDamage);
+            Assert.AreEqual(healing + 10, stats.HealingPower);
+            snapshot.sequence++;
+            buffs.ProjectBrews(snapshot, 0);
+            Assert.AreEqual(3600, buffs.ActiveBuffs.Single().RemainingSeconds, .05f);
+            Assert.AreEqual(power + 10, stats.SpellPower);
+            snapshot.sequence++;
+            buffs.ProjectBrews(snapshot, 3600);
+            Assert.IsEmpty(buffs.ActiveBuffs);
+            Assert.AreEqual(power, stats.SpellPower);
+            Assert.AreEqual(damage, stats.SpellDamage);
+            Assert.AreEqual(healing, stats.HealingPower);
         }
 
         [TestCase("bloodbloom_potion", 35, MMOBrewEffect.Thorns, 3600)]

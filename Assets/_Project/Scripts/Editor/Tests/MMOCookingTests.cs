@@ -44,15 +44,16 @@ namespace RPGClone.EditorTests
         {
             Assert.That(job.icon, Is.Not.Null);
             Assert.That(job.cap, Is.EqualTo(75));
-            Assert.That(job.recipes.Select(r => r.Id).Distinct().Count(), Is.EqualTo(10));
-            Assert.That(job.recipes.Count(r => r.ingredients.Count > 1), Is.EqualTo(8));
+            Assert.That(job.recipes.Select(r => r.Id).Distinct().Count(), Is.EqualTo(13));
+            Assert.That(job.recipes.Count(r => r.ingredients.Count > 1), Is.EqualTo(11));
             foreach (var r in job.recipes)
             {
                 Assert.That(content.FindItem(r.Id), Is.SameAs(r.output));
                 Assert.That(r.output.ConsumableType, Is.EqualTo(MMOConsumableType.Food));
                 Assert.That(r.output.Icon, Is.Not.Null);
                 Assert.That(r.output.ConsumeDurationSeconds, Is.GreaterThan(10));
-                Assert.That(r.output.WellFedBonus, Is.InRange(1, 4));
+                Assert.That(r.output.WellFedBonus, Is.Positive);
+                StringAssert.Contains(r.output.MealBonusText, r.output.WellFedText);
                 Assert.That(r.required, Is.LessThan(r.yellow));
                 Assert.That(r.yellow, Is.LessThan(r.green));
                 Assert.That(r.green, Is.LessThan(r.gray));
@@ -72,6 +73,10 @@ namespace RPGClone.EditorTests
 
         [TestCase("Boar", "boar_meat")]
         [TestCase("Wolf", "wolf_ribs")]
+        [TestCase("Wolf", "wolf_meat")]
+        [TestCase("Wolf", "dull_wolf_fang")]
+        [TestCase("Embercrest", "embercrest_scale")]
+        [TestCase("SunscaleOrjin", "sunscale_orjin_scale")]
         [TestCase("Orjin", "orjin_meat")]
         [TestCase("SunscaleOrjin", "orjin_meat")]
         [TestCase("Spiralhorn", "spiralhorn_meat")]
@@ -110,7 +115,7 @@ namespace RPGClone.EditorTests
         [Test]
         public void NoPartialCraftAndSlotFreedByIngredientsIsUsable()
         {
-            var recipe = job.recipes[4];
+            var recipe = job.Find("spiralhorn_jerky");
             bags.Resize(2);
             var meat = recipe.ingredients[0].item;
             var salt = recipe.ingredients[1].item;
@@ -156,19 +161,45 @@ namespace RPGClone.EditorTests
         {
             var buffs = player.AddComponent<MMOCharacterBuffController>();
             var identity = player.GetComponent<MMOCharacterIdentity>();
-            int stamina = identity.Stats.Stamina, spirit = identity.Stats.Spirit, max = identity.Health.MaxValue;
+            var stats = identity.Stats;
+            int stamina = stats.Stamina, spirit = stats.Spirit, max = identity.Health.MaxValue;
+            int armor = stats.Armor, agility = stats.Agility, spell = stats.SpellDamage;
+            int healing = stats.HealingPower, attack = stats.AttackPower;
+            float crit = stats.SpellCriticalStrikeChance;
+            Assert.AreEqual(7, job.recipes.Select(r => r.output.MealEffect).Distinct().Count());
             foreach (var meal in job.recipes)
             {
                 buffs.ProjectMeals(new MMOActivitySnapshot { wellFed = meal.Id, wellFedSeconds = 900 });
-                Assert.AreEqual(stamina + meal.output.WellFedBonus, identity.Stats.Stamina);
-                Assert.AreEqual(spirit + meal.output.WellFedBonus, identity.Stats.Spirit);
-                Assert.AreEqual(max + 10 * meal.output.WellFedBonus, identity.Health.MaxValue);
+                int Bonus(MMOMealEffect effect) => meal.output.MealEffect == effect ? meal.output.WellFedBonus : 0;
+                int baseBonus = Bonus(MMOMealEffect.StaminaAndSpirit);
+                Assert.AreEqual(stamina + baseBonus, stats.Stamina);
+                Assert.AreEqual(spirit + baseBonus, stats.Spirit);
+                Assert.AreEqual(max + 10 * baseBonus, identity.Health.MaxValue);
+                Assert.AreEqual(agility + Bonus(MMOMealEffect.Agility), stats.Agility);
+                Assert.AreEqual(armor + Bonus(MMOMealEffect.Armor) + 2 * Bonus(MMOMealEffect.Agility), stats.Armor);
+                Assert.AreEqual(attack + Bonus(MMOMealEffect.AttackPower), stats.AttackPower);
+                Assert.AreEqual(spell + Bonus(MMOMealEffect.SpellPower), stats.SpellDamage);
+                Assert.AreEqual(healing + Bonus(MMOMealEffect.HealingPower) + Bonus(MMOMealEffect.SpellPower), stats.HealingPower);
+                Assert.AreEqual(crit + Bonus(MMOMealEffect.SpellCrit), stats.SpellCriticalStrikeChance, .001f);
                 Assert.AreEqual(1, buffs.ActiveBuffs.Count);
             }
             buffs.ProjectMeals(new MMOActivitySnapshot());
-            Assert.AreEqual(stamina, identity.Stats.Stamina);
-            Assert.AreEqual(spirit, identity.Stats.Spirit);
+            Assert.AreEqual(stamina, stats.Stamina);
+            Assert.AreEqual(spirit, stats.Spirit);
             Assert.AreEqual(max, identity.Health.MaxValue);
+        }
+
+        [Test]
+        public void WolfMeatStartsCookingAndRibsRequireHighlandWolves()
+        {
+            var broth = job.Find("wolf_broth");
+            Assert.AreEqual(1, broth.required);
+            Assert.AreEqual("wolf_meat", broth.ingredients.Single().item.ItemId);
+            var table = AssetDatabase.LoadAssetAtPath<MMOLootTable>("Assets/_Project/Configs/Loot/Wolf_Trash_Loot.asset");
+            var ribs = table.Entries.Single(e => e.Item.ItemId == "wolf_ribs");
+            Assert.False(ribs.IncludesLevel(6));
+            Assert.True(ribs.IncludesLevel(7));
+            Assert.True(ribs.IncludesLevel(9));
         }
 
         [Test]
@@ -191,7 +222,7 @@ namespace RPGClone.EditorTests
                 npc.AddComponent<CapsuleCollider>();
                 var trainer = npc.AddComponent<MMOClassTrainerNpc>();
                 trainer.ConfigureProfession("test-cooking", "Cook", job);
-                Assert.AreEqual(9, trainer.Offers.Count);
+                Assert.AreEqual(12, trainer.Offers.Count);
                 Assert.IsTrue(trainer.Offers.All(o => o.Profession == job && !o.Ability));
                 Assert.IsTrue(trainer.CanTrain(trainer.Offers[0], player, out _));
                 Assert.IsFalse(trainer.CanTrain(trainer.Offers[1], player, out _));
@@ -200,7 +231,7 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
-        public void FullRecipeListAndFiveReagentsFitStandardWindow()
+        public void FullRecipeListAndSixReagentsFitStandardWindow()
         {
             craft.Restore(new() { new MMOProfessionProgress { id = job.id, skill = job.cap,
                 recipes = job.recipes.Select(r => r.Id).ToList() } });
@@ -208,9 +239,10 @@ namespace RPGClone.EditorTests
             var window = player.GetComponentInChildren<MMOCraftingPresenter>(true);
             window.Refresh();
             var root = window.GetComponent<MMOStandardWindow>().ContentRoot;
-            root.Find("oathfire_feast").GetComponent<Button>().onClick.Invoke();
+            root.Find("Recipes/Entries/oathfire_feast").GetComponent<Button>().onClick.Invoke();
             window.Refresh();
-            Assert.AreEqual(10, job.recipes.Count(r => root.Find(r.Id)));
+            Assert.AreEqual(13, job.recipes.Count(r => root.Find("Recipes/Entries/" + r.Id)));
+            Assert.IsTrue(root.Find("Recipes").GetComponent<ScrollRect>().vertical);
             Assert.IsFalse(root.Find("Create").GetComponent<Button>().interactable);
             foreach (var part in job.recipes.Last().ingredients)
                 Assert.IsNotNull(root.Find(part.item.DisplayName).GetComponent<MMOItemTooltipTrigger>());

@@ -150,14 +150,15 @@ namespace RPGClone.UI
             }
         }
 
-        private void OnCharacterChanged(MMOCharacterIdentity changedCharacter)
-        {
-            Refresh();
-        }
+        // A realm result can change level, several stats and equipment in one pass.
+        // Recreate the slot widgets once, after the final notification.
+        private bool refreshPending;
+        private void OnCharacterChanged(MMOCharacterIdentity changedCharacter) => refreshPending = true;
+        private void OnEquipmentChanged(MMOCharacterEquipment changedEquipment) => refreshPending = true;
 
-        private void OnEquipmentChanged(MMOCharacterEquipment changedEquipment)
+        private void LateUpdate()
         {
-            Refresh();
+            if (refreshPending) Refresh();
         }
 
         private void BuildIfNeeded()
@@ -335,6 +336,7 @@ namespace RPGClone.UI
 
         private void Refresh()
         {
+            refreshPending = false;
             BuildIfNeeded();
 
             nameText.text = character != null ? character.DisplayName : "Character";

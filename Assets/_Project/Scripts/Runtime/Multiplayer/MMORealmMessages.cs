@@ -42,6 +42,7 @@ namespace RPGClone.Multiplayer
         public float pitch;
         // Cosmetic intent only. Item transfers still require a validated loot command.
         public bool lootWindowOpen;
+        public bool interactionCasting;
         public bool ascend;
         public bool descend;
         public bool jump;
@@ -163,6 +164,8 @@ namespace RPGClone.Multiplayer
             {
                 sequence = ++sequence, forward = input.Forward, strafe = input.Strafe, turn = input.Turn,
                 lootWindowOpen = UI.MMOLootWindowPresenter.IsLooting,
+                interactionCasting = MMOGameplaySessionService.LocalPlayer.TryGetComponent(
+                    out Quests.MMOInteractionCastController caster) && caster.IsCasting,
                 ascend = input.Ascend, descend = input.Descend, pitch = pitch,
                 jump = jumpQueued, jumpSequence = jumpSequence, yaw = yaw, facingCamera = input.RightMouseHeld
             }, NetworkDelivery.UnreliableSequenced);

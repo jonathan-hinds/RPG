@@ -40,6 +40,7 @@ namespace RPGClone.Quests
 
         private void OnDisable()
         {
+            Interrupt("Interaction interrupted.");
             if (combatant != null)
             {
                 combatant.CombatActivity -= OnCombatActivity;

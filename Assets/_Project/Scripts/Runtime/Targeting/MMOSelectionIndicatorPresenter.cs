@@ -127,7 +127,6 @@ namespace RPGClone.Targeting
                 target.Changed += OnTargetIdentityChanged;
             }
 
-            AttachVisualsToTarget();
             RefreshTint();
             SetVisible(ShouldShow());
         }
@@ -221,7 +220,6 @@ namespace RPGClone.Targeting
                 21);
             SetLayerRecursively(reticleRoot, ResolveReticleLayer());
 
-            AttachVisualsToTarget();
             RefreshTint();
         }
 
@@ -278,43 +276,26 @@ namespace RPGClone.Targeting
             return renderer;
         }
 
-        private void AttachVisualsToTarget()
-        {
-            Transform parent = target != null ? target.transform : transform;
-            if (groundRoot != null)
-            {
-                groundRoot.transform.SetParent(parent, false);
-            }
-
-            if (reticleRoot != null)
-            {
-                reticleRoot.transform.SetParent(parent, false);
-            }
-        }
-
+        // Keep both roots in world space. A target may hide, petrify or destroy its
+        // own renderers at any time, even after selection has moved to another unit.
         private void UpdateGroundIndicator(Bounds bounds)
         {
             float radius = ResolveGroundRadius(bounds);
             Vector3 groundWorldPosition = new(bounds.center.x, bounds.min.y + style.GroundOffset, bounds.center.z);
-            groundRoot.transform.localPosition = target.transform.InverseTransformPoint(groundWorldPosition);
-            groundRoot.transform.localRotation = Quaternion.identity;
-            groundRoot.transform.localScale = Vector3.one;
-
-            float inverseScaleX = SafeInverse(target.transform.lossyScale.x);
-            float inverseScaleZ = SafeInverse(target.transform.lossyScale.z);
+            groundRoot.transform.SetPositionAndRotation(groundWorldPosition, target.transform.rotation);
             float diameter = radius * 2f;
             float rotation = Time.time * style.GroundRotationDegreesPerSecond;
 
             groundGlowTransform.localScale = new Vector3(
-                diameter * 1.08f * inverseScaleX,
+                diameter * 1.08f,
                 1f,
-                diameter * 1.08f * inverseScaleZ);
+                diameter * 1.08f);
             groundGlowTransform.localRotation = Quaternion.Euler(0f, -rotation * 0.42f, 0f);
 
             groundCoreTransform.localScale = new Vector3(
-                diameter * inverseScaleX,
+                diameter,
                 1f,
-                diameter * inverseScaleZ);
+                diameter);
             groundCoreTransform.localRotation = Quaternion.Euler(0f, rotation, 0f);
         }
 
@@ -337,11 +318,7 @@ namespace RPGClone.Targeting
             reticleRoot.transform.position = worldPosition;
             float pulse = 1f + Mathf.Sin(Time.time * Mathf.PI * 2f * style.PulseFrequency)
                 * style.PulseScaleAmount;
-            Vector3 inverseParentScale = new(
-                SafeInverse(target.transform.lossyScale.x),
-                SafeInverse(target.transform.lossyScale.y),
-                SafeInverse(target.transform.lossyScale.z));
-            Vector3 baseScale = inverseParentScale * (style.ReticleWorldSize * pulse);
+            Vector3 baseScale = Vector3.one * (style.ReticleWorldSize * pulse);
             float rotation = Time.time * style.ReticleRotationDegreesPerSecond;
 
             reticleOrbTransform.localScale = baseScale * style.OrbScale;
@@ -544,11 +521,6 @@ namespace RPGClone.Targeting
             };
             mesh.RecalculateBounds();
             return mesh;
-        }
-
-        private static float SafeInverse(float value)
-        {
-            return 1f / Mathf.Max(0.0001f, Mathf.Abs(value));
         }
 
         private int ResolveReticleLayer()

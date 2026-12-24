@@ -27,6 +27,7 @@ MonoBehaviour:
   experienceRewardAmount: 0
   consumeDurationSeconds: 15
   requiresStationary: 1
+  brewEffect: 0
   equipmentSlot: 4
   armorWeight: 0
   requiredLevel: 1
@@ -39,6 +40,8 @@ MonoBehaviour:
     armor: 0
     attackPower: 8
     spellPower: 0
+    spellDamage: 0
+    healingPower: 0
     meleeMinDamage: 4
     meleeMaxDamage: 7
     meleeAttackSpeed: 2
@@ -50,4 +53,6 @@ MonoBehaviour:
   weaponSpeedSeconds: 2
   shieldBlockValue: 0
   allowedClasses: 
-  wellFedBonus: 3
+  wellFedBonus: 5
+  mealEffect: 2
+  wandSchool: 0

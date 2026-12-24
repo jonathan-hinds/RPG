@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Inventory.MMOItemDefinition
   itemId: wolf_meat
   displayName: Wolf Meat
-  description: Fresh meat cut from a valley wolf. Useful for future crafting recipes.
+  description: Fresh wolf meat for Wolf Broth and Fang Skewers.
   itemType: 1
   quality: 1
   icon: {fileID: 21300000, guid: 995a6f702f1157a4eae354edbae8a8e9, type: 3}
@@ -27,8 +27,10 @@ MonoBehaviour:
   experienceRewardAmount: 0
   consumeDurationSeconds: 10
   requiresStationary: 1
+  brewEffect: 0
   equipmentSlot: 4
   armorWeight: 0
+  requiredLevel: 1
   statBonuses:
     stamina: 10
     strength: 10
@@ -38,6 +40,8 @@ MonoBehaviour:
     armor: 0
     attackPower: 8
     spellPower: 0
+    spellDamage: 0
+    healingPower: 0
     meleeMinDamage: 4
     meleeMaxDamage: 7
     meleeAttackSpeed: 2
@@ -49,3 +53,6 @@ MonoBehaviour:
   weaponSpeedSeconds: 2
   shieldBlockValue: 0
   allowedClasses: 
+  wellFedBonus: 0
+  mealEffect: 0
+  wandSchool: 0

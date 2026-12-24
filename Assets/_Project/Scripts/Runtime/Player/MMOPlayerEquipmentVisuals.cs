@@ -201,7 +201,7 @@ namespace RPGClone.Player
 
         private void OnEquipmentChanged(MMOCharacterEquipment changedEquipment)
         {
-            if (changedEquipment == equipment)
+            if (changedEquipment == equipment && CalculateEquipmentSignature() != lastEquipmentSignature)
             {
                 RebuildEquipmentVisuals();
             }
@@ -949,7 +949,7 @@ namespace RPGClone.Player
                         }
 
                         hash = hash * 31 + (int)equippedItem.SlotType;
-                        hash = hash * 31 + (equippedItem.Item != null ? equippedItem.Item.ItemId.GetHashCode() : 0);
+                        hash = hash * 31 + (equippedItem.Item != null ? equippedItem.Item.Intrinsic.GetHashCode() : 0);
                         hash = hash * 31 + (int)ResolveAttachmentPresentationState(equippedItem.Item?.EquipmentVisual);
                     }
                 }
@@ -987,7 +987,7 @@ namespace RPGClone.Player
                 return combatAnimator && combatAnimator.UsesWand
                     ? MMOEquipmentAttachmentPresentationState.Ready : MMOEquipmentAttachmentPresentationState.Stowed;
 
-            if (stowForCasting || (combatAnimator && combatAnimator.UsesWand))
+            if (stowForCasting || (locomotion && locomotion.UsingHands) || (combatAnimator && combatAnimator.UsesWand))
             {
                 return MMOEquipmentAttachmentPresentationState.Stowed;
             }

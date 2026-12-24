@@ -2,7 +2,27 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261224-cloaks35`, game protocol 35. All players need the matching [Windows client](D:/Unity/RPGCloneBuilds/Cloaks35/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Cloaks35/RPG-Clone-Windows-2026-12-24-Cloaks35.zip).
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261224-highlands37`, game protocol 37. Use the [Windows client](D:/Unity/RPGCloneBuilds/Highlands37/Client/RPG%20Clone.exe) or [verified Windows ZIP](D:/Unity/RPGCloneBuilds/Highlands37/RPG-Clone-Windows-2026-12-24-Highlands37.zip).
+
+See [Cooking and cloth](../Docs/Highlands-Cooking.md) for all 13 meals and linen drop rates. For connected testing, switch targets during Petrify, check each Cinderhook fall and loot glint, and apply an enchant while the character sheet is open. Authenticated gameplay and frame timing remain unverified.
+
+Both strict builds passed. The release checks matched 2,704 methods and verified all 13 Well Fed effects in both builds and all five new sprites in Windows. The [full run](D:/Unity/RPGCloneBuilds/Highlands37/UnityTests.xml) passed 471 of 489 tests. After a recipe window fix, [87 focused tests](D:/Unity/RPGCloneBuilds/Highlands37/FocusedTests.xml) passed. [17 unrelated failures](D:/Unity/RPGCloneBuilds/Highlands37/Verification.md) remain. All 20 backend tests passed locally and on the VPS. The Windows startup, ZIP, live database, service, login, mail authorization and navigation checks passed.
+
+The empty-realm switch verified `/var/backups/rpg-clone/highlands37-switch-20261224T192822Z/20261224T192822Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261224-highlands37/Api/switch_highlands37.sh rollback` returns to Interactions 36 with the live database. Review saved items and learned recipes first because the previous catalog lacks the three new dishes and Highland Linen. Use matching clients. The forward command takes `highlands`.
+
+### Previous Interactions 36 deployment
+
+Release `dedicated-20261224-interactions36`, game protocol 36. All players need the matching [Windows client](D:/Unity/RPGCloneBuilds/Interactions36/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Interactions36/RPG-Clone-Windows-2026-12-24-Interactions36.zip).
+
+For connected testing, watch an Outrunner, Roadman and Mystic fall. Click near the fallen head and check that personal loot glints follow the body. With a second player watching, compare timed windmill repair, gathering herbs, opening rune shards, crafting, enchanting and direct corpse looting. Check movement cancellation, first debuff icons on a selected target and the [Starflare Elixir](../Docs/Oathfire-alchemy.md) bonus after reconnecting.
+
+Both strict builds passed with 2,569 matching compiled methods. The package checks verified 231 items, 28 abilities and 44 quests in the build catalogs, Starflare in both builds and all three animation clips and states in Windows. All 20 backend tests and 127 of 128 selected Unity tests passed. The unshipped Orcish Starter Valley scene still lacks its Horncrest Lodge prefab. Windows startup, ZIP integrity, database integrity, login enforcement, mailbox authorization and 732/732 navigation agents passed. Authenticated gameplay remains untested for this release.
+
+The empty-realm switch verified `/var/backups/rpg-clone/interactions36-switch-20261224T164039Z/20261224T164039Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261224-interactions36/Api/switch_interactions.sh rollback` restores Cloaks 35 with the live database. Review new Starflare items and learned recipes before rollback because the earlier catalog lacks them. Use matching clients. The forward command takes `highlands`.
+
+### Previous Cloaks 35 deployment
+
+Release `dedicated-20261224-cloaks35`, game protocol 35. [Windows client](D:/Unity/RPGCloneBuilds/Cloaks35/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Cloaks35/RPG-Clone-Windows-2026-12-24-Cloaks35.zip).
 
 The [cloak catalog](../Docs/Cloaks.md) lists twelve drops and eight choices across Orders in the Ash and The Long Patrol. Both builds contain the same 20 new item IDs. Existing quest histories are unchanged. The Cinderhook Mystic, Outrunner and Roadman wear cloaks.
 

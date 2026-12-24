@@ -29,6 +29,10 @@ namespace RPGClone.EditorTests
             var enemies = AssetDatabase.FindAssets("t:MMOEnemyDefinition", new[] {"Assets/_Project/Configs/Enemies", "Assets/Characters/Cinderhook"})
                 .Select(id => AssetDatabase.LoadAssetAtPath<MMOEnemyDefinition>(AssetDatabase.GUIDToAssetPath(id)))
                 .Where(e => e.LootTable).ToList();
+            var linen = realm.FindItem("highland_linen");
+            Assert.AreSame(linen, catalog.FindById("highland_linen"));
+            Assert.AreEqual(MMOItemType.Material, linen.ItemType);
+            Assert.IsTrue(linen.Icon);
             foreach (var enemy in enemies)
             {
                 var rolls = enemy.LootTable.Entries.Where(r => r.IncludesLevel(enemy.Level)).ToList();
@@ -36,6 +40,12 @@ namespace RPGClone.EditorTests
                 Assert.AreEqual(rolls.Count, rolls.Select(r => r.Item).Distinct().Count(), enemy.name);
                 var skinnable = Resources.Load<MMOSkinningTable>("RPGClone/Professions/SkinningTable").wildlife.Contains(enemy);
                 Assert.AreEqual(!skinnable, rolls.Any(r => r.Item.ItemType == MMOItemType.Currency), enemy.name);
+                var cloth = rolls.SingleOrDefault(r => r.Item == linen);
+                Assert.AreEqual(!skinnable, cloth != null, enemy.name);
+                if (cloth == null) continue;
+                Assert.IsNull(cloth.RequiredQuest);
+                Assert.That(cloth.DropChance, Is.InRange(.2f, .5f));
+                Assert.That(cloth.MaxQuantity, Is.InRange(1, 3));
             }
             foreach (var item in items)
             {

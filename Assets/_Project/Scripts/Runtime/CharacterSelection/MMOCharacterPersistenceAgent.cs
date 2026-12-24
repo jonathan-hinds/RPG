@@ -735,16 +735,11 @@ namespace RPGClone.CharacterSelection
                 return;
             }
 
-            equipment.EnsureDefaultSlots();
-            equipment.ClearEquipment(false);
-            foreach (MMOEquipmentSlotSaveData slot in saveData.equipment ?? new System.Collections.Generic.List<MMOEquipmentSlotSaveData>())
-            {
-                MMOItemDefinition item = ResolveItem(slot.itemId);
-                if (item != null)
-                {
-                    equipment.TryEquip(item);
-                }
-            }
+            var outfit = new System.Collections.Generic.List<MMOItemDefinition>();
+            if (saveData.equipment != null)
+                foreach (var slot in saveData.equipment)
+                    outfit.Add(ResolveItem(slot.itemId));
+            equipment.RestoreOutfit(outfit);
         }
 
         private void ApplyWeaponSkills(MMOCharacterSaveData saveData, MMOCharacterArchetypeDefinition archetype)

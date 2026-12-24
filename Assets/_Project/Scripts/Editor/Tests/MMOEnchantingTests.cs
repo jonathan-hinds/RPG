@@ -40,6 +40,30 @@ namespace RPGClone.EditorTests
         public void Cleanup() => Object.DestroyImmediate(player);
 
         [Test]
+        public void ProjectingAnEnchantPublishesOneOutfitAndKeepsItsVisualIdentity()
+        {
+            var boots = content.items.First(i => i.IsEquipment && i.EquipmentSlot == MMOEquipmentSlotType.Feet && equipment.CanEquip(i));
+            var chest = content.items.First(i => i.IsEquipment && i.EquipmentSlot == MMOEquipmentSlotType.Chest && equipment.CanEquip(i));
+            var enchanted = boots.WithEnchant(job.Find("boots_movement"));
+            Assert.NotNull(enchanted);
+            var visuals = player.AddComponent<RPGClone.Player.MMOPlayerEquipmentVisuals>();
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            typeof(RPGClone.Player.MMOPlayerEquipmentVisuals).GetField("equipment", flags).SetValue(visuals, equipment);
+            object Signature() => visuals.GetType().GetMethod("CalculateEquipmentSignature", flags).Invoke(visuals, null);
+            var restore = equipment.GetType().GetMethod("RestoreOutfit", flags);
+            restore.Invoke(equipment, new object[] { new[] { boots, chest } });
+            var before = Signature();
+            int changes = 0;
+            equipment.Changed += _ => changes++;
+            restore.Invoke(equipment, new object[] { new[] { enchanted, chest } });
+            Assert.AreEqual(1, changes);
+            Assert.AreEqual(before, Signature());
+            Assert.AreSame(enchanted, equipment.GetEquippedItem(boots.EquipmentSlot));
+            restore.Invoke(equipment, new object[] { new[] { enchanted } });
+            Assert.AreNotEqual(before, Signature());
+        }
+
+        [Test]
         public void TrainerAndSpellbook()
         {
             var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByName("Experimental_ClassicInspiredWorld");

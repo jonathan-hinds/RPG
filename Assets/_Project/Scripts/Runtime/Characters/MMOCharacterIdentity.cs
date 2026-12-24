@@ -22,6 +22,12 @@ namespace RPGClone.Characters
         [NonSerialized] private bool baselineInitialized;
 
         public event Action<MMOCharacterIdentity> Changed;
+        internal event Action<Buffs.MMOCharacterBuffController> BuffControllerReady;
+
+        internal void NotifyBuffControllerReady(Buffs.MMOCharacterBuffController controller)
+        {
+            BuffControllerReady?.Invoke(controller);
+        }
 
         public MMOCharacterProfile Profile => profile;
         public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? gameObject.name : displayName;
@@ -235,23 +241,24 @@ namespace RPGClone.Characters
                 false);
         }
 
-        internal void SetBrewBonuses(int armor, int healing, float threat, float speed, float haste)
+        internal void SetBrewBonuses(int armor, int healing, int spellPower, float threat, float speed, float haste)
         {
-            if (stats.bonusArmor == armor && stats.bonusHealing == healing &&
+            if (stats.bonusArmor == armor && stats.bonusHealing == healing && stats.bonusSpellPower == spellPower &&
                 stats.bonusAttackThreat == threat && stats.bonusMovement == speed && stats.bonusHaste == haste) return;
             stats.bonusArmor = armor;
             stats.bonusHealing = healing;
+            stats.bonusSpellPower = spellPower;
             stats.bonusAttackThreat = threat;
             stats.bonusMovement = speed;
             stats.bonusHaste = haste;
             Changed?.Invoke(this);
         }
 
-        internal void SetWellFed(int amount)
+        internal void SetWellFed(Inventory.MMOItemDefinition meal)
         {
-            if (stats.wellFed == amount) return;
+            if (stats.wellFed == meal) return;
             EnsureStatBaseline();
-            stats.wellFed = amount;
+            stats.wellFed = meal;
             health.SetMax(CalculateMaxHealth(), false);
             Changed?.Invoke(this);
         }

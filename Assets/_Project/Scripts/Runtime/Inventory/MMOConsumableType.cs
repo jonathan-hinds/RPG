@@ -1,6 +1,6 @@
 namespace RPGClone.Inventory
 {
-    public enum MMOBrewEffect { None, Regeneration, Speed, Threat, Armor, Healing, Thorns, Quickening, GuardianSpirit }
+    public enum MMOBrewEffect { None, Regeneration, Speed, Threat, Armor, Healing, Thorns, Quickening, GuardianSpirit, SpellPower }
 
     public enum MMOConsumableType
     {

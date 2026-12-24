@@ -52,6 +52,10 @@ namespace RPGClone.Crafting
         private bool confirmed;
         private Vector3 origin;
         private float finish;
+        // Gathering grants directly to bags. Only a committed yield plays the short kneel.
+        private const float GatherLootDuration = .68f;
+        private float gatherLootUntil;
+        internal bool ShowGatherLoot => Time.time < gatherLootUntil;
         private int remaining;
         private MMOLootableCorpse skinTarget;
         private string skinKillId;
@@ -225,6 +229,7 @@ namespace RPGClone.Crafting
                 {
                     Status = reason;
                     AwardSkill(resource.Type.Chance(Get(profession).skill));
+                    gatherLootUntil = Time.time + GatherLootDuration;
                     StopBatch(Status);
                     MMORealmServer.RequestCheckpoint();
                     MMORealmMessages.BroadcastResources();
@@ -252,6 +257,7 @@ namespace RPGClone.Crafting
                 {
                     Status = $"Received {item.DisplayName}.";
                     AwardSkill(MMOSkinningTable.Chance(skinTarget.SkinningLevel, Get(profession).skill, profession.cap));
+                    gatherLootUntil = Time.time + GatherLootDuration;
                     StopBatch(Status);
                     MMORealmServer.RequestCheckpoint();
                 }
@@ -285,6 +291,7 @@ namespace RPGClone.Crafting
             state.serverTime = Unity.Netcode.NetworkManager.Singleton.ServerTime.Time;
             state.crafts = remaining;
             state.craftSeconds = Busy ? Mathf.Max(0, finish - Time.time) : 0;
+            state.gatherLootSeconds = Mathf.Max(0, gatherLootUntil - Time.time);
             state.status = Status;
         }
 
@@ -296,6 +303,7 @@ namespace RPGClone.Crafting
             if (state == null || Activity != null && state.sequence <= Activity.sequence) return;
             float age = (float)System.Math.Max(0, Unity.Netcode.NetworkManager.Singleton.ServerTime.Time - state.serverTime);
             received = Time.time - age;
+            gatherLootUntil = received + state.gatherLootSeconds;
             bool finishedGathering = Activity?.crafts > 0 && state.crafts == 0 &&
                 state.profession == Activity.profession && MMOProfession.FindProfession(state.profession)?.gathering == true;
             Activity = state;
@@ -317,7 +325,7 @@ namespace RPGClone.Crafting
         public string profession, recipe, status, food, wellFed, tracking, gathering;
         public float duration;
         public int crafts;
-        public float craftSeconds, eatingSeconds, wellFedSeconds;
+        public float craftSeconds, eatingSeconds, wellFedSeconds, gatherLootSeconds;
         public MMOBrewTimers brews;
     }
 }

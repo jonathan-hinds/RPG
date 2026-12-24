@@ -5,6 +5,8 @@ using RPGClone.Buffs;
 using RPGClone.Characters;
 using RPGClone.Multiplayer;
 using RPGClone.Trainers;
+using RPGClone.Targeting;
+using System.Reflection;
 using RPGClone.UI;
 using UnityEngine;
 
@@ -38,6 +40,52 @@ namespace RPGClone.EditorTests
             Assert.IsTrue(debuff.PreventsMovement && debuff.IsHarmful);
             Assert.AreEqual(20, debuff.DurationSeconds);
             Assert.IsTrue(MMOTooltipContentBuilder.BuildBuff(debuff).Lines.Any(l => l.Text.Contains("Damage breaks")));
+        }
+
+        [Test]
+        public void SelectionRenderersNeverBelongToThePetrifiedTarget()
+        {
+            var owner = new GameObject("Selector");
+            var first = new GameObject("Controlled");
+            var second = new GameObject("Opponent");
+            var presenter = owner.AddComponent<MMOSelectionIndicatorPresenter>();
+            var selection = owner.GetComponent<MMOTargetSelectionController>();
+            const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
+            void Call(string name) => presenter.GetType().GetMethod(name, flags).Invoke(presenter, null);
+            Object Get(string name) => presenter.GetType().GetField(name, flags).GetValue(presenter) as Object;
+            try
+            {
+                Call("Awake");
+                Call("OnEnable");
+                var a = first.AddComponent<MMOCharacterIdentity>();
+                var b = second.AddComponent<MMOCharacterIdentity>();
+                a.SetSelectable(true);
+                b.SetSelectable(true);
+                second.transform.position = Vector3.right * 6;
+                selection.SelectTarget(a);
+                Call("LateUpdate");
+                // Petrify keeps references to every mesh renderer under the unit.
+                var hidden = first.GetComponentsInChildren<Renderer>(true);
+                selection.SelectTarget(b);
+                Call("LateUpdate");
+                foreach (var key in new[] { "groundRoot", "reticleRoot" })
+                {
+                    var root = (GameObject)Get(key);
+                    Assert.IsTrue(root.activeInHierarchy);
+                    Assert.IsFalse(root.GetComponentsInChildren<Renderer>().Intersect(hidden).Any());
+                    Assert.That(root.transform.position.x, Is.EqualTo(6).Within(.6f));
+                }
+            }
+            finally
+            {
+                Call("OnDisable");
+                foreach (var key in new[] { "groundRoot", "reticleRoot", "groundMaterial", "reticleOrbMaterial",
+                    "reticleMaterial", "groundMesh", "billboardMesh" })
+                    Object.DestroyImmediate(Get(key));
+                Object.DestroyImmediate(owner);
+                Object.DestroyImmediate(first);
+                Object.DestroyImmediate(second);
+            }
         }
 
         [Test]

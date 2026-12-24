@@ -92,6 +92,7 @@ namespace RPGClone.Characters
             string newHairstyleId,
             string newHairColorId)
         {
+            var previous = (appearanceCatalog, headStyleId, faceId, hairstyleId, hairColorId);
             appearanceCatalog = newAppearanceCatalog;
             headStyleId = appearanceCatalog != null
                 ? appearanceCatalog.NormalizeHeadStyleId(newHeadStyleId)
@@ -105,6 +106,8 @@ namespace RPGClone.Characters
             hairColorId = appearanceCatalog != null
                 ? appearanceCatalog.NormalizeHairColorId(newHairColorId)
                 : newHairColorId;
+            if (headStyleBound && activeHeadStyle && previous == (appearanceCatalog, headStyleId, faceId, hairstyleId, hairColorId))
+                return;
             Rebuild();
         }
 

@@ -19,6 +19,7 @@ namespace RPGClone.EditorTools
         public static void ConfigureInteractions(AnimatorController controller)
         {
             var machine = controller.layers[0].stateMachine;
+            ConfigureUseAndDeath(machine);
             int row = 0;
             foreach (string key in new[] { "Loot", "SitGroundDown", "SitGroundUp" })
             {
@@ -37,6 +38,51 @@ namespace RPGClone.EditorTools
             }
             EditorUtility.SetDirty(machine);
             EditorUtility.SetDirty(controller);
+        }
+
+        private static void ConfigureUseAndDeath(AnimatorStateMachine machine)
+        {
+            AnimatorState Bind(string key, int row)
+            {
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(Prefix + key + ".anim");
+                if (!clip) throw new InvalidOperationException("Missing " + key);
+                // Only the hostile human driver enters this state. Leave the shared Death trigger alone.
+                string name = key == "Death" ? "CinderhookDeath" : key;
+                var state = machine.states.Select(child => child.state).FirstOrDefault(s => s.name == name)
+                    ?? machine.AddState(name, new Vector3(990,400 + row * 70,0));
+                state.motion = clip;
+                state.writeDefaultValues = false;
+                EditorUtility.SetDirty(state);
+                return state;
+            }
+            var start = Bind("UseStandingStart", 0);
+            var loop = Bind("UseStandingLoop", 1);
+            Bind("Death", 2);
+            var next = start.transitions.FirstOrDefault(t => t.destinationState == loop) ?? start.AddTransition(loop);
+            next.hasExitTime = true;
+            next.exitTime = 1f;
+            next.duration = 0f;
+            EditorUtility.SetDirty(next);
+            EditorUtility.SetDirty(machine);
+        }
+
+        [MenuItem("Tools/RPG Clone/Animation/Import use and Cinderhook death")]
+        public static void ImportUseAndDeath()
+        {
+            var clips = Bake("Library/interactionMotion.json", false);
+            foreach (var role in new[] { "Outrunner", "Roadman", "Mystic" })
+            {
+                var path = $"Assets/_Project/Configs/CreatureInventory/Cinderhook_{role}_Animations.asset";
+                var set = AssetDatabase.LoadMainAssetAtPath(path);
+                using var data = new SerializedObject(set);
+                data.FindProperty("death").objectReferenceValue = clips["Death"];
+                data.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.SaveAssetIfDirty(set);
+            }
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(MMOLayeredAnimationInstaller.PlayerControllerPath);
+            ConfigureUseAndDeath(controller.layers[0].stateMachine);
+            EditorUtility.SetDirty(controller);
+            AssetDatabase.SaveAssetIfDirty(controller);
         }
 
         [MenuItem("Tools/RPG Clone/Animation/Import seven character actions")]
@@ -78,7 +124,8 @@ namespace RPGClone.EditorTools
             {
                 if (motion.frames * paths.Count * 7 != motion.data.Length) throw new InvalidDataException(motion.name);
                 if (motion.name == "Run") continue;
-                bool loop = motion.name == "Walk" || motion.name.StartsWith("Swim", StringComparison.Ordinal);
+                bool loop = motion.name == "Walk" || motion.name == "UseStandingLoop"
+                    || motion.name.StartsWith("Swim", StringComparison.Ordinal);
                 string file = Prefix + motion.name + ".anim";
                 AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(file);
                 if (!clip)

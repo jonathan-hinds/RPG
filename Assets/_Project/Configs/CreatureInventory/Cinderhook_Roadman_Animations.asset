@@ -22,7 +22,7 @@ MonoBehaviour:
   attack1: {fileID: 7400000, guid: b57ecfc92fba1924597139ab1d8ba9cc, type: 2}
   attack2: {fileID: 0}
   damage: {fileID: 7400000, guid: aca35cc9722422c4ca5590724dd7525b, type: 2}
-  death: {fileID: 0}
+  death: {fileID: 7400000, guid: db789cc2cc8753648975286e23153aa6, type: 2}
   casting: {fileID: 0}
   cast: {fileID: 0}
   alternateAttacks: 1
@@ -33,3 +33,4 @@ MonoBehaviour:
   layeredMovementHoldSeconds: 0.2
   applyRootMotion: 0
   modelYawOffsetDegrees: 0
+  enemyGroundOffset: 0

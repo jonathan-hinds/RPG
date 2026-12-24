@@ -70,6 +70,10 @@ namespace RPGClone.UI
         private void OnEnable()
         {
             SubscribeToBoundCharacter();
+            if (boundCharacter != null)
+            {
+                RefreshBuffs();
+            }
             MMOPlayerInteractionState.Changed -= OnPlayerInteractionStateChanged;
             MMOPlayerInteractionState.Changed += OnPlayerInteractionStateChanged;
         }
@@ -113,12 +117,10 @@ namespace RPGClone.UI
 
             UnsubscribeFromBoundCharacter();
             boundCharacter = character;
-            boundBuffController = boundCharacter != null
-                ? boundCharacter.GetComponent<MMOCharacterBuffController>()
-                : null;
+            boundBuffController = null;
 
-            Refresh();
             SubscribeToBoundCharacter();
+            Refresh();
         }
 
         public void Clear()
@@ -158,6 +160,14 @@ namespace RPGClone.UI
             RefreshBuffs();
         }
 
+        private void OnBuffControllerReady(MMOCharacterBuffController controller)
+        {
+            boundCharacter.BuffControllerReady -= OnBuffControllerReady;
+            boundBuffController = controller;
+            boundBuffController.BuffsChanged += OnBuffsChanged;
+            boundBuffController.BuffsUpdated += OnBuffsUpdated;
+        }
+
         private void OnBuffsUpdated(MMOCharacterBuffController controller)
         {
             RefreshBuffTimers();
@@ -183,10 +193,14 @@ namespace RPGClone.UI
             boundCharacter.Changed += OnCharacterChanged;
             boundCharacter.Health.Changed += OnBoundResourceChanged;
             boundCharacter.Mana.Changed += OnBoundResourceChanged;
-            if (boundBuffController != null)
+            // Many enemies acquire a controller only when the first effect lands.
+            if (boundCharacter.TryGetComponent(out MMOCharacterBuffController controller))
             {
-                boundBuffController.BuffsChanged += OnBuffsChanged;
-                boundBuffController.BuffsUpdated += OnBuffsUpdated;
+                OnBuffControllerReady(controller);
+            }
+            else
+            {
+                boundCharacter.BuffControllerReady += OnBuffControllerReady;
             }
 
             subscribedToBoundCharacter = true;
@@ -203,6 +217,7 @@ namespace RPGClone.UI
             boundCharacter.Changed -= OnCharacterChanged;
             boundCharacter.Health.Changed -= OnBoundResourceChanged;
             boundCharacter.Mana.Changed -= OnBoundResourceChanged;
+            boundCharacter.BuffControllerReady -= OnBuffControllerReady;
             if (boundBuffController != null)
             {
                 boundBuffController.BuffsChanged -= OnBuffsChanged;

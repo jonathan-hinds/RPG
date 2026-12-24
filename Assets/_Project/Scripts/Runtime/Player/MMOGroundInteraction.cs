@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RPGClone.Player
 {
-    public enum MMOGroundPose : byte { Standing, Looting, Seated }
+    public enum MMOGroundPose : byte { Standing, Looting, Seated, Using }
 
     // Each state samples its own motion-time parameter, including while fading.
     // Keeping progress here allows a short-lived window to reverse mid-kneel.
@@ -10,6 +10,8 @@ namespace RPGClone.Player
     {
         private static readonly int Locomotion = Animator.StringToHash("Base Layer.Locomotion");
         private static readonly int Loot = Animator.StringToHash("Base Layer.Loot");
+        private static readonly int UseStart = Animator.StringToHash("Base Layer.UseStandingStart");
+        private static readonly int UseLoop = Animator.StringToHash("Base Layer.UseStandingLoop");
         private static readonly int Down = Animator.StringToHash("Base Layer.SitGroundDown");
         private static readonly int Up = Animator.StringToHash("Base Layer.SitGroundUp");
         private static readonly int LootTime = Animator.StringToHash("LootPhase");
@@ -19,6 +21,14 @@ namespace RPGClone.Player
         private float phase;
         private bool interrupted;
         private MMOGroundPose requested;
+        public bool UsingHands => state == UseStart || state == UseLoop;
+
+        internal static MMOGroundPose Resolve(bool seated, bool working, bool looting)
+        {
+            if (seated) return MMOGroundPose.Seated;
+            if (working) return MMOGroundPose.Using;
+            return looting ? MMOGroundPose.Looting : MMOGroundPose.Standing;
+        }
 
         public void Request(MMOGroundPose pose)
         {
@@ -39,6 +49,7 @@ namespace RPGClone.Player
             if (!animator.isInitialized || animator.runtimeAnimatorController == null) return;
             int playing = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0).fullPathHash
                 : animator.GetCurrentAnimatorStateInfo(0).fullPathHash;
+            if (state == UseStart && playing == UseLoop) state = UseLoop;
             if (state != 0 && playing != state)
             {
                 // A cast, attack, hit or jump has taken over the base layer.
@@ -47,6 +58,9 @@ namespace RPGClone.Player
             }
             if (unavailable || moving)
             {
+                // Remote movement interpolation can trail the first accepted use pose.
+                // Wait for planted feet before starting, but still cancel an active use.
+                if (state == 0 && requested == MMOGroundPose.Using) return;
                 interrupted = true;
                 if (state != 0)
                 {
@@ -70,14 +84,23 @@ namespace RPGClone.Player
             }
 
             MMOGroundPose target = interrupted ? MMOGroundPose.Standing : requested;
-            if (state == 0)
+            if (UsingHands && target == MMOGroundPose.Using) return;
+            // Crossfade directly on a loot-window open or successful automatic gather.
+            // An interrupted cast, a repair, or a finished craft simply releases the hands.
+            if (UsingHands && target == MMOGroundPose.Standing)
             {
-                if (target == MMOGroundPose.Standing || playing != Locomotion) return;
-                int next = target == MMOGroundPose.Looting ? Loot : Down;
+                Exit(animator, .12f);
+                return;
+            }
+            bool handoff = UsingHands || state == Loot && target == MMOGroundPose.Using;
+            if (state == 0 || handoff)
+            {
+                if (target == MMOGroundPose.Standing || !handoff && playing != Locomotion) return;
+                int next = target == MMOGroundPose.Using ? UseStart : target == MMOGroundPose.Looting ? Loot : Down;
                 if (!animator.HasState(0, next)) return;
                 state = next;
                 phase = 0f;
-                animator.SetFloat(state == Loot ? LootTime : DownTime, phase);
+                if (state != UseStart) animator.SetFloat(state == Loot ? LootTime : DownTime, phase);
                 animator.CrossFadeInFixedTime(state, .1f, 0, 0f);
             }
 

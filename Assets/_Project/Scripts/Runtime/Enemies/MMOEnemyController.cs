@@ -9,6 +9,7 @@ using RPGClone.Characters;
 using RPGClone.Combat;
 using RPGClone.Inventory;
 using RPGClone.Loot;
+using RPGClone.Multiplayer;
 using RPGClone.Quests;
 using RPGClone.Services;
 using UnityEngine;
@@ -299,7 +300,8 @@ namespace RPGClone.Enemies
                 snapshot.leashAnchorPosition.ToVector3(),
                 homePosition);
             creatureAnimator?.SetDeadState(snapshot.runtimeState != EnemyRuntimeState.Alive);
-            bool shouldSnap = !proxyHasSnapshot
+            bool firstSnapshot = !proxyHasSnapshot;
+            bool shouldSnap = firstSnapshot
                 || wasRespawning != respawning
                 || wasCorpse != corpseActive
                 || (transform.position - snapshotPosition).sqrMagnitude >= proxySnapDistance * proxySnapDistance;
@@ -328,8 +330,8 @@ namespace RPGClone.Enemies
                 snapshot.castNormalizedProgress);
 
             SetPresentationActive(snapshot.runtimeState != EnemyRuntimeState.Respawning);
+            if (bandit) bandit.ApplyRemote(snapshot, currentTarget, firstSnapshot);
             if (lootableCorpse) lootableCorpse.SetCorpsePicking(IsCorpse, colliders);
-            if (bandit) bandit.ApplyRemote(snapshot, currentTarget);
             identity.SetSelectable(snapshot.runtimeState == EnemyRuntimeState.Alive);
             if (agent != null)
             {
@@ -946,6 +948,7 @@ namespace RPGClone.Enemies
             corpseActive = true;
             creatureAnimator?.SetDeadState(true);
             if (bandit) bandit.SetDead(true);
+            if (!MMORealmConfiguration.IsServerProcess) lootableCorpse.SetCorpsePicking(true, colliders);
             identity.SetSelectable(false);
             if (agent != null)
             {
@@ -1020,6 +1023,7 @@ namespace RPGClone.Enemies
             }
 
             SetPresentationActive(false);
+            lootableCorpse.SetCorpsePicking(false, colliders);
             lootableCorpse.ClearLoot();
             respawning = true;
 
@@ -1399,7 +1403,7 @@ namespace RPGClone.Enemies
             {
                 if (cachedCollider != null)
                 {
-                    cachedCollider.enabled = active;
+                    cachedCollider.enabled = active && !IsCorpse;
                 }
             }
         }

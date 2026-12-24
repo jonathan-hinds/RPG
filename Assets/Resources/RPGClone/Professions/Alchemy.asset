@@ -129,6 +129,20 @@ MonoBehaviour:
       quantity: 1
     - item: {fileID: 11400000, guid: acc71229da2746b4d9148903c32ff05b, type: 2}
       quantity: 1
+  - output: {fileID: 11400000, guid: e1f76664ca0084b4da7376c603e9d992, type: 2}
+    required: 60
+    yellow: 75
+    green: 85
+    gray: 95
+    trainingCopper: 60
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 26aab3d297954e84c9306f5f98a71064, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 4c6aaf2c1e3584849808c246b428f994, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 7b2bafddd0175a54ebc705492a327c02, type: 2}
+      quantity: 1
   - output: {fileID: 11400000, guid: ade248ce74783b34fa996b59db21c0b0, type: 2}
     required: 65
     yellow: 80

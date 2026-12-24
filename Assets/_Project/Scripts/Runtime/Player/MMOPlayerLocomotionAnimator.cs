@@ -147,6 +147,9 @@ namespace RPGClone.Player
         private AnimatorOverrideController overrideController;
         private bool swimming;
         private readonly MMOGroundInteraction interaction = new();
+        private Quests.MMOInteractionCastController interactionCaster;
+        private Crafting.MMOCrafting crafting;
+        internal bool UsingHands => interaction.UsingHands;
         private bool realmSeated;
         public void SetRealmSeated(bool value) => realmSeated = value;
         private float swimPitch;
@@ -247,8 +250,13 @@ namespace RPGClone.Player
             }
 
             if (locomotionSource is MMOPlayerMotor)
-                interaction.Request(realmSeated ? MMOGroundPose.Seated :
-                    UI.MMOLootWindowPresenter.IsLooting ? MMOGroundPose.Looting : MMOGroundPose.Standing);
+            {
+                if (!interactionCaster) TryGetComponent(out interactionCaster);
+                if (!crafting) TryGetComponent(out crafting);
+                interaction.Request(MMOGroundInteraction.Resolve(realmSeated,
+                    interactionCaster && interactionCaster.IsCasting || crafting && crafting.Activity?.crafts > 0,
+                    UI.MMOLootWindowPresenter.IsLooting || crafting && crafting.ShowGatherLoot));
+            }
             interaction.Tick(animator, planarSpeed > movingSpeedThreshold, !locomotionSource.IsGrounded || swimming, Time.deltaTime);
             UpdateVisualYaw(planarSpeed);
             UpdateMovingLandingReturn();

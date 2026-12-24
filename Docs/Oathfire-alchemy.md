@@ -15,6 +15,7 @@ Open the spellbook and click Alchemy. The first two recipes come with training. 
 | 40 | Elixir of Defiance | Cindercoil, Orjin Secretion | +10% threat from attacks |
 | 45 | Potion of Quickening | 2 Mistwillow, Frostvein Shard | +15% melee attack speed and casting speed for 10 seconds |
 | 55 | Dawnsong Elixir | Dawnstar, Mistwillow, Golden Sap | +10 healing power |
+| 60 | Starflare Elixir | 2 Mistwillow, Cindercoil, Frostvein Shard | +10 spell power for one hour |
 | 65 | Elixir of the Guardian Spirit | Dawnstar, Mistwillow, Cindercoil, Golden Sap | Direct healing spells shield the target for 10 damage for 8 seconds |
 
 Dawnstar and Mistwillow require Herbalism 1. Cindercoil requires 15. Boars drop Wild Tallow, Orjin drop Orjin Secretion, Trog Casters drop Frostvein Shards and Embercrests drop Golden Sap. See [Wild loot](Highlands-Wild-Loot.md) for additional sources.
@@ -28,6 +29,8 @@ Use matching protocol 23 client and realm builds. On a character with an open pr
 For a threat check, have two players attack the same enemy. A player dealing 100 damage with Defiance should hold attention over a player dealing 105 without it. At 111 damage the second player should take aggro. Check that death and retreat reset the encounter.
 
 Check Thorns against a melee attacker and a ranged caster. Only the melee hits should return damage. With Quickening active, a two-second Healing Beam should take about 1.74 seconds. A cast already in progress keeps its original duration. Cooldowns stay unchanged.
+
+With Starflare active, check that Spell Damage and Healing Power each increase by 10. Drink another after the cooldown to refresh the hour without doubling the bonus. Add Dawnsong and verify that Healing Power is now 20 above its original value while Spell Damage stays 10 above it.
 
 With Guardian Spirit active, cast Healing Beam on yourself or an ally, including a full-health target. A hit dealing 4 damage after mitigation should leave 6 absorption. Heal again to refresh the shield to 10 for a new 8 seconds. A recipient with only the shield cannot grant it to others.
 
@@ -52,3 +55,7 @@ The built-in image generator made each [256 px thumbnail](../Assets/_Project/UI/
 | `bloodbloom_potion.png` | wide angular bottle of dark crimson liquid with red cloth wrap at neck |
 | `nightfall_potion.png` | wide diamond flask of deep indigo liquid with blue cloth wrap at neck |
 | `dawnfire_potion.png` | rounded triangle flask of bright purple liquid with a pink and blue twine wrap at neck |
+
+The built-in image generator used `grace_elixir.png`, `crag_elixir.png` and `challenge_elixir.png` as references for [Starflare](../Assets/_Project/UI/Icons/Items/Alchemy/starflare_elixir.png). Its full prompt follows.
+
+> Create one square fantasy RPG inventory icon for Starflare Elixir, a spell power brew. The three input images are style references from the same inventory. Match their brushwork, scale, values and lighting closely. A single upright, stout, flat-bottomed clear glass flask with a distinctive tall hexagonal body, broad cut shoulders tapering inward at the base, short narrow neck, thick lip and chunky warm cork. Wrap the neck with a simple dark violet cord with a small four-pointed gold star charm hanging on the right shoulder. Inside, luminous icy periwinkle liquid with one swirling ribbon of pale cyan starlight melting into violet at the bottom and two tiny star glints. Crisp white angular reflections on thick glass. Simple bold hand-painted shapes readable at 40 pixels. Center the whole bottle filling 80% of height. Opaque dark muted petrol-teal painted vignette with visible broad diagonal brushstrokes and a soft contact shadow exactly like the references. No border, label, text, UI, extra objects or effects outside the bottle.

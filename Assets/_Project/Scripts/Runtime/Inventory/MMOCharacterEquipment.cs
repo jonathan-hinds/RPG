@@ -174,7 +174,24 @@ namespace RPGClone.Inventory
             return true;
         }
 
+        // Profiles are reset before equipment is restored. Publish only the completed
+        // outfit so listeners never rebuild a partially dressed character.
+        internal void RestoreOutfit(IEnumerable<MMOItemDefinition> items)
+        {
+            EnsureDefaultSlots();
+            ClearSlots(false);
+            foreach (var item in items)
+                if (CanEquip(item)) EquipItem(item, GetSlotsDisplacedBy(item));
+            Changed?.Invoke(this);
+        }
+
         public void ClearEquipment(bool removeStatBonuses = true)
+        {
+            ClearSlots(removeStatBonuses);
+            Changed?.Invoke(this);
+        }
+
+        private void ClearSlots(bool removeStatBonuses)
         {
             MMOCharacterIdentity identity = GetComponent<MMOCharacterIdentity>();
             foreach (MMOEquippedItemSlot equippedItem in equippedItems)
@@ -191,8 +208,6 @@ namespace RPGClone.Inventory
 
                 equippedItem.Configure(equippedItem.SlotType, null);
             }
-
-            Changed?.Invoke(this);
         }
 
         public MMOItemDefinition GetEquippedItem(MMOEquipmentSlotType slotType)

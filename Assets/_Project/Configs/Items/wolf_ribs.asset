@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Inventory.MMOItemDefinition
   itemId: wolf_ribs
   displayName: Wolf Ribs
-  description: Cooking ingredient from wolves.
+  description: Cut from wolves of level 7 or higher. Used in Cooking.
   itemType: 1
   quality: 1
   icon: {fileID: 21300000, guid: c0fca32258a0831429fcdec95c32a38c, type: 3}
@@ -27,6 +27,7 @@ MonoBehaviour:
   experienceRewardAmount: 0
   consumeDurationSeconds: 10
   requiresStationary: 1
+  brewEffect: 0
   equipmentSlot: 4
   armorWeight: 0
   requiredLevel: 1
@@ -39,6 +40,8 @@ MonoBehaviour:
     armor: 0
     attackPower: 8
     spellPower: 0
+    spellDamage: 0
+    healingPower: 0
     meleeMinDamage: 4
     meleeMaxDamage: 7
     meleeAttackSpeed: 2
@@ -51,3 +54,5 @@ MonoBehaviour:
   shieldBlockValue: 0
   allowedClasses: 
   wellFedBonus: 0
+  mealEffect: 0
+  wandSchool: 0

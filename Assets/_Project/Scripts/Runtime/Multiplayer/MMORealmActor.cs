@@ -190,9 +190,13 @@ namespace RPGClone.Multiplayer
             if (!combatant.IsAlive || !motor || !motor.IsGrounded || motor.CurrentPlanarSpeed > .05f)
                 return MMOGroundPose.Standing;
             if (!buffs) buffs = GetComponent<Buffs.MMOCharacterBuffController>();
-            if (buffs != null && buffs.IsEatingOrDrinking) return MMOGroundPose.Seated;
-            return controls != null && controls.lootWindowOpen && Time.unscaledTime - inputAt <= .3f
-                ? MMOGroundPose.Looting : MMOGroundPose.Standing;
+            bool fresh = controls != null && Time.unscaledTime - inputAt <= .3f;
+            // The owner starts the bar after world.begin is acknowledged. Only replicate
+            // the visual intent while this actor has an accepted interaction.
+            bool opening = fresh && controls.interactionCasting && interactionWorldId != null
+                && Time.unscaledTime <= interactionExpiresAt;
+            return MMOGroundInteraction.Resolve(buffs && buffs.IsEatingOrDrinking,
+                opening || crafting.Busy, crafting.ShowGatherLoot || fresh && controls.lootWindowOpen);
         }
 
         private void Update()

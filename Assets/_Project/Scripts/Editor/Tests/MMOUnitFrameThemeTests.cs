@@ -1,6 +1,10 @@
 using System.Text;
 using System.Linq;
 using NUnit.Framework;
+using RPGClone.Abilities;
+using RPGClone.Buffs;
+using RPGClone.Characters;
+using RPGClone.Multiplayer;
 using RPGClone.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -20,6 +24,93 @@ namespace RPGClone.EditorTests
         private const string PartyPrefabPath =
             "Assets/Resources/RPGClone/UI/UnitFrames/PartyUnitFrame.prefab";
         private const string ScenePath = "Assets/Scenes/OrcishStarterValley.unity";
+
+        [TestCase("Orjin", "mage_petrify", MMOAbilityEffectType.Petrify)]
+        [TestCase("SunscaleOrjin", "mage_frostbolt", MMOAbilityEffectType.TemporaryStatModifier)]
+        [TestCase("Wolf", "mage_frostbolt", MMOAbilityEffectType.TemporaryStatModifier)]
+        [TestCase("Boar", "warrior_gouge", MMOAbilityEffectType.PeriodicDamage)]
+        [TestCase("Ogre", "mage_flamestrike", MMOAbilityEffectType.PeriodicDamage)]
+        [TestCase("Trog", "mage_frost_wave", MMOAbilityEffectType.TemporaryStatModifier)]
+        [TestCase("Bristleback", "shaman_frost_shock", MMOAbilityEffectType.TemporaryStatModifier)]
+        [TestCase("BristlebackInvader", "warrior_thunderclap", MMOAbilityEffectType.TemporaryStatModifier)]
+        [TestCase("Orjin", "bristleback_invader_thunderclap", MMOAbilityEffectType.TemporaryStatModifier)]
+        public void TargetFrame_ShowsFirstDebuffWithoutReselecting(
+            string creature, string abilityId, MMOAbilityEffectType effectType)
+        {
+            var spell = Resources.Load<MMORealmContent>("RPGClone/Realm/Content").FindAbility(abilityId);
+            Assert.IsTrue(spell && spell.Icon);
+            var target = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
+                $"Assets/Characters/{creature}/Prefabs/{creature}Enemy.prefab"));
+            var frame = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(TargetPrefabPath))
+                .GetComponent<MMOUnitFrameView>();
+            var other = new GameObject("Next target");
+            try
+            {
+                var identity = target.GetComponent<MMOCharacterIdentity>();
+                frame.Bind(identity);
+                var buffs = target.GetComponent<MMOCharacterBuffController>() ??
+                    target.AddComponent<MMOCharacterBuffController>();
+                var application = MMOBuffApplication.FromAbility(spell, spell.Effects.Single(e => e.EffectType == effectType));
+                if (effectType == MMOAbilityEffectType.Petrify)
+                    buffs.ApplyBuff(application);
+                else
+                    Assert.IsTrue(buffs.ApplyReplicatedBuffs(spell, null));
+
+                var slot = frame.transform.Find("Buffs/Buff 1");
+                Assert.IsTrue(slot && slot.gameObject.activeInHierarchy, "First debuff should appear immediately");
+                Assert.AreSame(spell.Icon, slot.Find("Icon").GetComponent<Image>().sprite);
+                Assert.IsNotEmpty(slot.Find("Timer").GetComponent<Text>().text);
+                buffs.RemoveBuff(abilityId);
+                Assert.IsFalse(slot.gameObject.activeSelf);
+
+                frame.Bind(other.AddComponent<MMOCharacterIdentity>());
+                buffs.ApplyBuff(application);
+                Assert.IsFalse(slot.gameObject.activeSelf, "Previous target should stay disconnected");
+                frame.Bind(identity);
+                Assert.IsTrue(slot.gameObject.activeSelf, "Reselecting should show existing effects");
+            }
+            finally
+            {
+                Object.DestroyImmediate(frame.gameObject);
+                Object.DestroyImmediate(target);
+                Object.DestroyImmediate(other);
+            }
+        }
+
+        [Test]
+        public void TargetFrame_IgnoresLateEffectsOnOldTargetAndKeepsCurrentIconsInSync()
+        {
+            var content = Resources.Load<MMORealmContent>("RPGClone/Realm/Content");
+            var slow = content.FindAbility("mage_frostbolt");
+            var burn = content.FindAbility("mage_flamestrike");
+            var first = new GameObject("First target");
+            var second = new GameObject("Second target");
+            var frame = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(TargetPrefabPath))
+                .GetComponent<MMOUnitFrameView>();
+            try
+            {
+                frame.Bind(first.AddComponent<MMOCharacterIdentity>());
+                var buffs = second.AddComponent<MMOCharacterBuffController>();
+                frame.Bind(second.GetComponent<MMOCharacterIdentity>());
+                first.AddComponent<MMOCharacterBuffController>().ApplyReplicatedBuffs(burn, null);
+                var row = frame.transform.Find("Buffs");
+                Assert.AreEqual(0, row.childCount);
+
+                buffs.ApplyReplicatedBuffs(slow, null);
+                buffs.ApplyReplicatedBuffs(burn, null);
+                Assert.AreSame(slow.Icon, row.Find("Buff 1/Icon").GetComponent<Image>().sprite);
+                Assert.AreSame(burn.Icon, row.Find("Buff 2/Icon").GetComponent<Image>().sprite);
+                buffs.RemoveBuff(slow.AbilityId);
+                Assert.AreSame(burn.Icon, row.Find("Buff 1/Icon").GetComponent<Image>().sprite);
+                Assert.IsFalse(row.Find("Buff 2").gameObject.activeSelf);
+            }
+            finally
+            {
+                Object.DestroyImmediate(frame.gameObject);
+                Object.DestroyImmediate(first);
+                Object.DestroyImmediate(second);
+            }
+        }
 
         [Test]
         public void ClassicTheme_ContainsEveryModularLayer()

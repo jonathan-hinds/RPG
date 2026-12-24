@@ -830,6 +830,11 @@ namespace RPGClone.Multiplayer
                     return true;
 
                 case CombatEventType.BuffApplied:
+                    // An observer may not know the caster's spell or have its avatar yet.
+                    if (!ability && MMORealmContent.Current)
+                    {
+                        ability = MMORealmContent.Current.FindAbility(combatEvent.abilityId);
+                    }
                     if (targetCombatant == null || ability == null)
                     {
                         return false;
@@ -841,7 +846,7 @@ namespace RPGClone.Multiplayer
                         replicatedBuffController = targetCombatant.gameObject.AddComponent<MMOCharacterBuffController>();
                     }
 
-                    return replicatedBuffController.ApplyTemporaryModifiers(ability, sourceCombatant);
+                    return replicatedBuffController.ApplyReplicatedBuffs(ability, sourceCombatant);
 
                 case CombatEventType.HealResolved:
                     if (targetCombatant == null || combatEvent.healAmount <= 0)

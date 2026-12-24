@@ -94,6 +94,21 @@
       "name": "CharacterTest_SitGroundUp",
       "start": 981,
       "count": 101
+    },
+    {
+      "name": "CharacterTest_Death",
+      "start": 1082,
+      "count": 161
+    },
+    {
+      "name": "CharacterTest_UseStandingStart",
+      "start": 1243,
+      "count": 26
+    },
+    {
+      "name": "CharacterTest_UseStandingLoop",
+      "start": 1269,
+      "count": 40
     }
   ],
   "weapons": [
@@ -113,5 +128,5 @@
     "EV_Tollroad_Greatsword",
     "EV_Valley_Greatsword"
   ],
-  "frames": 1082
+  "frames": 1309
 }
