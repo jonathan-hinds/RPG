@@ -72,6 +72,9 @@ namespace RPGClone.Characters
             Instance.PlaceTrainer(Crafting.MMOProfession.Skinning, OathfireSkinnerLocation,
                 new MMOHighlandPatrols.Walker(34, "Kavra", "Skinning Trainer", "", "hair_dark_brown",
                     "wolfpelt_vest", "wolfpelt_grips", "duskhide_leggings", "duskhide_treads", null));
+            Instance.PlaceTrainer(Crafting.MMOProfession.Tailoring, OathfireTailorLocation,
+                new MMOHighlandPatrols.Walker(40, "Sella", "Tailoring Trainer", "", "hair_black",
+                    "sweetfern_tunic", "darning_gloves", "quarry_breeches", "hearthstep_shoes", null));
             foreach (var walker in MMOHighlandPatrols.Create())
                 Instance.patrols.Add(walker.Id, new Patrol { Walker = walker, Schedule = new MMOPatrolSchedule { id = walker.Id } });
         }
@@ -81,7 +84,7 @@ namespace RPGClone.Characters
         public static readonly Vector3 OathfireEnchanterLocation = new(2054, 0, 455);
         public static readonly Vector3 OathfireAlchemistLocation = new(2042, 0, 456);
         public static readonly Vector3 OathfireCookLocation = new(2055, 0, 450);
-
+        public static readonly Vector3 OathfireTailorLocation = new(2046, 0, 458);
         public static readonly Vector3 OathfireSkinnerLocation = new(2046, 0, 450);
 
         // Around the existing western timber canopy, clear of the east road.
@@ -95,8 +98,8 @@ namespace RPGClone.Characters
             _ => default
         };
 
-        // These nine sites are on bare, level terrain. Anchor the capsule and selection ring
-        // directly to it. Physics bounds can still describe the old site until the next sync.
+        // Anchor the capsule and selection ring directly to the terrain.
+        // Physics bounds can still describe the old site until the next sync.
         public static void PlaceTradeNpc(Transform npc, Terrain ground, Vector3 site)
         {
             site.y = ground.SampleHeight(site) + ground.transform.position.y;
@@ -115,7 +118,12 @@ namespace RPGClone.Characters
             if (!model || model.transform.parent != npc) return;
             var boots = npc.GetComponent<MMONpcVisualAuthoring>()?.Boots;
             var offset = model.transform.localPosition;
-            offset.y = boots && boots.name == "EV_Trailbreakers_Boots_Cloth" ? .005f : -.011f;
+            offset.y = boots ? boots.name switch
+            {
+                "EV_Trailbreakers_Boots_Cloth" => .005f,
+                "EV_hearthstep_shoes" => 0f,
+                _ => -.011f
+            } : -.011f;
             model.transform.localPosition = offset;
         }
 

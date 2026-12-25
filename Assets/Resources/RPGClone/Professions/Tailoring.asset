@@ -1,0 +1,383 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e45ff5135a3e01347a0c2a39c026b942, type: 3}
+  m_Name: Tailoring
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Crafting.MMOProfession
+  id: tailoring
+  displayName: Tailoring
+  icon: {fileID: 21300000, guid: 9ae1667359f9d4645b0170dd9ceaff61, type: 3}
+  secondary: 0
+  gathering: 0
+  trackingAbility: {fileID: 0}
+  instructions: Weave Highland Linen into bolts and sew cloth gear. Buy Coarse Thread
+    from Quartermaster Grakka.
+  cap: 75
+  trainingCopper: 10
+  recipes:
+  - output: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+    required: 1
+    yellow: 40
+    green: 48
+    gray: 56
+    trainingCopper: 0
+    seconds: 1.5
+    ingredients:
+    - item: {fileID: 11400000, guid: 33e71602ff694a6449d2aca784cb1cc9, type: 2}
+      quantity: 3
+    actionId: 
+    category: Materials
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: c7679a578afdfe649a73e776a014dfa7, type: 2}
+    required: 12
+    yellow: 29
+    green: 37
+    gray: 47
+    trainingCopper: 7
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 1
+    actionId: 
+    category: Chest
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 580d68d1d897bb849a5c5004df677834, type: 2}
+    required: 28
+    yellow: 45
+    green: 53
+    gray: 63
+    trainingCopper: 12
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: a0d97a4e069833f4eb75659243e3b0c7, type: 2}
+      quantity: 1
+    actionId: 
+    category: Chest
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 281605b61fdc9934fbf09cb767386489, type: 2}
+    required: 56
+    yellow: 73
+    green: 81
+    gray: 91
+    trainingCopper: 21
+    seconds: 3.5
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 3
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 299e6b8f68d4f994cb6a1dc3b0252dab, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 065ba77202c5d8f46bec52d4fa72ca26, type: 2}
+      quantity: 1
+    actionId: 
+    category: Chest
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 58764242a1e76e24aa2a227dbb86dace, type: 2}
+    required: 75
+    yellow: 92
+    green: 100
+    gray: 110
+    trainingCopper: 28
+    seconds: 4
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 4
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: a8c7757801140214ebd24ef02a9bdb44, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: a0d97a4e069833f4eb75659243e3b0c7, type: 2}
+      quantity: 1
+    actionId: 
+    category: Chest
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: a6f782280d6cf6d428833decb5e1185a, type: 2}
+    required: 1
+    yellow: 18
+    green: 26
+    gray: 36
+    trainingCopper: 0
+    seconds: 2.5
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 1
+    actionId: 
+    category: Gloves
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 2cd253fcef1b69a419b000ea551d2df5, type: 2}
+    required: 32
+    yellow: 49
+    green: 57
+    gray: 67
+    trainingCopper: 13
+    seconds: 2.5
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: a0d97a4e069833f4eb75659243e3b0c7, type: 2}
+      quantity: 1
+    actionId: 
+    category: Gloves
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 9f097e3c382132b4895b8761f4ab1dee, type: 2}
+    required: 61
+    yellow: 78
+    green: 86
+    gray: 96
+    trainingCopper: 23
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 065ba77202c5d8f46bec52d4fa72ca26, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: f007315ebd70e1c4498d4530602e9e5a, type: 2}
+      quantity: 1
+    actionId: 
+    category: Gloves
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: bff06db33d22ba744ab5c20a8e44d2bf, type: 2}
+    required: 18
+    yellow: 35
+    green: 43
+    gray: 53
+    trainingCopper: 9
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 1
+    actionId: 
+    category: Pants
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: a5b6e2ec705dd1949b7c71f2714098f3, type: 2}
+    required: 39
+    yellow: 56
+    green: 64
+    gray: 74
+    trainingCopper: 16
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 299e6b8f68d4f994cb6a1dc3b0252dab, type: 2}
+      quantity: 1
+    actionId: 
+    category: Pants
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 0b2da3c43b5b24b4693228df9b28a8c9, type: 2}
+    required: 67
+    yellow: 84
+    green: 92
+    gray: 102
+    trainingCopper: 25
+    seconds: 3.5
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 3
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: a8c7757801140214ebd24ef02a9bdb44, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: 299e6b8f68d4f994cb6a1dc3b0252dab, type: 2}
+      quantity: 1
+    actionId: 
+    category: Pants
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: acef955991f2f53448293d1862911ce4, type: 2}
+    required: 6
+    yellow: 23
+    green: 31
+    gray: 41
+    trainingCopper: 5
+    seconds: 2.5
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 1
+    actionId: 
+    category: Boots
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 226a2c25d8a6c21479748fc99ff254f4, type: 2}
+    required: 23
+    yellow: 40
+    green: 48
+    gray: 58
+    trainingCopper: 10
+    seconds: 2.5
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 2
+    actionId: 
+    category: Boots
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 52d060c00f6493740aa01829e6f6c8d8, type: 2}
+    required: 51
+    yellow: 68
+    green: 76
+    gray: 86
+    trainingCopper: 20
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: f007315ebd70e1c4498d4530602e9e5a, type: 2}
+      quantity: 1
+    actionId: 
+    category: Boots
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 2a31e483c9fe6ed4da8072386b811e17, type: 2}
+    required: 15
+    yellow: 32
+    green: 40
+    gray: 50
+    trainingCopper: 8
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: f475bed494441f747be5935ae4618228, type: 2}
+      quantity: 1
+    actionId: 
+    category: Cloaks
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 429b30c13ac7eac418a7027118adb8fb, type: 2}
+    required: 35
+    yellow: 52
+    green: 60
+    gray: 70
+    trainingCopper: 14
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 299e6b8f68d4f994cb6a1dc3b0252dab, type: 2}
+      quantity: 1
+    actionId: 
+    category: Cloaks
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 019bf0ccc8f46b7448bc3f52ef35ba1c, type: 2}
+    required: 45
+    yellow: 62
+    green: 70
+    gray: 80
+    trainingCopper: 18
+    seconds: 3
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: a0d97a4e069833f4eb75659243e3b0c7, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: f007315ebd70e1c4498d4530602e9e5a, type: 2}
+      quantity: 1
+    actionId: 
+    category: Cloaks
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0
+  - output: {fileID: 11400000, guid: 845e0f15ab9303246a12b17e1c5ded18, type: 2}
+    required: 71
+    yellow: 88
+    green: 96
+    gray: 106
+    trainingCopper: 26
+    seconds: 3.5
+    ingredients:
+    - item: {fileID: 11400000, guid: 5ce148a9d5ce11b448f614efb50fc287, type: 2}
+      quantity: 3
+    - item: {fileID: 11400000, guid: b664ea7ec00bf4a40a7a5b759cd2b82b, type: 2}
+      quantity: 2
+    - item: {fileID: 11400000, guid: 065ba77202c5d8f46bec52d4fa72ca26, type: 2}
+      quantity: 1
+    - item: {fileID: 11400000, guid: f475bed494441f747be5935ae4618228, type: 2}
+      quantity: 1
+    actionId: 
+    category: Cloaks
+    effectText: 
+    actionIcon: {fileID: 0}
+    effect: 0
+    magnitude: 0

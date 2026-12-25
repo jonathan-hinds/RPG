@@ -2,7 +2,17 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261225-balance40`, game protocol 40. Use the [Windows client](D:/Unity/RPGCloneBuilds/Balance40/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Balance40/RPG-Clone-Windows-2026-12-25-Balance40.zip).
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261225-tailoring41`, game protocol 41. Use the [Windows client](D:/Unity/RPGCloneBuilds/Tailoring41/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Tailoring41/RPG-Clone-Windows-2026-12-25-Tailoring41.zip).
+
+Sella teaches Tailoring in the Oathfire trade court for 10 copper. Quartermaster Grakka sells Coarse Thread for 2 copper. The [playtest guide](D:/Unity/RPGCloneBuilds/Tailoring41/Verification.md) covers the 18 patterns, gear previews, and connected checks that remain untested.
+
+Both strict builds passed with 2,825 matching compiled methods. The packages contained all 18 recipes and 17 wearable items. The Windows package contained all 20 new icons and 17 gear textures. All 20 backend tests passed locally and on the host. The full [Unity run](D:/Unity/RPGCloneBuilds/Tailoring41/UnityTests.xml) passed 492 of 510 tests, including the 123 previous focused tests and three Tailoring tests. Eight failures involved loading Orcish Starter Valley, which is excluded from these builds. Ten other failures covered combat, visuals, creatures, quests, trading and party presentation.
+
+The empty-realm switch verified `/var/backups/rpg-clone/tailoring41-switch-20261225T035547Z/20261225T035547Z.sqlite`. Live database, service, login enforcement and navigation checks passed. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261225-tailoring41/Api/switch_tailoring41.sh rollback` restores the Balance 40 binaries with the live database. Check for saved Tailoring progress and items before rollback because protocol 40 lacks these definitions.
+
+### Previous Balance 40 deployment
+
+Razorcrag Highlands, release `dedicated-20261225-balance40`, game protocol 40. [Windows client](D:/Unity/RPGCloneBuilds/Balance40/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Balance40/RPG-Clone-Windows-2026-12-25-Balance40.zip).
 
 Natural health and mana regeneration starts 10 seconds after combat ends for all classes and enemies. Mana-per-five effects keep their independent timing. Warrior Charge deals 5 plus 17.5% of Attack Power. Warrior Thunderclap deals 8 plus 12.5% of Attack Power per target. Both Thunderclap variants have a 3-unit radius. Bristleback Invaders retain their 25% coefficient. Gouge hits for 4 plus 42.5% of adjusted weapon damage and keeps the original bleed.
 

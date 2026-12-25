@@ -19,19 +19,21 @@ namespace RPGClone.EditorTests
         public void CloaksHaveOneSourceAndEarlyLevelStats()
         {
             var all = Cloaks;
-            Assert.AreEqual(20, all.Length);
-            Assert.AreEqual(18, all.Select(i => i.EquipmentVisual).Distinct().Count());
+            Assert.AreEqual(24, all.Length);
+            Assert.AreEqual(22, all.Select(i => i.EquipmentVisual).Distinct().Count());
+            var sewn = Crafting.MMOProfession.Tailoring.recipes.Select(r => r.output).Where(all.Contains).ToList();
+            Assert.AreEqual(4, sewn.Count);
             var choices = Realm.quests.SelectMany(q => q.Rewards.ChoiceItems).Where(all.Contains).ToList();
             Assert.AreEqual(8, choices.Count);
             var drops = AssetDatabase.FindAssets("t:MMOLootTable", new[]{"Assets/_Project/Configs/Loot"})
                 .Select(g => AssetDatabase.LoadAssetAtPath<MMOLootTable>(AssetDatabase.GUIDToAssetPath(g)))
                 .SelectMany(t => t.Entries).Where(e => e.DropChance > 0 && all.Contains(e.Item) && e.IncludesLevel(e.Item.RequiredLevel));
-            CollectionAssert.AreEquivalent(all, choices.Concat(drops.Select(e => e.Item)));
+            CollectionAssert.AreEquivalent(all, choices.Concat(drops.Select(e => e.Item)).Concat(sewn));
             foreach (var item in all)
             {
                 Assert.AreSame(item, Realm.FindItem(item.ItemId));
                 Assert.AreEqual(MMOEquipmentSlotType.Back, item.EquipmentSlot);
-                Assert.That(item.RequiredLevel, Is.InRange(1, 10));
+                Assert.That(item.RequiredLevel, Is.InRange(1, sewn.Contains(item) ? 12 : 10));
                 Assert.IsTrue(item.Icon);
                 foreach (var role in new[] { MMOPlayableClass.Shaman, MMOPlayableClass.Warrior, MMOPlayableClass.Mage })
                     Assert.IsTrue(MMOItemClassCompatibility.CanEquip(item, role));

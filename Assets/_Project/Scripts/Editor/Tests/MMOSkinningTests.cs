@@ -137,14 +137,14 @@ namespace RPGClone.EditorTests
                 var sites = new System.Collections.Generic.List<Vector3> {
                     MMOPatrolWorld.OathfireSkinnerLocation, MMOPatrolWorld.OathfireHerbalistLocation,
                     MMOPatrolWorld.OathfireCookLocation, MMOPatrolWorld.OathfireAlchemistLocation,
-                    MMOPatrolWorld.OathfireEnchanterLocation
+                    MMOPatrolWorld.OathfireEnchanterLocation, MMOPatrolWorld.OathfireTailorLocation
                 };
                 foreach (var vendor in roots.SelectMany(r => r.GetComponentsInChildren<MMOVendorNpc>(true)))
                 {
                     var site = MMOPatrolWorld.VendorSite(vendor.VendorId);
                     if (site != default) sites.Add(site);
                 }
-                Assert.AreEqual(9, sites.Count);
+                Assert.AreEqual(10, sites.Count);
                 Assert.That(Vector3.Distance(MMOPatrolWorld.VendorSite(grakka.VendorId), sites[0]), Is.InRange(2f, 5f));
                 foreach (var site in sites)
                 {
@@ -180,6 +180,11 @@ namespace RPGClone.EditorTests
             Assert.IsTrue(vendor.TryBuy(offer, bags, wallet));
             Assert.AreEqual(118, wallet.Copper);
             Assert.AreEqual(1, bags.CountItem(table.knife));
+            var thread = content.FindItem("coarse_thread");
+            var spool = vendor.Stock.Single(s => s.Item == thread);
+            Assert.AreEqual(2, spool.PriceCopper);
+            Assert.IsTrue(vendor.TryBuy(spool, bags, wallet));
+            Assert.AreEqual(1, bags.CountItem(thread));
             Assert.AreEqual(MMOItemType.Tool, table.knife.ItemType);
             Assert.IsNotNull(table.knife.Icon);
         }

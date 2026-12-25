@@ -110,7 +110,7 @@ namespace RPGClone.UI
             RectTransform recipes = content;
             if (MMOWindowStyle.Active)
                 recipes = MMOWindowStyle.List(MMOUiFactory.CreateRect("Recipes", content), 34, 288);
-            else if (known > 10)
+            else if (known > 10 || job == MMOProfession.Tailoring)
             {
                 var viewport = MMOUiFactory.CreateRect("Recipes", content);
                 recipes = MMOWindowStyle.List(viewport, 0, 0);
@@ -120,10 +120,11 @@ namespace RPGClone.UI
             foreach (var recipe in job.recipes)
             {
                 if (recipe.Disenchant || !progress.recipes.Contains(recipe.Id)) continue;
-                if (MMOWindowStyle.Active && !string.IsNullOrEmpty(recipe.category) && group != recipe.category)
+                if (recipes != content && !string.IsNullOrEmpty(recipe.category) && group != recipe.category)
                 {
                     group = recipe.category;
-                    Label(recipes, group, 6, 30 * row++, 385, 28, MMOWindowStyle.Accent);
+                    int height = MMOWindowStyle.Active ? 30 : 23;
+                    Label(recipes, group, 6, height * row++, 385, height - 2, MMOWindowStyle.Accent);
                 }
                 int count = recipe.Available(bags);
                 float chance = recipe.Chance(skill, job.cap);
@@ -161,10 +162,12 @@ namespace RPGClone.UI
             var item = selection.output;
             Icon(item, 6, 268, 42);
             Label(content, $"{item.DisplayName}   •   {selection.seconds:0.#} sec", 56, 266, 344, 22, MMONpcWindowFrame.TitleColor);
-            string summary = item.BrewEffect == MMOBrewEffect.None ? item.BrewDescription :
-                $"{item.BrewSummary} ({item.BrewDuration})";
-            Label(content, MMOEnchanting.IsImprint(item) ? "Rebuild an imprint from residue. No skill gain." : item.IsBrew ? summary : $"{item.RestoreHealthAmount} health   •   Well Fed   {item.MealBonusText}",
-                56, 288, 348, 21, MMONpcWindowFrame.BodyColor);
+            string summary = MMOEnchanting.IsImprint(item) ? "Rebuild an imprint from residue. No skill gain." :
+                item.IsEquipment ? $"Level {item.RequiredLevel}   •   {item.ArmorWeight}   •   {selection.category}" :
+                item.ItemType == MMOItemType.Material ? item.Description :
+                !item.IsBrew ? $"{item.RestoreHealthAmount} health   •   Well Fed   {item.MealBonusText}" :
+                item.BrewEffect == MMOBrewEffect.None ? item.BrewDescription : $"{item.BrewSummary} ({item.BrewDuration})";
+            Label(content, summary, 56, 288, 348, 21, MMONpcWindowFrame.BodyColor);
             Label(content, "Reagents", 5, 315, 130, 18, MMONpcWindowFrame.TitleColor);
             Label(content, $"Skill gain  {selection.Chance(skill, job.cap) * 100:0}%", 140, 315, 258, 18,
                 MMONpcWindowFrame.BodyColor, TextAnchor.MiddleRight);

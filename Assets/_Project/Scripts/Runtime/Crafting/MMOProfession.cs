@@ -36,6 +36,7 @@ namespace RPGClone.Crafting
             return null;
         }
         public static MMOProfession Enchanting => FindProfession("enchanting");
+        public static MMOProfession Tailoring => FindProfession("tailoring");
         public static MMOProfession Alchemy => FindProfession("alchemy");
         public static MMOProfession Cooking => FindProfession("cooking");
         public static MMOProfession Skinning => FindProfession("skinning");

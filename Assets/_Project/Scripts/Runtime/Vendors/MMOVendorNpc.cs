@@ -52,6 +52,7 @@ namespace RPGClone.Vendors
             AddSupply("rock_salt", 5, 10);
             AddSupply("skinning_knife", 1, 82);
             AddSupply("hearthtwig_wand", 1, 10);
+            AddSupply("coarse_thread", 1, 2);
         }
 
         private void AddSupply(string id, int quantity, int price)
