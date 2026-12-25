@@ -2,7 +2,17 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261224-stance39`, game protocol 39. Use the [Windows client](D:/Unity/RPGCloneBuilds/Stance39Hud/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Stance39Hud/RPG-Clone-Windows-2026-12-24-Stance39Hud.zip).
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261225-balance40`, game protocol 40. Use the [Windows client](D:/Unity/RPGCloneBuilds/Balance40/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Balance40/RPG-Clone-Windows-2026-12-25-Balance40.zip).
+
+Natural health and mana regeneration starts 10 seconds after combat ends for all classes and enemies. Mana-per-five effects keep their independent timing. Warrior Charge deals 5 plus 17.5% of Attack Power. Warrior Thunderclap deals 8 plus 12.5% of Attack Power per target. Both Thunderclap variants have a 3-unit radius. Bristleback Invaders retain their 25% coefficient. Gouge hits for 4 plus 42.5% of adjusted weapon damage and keeps the original bleed.
+
+Both strict builds passed, with 2,823 matching compiled methods. All 123 focused Unity tests and 20 backend tests passed. The [server](D:/Unity/RPGCloneBuilds/Balance40/server-audit.log) and [client](D:/Unity/RPGCloneBuilds/Balance40/client-audit.log) package checks verified the balance values and identical bleed data. Windows startup, ZIP integrity, live database, services, login enforcement and navigation checks passed. [Connected gameplay checks](D:/Unity/RPGCloneBuilds/Balance40/Verification.md) remain untested.
+
+The empty-realm switch verified `/var/backups/rpg-clone/balance40-switch-20261225T004439Z/20261225T004439Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261225-balance40/Api/switch_balance40.sh rollback` restores Stance 39 with the live database. Use matching clients.
+
+### Previous Stance 39 deployment
+
+Razorcrag Highlands, release `dedicated-20261224-stance39`, game protocol 39. [Windows client](D:/Unity/RPGCloneBuilds/Stance39Hud/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Stance39Hud/RPG-Clone-Windows-2026-12-24-Stance39Hud.zip).
 
 The HUD update clears the range tint when there is no selected target. Mana and equipment requirements still apply. All [103 focused tests](D:/Unity/RPGCloneBuilds/Stance39Hud/UnityTests.xml) passed. The [compiled comparison](D:/Unity/RPGCloneBuilds/Stance39Hud/VerifyMethods.txt) against the deployed server matched 2,821 methods. Only the two methods that determine icon color changed. Casting rules and protocol 39 are unchanged.
 

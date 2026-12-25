@@ -22,7 +22,7 @@ MonoBehaviour:
   dirtChunkCount: 22
   rockCount: 12
   debrisVelocity: 5.4
-  ringRadius: 6
+  ringRadius: 3
   expansionSpeed: 14.3
   dustWallHeight: 1.15
   pressureIntensity: 0.75

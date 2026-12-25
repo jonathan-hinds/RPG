@@ -156,7 +156,7 @@ namespace RPGClone.EditorTools
         {
             MMOAbilityDefinition ability = GetOrCreateAbility("Warrior_Thunderclap");
             MMOAbilityEffectDefinition damage = new();
-            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 8f, 0.25f);
+            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 8f, 0.125f);
 
             MMOAbilityEffectDefinition attackSpeedDebuff = new();
             attackSpeedDebuff.ConfigureTemporaryStatModifier(10f, 0, 1f, 0.75f, 1f, 1f, 0f, 1f, true);
@@ -174,7 +174,7 @@ namespace RPGClone.EditorTools
                 0f,
                 false,
                 false,
-                6f,
+                3f,
                 MMOAbilityAreaTargetFilter.Hostile,
                 new[] { damage, attackSpeedDebuff });
             ability.SetAnimationStyle(MMOAbilityAnimationStyle.WeaponAttack);
@@ -264,7 +264,7 @@ namespace RPGClone.EditorTools
         {
             MMOAbilityDefinition ability = GetOrCreateAbility("Warrior_Gouge");
             MMOAbilityEffectDefinition strike = new();
-            strike.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.WeaponDamage, MMODamageSchool.Physical, 4f, 0.85f);
+            strike.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.WeaponDamage, MMODamageSchool.Physical, 4f, 0.425f);
 
             MMOAbilityEffectDefinition bleed = new();
             bleed.ConfigurePeriodicDamage(9f, 3f, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 18f, 0.25f, 3);

@@ -85,11 +85,6 @@ namespace RPGClone.EditorTools
                 throw new UnityException($"Thunder Clap must pre-author exactly {TargetPoolSize} pooled target reactions.");
             }
 
-            if (Mathf.Abs(profile.RingRadius - 6f) > 0.01f)
-            {
-                throw new UnityException("Thunder Clap default shockwave radius must remain aligned with the six-unit gameplay radius.");
-            }
-
             foreach (ParticleSystem particle in complete.GetComponentsInChildren<ParticleSystem>(true))
             {
                 if (particle.main.maxParticles > 512)
@@ -119,6 +114,11 @@ namespace RPGClone.EditorTools
                 throw new MissingReferenceException("Warrior Thunderclap is not wired through its existing VFX definition to the complete ThunderClapVFX prefab.");
             }
 
+            if (Mathf.Abs(profile.RingRadius - ability.AreaRadius) > 0.01f)
+            {
+                throw new UnityException("Thunder Clap shockwave radius must match the ability radius.");
+            }
+
             foreach (string texturePath in RuntimeTexturePaths())
             {
                 if (AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath) == null)
@@ -127,7 +127,7 @@ namespace RPGClone.EditorTools
                 }
             }
 
-            Debug.Log("Thunder Clap VFX validation passed: phase package, six-unit shockwave, world-space environment, bounded particles, pooled target reactions, URP materials, and multiplayer definition wiring are valid.", complete);
+            Debug.Log("Thunder Clap VFX validation passed: phase package, matching shockwave radius, world-space environment, bounded particles, pooled target reactions, URP materials, and multiplayer definition wiring are valid.", complete);
         }
 
         private static ThunderClapVFXProfile CreateProfile()

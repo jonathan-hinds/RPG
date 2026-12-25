@@ -14,8 +14,8 @@ namespace RPGClone.Multiplayer
         public const string WorldScene = UseHighlands ? "Experimental_ClassicInspiredWorld" : "OrcishStarterValley";
         public const string WorldScenePath = (UseHighlands ? "Assets/Experimental_ClassicInspiredWorld/" : "Assets/Scenes/") + WorldScene + ".unity";
         public const int MaximumPlayers = 5;
-        // Both peers need the stance snapshot, trainer lessons and updated combat rules.
-        public const ushort GameProtocolVersion = UseHighlands ? (ushort)39 : (ushort)4;
+        // Both peers must agree on ability scaling, Thunderclap range and natural regeneration.
+        public const ushort GameProtocolVersion = UseHighlands ? (ushort)40 : (ushort)4;
         public const string CertificateFingerprint = "0957c78876f7ad0e79aa845543de77c2533fafb0aa14030eedc855f1820b6ccf";
         public static bool IsServerProcess { get; } = Array.Exists(Environment.GetCommandLineArgs(), argument => argument == "-realmServer");
         public static string ApiUrl => IsServerProcess ? "https://127.0.0.1:8443" : $"https://{Address}:8443";

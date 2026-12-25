@@ -37,7 +37,7 @@ MonoBehaviour:
     amountSource: 1
     damageSchool: 0
     flatAmount: 4
-    coefficient: 0.85
+    coefficient: 0.425
     durationSeconds: 0
     attackPowerBonus: 0
     attackPowerMultiplier: 1

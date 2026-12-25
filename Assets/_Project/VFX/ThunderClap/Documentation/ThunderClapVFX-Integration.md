@@ -1,6 +1,6 @@
 # Thunder Clap VFX integration
 
-`ThunderClapVFX` is presentation-only. Damage, the six-unit target query, attack-speed reduction, cooldowns, combat authority, and replication remain owned by the existing ability and session systems.
+`ThunderClapVFX` is presentation-only. Damage, the three-unit target query, attack-speed reduction, cooldowns, combat authority, and replication remain owned by the existing ability and session systems.
 
 ## Live ability path
 
@@ -28,16 +28,16 @@ This is the same runtime path in Play Mode and player builds. There are no edito
 
 ## Tuning
 
-Edit `Profiles/ThunderClapVFX_Default.asset`. Inspector groups expose timing, impact density and velocity, the six-unit shockwave, lightning complexity and brightness, target reaction styling, colors, global scale/brightness, and particle quality.
+Edit `Profiles/ThunderClapVFX_Default.asset`. Inspector groups expose timing, impact density and velocity, the three-unit shockwave, lightning complexity and brightness, target reaction styling, colors, global scale/brightness, and particle quality.
 
-The default `Ring Radius` is `6` to match gameplay. If gameplay radius changes, update the profile as a presentation follow-up; the VFX does not read or modify gameplay configuration.
+The default `Ring Radius` is `3` to match gameplay. The Warrior renderer reads the ability radius directly. Keep the fallback profile in sync with both Thunderclap variants.
 
 ## Authoring commands
 
 - `Tools > RPG Clone > VFX > Build Thunder Clap VFX`
 - `Tools > RPG Clone > VFX > Validate Thunder Clap VFX`
 
-The build command configures generated texture import, creates the 13 reusable URP materials, authors all phase and complete prefabs, and wires the existing ability definition. The validator checks package completeness, world-space environmental layers, bounded particles, the pooled reaction count, six-unit radius, shader/material assets, and ability wiring.
+The build command configures generated texture import, creates the 13 reusable URP materials, authors all phase and complete prefabs, and wires the existing ability definition. The validator checks package completeness, world-space environmental layers, bounded particles, the pooled reaction count, three-unit radius, shader/material assets, and ability wiring.
 
 ## Generated texture manifest
 

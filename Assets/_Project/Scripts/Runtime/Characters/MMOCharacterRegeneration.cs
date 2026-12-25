@@ -7,7 +7,7 @@ namespace RPGClone.Characters
     [RequireComponent(typeof(MMOCombatant))]
     public sealed class MMOCharacterRegeneration : MonoBehaviour
     {
-        [SerializeField, Min(0f)] private float outOfCombatDelaySeconds = 5f;
+        private const float OutOfCombatDelaySeconds = 10f;
         [SerializeField, Min(0.1f)] private float tickSeconds = 1f;
 
         private MMOCharacterIdentity identity;
@@ -23,14 +23,14 @@ namespace RPGClone.Characters
         private void OnEnable()
         {
             EnsureReferences();
-            combatant.CombatActivity += OnCombatActivity;
+            combatant.CombatStateChanged += OnCombatStateChanged;
         }
 
         private void OnDisable()
         {
             if (combatant != null)
             {
-                combatant.CombatActivity -= OnCombatActivity;
+                combatant.CombatStateChanged -= OnCombatStateChanged;
             }
         }
 
@@ -49,9 +49,8 @@ namespace RPGClone.Characters
                     identity.Mana.SetCurrent(identity.Mana.CurrentValue + pulse);
             }
             // Holding a target in stone is continuous combat, even without damage events.
-            if (combatant.PetrifiedTarget && combatant.PetrifiedTarget.IsPetrified)
+            if (combatant.IsInCombat || (combatant.PetrifiedTarget && combatant.PetrifiedTarget.IsPetrified))
             {
-                nextAllowedRegenTime = Time.time + outOfCombatDelaySeconds;
                 return;
             }
             if (!combatant.IsAlive || Time.time < nextAllowedRegenTime || Time.time < nextRegenTime)
@@ -85,9 +84,12 @@ namespace RPGClone.Characters
             }
         }
 
-        private void OnCombatActivity(MMOCombatant source)
+        private void OnCombatStateChanged(MMOCombatant source, bool inCombat)
         {
-            nextAllowedRegenTime = Time.time + outOfCombatDelaySeconds;
+            if (!inCombat)
+            {
+                nextAllowedRegenTime = Time.time + OutOfCombatDelaySeconds;
+            }
         }
 
         private void EnsureReferences()

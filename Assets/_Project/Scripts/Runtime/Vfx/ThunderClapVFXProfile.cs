@@ -27,7 +27,7 @@ namespace RPGClone.Vfx.Warrior
         [SerializeField, Min(0f)] private float debrisVelocity = 5.4f;
 
         [Header("Shockwave")]
-        [SerializeField, Min(0.5f)] private float ringRadius = 6f;
+        [SerializeField, Min(0.5f)] private float ringRadius = 3f;
         [SerializeField, Min(1f)] private float expansionSpeed = 14.3f;
         [SerializeField, Min(0.1f)] private float dustWallHeight = 1.15f;
         [SerializeField, Range(0f, 2f)] private float pressureIntensity = 0.75f;
@@ -108,7 +108,7 @@ namespace RPGClone.Vfx.Warrior
             dirtChunkCount = 22;
             rockCount = 12;
             debrisVelocity = 5.4f;
-            ringRadius = 6f;
+            ringRadius = 3f;
             expansionSpeed = 14.3f;
             dustWallHeight = 1.15f;
             pressureIntensity = 0.75f;

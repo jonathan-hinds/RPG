@@ -80,7 +80,9 @@ namespace RPGClone.EditorTests
             Assert.That(invaderAbility.AbilityId, Is.EqualTo("bristleback_invader_thunderclap"));
             Assert.That(invaderAbility.VisualEffects, Is.SameAs(playerAbility.VisualEffects));
             Assert.That(invaderAbility.TargetType, Is.EqualTo(playerAbility.TargetType));
+            Assert.That(playerAbility.AreaRadius, Is.EqualTo(3f));
             Assert.That(invaderAbility.AreaRadius, Is.EqualTo(playerAbility.AreaRadius).Within(0.001f));
+            Assert.That(invaderAbility.Effects[0].Coefficient, Is.EqualTo(.25f));
             Assert.That(invaderAbility.AreaTargetFilter, Is.EqualTo(playerAbility.AreaTargetFilter));
             Assert.That(invaderAbility.Effects.Count, Is.EqualTo(playerAbility.Effects.Count));
             Assert.That(enemyDefinition.Abilities, Does.Contain(invaderAbility));
