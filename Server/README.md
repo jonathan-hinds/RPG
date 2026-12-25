@@ -2,7 +2,17 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261225-tailoring41`, game protocol 41. Use the [Windows client](D:/Unity/RPGCloneBuilds/Tailoring41/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Tailoring41/RPG-Clone-Windows-2026-12-25-Tailoring41.zip).
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261225-leatherworking42`, game protocol 42. Use the [Windows client](D:/Unity/RPGCloneBuilds/Leatherworking42/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Leatherworking42/RPG-Clone-Windows-2026-12-25-Leatherworking42.zip).
+
+Tavra teaches Leatherworking near Quartermaster Grakka in the Oathfire trade court. A level 5 leather wearer with a free primary profession slot can train and make Rawcord Gloves with 12 copper and 6 Leather Scraps. See the [playtest guide](D:/Unity/RPGCloneBuilds/Leatherworking42/Verification.md) and [20 recipes](D:/Unity/RPGCloneBuilds/Leatherworking42/Patterns.md).
+
+Both strict builds passed. All 2,826 compared methods matched. Package checks verified all 20 recipes and the 19 wearable items, including stats and equipment visual references. The Windows client also passed checks for 20 icons, 19 textures, startup and ZIP integrity. All 20 backend tests passed locally and on the host. The database rehearsal preserved accounts, characters and mail. Connected crafting, equipping and persistence remain for player testing.
+
+The empty-realm switch verified `/var/backups/rpg-clone/leatherworking42-switch-20261225T151335Z/20261225T151335Z.sqlite`. Both services, database integrity, authentication checks and navigation passed after deployment. Before rollback, check for saved Leatherworking progress or items because protocol 41 lacks these definitions. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261225-leatherworking42/Api/switch_leatherworking42.sh rollback` restores Tailoring 41 with the live database.
+
+### Previous Tailoring 41 deployment
+
+Razorcrag Highlands, release `dedicated-20261225-tailoring41`, game protocol 41. [Windows client](D:/Unity/RPGCloneBuilds/Tailoring41/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Tailoring41/RPG-Clone-Windows-2026-12-25-Tailoring41.zip).
 
 Sella teaches Tailoring in the Oathfire trade court for 10 copper. Quartermaster Grakka sells Coarse Thread for 2 copper. The [playtest guide](D:/Unity/RPGCloneBuilds/Tailoring41/Verification.md) covers the 18 patterns, gear previews, and connected checks that remain untested.
 

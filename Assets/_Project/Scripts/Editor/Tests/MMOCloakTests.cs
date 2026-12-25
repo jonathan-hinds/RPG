@@ -19,10 +19,13 @@ namespace RPGClone.EditorTests
         public void CloaksHaveOneSourceAndEarlyLevelStats()
         {
             var all = Cloaks;
-            Assert.AreEqual(24, all.Length);
-            Assert.AreEqual(22, all.Select(i => i.EquipmentVisual).Distinct().Count());
+            Assert.AreEqual(28, all.Length);
+            Assert.AreEqual(26, all.Select(i => i.EquipmentVisual).Distinct().Count());
             var sewn = Crafting.MMOProfession.Tailoring.recipes.Select(r => r.output).Where(all.Contains).ToList();
             Assert.AreEqual(4, sewn.Count);
+            var leather = Crafting.MMOProfession.Leatherworking.recipes.Select(r => r.output).Where(all.Contains).ToList();
+            Assert.AreEqual(4, leather.Count);
+            sewn.AddRange(leather);
             var choices = Realm.quests.SelectMany(q => q.Rewards.ChoiceItems).Where(all.Contains).ToList();
             Assert.AreEqual(8, choices.Count);
             var drops = AssetDatabase.FindAssets("t:MMOLootTable", new[]{"Assets/_Project/Configs/Loot"})

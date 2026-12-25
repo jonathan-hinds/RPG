@@ -110,7 +110,7 @@ namespace RPGClone.UI
             RectTransform recipes = content;
             if (MMOWindowStyle.Active)
                 recipes = MMOWindowStyle.List(MMOUiFactory.CreateRect("Recipes", content), 34, 288);
-            else if (known > 10 || job == MMOProfession.Tailoring)
+            else if (known > 10 || job == MMOProfession.Tailoring || job == MMOProfession.Leatherworking)
             {
                 var viewport = MMOUiFactory.CreateRect("Recipes", content);
                 recipes = MMOWindowStyle.List(viewport, 0, 0);

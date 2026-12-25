@@ -75,6 +75,9 @@ namespace RPGClone.Characters
             Instance.PlaceTrainer(Crafting.MMOProfession.Tailoring, OathfireTailorLocation,
                 new MMOHighlandPatrols.Walker(40, "Sella", "Tailoring Trainer", "", "hair_black",
                     "sweetfern_tunic", "darning_gloves", "quarry_breeches", "hearthstep_shoes", null));
+            Instance.PlaceTrainer(Crafting.MMOProfession.Leatherworking, OathfireLeatherworkerLocation,
+                new MMOHighlandPatrols.Walker(41, "Tavra", "Leatherworking Trainer", "", "hair_copper",
+                    "raincaller_mantlecoat", "stormdrum_grips", "red_mesa_leggings", "cloudstep_boots", null));
             foreach (var walker in MMOHighlandPatrols.Create())
                 Instance.patrols.Add(walker.Id, new Patrol { Walker = walker, Schedule = new MMOPatrolSchedule { id = walker.Id } });
         }
@@ -86,6 +89,7 @@ namespace RPGClone.Characters
         public static readonly Vector3 OathfireCookLocation = new(2055, 0, 450);
         public static readonly Vector3 OathfireTailorLocation = new(2046, 0, 458);
         public static readonly Vector3 OathfireSkinnerLocation = new(2046, 0, 450);
+        public static readonly Vector3 OathfireLeatherworkerLocation = new(2052, 0, 452);
 
         // Around the existing western timber canopy, clear of the east road.
         public static readonly Vector3 TradeCourt = new(2049, 0, 455);

@@ -126,6 +126,7 @@ namespace RPGClone.EditorTests
                 Check(walker, MMOPatrolWorld.OathfireHerbalistLocation, "reedbank_treads");
                 Check(walker, MMOPatrolWorld.OathfireAlchemistLocation, "reedbank_treads");
                 Check(walker, MMOPatrolWorld.OathfireTailorLocation, "hearthstep_shoes");
+                Check(walker, MMOPatrolWorld.OathfireLeatherworkerLocation, "cloudstep_boots");
 
                 void Check(GameObject source, Vector3 site, string boots = null)
                 {
