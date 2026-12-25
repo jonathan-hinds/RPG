@@ -185,7 +185,7 @@ namespace RPGClone.Combat
             MMOItemDefinition shield = equipment != null ? equipment.GetEquippedItem(MMOEquipmentSlotType.OffHand) : null;
             int shieldValue = shield != null ? shield.ShieldBlockValue : 0;
             int strengthValue = identity.Stats != null ? Mathf.FloorToInt(identity.Stats.Strength / 20f) : 0;
-            return Mathf.Max(0, shieldValue + strengthValue);
+            return Mathf.Max(0, shieldValue + strengthValue) * (identity.Stats?.protectiveStance == true ? 3 : 1);
         }
 
         private static float CalculateWeaponDamage(MMOCharacterIdentity source, MMOWeaponSnapshot weapon, float coefficient, int weaponSkill)

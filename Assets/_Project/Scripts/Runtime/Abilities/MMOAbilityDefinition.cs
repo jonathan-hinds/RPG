@@ -41,6 +41,11 @@ namespace RPGClone.Abilities
         public Sprite Icon => icon;
         public MMOAbilityTargetType TargetType => targetType;
         public bool IsAutoAttack => autoAttack;
+        public const string ProtectiveStanceId = "warrior_protective_stance";
+        public bool IsStance => AbilityId == ProtectiveStanceId;
+        public const string MageArmorId = "mage_mage_armor";
+        public const string MoltenArmorId = "mage_molten_armor";
+        public const int MoltenArmorBonus = 50;
         public const string ShootId = "mage_shoot";
         public bool IsWandShot => autoAttack && AbilityId == ShootId;
         public bool IsToggled => toggled;

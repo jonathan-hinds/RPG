@@ -27,6 +27,7 @@ namespace RPGClone.EditorTools
         {
             EnsureFolders();
             InstallMageSpells();
+            InstallWarriorSpells();
 
             MMOAbilityDefinition thunderclap = GetOrCreateThunderclap();
             MMOAbilityDefinition frostbolt = GetOrCreateFrostbolt();
@@ -69,6 +70,42 @@ namespace RPGClone.EditorTools
             Debug.Log("Starter ability content installed without modifying scene content.");
         }
 
+        public static void InstallWarriorSpells()
+        {
+            var first = AssetDatabase.LoadAssetAtPath<MMOAbilityDefinition>(AbilityFolder + "/Warrior_Bash.asset");
+            var bash = GetOrCreateAbility("Warrior_Bash_Rank2");
+            var damage = new MMOAbilityEffectDefinition();
+            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 23f, .25f);
+            bash.Configure("warrior_bash_rank2", "Bash (Rank 2)", first.Description,
+                MMOAbilityTargetType.Hostile, false, false, first.Range, 10f, 0, new[] { damage });
+            bash.SetIcon(first.Icon);
+            bash.SetAnimationStyle(first.AnimationStyle);
+            bash.SetVisualEffects(first.VisualEffects);
+            EditorUtility.SetDirty(bash);
+
+            var stance = GetOrCreateAbility("Warrior_Protective_Stance");
+            stance.Configure(MMOAbilityDefinition.ProtectiveStanceId, "Protective Stance",
+                "Triples threat generated, block value and armor from your shield. Reduces all damage dealt by 50%. Requires a shield. Click again to leave the stance.",
+                MMOAbilityTargetType.Self, false, true, 0, 0, 0, System.Array.Empty<MMOAbilityEffectDefinition>());
+            stance.SetIcon(AssetDatabase.LoadAssetAtPath<Sprite>(AbilityIconFolder + "/Buffs/buffs_warrior_protective_stance_256.png"));
+            stance.SetAnimationStyle(MMOAbilityAnimationStyle.None);
+            EditorUtility.SetDirty(stance);
+            UpdateAbilityCatalog(new[] { bash, stance });
+            var catalog = AssetDatabase.LoadAssetAtPath<MMOTrainerOfferCatalog>(TrainerOfferCatalogPath);
+            if (!catalog) return;
+            var offers = new List<MMOTrainerOfferEntry>(catalog.Offers);
+            offers.RemoveAll(entry => entry.Ability == bash || entry.Ability == stance);
+            AddWarriorOffers(offers);
+            catalog.Configure(offers);
+            EditorUtility.SetDirty(catalog);
+        }
+
+        private static void AddWarriorOffers(List<MMOTrainerOfferEntry> offers)
+        {
+            AddOffer(offers, "Warrior_Bash_Rank2", MMOPlayableClass.Warrior, 8, 250);
+            AddOffer(offers, "Warrior_Protective_Stance", MMOPlayableClass.Warrior, 9, 275);
+        }
+
         public static void InstallMageSpells()
         {
             var first = AssetDatabase.LoadAssetAtPath<MMOAbilityDefinition>(AbilityFolder + "/Mage_Fireball.asset");
@@ -93,13 +130,24 @@ namespace RPGClone.EditorTools
             stone.SetAnimationStyle(MMOAbilityAnimationStyle.SpellCast);
             EditorUtility.SetDirty(stone);
 
-            UpdateAbilityCatalog(new[] { second, stone });
+            var molten = GetOrCreateAbility("Mage_Molten_Armor");
+            var ward = new MMOAbilityEffectDefinition();
+            ward.ConfigureMoltenArmor();
+            molten.Configure(MMOAbilityDefinition.MoltenArmorId, "Molten Armor",
+                $"Grants {MMOAbilityDefinition.MoltenArmorBonus} armor and burns melee attackers for 2 Fire damage plus 50% of your spell power. Only one mage armor spell can be active.",
+                MMOAbilityTargetType.Self, false, false, 0f, 0f, 100, new[] { ward });
+            molten.SetIcon(AssetDatabase.LoadAssetAtPath<Sprite>(AbilityIconFolder + "/Buffs/buffs_mage_molten_armor_256.png"));
+            molten.SetAnimationStyle(MMOAbilityAnimationStyle.SpellCast);
+            EditorUtility.SetDirty(molten);
+
+            UpdateAbilityCatalog(new[] { second, stone, molten });
             var catalog = AssetDatabase.LoadAssetAtPath<MMOTrainerOfferCatalog>(TrainerOfferCatalogPath);
             if (!catalog) return;
             var offers = new List<MMOTrainerOfferEntry>(catalog.Offers);
-            offers.RemoveAll(entry => entry.Ability == second || entry.Ability == stone);
+            offers.RemoveAll(entry => entry.Ability == second || entry.Ability == stone || entry.Ability == molten);
             AddOffer(offers, second, MMOPlayableClass.Mage, 8, 250);
             AddOffer(offers, stone, MMOPlayableClass.Mage, 10, 300);
+            AddOffer(offers, molten, MMOPlayableClass.Mage, 11, 350);
             catalog.Configure(offers);
             EditorUtility.SetDirty(catalog);
         }
@@ -477,6 +525,7 @@ namespace RPGClone.EditorTools
             AddOffer(offers, thunderclap, MMOPlayableClass.Warrior, 5, 125);
             AddOffer(offers, gouge, MMOPlayableClass.Warrior, 7, 200);
             AddOffer(offers, pressTheAttack, MMOPlayableClass.Warrior, 8, 250);
+            AddWarriorOffers(offers);
             AddOffer(offers, "Mage_Mage_Armor", MMOPlayableClass.Mage, 3, 75);
             AddOffer(offers, "Mage_Fire_Blast", MMOPlayableClass.Mage, 3, 75);
             AddOffer(offers, frostbolt, MMOPlayableClass.Mage, 5, 125);
@@ -485,6 +534,7 @@ namespace RPGClone.EditorTools
             AddOffer(offers, flamestrike, MMOPlayableClass.Mage, 9, 125);
             AddOffer(offers, "Mage_Fireball_Rank2", MMOPlayableClass.Mage, 8, 250);
             AddOffer(offers, "Mage_Petrify", MMOPlayableClass.Mage, 10, 300);
+            AddOffer(offers, "Mage_Molten_Armor", MMOPlayableClass.Mage, 11, 350);
             AddOffer(offers, "Shaman_Water_Shield", MMOPlayableClass.Shaman, 3, 75);
             AddOffer(offers, "Shaman_Lightning_Bolt", MMOPlayableClass.Shaman, 3, 75);
             AddOffer(offers, frostShock, MMOPlayableClass.Shaman, 5, 125);

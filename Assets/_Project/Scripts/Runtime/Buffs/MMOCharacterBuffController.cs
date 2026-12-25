@@ -51,6 +51,7 @@ namespace RPGClone.Buffs
             bool changed = RemoveExpiredOrBrokenBuffs();
             if (Services.MMOGameplaySessionService.IsHostAuthority)
             {
+                if (Stance && identity.Health.CurrentValue <= 0) SetStance(null);
                 var food = FindBuff("consumable_food");
                 if (food != null && food.CanGrantWellFed(food.DurationSeconds - food.RemainingSeconds))
                 {
@@ -90,6 +91,9 @@ namespace RPGClone.Buffs
                 return existingBuff;
             }
 
+            // Replace the previous ward before publishing one stat and UI change.
+            if (buffId == MMOAbilityDefinition.MoltenArmorId) RemoveBuff(MMOAbilityDefinition.MageArmorId, false);
+            if (buffId == MMOAbilityDefinition.MageArmorId) RemoveBuff(MMOAbilityDefinition.MoltenArmorId, false);
             RemoveBuff(buffId, false);
             MMOActiveBuff buff = new(application);
             activeBuffs.Add(buff);
@@ -117,6 +121,9 @@ namespace RPGClone.Buffs
                 applied = true;
             }
 
+            if (applied && ability.AbilityId == MMOAbilityDefinition.MoltenArmorId && Application.isPlaying &&
+                !Multiplayer.MMORealmConfiguration.IsServerProcess)
+                Vfx.MoltenArmorVfx.Play(transform);
             return applied;
         }
 
@@ -425,7 +432,15 @@ namespace RPGClone.Buffs
                 movementSpeedMultiplier *= buff.MovementSpeedMultiplier;
             }
 
-            identity.SetBrewBonuses(armor, healing, spellPower, threat, speed, haste);
+            if (FindBuff(MMOAbilityDefinition.MoltenArmorId) is { IsExpired: false })
+                armor += MMOAbilityDefinition.MoltenArmorBonus;
+            identity.Stats.protectiveStance = FindBuff(MMOAbilityDefinition.ProtectiveStanceId) != null;
+            if (identity.Stats.protectiveStance && TryGetComponent(out MMOCharacterEquipment equipment))
+            {
+                var shield = equipment.GetEquippedItem(MMOEquipmentSlotType.OffHand);
+                if (shield && shield.IsShield) armor += 2 * shield.StatBonuses.BaseArmor;
+            }
+            identity.SetBuffBonuses(armor, healing, spellPower, threat, speed, haste);
             identity.SetWellFed(FindBuff("well_fed")?.Meal);
             identity.Stats.castingSpeedDebuff = castingSpeed;
             identity.Stats.SetRuntimeModifiers(attackPowerBonus, attackPowerMultiplier, attackSpeedMultiplier, healthRegenMultiplier, manaRegenMultiplier, movementSpeedMultiplier);

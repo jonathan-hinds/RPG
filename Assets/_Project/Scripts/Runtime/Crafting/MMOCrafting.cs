@@ -309,8 +309,11 @@ namespace RPGClone.Crafting
             Activity = state;
             Tracked = string.IsNullOrEmpty(state.tracking) ? null : MMOProfession.FindProfession(state.tracking);
             if (finishedGathering && !string.IsNullOrEmpty(state.status)) GatheringNotice?.Invoke(state.status);
-            if (TryGetComponent(out MMOCharacterBuffController buffs))
+            if (!TryGetComponent(out MMOCharacterBuffController buffs) && !string.IsNullOrEmpty(state.stance))
+                buffs = gameObject.AddComponent<MMOCharacterBuffController>();
+            if (buffs)
             {
+                buffs.ProjectStance(state);
                 buffs.ProjectMeals(state);
                 buffs.ProjectBrews(state, age);
             }
@@ -323,6 +326,8 @@ namespace RPGClone.Crafting
         public long sequence;
         public double serverTime;
         public string profession, recipe, status, food, wellFed, tracking, gathering;
+        public string stance;
+        public double stanceStarted;
         public float duration;
         public int crafts;
         public float craftSeconds, eatingSeconds, wellFedSeconds, gatherLootSeconds;

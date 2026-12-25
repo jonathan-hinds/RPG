@@ -2,7 +2,29 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261224-highlands37`, game protocol 37. Use the [Windows client](D:/Unity/RPGCloneBuilds/Highlands37/Client/RPG%20Clone.exe) or [verified Windows ZIP](D:/Unity/RPGCloneBuilds/Highlands37/RPG-Clone-Windows-2026-12-24-Highlands37.zip).
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261224-stance39`, game protocol 39. Use the [Windows client](D:/Unity/RPGCloneBuilds/Stance39Hud/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Stance39Hud/RPG-Clone-Windows-2026-12-24-Stance39Hud.zip).
+
+The HUD update clears the range tint when there is no selected target. Mana and equipment requirements still apply. All [103 focused tests](D:/Unity/RPGCloneBuilds/Stance39Hud/UnityTests.xml) passed. The [compiled comparison](D:/Unity/RPGCloneBuilds/Stance39Hud/VerifyMethods.txt) against the deployed server matched 2,821 methods. Only the two methods that determine icon color changed. Casting rules and protocol 39 are unchanged.
+
+Warrior trainers offer Bash (Rank 2) at level 8 for 250 copper and [Protective Stance](../Docs/SpellVFX.md#protective-stance) at level 9 for 275 copper. Bash deals 23 plus 25% of attack power and starts a ten-second cooldown across both ranks. Protective Stance requires a shield, halves outgoing damage and triples threat on the damage dealt, total block value and the shield's armor. Unequipping the shield or dying ends the stance. The lesson persists across sessions. The active stance lasts for the current session only.
+
+The original release passed both strict builds. All [102 focused tests](D:/Unity/RPGCloneBuilds/Stance39/UnityTests.xml) passed and 2,823 compiled methods matched. All 20 backend tests passed locally and on the VPS. The Windows startup, archive, live service, database, mail, login and navigation checks passed. See the [Unity clip](D:/Unity/RPGCloneBuilds/Stance39/ProtectiveStance.mp4) and [connected gameplay checklist](D:/Unity/RPGCloneBuilds/Stance39/Verification.md). Authenticated gameplay and observer playback remain untested.
+
+The empty-realm switch verified `/var/backups/rpg-clone/stance39-switch-20261224T233548Z/20261224T233548Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261224-stance39/Api/switch_stance39.sh rollback` returns to Molten 38 with the live database. Review learned abilities and saved slots before rollback because the older catalog lacks both lessons. Use matching clients.
+
+### Previous Molten 38 deployment
+
+Razorcrag Highlands, release `dedicated-20261224-molten38`, game protocol 38. Use the [Windows client](D:/Unity/RPGCloneBuilds/Molten38/Client/RPG%20Clone.exe) or [verified Windows ZIP](D:/Unity/RPGCloneBuilds/Molten38/RPG-Clone-Windows-2026-12-24-Molten38.zip).
+
+Mage trainers teach [Molten Armor](../Docs/SpellVFX.md#molten-armor) at level 11 for 350 copper. The instant spell costs 100 mana and grants 50 armor for 30 minutes. Melee attackers take 2 Fire damage plus half the mage's current spell power. Casting either mage ward replaces the other. See the [Unity preview](D:/Unity/RPGCloneBuilds/Molten38/MoltenArmor.mp4) and [connected gameplay checklist](D:/Unity/RPGCloneBuilds/Molten38/Verification.md).
+
+Both strict builds passed with 2,719 matching methods. All 39 focused Unity tests and 20 backend tests passed. The Windows startup, package, live service, database, mail authorization and navigation checks passed. Authenticated gameplay remains untested.
+
+The empty-realm switch verified `/var/backups/rpg-clone/molten38-switch-20261224T205728Z/20261224T205728Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261224-molten38/Api/switch_molten38.sh rollback` returns to Highlands 37 with the live database. Review learned abilities first because the previous catalog lacks Molten Armor. Use matching clients. The forward command takes `highlands`.
+
+### Previous Highlands 37 deployment
+
+Release `dedicated-20261224-highlands37`, game protocol 37. Use the [Windows client](D:/Unity/RPGCloneBuilds/Highlands37/Client/RPG%20Clone.exe) or [verified Windows ZIP](D:/Unity/RPGCloneBuilds/Highlands37/RPG-Clone-Windows-2026-12-24-Highlands37.zip).
 
 See [Cooking and cloth](../Docs/Highlands-Cooking.md) for all 13 meals and linen drop rates. For connected testing, switch targets during Petrify, check each Cinderhook fall and loot glint, and apply an enchant while the character sheet is open. Authenticated gameplay and frame timing remain unverified.
 

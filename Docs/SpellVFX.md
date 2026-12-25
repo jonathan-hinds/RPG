@@ -26,6 +26,35 @@ Start with [mage phase routing](../Assets/_Project/Scripts/Runtime/Vfx/MageSpell
 
 Follow [multiplayer parity](../MULTIPLAYER_REMOTE_PARITY.md). Drive presentation from existing cast progress, projectile flight and confirmed events. Generate detail locally, reuse renderers, reduce distant detail and keep targeting cues legible. Check the packaged player for shader inclusion. A visual preview alone cannot validate remote gameplay.
 
+## Protective Stance
+
+[Protective Stance](../Assets/_Project/Scripts/Runtime/Vfx/ProtectiveStanceVfx.cs) forms three bowed steel shields over 0.25 seconds. They orbit at 54 degrees per second until the inward pull at 1.04 seconds. At 1.36 seconds the plates close on the warrior and scatter sparks. A [blue steel coating](../Assets/Resources/ProtectiveStance.shader) follows the armor and shield as the character moves. It fades completely by 2.65 seconds. The HUD keeps the [icon](../Assets/_Project/UI/Icons/Abilities/Buffs/buffs_warrior_protective_stance_256.png) until the stance ends.
+
+The server publishes the active stance and its start on the synchronized session clock. A new observer can join partway through the effect or after it fades. The client never derives a stance change from a damage event. [ArmorSurface](../Assets/_Project/Scripts/Runtime/Vfx/ArmorSurface.cs) now handles equipment overlays for both Protective Stance and Molten Armor.
+
+The study used battle stills, skill descriptions and interface references. The geometry, timing and materials are original.
+
+- [World of Warcraft Retail, Shield Wall](https://warcraft.wiki.gg/wiki/Shield_Wall) informed the strong, recognizable shield outline. Keep the metal readable against both the caster and terrain.
+- [Guild Wars 2, Shield of Absorption](https://wiki.guildwars2.com/wiki/Shield_of_Absorption) informed the enclosing volume. Gaps between the three shields keep the character visible.
+- [Final Fantasy XIII, Palumpolum](https://jegged.com/Games/Final-Fantasy-XIII/Walkthrough/Chapter-07-Palumpolum-Part-1.html) informed the bright central accent and a short change of state amid busy combat.
+- [Black Desert Online, Warrior](https://www.youtube.com/watch?v=H1iAnBbURdg) pairs a physical guard with movement. The plates bank toward the wearer and the impact sends small pieces outward.
+- [Dark Souls, Great Magic Barrier](https://darksouls.wikidot.com/great-magic-barrier) and [Elden Ring, Barricade Shield](https://eldenring.wiki.gg/wiki/Barricade_Shield) informed the close-fitting second phase. Light catches on the character and worn gear.
+
+The stance row follows the [classic upper-left bar placement](https://github.com/satan666/WOW-UI-SOURCE/blob/master/FrameXML/BonusActionBarFrame.lua) with 42-unit sockets above the 52-unit action buttons. The project uses [full-button range feedback](https://www.curseforge.com/wow/addons/range-color-plus) and applies the same red to insufficient mana and unmet equipment requirements. Clearing the target clears the range tint. The buttons still send requests so the realm can explain failures.
+
+## Molten Armor
+
+The [armor effect](../Assets/_Project/Scripts/Runtime/Vfx/MoltenArmorVfx.cs) starts on confirmed buff application. The shield rises in 0.16 seconds. Heat reaches the head in about half a second, then the shield disintegrates and the [molten surface](../Assets/Resources/Mage/MoltenArmor.shader) burns away. The last embers disappear by 1.58 seconds, matching Mage Armor. The two wards replace each other. Only the [painted icon](../Assets/_Project/UI/Icons/Abilities/Buffs/buffs_mage_molten_armor_256.png) remains during the buff. Thorns use damage events and never replay the shield.
+
+The study used screenshots as visual references. The timing follows this project's Mage Armor. The double bevel, central stone and heat pattern are original.
+
+- [World of Warcraft Retail, Triune Ward](https://www.wowhead.com/spell=333373/triune-ward) frames a readable silhouette with a luminous perimeter. Keep the shield above the shoulders so the transformation stays visible.
+- [Guild Wars 2, Flame Shield](https://wiki.guildwars2.com/wiki/Traits_Unleashed%3A_Forty_New_Traits_and_More%21) pairs a distinct defensive shape with irregular flames. Break up the top of the shield while retaining its pointed base.
+- [Final Fantasy XIII battle gallery](https://www.rpgsite.net/news/612-new-final-fantasy-xiii-ps3-screenshots) shows attacks amid a crowded battle interface. Concentrate the strongest accent in the firestone and the moving seam.
+- [Black Desert Online, Wizard Awakening](https://www.tr.playblackdesert.com/en-Us/News/Detail?countryType=en-Us&groupContentNo=528) separates large elemental masses from airborne sparks. Let small flecks drift free as the larger flames die.
+- [Dark Souls pyromancy](https://multiplayer.it/recensioni/93831-dark-souls-anime-nere.html) uses dark surroundings to give a compact flame intensity. Retain dark crust between the hot fissures, even at peak coverage.
+- [Elden Ring, Flame, Grant Me Strength](https://spa.myservername.com/como-conseguir-llama-concedeme-fuerza-en-elden-ring) keeps fire close to the caster. Follow the animated equipment and exposed skin through the burn-off.
+
 ## Frostbolt
 
 The [Frostbolt renderer](../Assets/_Project/Scripts/Runtime/Vfx/MageSpellVfx.Frostbolt.cs) uses the same dynamic mesh and volume pool as Fireball. The three prefabs carry the revised renderer directly. The projectile driver owns the arrival callback. Foot frost comes from Frost Shock's slow renderer and follows the Frostbolt buff. A second hit refreshes the slow without spawning another set of ankle effects.

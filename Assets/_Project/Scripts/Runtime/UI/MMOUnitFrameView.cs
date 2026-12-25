@@ -521,7 +521,7 @@ namespace RPGClone.UI
 
         private static void RefreshBuffTimer(BuffIconView iconView, MMOActiveBuff buff)
         {
-            iconView.Timer.text = FormatBuffTime(buff.RemainingSeconds);
+            iconView.Timer.text = buff.DurationSeconds > 0 ? FormatBuffTime(buff.RemainingSeconds) : string.Empty;
             float alpha = buff.IsNearExpiry
                 ? Mathf.Lerp(0.38f, 1f, Mathf.PingPong(Time.unscaledTime * 2.2f, 1f))
                 : 1f;

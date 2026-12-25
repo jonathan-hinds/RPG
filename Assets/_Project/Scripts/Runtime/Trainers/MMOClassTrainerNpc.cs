@@ -208,7 +208,7 @@ namespace RPGClone.Trainers
             foreach (MMOAbilityDefinition ability in abilitySystem.KnownAbilities)
             {
                 string abilityId = ability != null ? ability.AbilityId : string.Empty;
-                if (abilityId == "mage_fireball" || abilityId == "mage_frostbolt" || abilityId == "mage_mage_armor" || abilityId == "mage_fire_blast" || abilityId == "mage_flamestrike")
+                if (abilityId == "mage_fireball" || abilityId == "mage_frostbolt" || abilityId == MMOAbilityDefinition.MageArmorId || abilityId == MMOAbilityDefinition.MoltenArmorId || abilityId == "mage_fire_blast" || abilityId == "mage_flamestrike")
                 {
                     playerClass = MMOPlayableClass.Mage;
                     return true;
@@ -220,7 +220,7 @@ namespace RPGClone.Trainers
                     return true;
                 }
 
-                if (abilityId == "warrior_bash" || abilityId == "warrior_berzerkitis" || abilityId == "warrior_charge" || abilityId == "warrior_thunderclap")
+                if (abilityId is "warrior_bash_rank2" or MMOAbilityDefinition.ProtectiveStanceId || abilityId == "warrior_bash" || abilityId == "warrior_berzerkitis" || abilityId == "warrior_charge" || abilityId == "warrior_thunderclap")
                 {
                     playerClass = MMOPlayableClass.Warrior;
                     return true;

@@ -72,13 +72,8 @@ namespace RPGClone.Multiplayer
                 appliedPresentationSignature = presentationSignature;
             }
 
-            if (MMONetcodeSessionService.IsClientOnly && snapshot.activity != null &&
-                TryGetComponent(out Buffs.MMOCharacterBuffController buffs))
-            {
-                buffs.ProjectMeals(snapshot.activity);
-                buffs.ProjectBrews(snapshot.activity, (float)System.Math.Max(0,
-                    Unity.Netcode.NetworkManager.Singleton.ServerTime.Time - snapshot.activity.serverTime));
-            }
+            if (MMONetcodeSessionService.IsClientOnly && snapshot.activity != null)
+                ProjectBuffs(snapshot.activity);
             if (MMONetcodeSessionService.IsClientOnly && TryGetComponent(out Combat.MMOAutoAttackController attacks))
                 attacks.ProjectWand(snapshot.shootingWand, snapshot.activity?.sequence ?? 0);
             ApplyDynamicState(snapshot, !preserveAuthoritativeResources);
@@ -155,6 +150,17 @@ namespace RPGClone.Multiplayer
         private void OnPlayerInteractionStateChanged()
         {
             RefreshNameplate();
+        }
+
+        private void ProjectBuffs(Crafting.MMOActivitySnapshot state)
+        {
+            if (!TryGetComponent(out Buffs.MMOCharacterBuffController buffs) && !string.IsNullOrEmpty(state.stance))
+                buffs = gameObject.AddComponent<Buffs.MMOCharacterBuffController>();
+            if (!buffs) return;
+            buffs.ProjectStance(state);
+            buffs.ProjectMeals(state);
+            buffs.ProjectBrews(state, (float)System.Math.Max(0,
+                Unity.Netcode.NetworkManager.Singleton.ServerTime.Time - state.serverTime));
         }
 
         private void PrepareAsRemoteReplica()

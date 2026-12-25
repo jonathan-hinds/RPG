@@ -53,7 +53,12 @@ namespace RPGClone.Abilities
 
         private float SpellPowerBonus(MMOCharacterStats stats)
         {
-            int power = effectType == MMOAbilityEffectType.Heal ? stats.HealingPower : stats.SpellDamage;
+            int power = effectType switch
+            {
+                MMOAbilityEffectType.Heal => stats.HealingPower,
+                MMOAbilityEffectType.TemporaryStatModifier => stats.SpellPower,
+                _ => stats.SpellDamage
+            };
             return power * coefficient;
         }
 
@@ -192,6 +197,12 @@ namespace RPGClone.Abilities
             harmfulEffect = newHarmfulEffect;
             tickSeconds = 1f;
             stackLimit = 1;
+        }
+
+        public void ConfigureMoltenArmor()
+        {
+            ConfigureTemporaryStatModifier(1800f, 0, 1f, 1f, 1f);
+            Configure(MMOAbilityEffectType.TemporaryStatModifier, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Fire, 2f, .5f);
         }
 
         public void ConfigurePetrify()

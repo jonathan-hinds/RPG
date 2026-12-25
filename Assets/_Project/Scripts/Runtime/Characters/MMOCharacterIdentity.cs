@@ -241,7 +241,7 @@ namespace RPGClone.Characters
                 false);
         }
 
-        internal void SetBrewBonuses(int armor, int healing, int spellPower, float threat, float speed, float haste)
+        internal void SetBuffBonuses(int armor, int healing, int spellPower, float threat, float speed, float haste)
         {
             if (stats.bonusArmor == armor && stats.bonusHealing == healing && stats.bonusSpellPower == spellPower &&
                 stats.bonusAttackThreat == threat && stats.bonusMovement == speed && stats.bonusHaste == haste) return;

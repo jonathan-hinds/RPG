@@ -124,7 +124,9 @@ namespace RPGClone.Combat
                 return 0;
             }
 
-            int multiplier = isCritical ? 2 : 1;
+            // Apply once at impact, including periodic hits, elixirs and elemental weapon bonuses.
+            // Replicated damage is already final and bypasses this method.
+            float multiplier = (isCritical ? 2f : 1f) * (source && source.Identity.Stats.protectiveStance ? .5f : 1f);
             int mitigatedAmount = applyArmor
                 ? CalculatePhysicalMitigation(amount * multiplier, source != null ? source.Identity.Level : identity.Level)
                 : Mathf.RoundToInt(amount * multiplier);
@@ -132,17 +134,20 @@ namespace RPGClone.Combat
             {
                 int blocked = MMOCombatResolver.TryApplyBlock(identity, weaponSkill.Value, ref mitigatedAmount);
                 if (blocked > 0) NotifyBlock(source, ability, blocked, publishToCombatEventStream);
-                mitigatedAmount += elementalBonus * multiplier;
+                mitigatedAmount += Mathf.RoundToInt(elementalBonus * multiplier);
                 if (mitigatedAmount == 0) return 0;
             }
 
             MMOCharacterBuffController buffController = GetComponent<MMOCharacterBuffController>();
-            bool resolveBrews = publishToCombatEventStream && MMOGameplaySessionService.IsHostAuthority && buffController;
+            bool resolveBuffs = publishToCombatEventStream && MMOGameplaySessionService.IsHostAuthority && buffController;
             bool melee = weaponSkill.HasValue || (applyArmor && ability && !ability.HasArea && !ability.IsWandShot &&
                 source && ability.Range > 0 && ability.Range <= source.Identity.Stats.MeleeRange);
-            int retaliation = resolveBrews && melee && source && source != this && mitigatedAmount > 0
-                ? buffController.MeleeRetaliationDamage : 0;
-            int shieldAbsorbed = resolveBrews ? buffController.AbsorbGuardianDamage(mitigatedAmount) : 0;
+            bool retaliate = resolveBuffs && melee && source && source != this && mitigatedAmount > 0;
+            int retaliation = retaliate ? buffController.MeleeRetaliationDamage : 0;
+            var molten = retaliate && buffController.FindBuff(MMOAbilityDefinition.MoltenArmorId) is { IsExpired: false } ward
+                ? ward.Ability : null;
+            int fireDamage = molten ? molten.Effects[0].CalculateAmount(identity) : 0;
+            int shieldAbsorbed = resolveBuffs ? buffController.AbsorbGuardianDamage(mitigatedAmount) : 0;
             mitigatedAmount -= shieldAbsorbed;
             int absorbedAmount = buffController != null ? buffController.AbsorbDamageAsMana(mitigatedAmount) : 0;
             int appliedAmount = Mathf.Max(0, mitigatedAmount - absorbedAmount);
@@ -184,10 +189,13 @@ namespace RPGClone.Combat
                     PublishDeathEvent(source, ability);
                 }
             }
-            else if (retaliation > 0 && source && source.IsAlive)
+            else if (retaliate && source && source.IsAlive)
             {
-                // Resolve through ordinary damage and threat. Nature damage cannot trigger Thorns.
-                source.ApplyDamage(this, null, retaliation, damageSchool: MMODamageSchool.Nature);
+                // Elemental hits generate ordinary damage and threat without triggering another melee response.
+                if (fireDamage > 0)
+                    source.ApplyDamage(this, molten, fireDamage, damageSchool: MMODamageSchool.Fire);
+                if (retaliation > 0 && source && source.IsAlive)
+                    source.ApplyDamage(this, null, retaliation, damageSchool: MMODamageSchool.Nature);
             }
             return appliedAmount;
         }

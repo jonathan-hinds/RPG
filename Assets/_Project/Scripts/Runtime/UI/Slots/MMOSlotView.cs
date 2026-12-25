@@ -66,6 +66,12 @@ namespace RPGClone.UI
         private bool pointerPressed;
         private bool dragging;
 
+        internal void UpdateAbility(Abilities.MMOAbilityDefinition ability, bool active, bool usable)
+        {
+            if (presentation.Icon == ability.Icon && presentation.Active == active && presentation.Usable == usable) return;
+            Present(MMOAbilitySlotAdapter.Present(ability, presentation.SecondaryText, active, usable));
+        }
+
         public Sprite Icon => icon != null ? icon.sprite : null;
 
         private void Awake()

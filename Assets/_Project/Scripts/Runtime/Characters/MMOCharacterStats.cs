@@ -51,7 +51,8 @@ namespace RPGClone.Characters
         public int ManaPerFive => manaPerFive;
         [NonSerialized] internal int bonusArmor, bonusHealing, bonusSpellPower;
         [NonSerialized] internal float bonusAttackThreat, bonusMovement, bonusHaste;
-        public float AttackThreatMultiplier => 1f + bonusAttackThreat;
+        [NonSerialized] internal bool protectiveStance;
+        public float AttackThreatMultiplier => (1f + bonusAttackThreat) * (protectiveStance ? 3f : 1f);
         public int Stamina => stamina + MealBonus(MMOMealEffect.StaminaAndSpirit);
         public int Strength => strength;
         public int Agility => agility + MealBonus(MMOMealEffect.Agility);

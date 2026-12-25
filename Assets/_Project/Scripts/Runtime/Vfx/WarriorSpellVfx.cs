@@ -24,7 +24,7 @@ namespace RPGClone.Vfx
             var d = ability.VisualEffects;
             Phase phase = ability.AbilityId switch
             {
-                "warrior_bash" when prefab == d.HitPrefab => Phase.Bash,
+                "warrior_bash" or "warrior_bash_rank2" when prefab == d.HitPrefab => Phase.Bash,
                 "warrior_gouge" when prefab == d.CastPrefab => Phase.Swing,
                 "warrior_gouge" when prefab == d.HitPrefab => Phase.Wound,
                 "warrior_charge" when prefab == d.CastPrefab => Phase.Rush,

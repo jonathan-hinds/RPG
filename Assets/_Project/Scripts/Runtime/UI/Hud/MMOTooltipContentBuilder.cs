@@ -180,6 +180,7 @@ namespace RPGClone.UI
             Color titleColor = buff.IsHarmful ? theme.NegativeText : theme.PrimaryText;
             MMOTooltipContent content = new(buff.DisplayName, titleColor);
             content.Add(buff.Description, theme.BodyFontSize, FontStyle.Normal, theme.PrimaryText);
+            if (buff.DurationSeconds <= 0) return content;
             content.Add(
                 $"Remaining: {FormatDuration(buff.RemainingSeconds)}",
                 theme.BodyFontSize,
@@ -222,6 +223,8 @@ namespace RPGClone.UI
                 case MMOAbilityEffectType.Petrify:
                     return $"{school} • Up to {FormatDuration(effect.DurationSeconds)}. Repeated casts are shorter and more likely to miss.";
                 case MMOAbilityEffectType.TemporaryStatModifier:
+                    if (ability && ability.AbilityId == MMOAbilityDefinition.MoltenArmorId)
+                        return $"{amountText} {school} damage per melee hit. Lasts {FormatDuration(effect.DurationSeconds)}.";
                     return BuildTemporaryModifierSummary(effect);
                 default:
                     return string.Empty;

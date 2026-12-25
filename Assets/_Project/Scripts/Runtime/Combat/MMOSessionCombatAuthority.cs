@@ -113,7 +113,7 @@ namespace RPGClone.Combat
 
         public static bool RequiresHostResolution(MMOAbilityDefinition ability)
         {
-            if (IsHostileCombatAbility(ability) || HasTemporaryStatModifier(ability))
+            if (ability && ability.IsStance || IsHostileCombatAbility(ability) || HasTemporaryStatModifier(ability))
             {
                 return true;
             }

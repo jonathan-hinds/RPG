@@ -34,10 +34,7 @@ namespace RPGClone.UI
         private MMOAbilityDefinition shownTracking;
         private MMOAbilityDefinition Tracking => abilitySystem &&
             abilitySystem.TryGetComponent(out Crafting.MMOCrafting crafting) ? crafting.Tracked?.trackingAbility : null;
-        private bool displayedOutOfReach;
-
-        private bool AutoAttackOutOfReach => autoAttackController != null && autoAttackController.IsAutoAttacking
-            && abilitySystem != null && !abilitySystem.IsInAbilityRange(autoAttackController.AutoAttackAbility, autoAttackController.CurrentTarget);
+        private readonly List<(MMOAbilityDefinition ability, MMOSlotView view)> stanceSlots = new();
 
         public IReadOnlyList<MMOActionBarSlot> Slots => slots;
 
@@ -81,8 +78,7 @@ namespace RPGClone.UI
                 }
             }
 
-            if (inventoryDirty || shownTracking != Tracking || displayedAttack != autoAttackController?.ActiveAttack
-                || displayedOutOfReach != AutoAttackOutOfReach)
+            if (inventoryDirty || shownTracking != Tracking || displayedAttack != autoAttackController?.ActiveAttack)
                 Refresh();
             else
                 UpdateCooldowns();
@@ -163,7 +159,7 @@ namespace RPGClone.UI
             EnsureSlotState();
             foreach (MMOAbilityDefinition ability in abilitySystem.KnownAbilities)
             {
-                if (ability == null || SlotsContain(ability))
+                if (ability == null || ability.IsStance || SlotsContain(ability))
                 {
                     continue;
                 }
@@ -241,7 +237,7 @@ namespace RPGClone.UI
 
         public bool CanAcceptDrop(int targetIndex, MMOSlotDragPayload payload)
         {
-            return payload.IsValid
+            return payload.IsValid && (!payload.Ability || !payload.Ability.IsStance)
                 && targetIndex >= 0
                 && targetIndex < slots.Count
                 && (payload.Profession || (payload.Category is MMOSlotContentCategory.Ability
@@ -469,7 +465,6 @@ namespace RPGClone.UI
             inventoryDirty = false;
             shownTracking = Tracking;
             displayedAttack = autoAttackController?.ActiveAttack;
-            displayedOutOfReach = AutoAttackOutOfReach;
             for (int i = 0; i < slots.Count; i++)
             {
                 MMOActionBarSlot slot = slots[i];
@@ -495,7 +490,7 @@ namespace RPGClone.UI
                 }
                 else if (hasAbility)
                 {
-                    presentation = MMOAbilitySlotAdapter.Present(ability, keybinding, active, inRange: !ability.IsAutoAttack || !active || !displayedOutOfReach);
+                    presentation = MMOAbilitySlotAdapter.Present(ability, keybinding, active);
                 }
                 else
                 {
@@ -519,10 +514,57 @@ namespace RPGClone.UI
             UpdateCooldowns();
         }
 
+        private void UpdateStances(Buffs.MMOCharacterBuffController buffs)
+        {
+            int index = 0;
+            if (abilitySystem && abilitySystem.TryGetComponent(out MMOCharacterCustomization character) &&
+                character.CharacterClass == MMOPlayableClass.Warrior)
+            {
+                var known = abilitySystem.KnownAbilities;
+                for (int i = 0; i < known.Count; i++)
+                {
+                    var stance = known[i];
+                    if (!stance || !stance.IsStance) continue;
+                    if (stanceSlots.Count == index)
+                    {
+                        const float size = MMOHudStyle.ActionSize - 10;
+                        var rect = MMOUiFactory.CreateRect($"Stance {index + 1}", transform);
+                        MMOHudStyle.Place(rect, Vector2.up, 12 + index * (size + 4), size + 3, size, size);
+                        rect.gameObject.AddComponent<Image>().color = Color.clear;
+                        var button = rect.gameObject.AddComponent<Button>();
+                        button.transition = Selectable.Transition.None;
+                        var slot = MMOSlotView.Attach(rect.gameObject);
+                        if (MMOHudStyle.Enabled) slot.UseHudStyle();
+                        rect.gameObject.AddComponent<MMOAbilityTooltipTrigger>();
+                        stanceSlots.Add((null, slot));
+                    }
+                    var (bound, view) = stanceSlots[index];
+                    if (bound != stance)
+                    {
+                        var button = view.GetComponent<Button>();
+                        button.onClick.RemoveAllListeners();
+                        button.onClick.AddListener(() => abilitySystem.TryUseAbility(stance, null, out _));
+                        view.GetComponent<MMOAbilityTooltipTrigger>().Configure(stance);
+                        stanceSlots[index] = (stance, view);
+                    }
+                    index++;
+                    bool active = buffs && buffs.Stance == stance;
+                    view.UpdateAbility(stance, active, active || abilitySystem.CanUseOnBar(stance, null));
+                }
+            }
+            while (stanceSlots.Count > index)
+            {
+                Destroy(stanceSlots[index].view.gameObject);
+                stanceSlots.RemoveAt(index);
+            }
+        }
+
         private void UpdateCooldowns()
         {
             int count = Mathf.Min(slots.Count, sharedSlotViews.Count);
-            var buffs = inventory ? inventory.GetComponent<Buffs.MMOCharacterBuffController>() : null;
+            var buffs = abilitySystem ? abilitySystem.GetComponent<Buffs.MMOCharacterBuffController>() : null;
+            UpdateStances(buffs);
+            var target = targetSelectionController ? targetSelectionController.CurrentTarget : null;
             for (int i = 0; i < count; i++)
             {
                 if (slots[i].bindingType == MMOActionBarSlotBindingType.Item)
@@ -532,6 +574,11 @@ namespace RPGClone.UI
                 }
                 MMOAbilityDefinition ability = slots[i].ability;
                 bool isAutoAttack = ability != null && ability.IsAutoAttack && autoAttackController != null && ability == autoAttackController.ActiveAttack;
+                if (ability && abilitySystem)
+                {
+                    sharedSlotViews[i].UpdateAbility(ability, isAutoAttack || ability == shownTracking,
+                        abilitySystem.CanUseOnBar(ability, target));
+                }
                 float remaining = abilitySystem == null
                     ? 0f
                     : isAutoAttack

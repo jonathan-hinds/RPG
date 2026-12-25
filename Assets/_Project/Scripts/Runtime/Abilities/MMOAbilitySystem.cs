@@ -181,6 +181,18 @@ namespace RPGClone.Abilities
                 return Fail(ability, target, "Another action is in progress.", out failureReason);
             }
 
+            if (ability.IsStance)
+            {
+                var buffs = GetComponent<MMOCharacterBuffController>();
+                bool exiting = buffs && buffs.FindBuff(ability.AbilityId) != null;
+                if (!exiting && StanceFailure() is string error)
+                    return Fail(ability, identity, error, out failureReason);
+                if (!MMOGameplaySessionService.IsHostAuthority) return false;
+                if (!buffs) buffs = gameObject.AddComponent<MMOCharacterBuffController>();
+                buffs.SetStance(exiting ? null : ability);
+                return true;
+            }
+
             MMOCharacterIdentity resolvedTarget = ResolveTarget(ability, target);
             if (ability.TargetType == MMOAbilityTargetType.Friendly && ability.CastOnSelfWhenFriendlyTargetInvalid && !IsFriendlyTarget(resolvedTarget))
             {
@@ -330,6 +342,28 @@ namespace RPGClone.Abilities
             AbilityUsed?.Invoke(this, ability, resolvedTarget);
             failureReason = string.Empty;
             return true;
+        }
+
+        internal bool CanUseOnBar(MMOAbilityDefinition ability, MMOCharacterIdentity target)
+        {
+            // The tint is a resource and range hint. Casting still validates the target separately.
+            if (!ability || !Identity || ability.CalculateManaCost(identity) > identity.Mana.CurrentValue)
+                return false;
+            if (ability.IsStance) return StanceFailure() == null;
+            if (ability.IsWandShot && !MMOAutoAttackController.EquippedWand(this)) return false;
+            if (!target || ability.RequiresGroundTarget || ability.TargetType == MMOAbilityTargetType.Self)
+                return true;
+            if (ability.TargetType == MMOAbilityTargetType.Friendly && ability.CastOnSelfWhenFriendlyTargetInvalid &&
+                !IsFriendlyTarget(target)) return true;
+            return IsInAbilityRange(ability, target);
+        }
+
+        private string StanceFailure()
+        {
+            if (!TryGetComponent(out MMOCharacterCustomization character) || character.CharacterClass != MMOPlayableClass.Warrior)
+                return "Requires a Warrior.";
+            if (identity.Level < 9) return "Requires level 9.";
+            return MMOCombatResolver.CanBlock(identity) ? null : "Requires a Shield Equipped";
         }
 
         private bool TryPrepareAbility(MMOAbilityDefinition ability, MMOCharacterIdentity resolvedTarget, out string failureReason, out MMOCombatant targetCombatant)
@@ -720,6 +754,8 @@ namespace RPGClone.Abilities
                 return false;
             }
 
+            if (ability.IsStance)
+                return !request.hasGroundTarget && TryUseAbility(ability, null, out failureReason);
             if (ability.IsWandShot)
                 return !request.hasGroundTarget && GetComponent<MMOAutoAttackController>().StartAutoAttack(target, ability);
 
@@ -821,7 +857,13 @@ namespace RPGClone.Abilities
         {
             if (ability != null && ability.CooldownSeconds > 0f)
             {
-                cooldownReadyTimes[ability] = Time.time + ability.CooldownSeconds;
+                float ready = Time.time + ability.CooldownSeconds;
+                cooldownReadyTimes[ability] = ready;
+                // Both ranks use the recovery time of the Bash that landed.
+                if (ability.AbilityId is "warrior_bash" or "warrior_bash_rank2")
+                    foreach (var known in startingAbilities)
+                        if (known && known.AbilityId is "warrior_bash" or "warrior_bash_rank2")
+                            cooldownReadyTimes[known] = ready;
             }
         }
 

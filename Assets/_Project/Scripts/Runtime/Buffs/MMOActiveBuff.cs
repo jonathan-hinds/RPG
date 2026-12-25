@@ -61,7 +61,7 @@ namespace RPGClone.Buffs
             description = application.Description;
             ShieldPoints = application.ShieldPoints;
             Icon = application.Icon;
-            DurationSeconds = Mathf.Max(0.1f, application.DurationSeconds);
+            DurationSeconds = application.Ability && application.Ability.IsStance ? 0f : Mathf.Max(0.1f, application.DurationSeconds);
             BreakOnMovement = application.BreakOnMovement;
             IsHarmful = application.IsHarmful;
             AttackPowerBonus = Mathf.Max(0, application.AttackPowerBonus);

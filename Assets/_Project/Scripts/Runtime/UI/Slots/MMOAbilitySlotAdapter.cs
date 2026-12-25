@@ -27,7 +27,7 @@ namespace RPGClone.UI
                     icon: ability.Icon,
                     secondaryText: keybinding,
                     centerText: ability.Icon == null ? BuildFallbackLabel(ability.DisplayName) : null,
-                    iconTint: Color.white,
+                    iconTint: usable && inRange ? Color.white : new Color(1f, .23f, .2f),
                     selected: selected,
                     active: active,
                     usable: usable,

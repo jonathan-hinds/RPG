@@ -171,6 +171,7 @@ namespace RPGClone.Multiplayer
             crafting.Capture(activity);
             if (buffs)
             {
+                buffs.CaptureStance(activity);
                 buffs.CaptureMeals(activity);
                 activity.brews = buffs.CaptureBrews();
             }
