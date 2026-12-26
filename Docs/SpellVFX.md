@@ -104,3 +104,18 @@ Do not put a common circular ground texture under these spells. A player should 
 - Water Shield rises on activation and absorption, then drains into three curling breakers. Droplets lift from their crests. Empower Weapon coats the equipped mesh, flares on a swing and releases sparks at a confirmed hit. Check the result after changing weapons.
 
 See [routing and timing](../Assets/_Project/Scripts/Runtime/Vfx/ShamanSpellVfx.cs), [ice and earth](../Assets/_Project/Scripts/Runtime/Vfx/ShamanSpellVfx.IceAndEarth.cs), [storm and healing](../Assets/_Project/Scripts/Runtime/Vfx/ShamanSpellVfx.Storm.cs), [buffs](../Assets/_Project/Scripts/Runtime/Vfx/ShamanSpellVfx.Buffs.cs) and [rendering](../Assets/_Project/Scripts/Runtime/Vfx/ShamanSpellRenderer.cs). Reuse the shared renderer pool and noise texture. Reduce volume samples and fragment counts at distance. Cosmetic detail uses existing local cast, buff and combat notifications and requires no new network events.
+
+### Cleansing Rain
+
+The [opening](SpellVFX/CleansingRain.png) follows the target's own silhouette. A short shower strikes the head and shoulders. Individual drops rebound, hang briefly, then turn inward as a bright seam runs from the extremities to the chest. The [water film](../Assets/Resources/CleansingRain.shader) follows the animated skin and equipment. Its lower edge drains past the boots by 1.32 seconds. Keep the arms, torso and ground around the recipient readable during repeated casts.
+
+Every confirmed application, refresh and [three-second tick](SpellVFX/CleansingRainTick.png) plays the same [absorption effect](../Assets/_Project/Scripts/Runtime/Vfx/CleansingRainVfx.cs), including at full health. The effect uses no billboard art or atlas. At a distance the renderer reduces the drop count and switches the larger water beads to simpler geometry.
+
+The [Unity preview](SpellVFX/CleansingRain.mp4) shows the opening and all five healing pulses on an animated character in Wolfpelt armor. The preview samples the effects at 30 frames per second on the spell's timeline. The first half-second shows the unbuffed character.
+
+The study used stills and spell descriptions. The geometry and timing are original.
+
+- [World of Warcraft Retail, Healing Rain](https://www.wowhead.com/de/spell%3D73920/heilender-regen) and [Guild Wars 2, Healing Rain](https://wiki.guildwars2.com/wiki/Healing_Rain) associate rainfall with repeated recovery. Keep the shower narrow and moving with its recipient so players can tell it affects one ally. The [Elementalist gallery](https://en-forum.guildwars2.com/topic/7515-showcase-your-elementalist/) informed the spray around the silhouette.
+- [Final Fantasy XIII, Medic](https://jegged.com/Games/Final-Fantasy-XIII/Datalog/Primers-Battle.html) informed the bright focal point on the healed character. A short green pulse at the chest connects the water to Healing Beam's palette.
+- [Black Desert Online, Wizard Awakening](https://www.tw.playblackdesert.com/zh-TW/News/Detail?countryType=zh-TW&groupContentNo=1599) informed the contrast between heavy water and fine airborne spray. Let individual droplets spring away from the shoulders and turn back toward the wearer.
+- [Dark Souls, Magic Barrier](https://darksouls.wikidot.com/magic-barrier/noredirect/true) informed the close coating. [Elden Ring's incantations](https://cuboldgaming.com/blogs/gaming/best-incantations-in-elden-ring-ultimate-guide-for-faith-builds) informed the overhead emphasis. Catch the light on the crown first and let the shifting waterline reveal the armor as it drains.

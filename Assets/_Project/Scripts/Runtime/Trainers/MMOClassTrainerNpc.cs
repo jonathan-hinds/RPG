@@ -214,7 +214,7 @@ namespace RPGClone.Trainers
                     return true;
                 }
 
-                if (abilityId == "shaman_healing_beam" || abilityId == "shaman_water_shield" || abilityId == "shaman_lightning_bolt" || abilityId == "shaman_frost_shock")
+                if (abilityId is "shaman_healing_beam" or MMOAbilityDefinition.HealingBeamRank2Id or MMOAbilityDefinition.CleansingRainId || abilityId == "shaman_water_shield" || abilityId == "shaman_lightning_bolt" || abilityId == "shaman_frost_shock")
                 {
                     playerClass = MMOPlayableClass.Shaman;
                     return true;

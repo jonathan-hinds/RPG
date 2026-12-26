@@ -10,6 +10,8 @@ namespace RPGClone.Buffs
         private float nextTickAt;
         private int restoredHealth;
         private int restoredMana;
+        private int healingTicks;
+        private int periodicHealTotal;
         private int appliedPeriodicDamage;
         private readonly int periodicDamagePerStackTotal;
 
@@ -38,6 +40,7 @@ namespace RPGClone.Buffs
         public bool PreventsMovement { get; }
         public int RestoreHealthTotal { get; }
         public int RestoreManaTotal { get; }
+        public bool IsPeriodicHeal { get; }
         public int PeriodicDamageTotal => periodicDamagePerStackTotal * StackCount;
         public float TickSeconds { get; }
         public int MaxStacks { get; }
@@ -74,6 +77,8 @@ namespace RPGClone.Buffs
             MeleeDamageFromMaximumManaPercent = Mathf.Clamp01(application.MeleeDamageFromMaximumManaPercent);
             PreventsMovement = application.PreventsMovement;
             RestoreHealthTotal = Mathf.Max(0, application.RestoreHealthTotal);
+            IsPeriodicHeal = application.IsPeriodicHeal;
+            periodicHealTotal = application.PeriodicHealTotal;
             RestoreManaTotal = Mathf.Max(0, application.RestoreManaTotal);
             periodicDamagePerStackTotal = Mathf.Max(0, application.PeriodicDamageTotal);
             TickSeconds = Mathf.Max(0.1f, application.TickSeconds);
@@ -86,6 +91,34 @@ namespace RPGClone.Buffs
             expiresAt = startedAt + DurationSeconds;
             nextTickAt = startedAt + TickSeconds;
         }
+
+        // A refresh extends the same timeline, including when a second healer takes over.
+        internal void RefreshHealing(MMOBuffApplication application)
+        {
+            Source = application.Source;
+            periodicHealTotal = application.PeriodicHealTotal;
+            tickWindowStartedAt = Time.time;
+            expiresAt = tickWindowStartedAt + DurationSeconds;
+        }
+
+        // Work from whole intervals to avoid frame drift and distribute rounding across
+        // each cycle. A late frame can collect more than one due interval, never future ones.
+        public int ConsumePeriodicHealing(float elapsed)
+        {
+            // Bound catch-up by the last refresh, even when a frame spans expiry.
+            float activeWindow = DurationSeconds + (tickWindowStartedAt - startedAt);
+            int due = Mathf.FloorToInt(Mathf.Min(elapsed, activeWindow) / TickSeconds);
+            if (due <= healingTicks || periodicHealTotal <= 0) return 0;
+            int cycle = Mathf.Max(1, Mathf.RoundToInt(DurationSeconds / TickSeconds));
+            int Cumulative(int ticks) => ticks / cycle * periodicHealTotal
+                + Mathf.RoundToInt((ticks % cycle) * periodicHealTotal / (float)cycle);
+            int amount = Cumulative(due) - Cumulative(healingTicks);
+            healingTicks = due;
+            return amount;
+        }
+
+        internal int ConsumeDueHealing() =>
+            ConsumePeriodicHealing(IsExpired ? float.PositiveInfinity : Time.time - startedAt);
 
         public void RefreshStack(MMOBuffApplication application)
         {

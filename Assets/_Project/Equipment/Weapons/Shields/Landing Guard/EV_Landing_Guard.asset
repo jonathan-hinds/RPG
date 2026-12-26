@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba80646583ded7a449dbe6b87c7538f7, type: 3}
+  m_Name: EV_Landing_Guard
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Characters.MMOEquipmentVisualDefinition
+  bindingMode: 1
+  equipmentSlot: 17
+  bodyPart: 2
+  hideBaseBodyPart: 0
+  modelPrefab: {fileID: 8136036577580239807, guid: a2d8cbfb5c1122145ab1c12efa3545c5, type: 3}
+  stowedModelPrefab: {fileID: 2816111526566202203, guid: d1554c5dd9ede91458bb7b9aba02ed70, type: 3}
+  combatMovementModelPrefab: {fileID: 4670654239250511950, guid: ac4684d4ddb4b6541afedf41f7ce4fe6, type: 3}
+  materialOverride: {fileID: 0}
+  useColorOverride: 0
+  colorOverride: {r: 1, g: 1, b: 1, a: 1}
+  diffuseTexture: {fileID: 0}
+  normalTexture: {fileID: 0}
+  socketName: cc_shield_l
+  stowedSocketName: cc_back_center.x
+  combatMovementSocketName: cc_shield_l
+  localPosition: {x: 0, y: 0, z: 0}
+  localEulerAngles: {x: 0, y: 0, z: 0}
+  localScale: {x: 1, y: 1, z: 1}

@@ -211,6 +211,8 @@ namespace RPGClone.UI
             {
                 case MMOAbilityEffectType.Damage:
                     return $"Deals {amountText} {school} damage{area}.";
+                case MMOAbilityEffectType.Heal when effect.IsPeriodicHeal:
+                    return $"Heals {amountText} health over {FormatDuration(effect.DurationSeconds)}, once every {FormatDuration(effect.TickSeconds)}.";
                 case MMOAbilityEffectType.Heal:
                     return $"Heals {amountText} health{area}.";
                 case MMOAbilityEffectType.Charge:

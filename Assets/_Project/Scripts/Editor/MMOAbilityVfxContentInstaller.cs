@@ -204,6 +204,7 @@ namespace RPGClone.EditorTools
                 ["troll_regeneration"] = ConfigureDefinition("Troll_Regeneration_VFX", null, null, prefabs.Regeneration, 0.02f, false)
             };
 
+            definitions[MMOAbilityDefinition.HealingBeamRank2Id] = definitions["shaman_healing_beam"];
             return definitions;
         }
 

@@ -892,7 +892,7 @@ namespace RPGClone.Abilities
         private void ApplyEffects(MMOAbilityDefinition ability, MMOCombatant target)
         {
             bool appliedTemporaryModifiers = false;
-            bool appliedPeriodicDamage = false;
+            bool appliedPeriodicEffect = false;
             foreach (MMOAbilityEffectDefinition effect in ability.Effects)
             {
                 if (effect.EffectType == MMOAbilityEffectType.Petrify)
@@ -922,7 +922,7 @@ namespace RPGClone.Abilities
                     continue;
                 }
 
-                if (effect.EffectType == MMOAbilityEffectType.PeriodicDamage)
+                if (effect.EffectType == MMOAbilityEffectType.PeriodicDamage || effect.IsPeriodicHeal)
                 {
                     MMOCharacterBuffController buffController = target.GetComponent<MMOCharacterBuffController>();
                     if (buffController == null)
@@ -931,7 +931,7 @@ namespace RPGClone.Abilities
                     }
 
                     buffController.ApplyBuff(MMOBuffApplication.FromAbility(ability, effect, combatant));
-                    appliedPeriodicDamage = true;
+                    appliedPeriodicEffect = true;
                     continue;
                 }
 
@@ -955,7 +955,7 @@ namespace RPGClone.Abilities
                 }
             }
 
-            if (appliedTemporaryModifiers || appliedPeriodicDamage)
+            if (appliedTemporaryModifiers || appliedPeriodicEffect)
             {
                 PublishBuffAppliedEvent(ability, target);
             }

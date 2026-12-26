@@ -849,13 +849,18 @@ namespace RPGClone.Multiplayer
                     return replicatedBuffController.ApplyReplicatedBuffs(ability, sourceCombatant);
 
                 case CombatEventType.HealResolved:
-                    if (targetCombatant == null || combatEvent.healAmount <= 0)
+                    if (!targetCombatant) return false;
+                    if (!ability && MMORealmContent.Current)
+                        ability = MMORealmContent.Current.FindAbility(combatEvent.abilityId);
+                    bool rain = combatEvent.abilityId == MMOAbilityDefinition.CleansingRainId;
+                    if (combatEvent.healAmount <= 0)
                     {
-                        return false;
+                        if (rain) Vfx.CleansingRainVfx.Play(targetCombatant.transform);
+                        return rain;
                     }
 
                     PrimeTargetHealthForHealEvent(targetCombatant, combatEvent);
-                    targetCombatant.ApplyHeal(sourceCombatant, ability, combatEvent.healAmount, false);
+                    targetCombatant.ApplyHeal(sourceCombatant, ability, combatEvent.healAmount, false, periodic: rain);
                     ApplyTargetResourceSnapshot(targetCombatant, combatEvent);
                     return true;
 

@@ -26,7 +26,7 @@ namespace RPGClone.Vfx
             Phase phase=ability.AbilityId switch
             {
                 "shaman_lightning_bolt" or "trog_lightning_bolt" => prefab==d.CastingPrefab ? Phase.Gather : prefab==d.CastPrefab ? Phase.Bolt : Phase.Strike,
-                "shaman_healing_beam" => prefab==d.CastingPrefab ? Phase.Mend : Phase.Beam,
+                "shaman_healing_beam" or MMOAbilityDefinition.HealingBeamRank2Id => prefab==d.CastingPrefab ? Phase.Mend : Phase.Beam,
                 "shaman_frost_shock" => prefab==d.CastPrefab ? Phase.Flight : Phase.Freeze,
                 "shaman_earthquake" => Phase.Quake,
                 "shaman_water_shield" => Phase.Shield,

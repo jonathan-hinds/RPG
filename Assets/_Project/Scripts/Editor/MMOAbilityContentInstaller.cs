@@ -28,6 +28,7 @@ namespace RPGClone.EditorTools
             EnsureFolders();
             InstallMageSpells();
             InstallWarriorSpells();
+            InstallShamanSpells();
 
             MMOAbilityDefinition thunderclap = GetOrCreateThunderclap();
             MMOAbilityDefinition frostbolt = GetOrCreateFrostbolt();
@@ -68,6 +69,53 @@ namespace RPGClone.EditorTools
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log("Starter ability content installed without modifying scene content.");
+        }
+
+        public static void InstallShamanSpells()
+        {
+            var first = AssetDatabase.LoadAssetAtPath<MMOAbilityDefinition>(AbilityFolder + "/Shaman_Healing_Beam.asset");
+            var original = first.Effects[0];
+            var heal = new MMOAbilityEffectDefinition();
+            heal.Configure(MMOAbilityEffectType.Heal, original.AmountSource, original.DamageSchool, 58f, original.Coefficient);
+            var beam = GetOrCreateAbility("Shaman_Healing_Beam_Rank2");
+            beam.Configure(MMOAbilityDefinition.HealingBeamRank2Id, "Healing Beam (Rank 2)", first.Description,
+                first.TargetType, false, false, first.Range, 0f, 50, first.CastTimeSeconds + .2f, true, true, new[] { heal });
+            beam.SetIcon(first.Icon);
+            beam.SetAnimationStyle(first.AnimationStyle);
+            beam.SetVisualEffects(first.VisualEffects);
+            EditorUtility.SetDirty(beam);
+
+            var rain = GetOrCreateAbility("Shaman_Cleansing_Rain");
+            var showers = new MMOAbilityEffectDefinition();
+            showers.ConfigurePeriodicHeal(heal, 15f, 3f);
+            rain.Configure(MMOAbilityDefinition.CleansingRainId, "Cleansing Rain",
+                "Calls down healing rain on an ally or yourself. Recasting refreshes the duration without stacking.",
+                first.TargetType, false, false, first.Range, 0f, 60, 0f, false, true, new[] { showers });
+            rain.SetIcon(AssetDatabase.LoadAssetAtPath<Sprite>(AbilityIconFolder + "/Active/abilities_shaman_cleansing_rain_256.png"));
+            rain.SetAnimationStyle(MMOAbilityAnimationStyle.SpellCast);
+            EditorUtility.SetDirty(rain);
+
+            UpdateAbilityCatalog(new[] { beam, rain });
+            var realm = AssetDatabase.LoadAssetAtPath<Multiplayer.MMORealmContent>(TrainerOfferFolder + "/Realm/Content.asset");
+            if (realm)
+            {
+                AddAbility(realm.abilities, beam);
+                AddAbility(realm.abilities, rain);
+                EditorUtility.SetDirty(realm);
+            }
+            var catalog = AssetDatabase.LoadAssetAtPath<MMOTrainerOfferCatalog>(TrainerOfferCatalogPath);
+            if (!catalog) return;
+            var offers = new List<MMOTrainerOfferEntry>(catalog.Offers);
+            offers.RemoveAll(entry => entry.Ability == beam || entry.Ability == rain);
+            AddShamanOffers(offers);
+            catalog.Configure(offers);
+            EditorUtility.SetDirty(catalog);
+        }
+
+        private static void AddShamanOffers(List<MMOTrainerOfferEntry> offers)
+        {
+            AddOffer(offers, "Shaman_Healing_Beam_Rank2", MMOPlayableClass.Shaman, 8, 250);
+            AddOffer(offers, "Shaman_Cleansing_Rain", MMOPlayableClass.Shaman, 9, 275);
         }
 
         public static void InstallWarriorSpells()
@@ -540,6 +588,7 @@ namespace RPGClone.EditorTools
             AddOffer(offers, frostShock, MMOPlayableClass.Shaman, 5, 125);
             AddOffer(offers, earthquake, MMOPlayableClass.Shaman, 7, 200);
             AddOffer(offers, empowerWeapon, MMOPlayableClass.Shaman, 8, 250);
+            AddShamanOffers(offers);
 
             catalog.Configure(offers);
             EditorUtility.SetDirty(catalog);

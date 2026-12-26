@@ -2,7 +2,17 @@
 
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261225-leatherworking42`, game protocol 42. Use the [Windows client](D:/Unity/RPGCloneBuilds/Leatherworking42/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Leatherworking42/RPG-Clone-Windows-2026-12-25-Leatherworking42.zip).
+**Active starting zone** is Razorcrag Highlands, release `dedicated-20261225-cleansingrain43`, game protocol 43. Use the [Windows client](D:/Unity/RPGCloneBuilds/CleansingRain43/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/CleansingRain43/RPG-Clone-Windows-2026-12-25-CleansingRain43.zip).
+
+Shaman trainers teach Healing Beam (Rank 2) at level 8 for 250 copper and Cleansing Rain at level 9 for 275 copper. Find both in **Earth's Healing** after training. The [playtest guide](D:/Unity/RPGCloneBuilds/CleansingRain43/Verification.md) covers the five healing ticks, refresh timing and casting with another player.
+
+Both strict builds passed. All 2,856 compared methods matched, and package checks verified both trainer offers, healing values and timing, plus the Windows rain icon and shader. All 52 targeted Unity tests passed. The 20 backend tests passed locally and on the host. The database rehearsal preserved accounts, characters and mail. Windows startup and ZIP integrity passed. Connected casting and persistence remain for player testing.
+
+The empty-realm switch verified `/var/backups/rpg-clone/cleansingrain43-switch-20261225T191340Z/20261225T191340Z.sqlite`. Both services, database integrity, authentication checks and navigation passed after deployment. Check for saved Shaman spells and action bar references before rollback because protocol 42 lacks these spells. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261225-cleansingrain43/Api/switch_cleansingrain43.sh rollback` restores Leatherworking 42 with the live database.
+
+### Previous Leatherworking 42 deployment
+
+Razorcrag Highlands, release `dedicated-20261225-leatherworking42`, game protocol 42. [Windows client](D:/Unity/RPGCloneBuilds/Leatherworking42/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Leatherworking42/RPG-Clone-Windows-2026-12-25-Leatherworking42.zip).
 
 Tavra teaches Leatherworking near Quartermaster Grakka in the Oathfire trade court. A level 5 leather wearer with a free primary profession slot can train and make Rawcord Gloves with 12 copper and 6 Leather Scraps. See the [playtest guide](D:/Unity/RPGCloneBuilds/Leatherworking42/Verification.md) and [20 recipes](D:/Unity/RPGCloneBuilds/Leatherworking42/Patterns.md).
 

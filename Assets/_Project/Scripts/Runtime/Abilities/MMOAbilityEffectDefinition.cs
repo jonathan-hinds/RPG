@@ -34,6 +34,7 @@ namespace RPGClone.Abilities
         public MMODamageSchool DamageSchool => damageSchool;
         public float FlatAmount => flatAmount;
         public float Coefficient => coefficient;
+        public bool IsPeriodicHeal => effectType == MMOAbilityEffectType.Heal && durationSeconds > 0f;
         public float DurationSeconds => durationSeconds;
         public int AttackPowerBonus => attackPowerBonus;
         public float AttackPowerMultiplier => attackPowerMultiplier;
@@ -197,6 +198,13 @@ namespace RPGClone.Abilities
             harmfulEffect = newHarmfulEffect;
             tickSeconds = 1f;
             stackLimit = 1;
+        }
+
+        public void ConfigurePeriodicHeal(MMOAbilityEffectDefinition heal, float duration, float interval)
+        {
+            Configure(MMOAbilityEffectType.Heal, heal.AmountSource, heal.DamageSchool, heal.FlatAmount, heal.Coefficient);
+            durationSeconds = Mathf.Max(.1f, duration);
+            tickSeconds = Mathf.Clamp(interval, .1f, durationSeconds);
         }
 
         public void ConfigureMoltenArmor()

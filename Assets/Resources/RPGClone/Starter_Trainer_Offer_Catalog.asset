@@ -97,3 +97,11 @@ MonoBehaviour:
     requiredClass: 0
     requiredLevel: 9
     priceCopper: 275
+  - ability: {fileID: 11400000, guid: 3a8a137ad8aa51f4bad24f032cf81b7d, type: 2}
+    requiredClass: 2
+    requiredLevel: 8
+    priceCopper: 250
+  - ability: {fileID: 11400000, guid: 34010a4ac88375b4f8fef88172b54d7c, type: 2}
+    requiredClass: 2
+    requiredLevel: 9
+    priceCopper: 275

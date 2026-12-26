@@ -48,6 +48,15 @@ namespace RPGClone.Buffs
         private void Update()
         {
             EnsureReferences();
+            // Settle due heals before expiry removes the last interval.
+            if (activeBuffs.Count > 0 && Services.MMOGameplaySessionService.IsHostAuthority && combatant && combatant.IsAlive)
+            {
+                pendingTicks.Clear();
+                foreach (var buff in activeBuffs)
+                    if (buff.IsPeriodicHeal) pendingTicks.Add(buff);
+                foreach (var buff in pendingTicks)
+                    if (activeBuffs.Contains(buff)) TickHealing(buff);
+            }
             bool changed = RemoveExpiredOrBrokenBuffs();
             if (Services.MMOGameplaySessionService.IsHostAuthority)
             {
@@ -73,6 +82,12 @@ namespace RPGClone.Buffs
             }
         }
 
+        private void TickHealing(MMOActiveBuff buff)
+        {
+            int amount = buff.ConsumeDueHealing();
+            if (amount > 0) combatant.ApplyHeal(buff.Source, buff.Ability, amount, periodic: true);
+        }
+
         public MMOActiveBuff ApplyBuff(MMOBuffApplication application)
         {
             if (application == null)
@@ -83,6 +98,19 @@ namespace RPGClone.Buffs
             EnsureReferences();
             string buffId = string.IsNullOrWhiteSpace(application.BuffId) ? application.DisplayName : application.BuffId;
             MMOActiveBuff existingBuff = FindBuff(buffId);
+            if (application.IsPeriodicHeal)
+            {
+                if (existingBuff != null && Services.MMOGameplaySessionService.IsHostAuthority && combatant && combatant.IsAlive)
+                    TickHealing(existingBuff);
+                if (buffId == MMOAbilityDefinition.CleansingRainId)
+                    Vfx.CleansingRainVfx.Play(transform);
+                if (existingBuff != null && !existingBuff.IsExpired)
+                {
+                    existingBuff.RefreshHealing(application);
+                    BuffsChanged?.Invoke(this);
+                    return existingBuff;
+                }
+            }
             if (existingBuff != null && application.MaxStacks > 1)
             {
                 existingBuff.RefreshStack(application);
@@ -137,12 +165,12 @@ namespace RPGClone.Buffs
 
             foreach (var effect in ability.Effects)
             {
-                if (effect == null || effect.EffectType != MMOAbilityEffectType.PeriodicDamage)
+                if (effect == null || (!effect.IsPeriodicHeal && effect.EffectType != MMOAbilityEffectType.PeriodicDamage))
                 {
                     continue;
                 }
 
-                // Keep the source for removal and stacking, but only the realm calculates and ticks damage.
+                // Keep the source for removal and stacking, but only the realm calculates and ticks periodic effects.
                 var application = MMOBuffApplication.FromAbility(ability, effect);
                 application.Source = source;
                 ApplyBuff(application);
@@ -294,7 +322,7 @@ namespace RPGClone.Buffs
                     int heal = buff.ConsumeRegeneration(buff.DurationSeconds - buff.RemainingSeconds);
                     if (heal > 0) identity.Health.SetCurrent(identity.Health.CurrentValue + heal);
                 }
-                bool interrupted = buff.Brew && identity.Health.CurrentValue <= 0 || buff.Meal && combatant &&
+                bool interrupted = (buff.IsPeriodicHeal || buff.Brew) && identity.Health.CurrentValue <= 0 || buff.Meal && combatant &&
                     (!combatant.IsAlive || (buff.BuffId == "consumable_food" || buff.BuffId == "consumable_water") && combatant.IsInCombat);
                 if (!buff.IsExpired && !interrupted && !leftGround && (!buff.BreakOnMovement || !moving))
                 {

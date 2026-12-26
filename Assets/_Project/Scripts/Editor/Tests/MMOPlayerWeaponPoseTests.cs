@@ -70,6 +70,81 @@ namespace RPGClone.Tests
             }
         }
 
+        [TestCase("One-Handed Swords", "Reedcutter Falchion", false)]
+        [TestCase("One-Handed Swords", "Ferry Watch Blade", false)]
+        [TestCase("Two-Handed Swords", "Drover Greatblade", true)]
+        [TestCase("Two-Handed Maces", "Quarry Sledge", true)]
+        public void WorkingFacePointsForwardAtRestAndLeadsTheCut(string category, string name, bool twoHands)
+        {
+            var visual = AssetDatabase.LoadAssetAtPath<MMOEquipmentVisualDefinition>(
+                $"Assets/_Project/Equipment/Weapons/{category}/{name}/EV_{name.Replace(' ', '_')}.asset");
+            var equipment = actor.AddComponent<MMOPlayerEquipmentVisuals>();
+            equipment.SetAttachmentPresentationOverride(MMOEquipmentAttachmentPresentationState.Ready);
+            equipment.SetDirectVisualDefinitions(new[] { visual });
+            var marker = equipment.FindActiveEquipmentVisual(visual.EquipmentSlot);
+            Assert.AreEqual("cc_weapon.r", marker.transform.parent.name);
+            var grip = marker.GetComponent<MMODirectionalWeaponGrip>();
+            Transform model = marker.GetComponentInChildren<MeshFilter>().transform;
+            var idle = twoHands ? combat.TwoHandCombatIdle : combat.CombatIdle;
+            var attack = twoHands ? combat.TwoHandAttack : combat.OneHandAttack;
+            // The sharpened bevel or flat hammer face is on mesh +X after FBX import.
+            for (int frame = 0; frame <= 50; frame++)
+            {
+                idle.SampleAnimation(actor, idle.length * frame / 50f);
+                grip.ApplySocketPose();
+                Assert.Greater(Vector3.Dot(model.right, actor.transform.forward), 0.5f, $"Guard frame {frame}");
+            }
+
+            var animator = actor.GetComponent<Animator>() ?? actor.AddComponent<Animator>();
+            var controller = new AnimatorOverrideController(combat.BaseController);
+            try
+            {
+                controller[MMOPlayerCombatAnimationSet.CombatIdlePlaceholderName] = idle;
+                controller[MMOPlayerCombatAnimationSet.OneHandAttackPlaceholderName] = combat.OneHandAttack;
+                controller[MMOPlayerCombatAnimationSet.TwoHandAttackPlaceholderName] = combat.TwoHandAttack;
+                controller[RPGClone.Animation.MMOCreatureAnimationSet.RunPlaceholderName] =
+                    AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/Player/Animations/Clips/CharacterTest_Run.anim");
+                animator.runtimeAnimatorController = controller;
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                animator.Rebind();
+                animator.SetBool(MMOPlayerCombatAnimationSet.InCombatParameter, true);
+                animator.SetFloat(MMOPlayerCombatAnimationSet.ActionSpeedParameter, 1f);
+                foreach (string layer in new[] { "Base Layer", "Upper Body" })
+                {
+                    int index = animator.GetLayerIndex(layer);
+                    Assert.GreaterOrEqual(index, 0);
+                    animator.SetLayerWeight(animator.GetLayerIndex("Upper Body"), index == 0 ? 0f : 1f);
+                    if (index != 0)
+                    {
+                        animator.SetFloat(RPGClone.Animation.MMOCreatureAnimationSet.MoveSpeedParameter, 1f);
+                        animator.Play(MMOPlayerCombatAnimationSet.LocomotionStatePath, 0, 0f);
+                        animator.Update(0f);
+                    }
+                    Vector3 previous = default;
+                    string state = layer + (twoHands ? ".Attack2H" : ".Attack1H");
+                    animator.Play(state, index, 0f);
+                    // Step through the windup so locomotion advances under the masked swing.
+                    for (int frame = 0; frame <= 26; frame++)
+                    {
+                        animator.Update(frame == 0 ? 0f : 1f / attack.frameRate);
+                        grip.ApplySocketPose();
+                        var point = model.TransformPoint(Vector3.up * (twoHands ? 0.73f : 0.45f));
+                        if (frame > 21)
+                        {
+                            var cut = Vector3.ProjectOnPlane(point - previous, model.up);
+                            Assert.Greater(Vector3.Dot(model.right, cut.normalized), 0.75f, $"{state} frame {frame}");
+                        }
+                        previous = point;
+                    }
+                }
+            }
+            finally
+            {
+                animator.runtimeAnimatorController = null;
+                Object.DestroyImmediate(controller);
+            }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void AttackSwingsFromWindupThroughForwardImpact(bool twoHands)

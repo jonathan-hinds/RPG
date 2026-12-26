@@ -43,6 +43,8 @@ namespace RPGClone.Abilities
         public bool IsAutoAttack => autoAttack;
         public const string ProtectiveStanceId = "warrior_protective_stance";
         public bool IsStance => AbilityId == ProtectiveStanceId;
+        public const string CleansingRainId = "shaman_cleansing_rain";
+        public const string HealingBeamRank2Id = "shaman_healing_beam_rank2";
         public const string MageArmorId = "mage_mage_armor";
         public const string MoltenArmorId = "mage_molten_armor";
         public const int MoltenArmorBonus = 50;

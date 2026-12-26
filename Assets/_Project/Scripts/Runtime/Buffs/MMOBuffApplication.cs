@@ -27,6 +27,8 @@ namespace RPGClone.Buffs
         public bool PreventsMovement;
         public int RestoreHealthTotal;
         public int RestoreManaTotal;
+        public bool IsPeriodicHeal;
+        public int PeriodicHealTotal;
         public int PeriodicDamageTotal;
         public float TickSeconds = 1f;
         public int MaxStacks = 1;
@@ -63,6 +65,8 @@ namespace RPGClone.Buffs
                 DamageTakenAsManaPercent = effect.DamageTakenAsManaPercent,
                 MeleeDamageFromMaximumManaPercent = effect.MeleeDamageFromMaximumManaPercent,
                 PreventsMovement = effect.PreventsMovement,
+                IsPeriodicHeal = effect.IsPeriodicHeal,
+                PeriodicHealTotal = effect.IsPeriodicHeal && source ? effect.CalculateAmount(source.Identity) : 0,
                 PeriodicDamageTotal = effect.EffectType == MMOAbilityEffectType.PeriodicDamage && source != null ? effect.CalculateAmount(source.Identity) : 0,
                 TickSeconds = effect.TickSeconds,
                 MaxStacks = effect.StackLimit,

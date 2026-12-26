@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using RPGClone.Abilities;
+using RPGClone.Characters;
 using RPGClone.Services;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +13,12 @@ namespace RPGClone.UI
         [SerializeField] private bool autoBuild = true;
         [SerializeField] private MMOAbilitySystem abilitySystem;
 
+        private const float TabHeight = 44f;
+        private const float GridTop = TabHeight + 10f;
+        private RectTransform tabBar;
+        private readonly List<Button> tabs = new();
+        private MMOPlayableClass? shownClass;
+        private MMOSpecialization selected;
         private RectTransform abilityGrid;
         private Text emptyText;
 
@@ -72,86 +80,145 @@ namespace RPGClone.UI
 
             MMOStandardWindow window = MMOStandardWindow.Ensure(gameObject, "Spellbook", () => gameObject.SetActive(false));
             RectTransform content = window.ContentRoot;
+            tabBar = window.FindRect("Spellbook Tabs") ?? MMOUiFactory.CreateRect("Spellbook Tabs", content);
+            tabBar.anchorMin = tabBar.pivot = Vector2.up;
+            tabBar.anchorMax = Vector2.one;
+            tabBar.anchoredPosition = Vector2.zero;
+            tabBar.sizeDelta = new Vector2(0f, TabHeight);
 
-            abilityGrid = window.FindRect("Ability Grid");
-            if (abilityGrid == null)
-            {
-                abilityGrid = MMOUiFactory.CreateRect("Ability Grid", content);
-                abilityGrid.anchorMin = new Vector2(0f, 0f);
-                abilityGrid.anchorMax = new Vector2(1f, 1f);
-                abilityGrid.offsetMin = new Vector2(14f, 18f);
-                abilityGrid.offsetMax = new Vector2(-14f, -18f);
-            }
+            abilityGrid = window.FindRect("Ability Grid") ?? MMOUiFactory.CreateRect("Ability Grid", content);
+            emptyText = window.FindText("Empty")
+                ?? MMOUiFactory.CreateText("Empty", content, 13, FontStyle.Italic, TextAnchor.MiddleCenter);
 
-            emptyText = window.FindText("Empty");
-            if (emptyText == null)
-            {
-                emptyText = MMOUiFactory.CreateText("Empty", content, 13, FontStyle.Italic, TextAnchor.MiddleCenter);
-                emptyText.rectTransform.anchorMin = Vector2.zero;
-                emptyText.rectTransform.anchorMax = Vector2.one;
-                emptyText.rectTransform.offsetMin = new Vector2(20f, 20f);
-                emptyText.rectTransform.offsetMax = new Vector2(-20f, -20f);
-            }
-
-            emptyText.text = "No known abilities";
+            MMOWindowStyle.Insets(emptyText.rectTransform, 20, GridTop, 20, 20);
+            emptyText.raycastTarget = false;
             if (MMOWindowStyle.Active)
-                abilityGrid = MMOWindowStyle.List(abilityGrid, 0, 0);
+            {
+                // The scene installer can leave preview rows on the viewport, outside the scrolling list.
+                MMOUiFactory.DestroyChildren(abilityGrid);
+                abilityGrid = MMOWindowStyle.List(abilityGrid, GridTop, 0);
+            }
+            else
+                MMOWindowStyle.Insets(abilityGrid, 10, GridTop, 10, 18);
         }
 
-        private readonly System.Collections.Generic.List<(string id, int skill)> shown = new();
+        private MMOPlayableClass? CurrentClass =>
+            abilitySystem && abilitySystem.TryGetComponent(out MMOCharacterCustomization character)
+                ? character.CharacterClass : null;
+
+        private void BuildTabs(MMOPlayableClass? characterClass)
+        {
+            shownClass = characterClass;
+            selected = MMOSpecialization.General;
+            MMOUiFactory.DestroyChildren(tabBar);
+            tabs.Clear();
+            var categories = MMOAbilitySpecializations.ForClass(characterClass);
+            for (int i = 0; i < categories.Count; ++i)
+            {
+                var category = categories[i];
+                string title = MMOAbilitySpecializations.DisplayName(category);
+                var button = MMOUiFactory.CreateTextButton(title, tabBar, title, Vector2.zero, MMOWindowStyle.Field);
+                var rect = (RectTransform)button.transform;
+                rect.anchorMin = new Vector2((float)i / categories.Count, 0);
+                rect.anchorMax = new Vector2((float)(i + 1) / categories.Count, 1);
+                rect.offsetMin = new Vector2(i == 0 ? 0 : 2, 0);
+                rect.offsetMax = new Vector2(i == categories.Count - 1 ? 0 : -2, 0);
+                button.targetGraphic = button.GetComponent<Image>();
+                MMOWindowStyle.ActionButton(button, false);
+                button.onClick.AddListener(() =>
+                {
+                    if (selected == category) return;
+                    selected = category;
+                    HighlightTab();
+                    Refresh(true);
+                });
+                tabs.Add(button);
+            }
+            HighlightTab();
+        }
+
+        private void HighlightTab()
+        {
+            var categories = MMOAbilitySpecializations.ForClass(shownClass);
+            for (int i = 0; i < tabs.Count; ++i)
+            {
+                bool active = categories[i] == selected;
+                Button button = tabs[i];
+                if (button.targetGraphic is MMOHudGraphic plate)
+                    plate.SetShape(active ? MMOHudGraphic.Shape.Action : MMOHudGraphic.Shape.Button);
+                else
+                    button.image.color = active ? new Color32(32, 80, 85, 255) : MMOWindowStyle.Field;
+                MMOUiFactory.FindButtonLabel(button).color = active ? Color.white : MMOHudStyle.Gold;
+            }
+        }
+
+        private readonly List<(string id, int skill, bool disenchant)> shown = new();
         private Crafting.MMOCrafting professions;
         private Crafting.MMOProfession shownTracking;
-        private int shownAbilities;
+        private readonly List<MMOAbilityDefinition> shownAbilities = new();
 
         private void Update()
         {
             if (!abilitySystem) return;
+            var known = abilitySystem.KnownAbilities;
+            if (shownClass != CurrentClass || shownAbilities.Count != known.Count) { Refresh(); return; }
+            for (int i = 0; i < known.Count; ++i)
+                if (shownAbilities[i] != known[i]) { Refresh(); return; }
+
+            if (selected != MMOSpecialization.General) return;
             if (!professions) professions = abilitySystem.GetComponent<Crafting.MMOCrafting>();
             if (!professions) return;
-            if (shownTracking != professions.Tracked || shownAbilities != abilitySystem.KnownAbilities.Count ||
+            if (shownTracking != professions.Tracked ||
                 shown.Count != professions.Progress.Count) { Refresh(); return; }
             for (int i = 0; i < shown.Count; ++i)
             {
                 var entry = professions.Progress[i];
-                if (shown[i] != (entry.id, entry.skill)) { Refresh(); return; }
+                if (shown[i] != (entry.id, entry.skill, entry.recipes.Contains("disenchant"))) { Refresh(); return; }
             }
         }
 
-        private void Refresh()
+        private void Refresh(bool resetScroll = false)
         {
             BuildIfNeeded();
+            var characterClass = CurrentClass;
+            if (tabs.Count == 0 || shownClass != characterClass)
+            {
+                BuildTabs(characterClass);
+                resetScroll = true;
+            }
             MMOUiFactory.DestroyChildren(abilityGrid);
 
-            int abilityCount = abilitySystem != null ? abilitySystem.KnownAbilities.Count : 0;
+            int next = 0;
+            shownAbilities.Clear();
+            if (abilitySystem)
+            {
+                var known = abilitySystem.KnownAbilities;
+                for (int i = 0; i < known.Count; ++i)
+                    shownAbilities.Add(known[i]);
+            }
             professions = abilitySystem ? abilitySystem.GetComponent<Crafting.MMOCrafting>() : null;
             shown.Clear();
             shownTracking = professions ? professions.Tracked : null;
-            shownAbilities = abilityCount;
-            int next = abilityCount;
-            if (professions)
+            foreach (var ability in shownAbilities)
+                if (ability && MMOAbilitySpecializations.ForAbility(shownClass, ability) == selected)
+                    CreateAbilityButton(ability, next++);
+
+            if (selected == MMOSpecialization.General && professions)
                 foreach (var entry in professions.Progress)
                 {
-                    shown.Add((entry.id, entry.skill));
+                    bool disenchant = entry.recipes.Contains("disenchant");
+                    shown.Add((entry.id, entry.skill, disenchant));
                     var job = Crafting.MMOProfession.FindProfession(entry.id);
                     if (job && entry.skill > 0)
                     {
                         CreateAbilityButton(null, next++, job, entry.skill);
-                        if (job == Crafting.MMOProfession.Enchanting && entry.recipes.Contains("disenchant"))
+                        if (job == Crafting.MMOProfession.Enchanting && disenchant)
                             CreateAbilityButton(null, next++, job, entry.skill, true);
                     }
                 }
+            emptyText.text = $"No known abilities in {MMOAbilitySpecializations.DisplayName(selected)}";
             emptyText.gameObject.SetActive(next == 0);
-            if (MMOWindowStyle.Active) MMOWindowStyle.Height(abilityGrid, ((next + 1) / 2) * 64);
-            for (int i = 0; i < abilityCount; i++)
-            {
-                MMOAbilityDefinition ability = abilitySystem.KnownAbilities[i];
-                if (ability == null)
-                {
-                    continue;
-                }
-
-                CreateAbilityButton(ability, i);
-            }
+            if (MMOWindowStyle.Active) MMOWindowStyle.Height(abilityGrid, ((next + 1) / 2) * 64, resetScroll);
         }
 
         private void CreateAbilityButton(MMOAbilityDefinition ability, int index, Crafting.MMOProfession job = null, int skill = 0, bool disenchant = false)

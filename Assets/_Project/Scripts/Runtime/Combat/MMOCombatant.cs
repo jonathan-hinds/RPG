@@ -290,7 +290,7 @@ namespace RPGClone.Combat
             }
         }
 
-        public void ApplyHeal(MMOCombatant source, MMOAbilityDefinition ability, int amount, bool publishToCombatEventStream = true)
+        public void ApplyHeal(MMOCombatant source, MMOAbilityDefinition ability, int amount, bool publishToCombatEventStream = true, bool periodic = false)
         {
             if (RPGClone.Multiplayer.MMONetcodeSessionService.IsClientOnly && publishToCombatEventStream) return;
             if (!IsAlive || amount <= 0)
@@ -299,23 +299,25 @@ namespace RPGClone.Combat
             }
 
             // A direct heal can shield even a full-health ally. Clients only replay the result.
-            if (publishToCombatEventStream && MMOGameplaySessionService.IsHostAuthority && source && ability &&
+            if (!periodic && publishToCombatEventStream && MMOGameplaySessionService.IsHostAuthority && source && ability &&
                 source.TryGetComponent(out MMOCharacterBuffController healer) &&
                 TryGetComponent(out MMOCharacterBuffController recipient))
                 recipient.ApplyGuardianShieldFrom(healer, ability);
 
             int missingHealth = identity.Health.MaxValue - identity.Health.CurrentValue;
             int appliedAmount = Mathf.Min(missingHealth, amount);
-            if (appliedAmount <= 0)
+            if (appliedAmount > 0)
             {
-                return;
+                identity.Health.SetCurrent(identity.Health.CurrentValue + appliedAmount);
+                Healed?.Invoke(source, this, ability, appliedAmount);
+                if (publishToCombatEventStream)
+                    MMOCombatEventStream.PublishHealResolved(source, this, ability, appliedAmount);
             }
-
-            identity.Health.SetCurrent(identity.Health.CurrentValue + appliedAmount);
-            Healed?.Invoke(source, this, ability, appliedAmount);
-            if (publishToCombatEventStream)
+            // A fully overhealed rain tick still has a visual, without combat text or procs.
+            bool rain = periodic && ability && ability.AbilityId == MMOAbilityDefinition.CleansingRainId;
+            if (rain) Vfx.CleansingRainVfx.Play(transform);
+            if (publishToCombatEventStream && (appliedAmount > 0 || rain))
             {
-                MMOCombatEventStream.PublishHealResolved(source, this, ability, appliedAmount);
                 CombatEventRecord record = CreateCombatEvent(CombatEventType.HealResolved, source, ability);
                 record.healAmount = appliedAmount;
                 MMOCombatEventStream.PublishCombatEvent(record, source, this, ability);
