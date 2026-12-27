@@ -215,11 +215,11 @@ namespace RPGClone.EditorTools
             }
 
             MMOCharacterStats stats = new();
-            stats.Configure(12, 7, 7, 18, 15, 8, 7, 16, 4f, 7f, 2.5f, 3f);
+            stats.Configure(12, 7, 7, 18, 15, 40, 7, 16, 4f, 7f, 2.5f, 3f);
             profile.Configure(
                 "Trog Caster",
                 5,
-                130,
+                94,
                 120,
                 new Color(0.38f, 0.62f, 0.32f),
                 null,

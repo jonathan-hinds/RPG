@@ -17,7 +17,7 @@ MonoBehaviour:
   portrait: {fileID: 0}
   portraitTint: {r: 0.3456, g: 0.58, b: 0.48160002, a: 1}
   maxHealth: 80
-  maxMana: 35
+  maxMana: 100
   faction: 1
   baseStats:
     stamina: 9

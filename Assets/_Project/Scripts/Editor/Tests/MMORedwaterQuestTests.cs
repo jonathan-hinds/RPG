@@ -196,17 +196,19 @@ namespace RPGClone.EditorTests
             var realm=AssetDatabase.LoadAssetAtPath<MMORealmContent>("Assets/Resources/RPGClone/Realm/Content.asset");
             var quests=realm.quests.Where(q=>q.QuestId.StartsWith("redwater_")).ToList();
             Assert.AreEqual(25,quests.Count);
-            Assert.AreEqual(14200,quests.Where(q=>q.QuestId!="redwater_road").Sum(q=>q.Rewards.Experience));
+            Assert.AreEqual(16100,quests.Where(q=>q.QuestId!="redwater_road").Sum(q=>q.Rewards.Experience));
             var equipment=quests.Where(q=>q.Rewards.ChoiceItems.Count>0).ToList();
-            Assert.AreEqual(8,equipment.Count);
+            Assert.AreEqual(9,equipment.Count);
             foreach(var q in equipment)
             {
                 var choices=q.Rewards.ChoiceItems;
-                Assert.AreEqual(3,choices.Count);
+                bool cloaks = q.QuestId == "redwater_c4";
+                Assert.AreEqual(cloaks ? 4 : 3,choices.Count);
+                if (cloaks) Assert.IsTrue(choices.All(item => item.EquipmentSlot == MMOEquipmentSlotType.Back));
                 foreach(var item in choices)
                     Assert.IsTrue(item.Icon && item.EquipmentVisual && realm.items.Contains(item),item.name);
                 foreach(MMOPlayableClass c in System.Enum.GetValues(typeof(MMOPlayableClass)))
-                    Assert.IsTrue(choices.Any(i=>i.ArmorWeight==MMOItemClassCompatibility.GetMaximumArmorWeight(c)
+                    Assert.IsTrue(choices.Any(i=>(cloaks || i.ArmorWeight==MMOItemClassCompatibility.GetMaximumArmorWeight(c))
                         && MMOItemClassCompatibility.CanEquip(i,c)), q.name + " " + c);
             }
             var reached=new HashSet<MMOQuestDefinition>();

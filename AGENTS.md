@@ -16,6 +16,10 @@ This Unity project treats Git as the source of truth. Follow these rules for all
 - If recovering a scene from a temp or backup file, copy it into `Assets/_Recovery`, import/open it in Unity, then save it through Unity so the final scene under `Assets/Scenes` is valid YAML beginning with `%YAML 1.1`.
 - Do not hand-edit large Unity YAML files except for tightly scoped, reviewable repairs such as replacing a known bad GUID with a verified asset GUID.
 
+## Progression and balance
+
+Before changing player growth, combat, abilities, encounters, equipment, loot, quests, training, vendors or professions, read [the level 1–60 standard](Docs/Progression.md) and the relevant [audit and validation cases](Docs/Progression-validation.md). Use the fixed-world budgets as starting estimates. Compare ordinary, outdated and exceptional gear, whole-trip time, XP and copper for solo sessions and parties. Keep runtime, installers, catalogs, character creation, UI and the external Creature Inventory and Build Planner aligned. Document intentional departures and distinguish projections from connected playtests. The currently playable zone is only the beginning of the progression.
+
 ## Multiplayer Parity
 
 - Before changing networking, combat replication, progression, quests, world state, or loot, read and follow `MULTIPLAYER_REMOTE_PARITY.md`.

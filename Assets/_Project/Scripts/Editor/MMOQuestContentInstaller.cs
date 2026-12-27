@@ -69,59 +69,6 @@ namespace RPGClone.EditorTools
             Debug.Log("Installed starter quest content: 4 chains, 12 quests, quest NPCs, world objectives, quest loot, currency rewards, and class-filtered gear rewards.");
         }
 
-        [MenuItem("Tools/RPG Clone/Quests/Install Lucky Copper Coin")]
-        public static void InstallLuckyCopperCoin()
-        {
-            if (SceneManager.GetActiveScene().path != ScenePath)
-            {
-                Debug.LogError($"Open {ScenePath} before installing the Lucky Copper Coin.");
-                return;
-            }
-
-            EnsureFolders();
-            MMOItemDefinition coin = GetOrCreateExperienceConsumable(
-                "Lucky Copper Coin",
-                "lucky_copper_coin",
-                "A lucky coin reserved for testing new abilities and equipment.",
-                1000,
-                20,
-                0);
-
-            string catalogPath = $"{ItemFolder}/Starter_Item_Catalog.asset";
-            MMOItemCatalog catalog = AssetDatabase.LoadAssetAtPath<MMOItemCatalog>(catalogPath);
-            if (catalog == null)
-            {
-                Debug.LogError($"Starter item catalog was not found at {catalogPath}.");
-                return;
-            }
-
-            List<MMOItemDefinition> catalogItems = new(catalog.Items);
-            catalogItems.RemoveAll(item => item != null && item.ItemId == coin.ItemId);
-            catalogItems.Add(coin);
-            catalog.Configure(catalogItems);
-            EditorUtility.SetDirty(catalog);
-
-            GameObject vendorObject = GameObject.Find("Vendor - Quartermaster");
-            MMOVendorNpc vendor = vendorObject != null ? vendorObject.GetComponent<MMOVendorNpc>() : null;
-            if (vendor == null)
-            {
-                Debug.LogError("Quartermaster Grakka was not found in the active scene.");
-                return;
-            }
-
-            List<MMOVendorStockEntry> stock = new(vendor.Stock);
-            stock.RemoveAll(entry => entry?.Item != null && entry.Item.ItemId == coin.ItemId);
-            stock.Insert(0, new MMOVendorStockEntry(coin, 1, 0));
-            vendor.Configure(vendor.VendorId, vendor.DisplayName, vendor.Title, stock, vendor.BuysTrash);
-            EditorUtility.SetDirty(vendor);
-            EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
-
-            AssetDatabase.SaveAssets();
-            EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
-            AssetDatabase.Refresh();
-            Debug.Log("Installed Lucky Copper Coin into the starter item catalog and Quartermaster Grakka's stock.");
-        }
-
         [MenuItem("Tools/RPG Clone/Inventory/Install 8-Slot Bag")]
         public static void InstallEightSlotBag()
         {
@@ -224,14 +171,6 @@ namespace RPGClone.EditorTools
                 "An 8-slot leather bag. Drag it to an empty bag slot or right-click to equip it.",
                 8,
                 625);
-            items.LuckyCopperCoin = GetOrCreateExperienceConsumable(
-                "Lucky Copper Coin",
-                "lucky_copper_coin",
-                "A lucky coin reserved for testing new abilities and equipment.",
-                1000,
-                20,
-                0);
-
             items.BootRewards = CreateGearSet("Trailbreaker's Boots", MMOEquipmentSlotType.Feet, 7, 17, 33);
             items.GloveRewards = CreateGearSet("Razorcrag Grips", MMOEquipmentSlotType.Hands, 6, 16, 30);
             items.ChestRewards = CreateGearSet("Ashguard Vest", MMOEquipmentSlotType.Chest, 10, 25, 48);
@@ -314,34 +253,6 @@ namespace RPGClone.EditorTools
             return item;
         }
 
-        private static MMOItemDefinition GetOrCreateExperienceConsumable(
-            string displayName,
-            string itemId,
-            string description,
-            int experienceReward,
-            int maxStack,
-            int vendorValueCopper)
-        {
-            string path = $"{ItemFolder}/{Sanitize(displayName)}.asset";
-            MMOItemDefinition item = AssetDatabase.LoadAssetAtPath<MMOItemDefinition>(path);
-            if (item == null)
-            {
-                item = ScriptableObject.CreateInstance<MMOItemDefinition>();
-                AssetDatabase.CreateAsset(item, path);
-            }
-
-            item.ConfigureExperienceConsumable(
-                itemId,
-                displayName,
-                description,
-                MMOItemQuality.Common,
-                maxStack,
-                vendorValueCopper,
-                experienceReward);
-            EditorUtility.SetDirty(item);
-            return item;
-        }
-
         private static MMOItemDefinition GetOrCreateGear(string displayName, string itemId, string description, MMOEquipmentSlotType slot, MMOArmorWeight armorWeight, int armor)
         {
             string path = $"{ItemFolder}/{Sanitize(displayName)}.asset";
@@ -387,7 +298,7 @@ namespace RPGClone.EditorTools
                 AssetDatabase.CreateAsset(definition, path);
             }
 
-            definition.Configure(profile, MMOEnemyDisposition.Aggressive, autoAttack, new[] { autoAttack }, 15f, 36f, 0.25f, true, 7f, 2.5f, 5.5f, 1.5f, MMOClassicEnemyPursuitDefaults.StandardChaseSpeed, 2.4f, 65, lootTable);
+            definition.Configure(profile, MMOEnemyDisposition.Aggressive, autoAttack, new[] { autoAttack }, 15f, 36f, 0.25f, true, 7f, 2.5f, 5.5f, 1.5f, MMOClassicEnemyPursuitDefaults.StandardChaseSpeed, 2.4f, MMOExperienceScaling.NormalKillExperience(profile.Level), lootTable);
             EditorUtility.SetDirty(definition);
             return definition;
         }
@@ -695,27 +606,9 @@ namespace RPGClone.EditorTools
             EnsureQuestNpc("Quest Giver - Canyon Scout", "canyon_scout_rakka", "Canyon Scout Rakka", new Vector3(128f, 2f, 55f), new[] { quests.C2, quests.C3 }, friendlyNpcProfile);
             EnsureVendorNpc("Vendor - Quartermaster", "quartermaster_grakka", "Quartermaster Grakka", "General Goods Merchant", new Vector3(-13f, 2f, -128f), new[]
             {
-                new MMOVendorStockEntry(items.LuckyCopperCoin, 1, 0),
                 new MMOVendorStockEntry(items.RazorcragJerky, 1, 16),
                 new MMOVendorStockEntry(items.SpringwaterFlask, 1, 16),
                 new MMOVendorStockEntry(items.BrownLeatherSatchel, 1, 2500),
-                new MMOVendorStockEntry(LoadItem("Recruits_Shortsword"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Recruits_Greatsword"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Recruits_Staff"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Recruits_Shield"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Initiates_Cudgel"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Millwrights_Hammer"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Cleavers_Stone_Maul"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Ashguard_Vest_Cloth"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Valley_Watch_Leggings_Cloth"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Ashguard_Vest_Mail"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Razorcrag_Grips_Mail"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Valley_Watch_Leggings_Mail"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Trailbreaker's_Boots_Mail"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Ashguard_Vest_Leather"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Razorcrag_Grips_Leather"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Valley_Watch_Leggings_Leather"), 1, 0),
-                new MMOVendorStockEntry(LoadItem("Trailbreaker's_Boots_Leather"), 1, 0)
             }, friendlyNpcProfile);
             Physics.SyncTransforms();
 
@@ -899,11 +792,6 @@ namespace RPGClone.EditorTools
             return value.Replace(' ', '_').Replace("(", string.Empty).Replace(")", string.Empty);
         }
 
-        private static MMOItemDefinition LoadItem(string assetName)
-        {
-            return AssetDatabase.LoadAssetAtPath<MMOItemDefinition>($"{ItemFolder}/{assetName}.asset");
-        }
-
         private static string MMOUiFactoryName(MMOEquipmentSlotType slot)
         {
             return slot switch
@@ -929,7 +817,6 @@ namespace RPGClone.EditorTools
             public MMOItemDefinition RazorcragJerky;
             public MMOItemDefinition SpringwaterFlask;
             public MMOItemDefinition BrownLeatherSatchel;
-            public MMOItemDefinition LuckyCopperCoin;
             public MMOItemDefinition[] BootRewards;
             public MMOItemDefinition[] GloveRewards;
             public MMOItemDefinition[] ChestRewards;
@@ -951,8 +838,7 @@ namespace RPGClone.EditorTools
                         WaterGourd,
                         RazorcragJerky,
                         SpringwaterFlask,
-                        BrownLeatherSatchel,
-                        LuckyCopperCoin
+                        BrownLeatherSatchel
                     };
                     AddRange(items, BootRewards);
                     AddRange(items, GloveRewards);

@@ -95,17 +95,17 @@ namespace RPGClone.EditorTools
             return new AbilitySet
             {
                 AutoAttack = GetOrCreateDamageAbility("Auto_Attack", "auto_attack", "Auto Attack", "Repeated weapon swings against a hostile target.", MMOAbilityTargetType.Hostile, true, true, 3f, 0f, 0, 0f, false, false, MMOAbilityAmountSource.WeaponDamage, MMODamageSchool.Physical, 0f, 1f),
-                OrcRacial = GetOrCreateBuffAbility("Orc_Blood_Fury", "orc_blood_fury", "Blood Fury", "Increases attack power and attack speed for a short time.", 120f, 15f, 20, 1.15f, 1.1f, 1f),
+                OrcRacial = GetOrCreateBuffAbility("Orc_Blood_Fury", "orc_blood_fury", "Blood Fury", "Increases attack power and attack speed for a short time.", 120f, 15f, 0, 1.15f, 1.1f, 1f),
                 TrollRacial = GetOrCreateBuffAbility("Troll_Regeneration", "troll_regeneration", "Regeneration", "Greatly increases health regeneration for a short time.", 120f, 10f, 0, 1f, 1f, 4f),
-                Bash = GetOrCreateDamageAbility("Warrior_Bash", "warrior_bash", "Bash", "A close-range shield bash that deals physical damage.", MMOAbilityTargetType.Hostile, false, false, 3f, 8f, 0, 0f, false, false, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 12f, 0.25f),
-                Fireball = GetOrCreateDamageAbility("Mage_Fireball", "mage_fireball", "Fireball", "Hurls a fiery projectile at a hostile target.", MMOAbilityTargetType.Hostile, false, false, 30f, 0f, 20, 2.5f, true, false, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Fire, 24f, 0.85f),
+                Bash = GetOrCreateDamageAbility("Warrior_Bash", "warrior_bash", "Bash", "Strike at close range for physical damage based on attack power and weapon DPS.", MMOAbilityTargetType.Hostile, false, false, 3f, 8f, 0, 0f, false, false, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 3f, 0.1f, 3f),
+                Fireball = GetOrCreateDamageAbility("Mage_Fireball", "mage_fireball", "Fireball", "Hurls a fiery projectile at a hostile target.", MMOAbilityTargetType.Hostile, false, false, 30f, 0f, 20, 2f, true, false, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Fire, 20f, 0.57f),
                 HealingBeam = GetOrCreateHealAbility("Shaman_Healing_Beam", "shaman_healing_beam", "Healing Beam", "Channels restorative energy into a friendly target. Hostile targets redirect the heal to self.", 30f, 0f, 18, 2f, true, true, 30f, 0.8f),
-                Berzerkitis = GetOrCreateBuffAbility("Warrior_Berzerkitis", "warrior_berzerkitis", "Berzerkitis", "Increases attack speed by 50%.", 60f, 15f, 0, 1f, 1.5f, 1f),
+                Berzerkitis = GetOrCreateBuffAbility("Warrior_Berzerkitis", "warrior_berzerkitis", "Berzerkitis", "Increases attack speed by 25%.", 60f, 15f, 0, 1f, 1.25f, 1f),
                 Charge = GetOrCreateChargeAbility("Warrior_Charge", "warrior_charge", "Charge", "Charges a hostile target if a valid path exists, then strikes with physical force.", 25f, 15f, 18f, 2.5f, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 5f, 0.175f),
-                MageArmor = GetOrCreateBuffAbility("Mage_Mage_Armor", "mage_mage_armor", "Mage Armor", "Increases out of combat mana regeneration by 50%.", 0f, 1800f, 0, 1f, 1f, 1f, 1.5f, 0f),
+                MageArmor = GetOrCreateBuffAbility("Mage_Mage_Armor", "mage_mage_armor", "Mage Armor", "Increases natural mana regeneration by 50%. It resumes five seconds after spending mana.", 0f, 1800f, 0, 1f, 1f, 1f, 1.5f, 0f),
                 FireBlast = GetOrCreateDamageAbility("Mage_Fire_Blast", "mage_fire_blast", "Fire Blast", "Blasts a hostile target with instant fire damage.", MMOAbilityTargetType.Hostile, false, false, 20f, 8f, 12, 0f, false, false, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Fire, 18f, 0.45f),
                 WaterShield = GetOrCreateBuffAbility("Shaman_Water_Shield", "shaman_water_shield", "Water Shield", "Absorbs 20% of incoming damage and restores that amount as mana.", 0f, 600f, 0, 1f, 1f, 1f, 1f, 0.2f),
-                LightningBolt = GetOrCreateDamageAbility("Shaman_Lightning_Bolt", "shaman_lightning_bolt", "Lightning Bolt", "Calls down nature damage on a hostile target.", MMOAbilityTargetType.Hostile, false, false, 30f, 0f, 14, 2f, true, false, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Nature, 22f, 0.75f)
+                LightningBolt = GetOrCreateDamageAbility("Shaman_Lightning_Bolt", "shaman_lightning_bolt", "Lightning Bolt", "Calls down nature damage on a hostile target.", MMOAbilityTargetType.Hostile, false, false, 30f, 0f, 14, 1.6f, true, false, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Nature, 18f, 0.46f)
             };
         }
 
@@ -126,10 +126,11 @@ namespace RPGClone.EditorTools
             MMOAbilityAmountSource amountSource,
             MMODamageSchool school,
             float flatAmount,
-            float coefficient)
+            float coefficient,
+            float weaponDpsCoefficient = 0f)
         {
             MMOAbilityEffectDefinition effect = new();
-            effect.Configure(MMOAbilityEffectType.Damage, amountSource, school, flatAmount, coefficient);
+            effect.Configure(MMOAbilityEffectType.Damage, amountSource, school, flatAmount, coefficient, weaponDpsCoefficient);
             MMOAbilityDefinition ability = GetOrCreateAbility(assetName, abilityId, displayName, description, targetType, autoAttack, toggled, range, cooldown, manaCost, castTime, interruptOnMovement, fallbackSelf, new[] { effect });
             ability.SetAnimationStyle(autoAttack || amountSource == MMOAbilityAmountSource.WeaponDamage || (school == MMODamageSchool.Physical && castTime <= 0f)
                 ? MMOAbilityAnimationStyle.WeaponAttack
@@ -279,13 +280,22 @@ namespace RPGClone.EditorTools
             return ability;
         }
 
+        [MenuItem("Tools/RPG Clone/Refresh Class Progression")]
+        private static void RefreshClassProgression()
+        {
+            var definitions = CreateProgression();
+            AssetDatabase.SaveAssetIfDirty(definitions.Warrior);
+            AssetDatabase.SaveAssetIfDirty(definitions.Mage);
+            AssetDatabase.SaveAssetIfDirty(definitions.Shaman);
+        }
+
         private static ProgressionSet CreateProgression()
         {
             return new ProgressionSet
             {
-                Warrior = CreateProgression("Warrior_Level_Progression", CreateStatGrowth(3, 3, 1, 0, 1, 2, 2, 0, 0.35f, 0.55f)),
+                Warrior = CreateProgression("Warrior_Level_Progression", CreateStatGrowth(3, 2, 1, 0, 1, 2, 1, 0, 0.35f, 0.55f)),
                 Mage = CreateProgression("Mage_Level_Progression", CreateStatGrowth(1, 0, 1, 3, 3, 0, 0, 0, 0.05f, 0.1f)),
-                Shaman = CreateProgression("Shaman_Level_Progression", CreateStatGrowth(2, 2, 1, 2, 2, 1, 1, 0, 0.2f, 0.35f))
+                Shaman = CreateProgression("Shaman_Level_Progression", CreateStatGrowth(2, 1, 1, 2, 2, 1, 1, 0, 0.2f, 0.35f))
             };
         }
 
@@ -372,7 +382,7 @@ namespace RPGClone.EditorTools
                 characterClass switch
                 {
                     MMOPlayableClass.Mage => "Mages are pure casters with high intellect growth and Fireball as their ranged damage spell.",
-                    MMOPlayableClass.Shaman => "Shaman mix melee and magic growth and can cast Healing Beam on allies or themselves.",
+                    MMOPlayableClass.Shaman => "Shamans pull with Lightning Bolt, fight in melee and mend wounds with Healing Beam.",
                     _ => "Warriors are pure melee combatants with high stamina, strength, armor, and Bash."
                 },
                 GetTint(race, characterClass),
@@ -380,7 +390,9 @@ namespace RPGClone.EditorTools
                 selectedProgression,
                 racial,
                 classAbility,
-                new[] { abilities.AutoAttack, racial, classAbility });
+                characterClass == MMOPlayableClass.Shaman
+                    ? new[] { abilities.AutoAttack, racial, classAbility, abilities.LightningBolt }
+                    : new[] { abilities.AutoAttack, racial, classAbility });
             EditorUtility.SetDirty(archetype);
             archetype.ConfigureCreationPreview(CreateCreationPreviewEquipment(characterClass, archetype.StartingEquipment));
             return archetype;
@@ -538,7 +550,7 @@ namespace RPGClone.EditorTools
             {
                 MMOPlayableClass.Mage => CreateStats(8, 4, 7, 7, 8, 4, 2, 0, 2f, 4f, 2.4f, 3f),
                 MMOPlayableClass.Shaman => CreateStats(11, 10, 8, 6, 8, 12, 8, 0, 4f, 7f, 2.2f, 3f),
-                _ => CreateStats(14, 14, 9, 4, 8, 22, 12, 0, 5f, 9f, 2.1f, 3f)
+                _ => CreateStats(14, 14, 9, 4, 8, 22, 2, 0, 5f, 9f, 2.1f, 3f)
             };
 
             if (race == MMOPlayableRace.Orc)
@@ -550,8 +562,8 @@ namespace RPGClone.EditorTools
                 stats.AddValues(1, 0, 2, 0, 1, 0, 0, 0, 0f, 0.1f);
             }
 
-            int baseHealth = characterClass == MMOPlayableClass.Mage ? 80 : characterClass == MMOPlayableClass.Shaman ? 105 : 125;
-            int baseMana = characterClass == MMOPlayableClass.Warrior ? 0 : characterClass == MMOPlayableClass.Mage ? 35 : 30;
+            int baseHealth = characterClass == MMOPlayableClass.Mage ? 80 : characterClass == MMOPlayableClass.Shaman ? 95 : 100;
+            int baseMana = characterClass == MMOPlayableClass.Warrior ? 0 : characterClass == MMOPlayableClass.Mage ? 100 : 45;
             profile.Configure($"{race} {characterClass}", 1, baseHealth, baseMana, GetTint(race, characterClass), null, true, MMOEntityFaction.Player, stats);
             EditorUtility.SetDirty(profile);
             return profile;

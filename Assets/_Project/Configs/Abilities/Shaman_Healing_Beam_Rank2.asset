@@ -30,7 +30,7 @@ MonoBehaviour:
   toggled: 0
   range: 30
   cooldownSeconds: 0
-  manaCost: 50
+  manaCost: 36
   manaCostSource: 0
   maximumManaCostPercent: 0
   castTimeSeconds: 2.2

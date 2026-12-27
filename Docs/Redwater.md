@@ -50,15 +50,15 @@ Cinderhook retains eight Outrunners, six Mystics and four Roadmen. The camp keep
 | Mystic | 5 → 9 | 158 → 265 | 47 → 88 | 38 → 68 |
 | Roadman | 6 → 10 | 186 → 320 | 54 → 104 | 42 → 80 |
 
-All four progression assets use the same 16,400 XP total from 7 to 10. Oathfire’s 19 quests list 9,610 base turn-in XP. As a first playtest budget for Redwater, allow about 40% of each level for combat. Count incidental kills and repeat trips toward that share.
+Level 7 to 10 costs 16,400 XP. The 19 Oathfire quests award 10,210 before scaling. Redwater offers 125 for the introduction, 11,600 main and 4,500 optional. The [current route study](Progression-validation.md) models incidental kills, starting surplus and group splits.
 
-| Step | Required XP | Same-level XP per kill | Kills at full credit for about 40% | Remaining turn-in XP |
-|---|---:|---:|---:|---:|
-| 7 → 8 | 4,500 | 125 | 14 | 2,750 |
-| 8 → 9 | 5,400 | 145 | 15 | 3,225 |
-| 9 → 10 | 6,500 | 160 | 16 | 3,940 |
+| Step | Required XP | Same-level normal | Equal kills alone |
+|---|---:|---:|---:|
+| 7 → 8 | 4,500 | 80 | 57 |
+| 8 → 9 | 5,400 | 85 | 64 |
+| 9 → 10 | 6,500 | 90 | 73 |
 
-That leaves 9,915 XP for turn-ins, or about 496 each across 20 quests. Level 10 enemies award 175 base XP. Level differences, party sharing, starting XP and optional kills change actual totals. The global XP curve is unchanged.
+Level 10 normals award 95 at equal level. Keep the same reward for an equivalent fight across families.
 
 ## Verification and playtest
 

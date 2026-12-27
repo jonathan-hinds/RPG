@@ -83,7 +83,7 @@ MonoBehaviour:
     eligibleSpawnIds: []
   startItems: []
   rewards:
-    experience: 600
+    experience: 900
     moneyCopper: 120
     guaranteedItems: []
     choiceItems: []

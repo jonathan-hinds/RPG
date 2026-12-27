@@ -15,7 +15,7 @@ namespace RPGClone.EditorTests
     public class MMOPetrifyTests
     {
         [TestCase("mage_petrify", 10, 30, 2f)]
-        [TestCase("mage_fireball_rank2", 8, 40, 2.7f)]
+        [TestCase("mage_fireball_rank2", 8, 40, 2.4f)]
         public void TrainerUsesPackagedAbility(string id, int level, int cost, float cast)
         {
             var ability = Resources.Load<MMORealmContent>("RPGClone/Realm/Content").FindAbility(id);
@@ -145,9 +145,9 @@ namespace RPGClone.EditorTests
             var second = catalog.FindAbility("mage_fireball_rank2");
             Assert.AreEqual(JsonUtility.ToJson(first.Projectile), JsonUtility.ToJson(second.Projectile));
             Assert.AreSame(first.VisualEffects, second.VisualEffects);
-            Assert.AreEqual(24, first.Effects.Single().FlatAmount);
-            Assert.AreEqual(46, second.Effects.Single().FlatAmount);
-            Assert.AreEqual(1f, second.Effects.Single().Coefficient);
+            Assert.AreEqual(20, first.Effects.Single().FlatAmount);
+            Assert.AreEqual(42, second.Effects.Single().FlatAmount);
+            Assert.AreEqual(.69f, second.Effects.Single().Coefficient);
             Assert.AreEqual(MMODamageSchool.Fire, second.Effects.Single().DamageSchool);
         }
     }

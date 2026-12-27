@@ -697,7 +697,7 @@ namespace RPGClone.Enemies
         {
             int hitCount = Physics.OverlapSphereNonAlloc(
                 transform.position,
-                definition.AggroRadius,
+                definition.AggroRadius + 4f,
                 detectionBuffer,
                 aggroMask,
                 QueryTriggerInteraction.Ignore);
@@ -713,7 +713,8 @@ namespace RPGClone.Enemies
                 }
 
                 float sqrDistance = (candidate.transform.position - transform.position).sqrMagnitude;
-                if (sqrDistance < bestSqrDistance)
+                float radius = Mathf.Max(1f, definition.AggroRadius + Mathf.Clamp(identity.Level - candidate.Level, -4, 4));
+                if (sqrDistance <= radius * radius && sqrDistance < bestSqrDistance)
                 {
                     bestSqrDistance = sqrDistance;
                     bestTarget = candidate;
@@ -870,6 +871,13 @@ namespace RPGClone.Enemies
             agent.isStopped = false;
             navigation.Route(agent, homePosition);
             nextReturnRepathTime = Time.time + chaseRepathInterval;
+        }
+
+        // A failed pull still alerts the creature. Only damage establishes loot credit.
+        private void OnMissed(MMOCombatant source, MMOCombatant target, MMOAbilityDefinition ability)
+        {
+            if (target == combatant && IsAuthorityOwner && !currentTarget && CanReceiveHostileActions &&
+                source && IsValidTarget(source.Identity)) EnterCombat(source.Identity);
         }
 
         private void OnDamaged(MMOCombatant source, MMOCombatant target, MMOAbilityDefinition ability, int amount)
@@ -1312,12 +1320,14 @@ namespace RPGClone.Enemies
 
             if (abilitySystem) abilitySystem.AbilityReleased -= OnEnemyRelease;
             combatant.Damaged -= OnDamaged;
+            combatant.Missed -= OnMissed;
             combatant.DamageDealt -= OnDamageDealt;
             combatant.Died -= OnDied;
             if (subscribe)
             {
                 abilitySystem.AbilityReleased += OnEnemyRelease;
                 combatant.Damaged += OnDamaged;
+                combatant.Missed += OnMissed;
                 combatant.DamageDealt += OnDamageDealt;
                 combatant.Died += OnDied;
             }

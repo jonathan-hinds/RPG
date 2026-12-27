@@ -551,24 +551,28 @@ namespace RPGClone.Abilities
             return remainingSeconds > 0f;
         }
 
+        private const float GlobalCooldown = 1.5f;
+        private float globalReadyTime;
+
+        private bool UsesGlobalCooldown(MMOAbilityDefinition ability) =>
+            identity && identity.Faction == MMOEntityFaction.Player && !ability.IsAutoAttack &&
+            !ability.IsStance && ability.AbilityId is not ("orc_blood_fury" or "troll_regeneration" or "track_herbs");
+
         public float GetCooldownRemaining(MMOAbilityDefinition ability)
         {
-            if (ability == null || !cooldownReadyTimes.TryGetValue(ability, out float readyTime))
-            {
-                return 0f;
-            }
-
-            return Mathf.Max(0f, readyTime - Time.time);
+            if (!ability) return 0;
+            cooldownReadyTimes.TryGetValue(ability, out float ready);
+            if (UsesGlobalCooldown(ability)) ready = Mathf.Max(ready, globalReadyTime);
+            return Mathf.Max(0f, ready - Time.time);
         }
 
         public float GetCooldownNormalized(MMOAbilityDefinition ability)
         {
-            if (ability == null || ability.CooldownSeconds <= 0f)
-            {
-                return 0f;
-            }
-
-            return Mathf.Clamp01(GetCooldownRemaining(ability) / ability.CooldownSeconds);
+            if (!ability) return 0;
+            float own = ability.CooldownSeconds > 0 && cooldownReadyTimes.TryGetValue(ability, out float ready)
+                ? (ready - Time.time) / ability.CooldownSeconds : 0;
+            float global = UsesGlobalCooldown(ability) ? (globalReadyTime - Time.time) / GlobalCooldown : 0;
+            return Mathf.Clamp01(Mathf.Max(own, global));
         }
 
         public void ResetCooldown(MMOAbilityDefinition ability)
@@ -830,7 +834,7 @@ namespace RPGClone.Abilities
 
                 SpendResourceCost(ability);
                 StartCooldown(ability);
-                targetCombatant.ApplyDamage(combatant, ability, chargeEffect.CalculateAmount(identity), damageSchool: chargeEffect.DamageSchool);
+                MMOCombatResolver.ApplyAbilityDamage(combatant, targetCombatant, ability, chargeEffect, chargeEffect.CalculateAmount(identity));
                 return true;
             }
 
@@ -850,16 +854,21 @@ namespace RPGClone.Abilities
             if (manaCost > 0)
             {
                 identity.Mana.SetCurrent(identity.Mana.CurrentValue - manaCost);
+                if (identity.TryGetComponent(out MMOCharacterRegeneration regeneration))
+                    regeneration.RecordManaSpend();
             }
         }
 
         private void StartCooldown(MMOAbilityDefinition ability)
         {
+            // Casts occupy the caster already. Only instant releases start a fresh lock.
+            if (ability && ability.CastTimeSeconds <= 0 && UsesGlobalCooldown(ability))
+                globalReadyTime = Time.time + GlobalCooldown;
             if (ability != null && ability.CooldownSeconds > 0f)
             {
                 float ready = Time.time + ability.CooldownSeconds;
                 cooldownReadyTimes[ability] = ready;
-                // Both ranks use the recovery time of the Bash that landed.
+                // Both ranks use the recovery time of the Bash that was used.
                 if (ability.AbilityId is "warrior_bash" or "warrior_bash_rank2")
                     foreach (var known in startingAbilities)
                         if (known && known.AbilityId is "warrior_bash" or "warrior_bash_rank2")
@@ -901,6 +910,7 @@ namespace RPGClone.Abilities
                     {
                         var buffs = target.GetComponent<MMOCharacterBuffController>() ??
                             target.gameObject.AddComponent<MMOCharacterBuffController>();
+                        if (!MMOCombatResolver.TrySpellContact(combatant, target, ability)) return;
                         buffs.TryPetrify(combatant, ability, effect, UnityEngine.Random.value);
                     }
                     continue;
@@ -940,19 +950,19 @@ namespace RPGClone.Abilities
                     continue;
                 }
 
+                if (ShouldUseWeaponResolution(ability, effect))
+                {
+                    // A missed, dodged or fully blocked strike cannot leave an on-hit bleed.
+                    if (MMOCombatResolver.ApplyWeaponDamage(combatant, target, ability, effect) <= 0 || !target.IsAlive)
+                        break;
+                    continue;
+                }
+
                 int amount = effect.CalculateAmount(identity);
                 if (effect.EffectType == MMOAbilityEffectType.Heal)
-                {
                     target.ApplyHeal(combatant, ability, amount);
-                }
-                else if (ShouldUseWeaponResolution(ability, effect))
-                {
-                    MMOCombatResolver.ApplyWeaponDamage(combatant, target, ability, effect);
-                }
-                else
-                {
-                    MMOCombatResolver.ApplyAbilityDamage(combatant, target, ability, effect, amount);
-                }
+                else if (MMOCombatResolver.ApplyAbilityDamage(combatant, target, ability, effect, amount) <= 0 || !target.IsAlive)
+                    break; // No periodic damage or snare after a miss.
             }
 
             if (appliedTemporaryModifiers || appliedPeriodicEffect)
@@ -1173,7 +1183,7 @@ namespace RPGClone.Abilities
                             out _,
                             CombatActionRequestKind.ChargeImpact))
                     {
-                        charge.TargetCombatant.ApplyDamage(combatant, charge.Ability, amount, damageSchool: charge.Effect.DamageSchool);
+                        MMOCombatResolver.ApplyAbilityDamage(combatant, charge.TargetCombatant, charge.Ability, charge.Effect, amount);
                     }
 
                     ChargeCompleted?.Invoke(this, charge.Ability, charge.Target);
@@ -1401,6 +1411,7 @@ namespace RPGClone.Abilities
                 return;
             }
 
+            if (!MMOCombatResolver.TrySpellContact(combatant, channel.TargetCombatant, channel.Ability)) return;
             channel.TargetCombatant.ApplyDamage(combatant, channel.Ability, amount, damageSchool: effect.DamageSchool, periodic: true);
         }
 

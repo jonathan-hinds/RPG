@@ -160,12 +160,12 @@ namespace RPGClone.EditorTests
             int updates = 0;
             abilities.CastTimingChanged += (_, _, _, _) => updates++;
             combat.ApplyDamage(attacker, null, 1, periodic: true, publishToCombatEventStream: false);
-            Assert.AreEqual(.6f, abilities.CurrentCastNormalized, .001f);
+            Assert.AreEqual(1.5f / fire.CastTimeSeconds, abilities.CurrentCastNormalized, .001f);
             combat.ApplyDamage(attacker, null, 1, publishToCombatEventStream: false);
-            Assert.AreEqual(.4f, abilities.CurrentCastNormalized, .001f);
+            Assert.AreEqual(1f / fire.CastTimeSeconds, abilities.CurrentCastNormalized, .001f);
             combat.ApplyDamage(attacker, null, 1, publishToCombatEventStream: false);
             combat.ApplyDamage(attacker, null, 1, publishToCombatEventStream: false);
-            Assert.AreEqual(.2f, abilities.CurrentCastNormalized, .001f);
+            Assert.AreEqual(.5f / fire.CastTimeSeconds, abilities.CurrentCastNormalized, .001f);
             Assert.AreEqual(2, updates);
         }
 

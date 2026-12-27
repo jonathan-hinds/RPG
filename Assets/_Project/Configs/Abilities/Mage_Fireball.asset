@@ -32,7 +32,7 @@ MonoBehaviour:
   manaCost: 20
   manaCostSource: 0
   maximumManaCostPercent: 0
-  castTimeSeconds: 2.5
+  castTimeSeconds: 2
   channeled: 0
   interruptOnMovement: 1
   castOnSelfWhenFriendlyTargetInvalid: 0
@@ -45,8 +45,8 @@ MonoBehaviour:
   - effectType: 0
     amountSource: 3
     damageSchool: 1
-    flatAmount: 24
-    coefficient: 0.85
+    flatAmount: 20
+    coefficient: 0.57
     durationSeconds: 0
     attackPowerBonus: 0
     attackPowerMultiplier: 1

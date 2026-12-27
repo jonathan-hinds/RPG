@@ -18,12 +18,12 @@ MonoBehaviour:
   experienceGrowthMultiplier: 1.12
   defaultStatGainsPerLevel:
     stamina: 3
-    strength: 3
+    strength: 2
     agility: 1
     intellect: 0
     spirit: 1
     armor: 2
-    attackPower: 2
+    attackPower: 1
     spellPower: 0
     meleeMinDamage: 0.35
     meleeMaxDamage: 0.55

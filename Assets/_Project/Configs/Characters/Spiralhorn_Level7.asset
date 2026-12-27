@@ -16,7 +16,7 @@ MonoBehaviour:
   level: 7
   portrait: {fileID: 0}
   portraitTint: {r: 0.73, g: 0.48, b: 0.23, a: 1}
-  maxHealth: 220
+  maxHealth: 151
   maxMana: 0
   faction: 3
   baseStats:
@@ -25,11 +25,11 @@ MonoBehaviour:
     agility: 19
     intellect: 3
     spirit: 9
-    armor: 22
+    armor: 147
     attackPower: 29
     spellPower: 0
-    meleeMinDamage: 9
-    meleeMaxDamage: 14
+    meleeMinDamage: 11
+    meleeMaxDamage: 16
     meleeAttackSpeed: 2.3
     meleeRange: 3.2
   selectable: 1

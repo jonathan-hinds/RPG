@@ -20,11 +20,11 @@ Each row opens when all the main quests in its prerequisite rows have been turne
 | F · Furnace | D | Glass in the Ash, Douse the Signal | A Better Lens |
 | G · Cinderhook lodge | E and F | The Men Behind the Toll, The Next Three Wagons | — |
 
-The 18 main quests award 9,700 base XP. The six side trips add 4,500. Level 7 to 10 takes 16,400 XP, so kills matter. Record level and XP at each return to town, especially before the Furnace and after the last two turn-ins. Compare a solo route with a party where kill XP is split. The [original route model](Redwater-quest-review.md) gives projections for each party size.
+The 18 main quests award 11,600 base XP. The six side trips add 4,500. Level 7 to 10 takes 16,400 XP, so kills matter. Record level and XP at each return to town, especially before the Furnace and after the last two turn-ins. Compare a solo route with a party where kill XP is split. Compare the [current route projections](Progression-validation.md) for solo, duo and five players.
 
 ## Reward choices
 
-Armor values below are in cloth, leather and mail order. Every equipment quest offers all three. A Driver’s Last Delivery guarantees a Brown Leather Satchel.
+Armor values below are in cloth, leather and mail order. Each body armor quest offers all three. The Long Patrol instead offers a choice of four cloaks. A Driver’s Last Delivery guarantees a Brown Leather Satchel.
 
 | Quest | Reward | Armor | What changes |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Armor values below are in cloth, leather and mail order. Every equipment quest o
 
 ## Multiplayer checks
 
-Use a matching protocol 13 dedicated realm and client. In Unity, **Tools → RPG Clone → Dedicated → Validate World Quests** checks quest references in the open Highlands scene.
+Use a matching protocol 46 dedicated realm and client for this revision. In Unity, **Tools → RPG Clone → Dedicated → Validate World Quests** checks quest references in the open Highlands scene.
 
 - On a fresh attempt, revisit a mill, a vent and a battle plan after relogging. Each should stay checked off. Two characters can copy the same order independently. Old attempts with partial numeric progress retain their counters for that attempt.
 - Check the approach to the last two battle plans and the command cache on foot. Ground-level sightlines exist, but the navigation mesh has a gap on the approach from Redwater.

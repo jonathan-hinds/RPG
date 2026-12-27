@@ -1,0 +1,27 @@
+character,level,target,upgrades,wins,trials,meanSeconds,contact,meanHp,maxHp,meanManaUsed,meanEnemyHp,enemyMaxHp
+Orc_Warrior,1,Wolf,Starter,256,256,12.2,83.8%,76.0,100,0.0,0.0,60
+Orc_Warrior,1,Boar,Starter,256,256,13.8,83.8%,72.1,100,0.0,0.0,66
+Orc_Warrior,1,Bristleback,Starter,256,256,17.4,82.7%,62.9,100,0.0,0.0,76
+Orc_Warrior,1,Orjin,Starter,82,256,26.0,70.1%,4.3,100,0.0,12.8,92
+Orc_Warrior,1,Orjin_Level5,Starter,0,256,20.6,69.4%,0.0,100,0.0,61.3,109
+Troll_Warrior,1,Orjin_Level5,Starter,0,256,20.8,69.4%,0.0,100,0.0,65.3,109
+Orc_Warrior,3,Orjin_Level5,Starter,254,256,23.9,82.2%,55.2,160,0.0,0.1,109
+Orc_Warrior,5,Orjin_Level5,Starter,256,256,18.6,85.5%,143.7,220,0.0,0.0,109
+Orc_Warrior,5,Ogre,Starter,256,256,24.1,84.7%,95.3,220,0.0,0.0,145
+Orc_Warrior,8,Boar_Level8,Starter,256,256,25.9,86.3%,149.5,310,0.0,0.0,173
+Orc_Warrior,10,Ash_Canyon_Level10,Starter,256,256,30.6,84.7%,126.2,370,0.0,0.0,211
+Orc_Warrior,5,Ogre,tusknotch_saber cartside_shield ashguard_vest_mail,256,256,17.1,84.4%,152.4,230,0.0,0.0,145
+Orc_Warrior,8,Boar_Level8,quarry_sledge scaleguard_hauberk,256,256,13.6,86.2%,255.6,330,0.0,0.0,173
+Orc_Warrior,10,Ash_Canyon_Level10,bellfoundry_maul last_stand_hauberk,256,256,15.2,85.7%,313.0,420,0.0,0.0,211
+Orc_Warrior,10,Ash_Canyon_Level10,bristleback_officers_saber gatekeepers_aegis last_stand_hauberk,256,256,17.3,84.9%,304.1,420,0.0,0.0,211
+Orc_Mage,1,Wolf,Starter,256,256,4.2,93.7%,74.6,80,61.6,0.0,60
+Troll_Mage,1,Boar,Starter,256,256,6.1,94.7%,69.6,80,80.5,0.0,66
+Orc_Mage,1,Orjin_Level5,Starter,26,256,15.6,69.9%,3.5,80,99.9,28.6,109
+Orc_Mage,5,Ogre,Starter,254,256,13.6,96.7%,55.1,120,156.2,0.0,145
+Orc_Mage,10,Ash_Canyon_Level10,stormglass_tunic ashreaders_staff,256,256,9.6,95.8%,108.5,170,199.4,0.0,211
+Orc_Shaman,1,Wolf,Starter,256,256,14.6,85.1%,64.2,95,14.6,0.0,60
+Troll_Shaman,1,Boar,Starter,256,256,18.8,84.5%,60.9,95,17.7,0.0,66
+Orc_Shaman,1,Orjin_Level5,Starter,0,256,25.0,68.4%,0.0,95,32.0,67.5,109
+Orc_Shaman,5,Orjin_Level5,briarwood_club cartside_shield,256,256,20.1,86.2%,119.2,195,16.5,0.0,109
+Orc_Shaman,8,Boar_Level8,quarry_sledge,256,256,16.1,87.0%,145.9,235,19.3,0.0,173
+Orc_Shaman,10,Ash_Canyon_Level10,ashguard_crusher gatekeepers_aegis,256,256,19.4,86.0%,172.4,295,27.8,0.0,211

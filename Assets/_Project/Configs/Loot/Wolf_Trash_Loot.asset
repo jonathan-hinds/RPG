@@ -117,3 +117,35 @@ MonoBehaviour:
     maxEnemyLevel: 2
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 11be4cbcb5ca67e44b880c7456128a9b, type: 2}
+    dropChance: 0.015
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 7
+    maxEnemyLevel: 7
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 1bbdc64e94310404f827f5e38ed17078, type: 2}
+    dropChance: 0.015
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 8
+    maxEnemyLevel: 8
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: c4a16ddb06c397348972d741eb105427, type: 2}
+    dropChance: 0.015
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 9
+    maxEnemyLevel: 9
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 6660fbc8eba441546a82a5fef787ee03, type: 2}
+    dropChance: 0.015
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 7
+    maxEnemyLevel: 7
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0

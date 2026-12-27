@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Abilities.MMOAbilityDefinition
   abilityId: warrior_bash
   displayName: Bash
-  description: A close-range shield bash that deals physical damage.
+  description: Strike at close range for physical damage based on attack power and weapon DPS.
   icon: {fileID: 21300000, guid: a448bd99a18a3584799ec322e01beeb4, type: 3}
   targetType: 2
   autoAttack: 0
@@ -35,8 +35,9 @@ MonoBehaviour:
   - effectType: 0
     amountSource: 2
     damageSchool: 0
-    flatAmount: 12
-    coefficient: 0.25
+    flatAmount: 3
+    coefficient: 0.1
+    weaponDpsCoefficient: 3
     durationSeconds: 0
     attackPowerBonus: 0
     attackPowerMultiplier: 1

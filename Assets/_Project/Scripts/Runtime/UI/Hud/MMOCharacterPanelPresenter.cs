@@ -299,7 +299,7 @@ namespace RPGClone.UI
                 rotate.onClick.AddListener(() => model.Rotate(side * 30));
             }
             Stats("Base Stats", "ATTRIBUTES", "Strength\nAgility\nStamina\nIntellect\nSpirit\nArmor (own Lv)\nBlock", 0, baseStatsValuesText);
-            Stats("Combat Stats", "COMBAT", "Attack power\nDamage\nSpeed\nSpell damage\nSpell healing\nCritical strike\nDodge", 208, combatStatsValuesText);
+            Stats("Combat Stats", "COMBAT", "Attack power\nMelee hit\nSpeed\nSpell damage\nSpell healing\nCritical strike\nDodge", 208, combatStatsValuesText);
 
             void Stats(string key, string caption, string names, float x, Text values)
             {
@@ -480,8 +480,10 @@ namespace RPGClone.UI
                 return string.Empty;
             }
 
-            MMOWeaponSnapshot weapon = MMOCombatResolver.GetWeaponSnapshot(character);
-            return $"{stats.AttackPower}\n{weapon.MinDamage:0}-{weapon.MaxDamage:0}\n{MMOCombatResolver.GetAttackSpeed(character):0.00}\n{stats.SpellDamage}\n{stats.HealingPower}\n{stats.CriticalStrikeChance:0.0}%\n{stats.DodgeChance:0.0}%";
+            var weapon = MMOCombatResolver.PreviewSwing(character, coefficient: MMOCombatResolver.OutgoingDamageMultiplier(character));
+            int bonus = character.TryGetComponent(out RPGClone.Buffs.MMOCharacterBuffController buffs)
+                ? buffs.CalculateMeleeAttackBonusDamage() : 0;
+            return $"{stats.AttackPower}\n{weapon.Minimum + bonus}-{weapon.Maximum + bonus}\n{MMOCombatResolver.GetAttackSpeed(character):0.00}\n{stats.SpellDamage}\n{stats.HealingPower}\n{stats.CriticalStrikeChance:0.0}%\n{stats.DodgeChance:0.0}%";
         }
     }
 }

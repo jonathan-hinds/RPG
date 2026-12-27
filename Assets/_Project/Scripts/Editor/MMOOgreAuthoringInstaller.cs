@@ -216,8 +216,8 @@ namespace RPGClone.EditorTools
         {
             MMOCharacterProfile profile = LoadOrCreate<MMOCharacterProfile>(ProfilePath);
             MMOCharacterStats stats = new();
-            stats.Configure(18, 22, 6, 3, 7, 22, 24, 0, 8f, 13f, 2.8f, 3.2f);
-            profile.Configure("Ogre", 5, 200, 0, new Color(0.48f, 0.68f, 0.34f), null, true, MMOEntityFaction.Hostile, stats);
+            stats.Configure(18, 22, 6, 3, 7, 84, 24, 0, 14f, 21f, 2.8f, 3.2f);
+            profile.Configure("Ogre", 5, 145, 0, new Color(0.48f, 0.68f, 0.34f), null, true, MMOEntityFaction.Hostile, stats);
             EditorUtility.SetDirty(profile);
 
             MMOLootTable lootTable = LoadOrCreate<MMOLootTable>(LootPath);

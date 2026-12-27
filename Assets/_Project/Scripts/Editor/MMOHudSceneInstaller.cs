@@ -114,7 +114,7 @@ namespace RPGClone.EditorTools
             {
                 Player = GetOrCreateProfile("Player", "Player", 1, 140, 100, new Color(0.18f, 0.38f, 0.75f), MMOEntityFaction.Player, CreateStats(14, 12, 11, 10, 10, 20, 12, 0, 5f, 8f, 2f, 3f)),
                 FriendlyNpc = GetOrCreateProfile("Friendly NPC", "Razorcrag Scout", 4, 120, 90, new Color(0.95f, 0.66f, 0.22f), MMOEntityFaction.Friendly, CreateStats(12, 9, 12, 11, 10, 12, 8, 4, 3f, 6f, 2.2f, 3f)),
-                HostileCreature = GetOrCreateProfile("Hostile Creature", "Bristleback", 3, 90, 45, new Color(0.72f, 0.18f, 0.16f), MMOEntityFaction.Hostile, CreateStats(9, 11, 8, 4, 5, 8, 10, 0, 4f, 7f, 2.4f, 3f)),
+                HostileCreature = GetOrCreateProfile("Hostile Creature", "Bristleback", 3, 76, 0, new Color(0.72f, 0.18f, 0.16f), MMOEntityFaction.Hostile, CreateStats(9, 11, 8, 4, 5, 36, 10, 0, 5f, 8f, 2.4f, 3f)),
                 TrainingDummy = GetOrCreateProfile("Training Dummy", "Training Dummy", 1, 180, 0, new Color(0.34f, 0.22f, 0.13f), MMOEntityFaction.Hostile, CreateStats(18, 1, 1, 1, 1, 0, 0, 0, 1f, 1f, 2f, 3f))
             };
         }

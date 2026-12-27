@@ -11,6 +11,7 @@ namespace RPGClone.Multiplayer
     [Serializable] public sealed class MMOMailStack
     {
         public string item;
+        public bool Retired => item == CharacterSelection.MMOCharacterSaveData.RetiredTestCoin;
         public int slot, quantity;
     }
 
@@ -182,6 +183,8 @@ namespace RPGClone.Multiplayer
             if (parcel == null || parcel.id != command.id || !parcel.HasContents || index < -2 ||
                 index >= parcel.stacks.Length || (index == -2 && parcel.copper == 0))
                 throw new InvalidOperationException("Nothing left to collect.");
+            if (parcel.cod > 0 && Array.Exists(parcel.stacks, entry => entry.Retired))
+                throw new InvalidOperationException("Return this parcel. It contains a retired test item.");
             if (parcel.cod > 0 && (!command.flag || command.quantity != parcel.cod || wallet.Copper < parcel.cod))
                 throw new InvalidOperationException("Confirm the C.O.D. price and check your funds.");
             int coins = index < 0 ? parcel.copper : 0;
@@ -191,6 +194,7 @@ namespace RPGClone.Multiplayer
             {
                 if (index != -1 && i != index) continue;
                 var entry = parcel.stacks[i];
+                if (entry.Retired) continue; // Consume the attachment in the same committed take.
                 var item = catalog.FindItem(entry.item);
                 if (!item || entry.quantity < 1 || entry.quantity > item.MaxStackSize || item.ItemType == MMOItemType.Quest)
                     throw new InvalidOperationException("Cannot resolve this parcel.");

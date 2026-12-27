@@ -756412,9 +756412,6 @@ MonoBehaviour:
   displayNameOverride: Dren Packstrap
   title: General Goods
   stock:
-  - item: {fileID: 11400000, guid: eb7d340a3de5a2a458f7b3250453e381, type: 2}
-    quantity: 1
-    priceCopper: 0
   - item: {fileID: 11400000, guid: 64e8f12602b3d9f4e88b59c0e51d220a, type: 2}
     quantity: 1
     priceCopper: 16
@@ -756424,57 +756421,6 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: 8cd35ccd954df2246a964425152d14ee, type: 2}
     quantity: 1
     priceCopper: 2500
-  - item: {fileID: 11400000, guid: 9d146e485a7802446838f24183575d5c, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 3c9fdb45d073dd94aa1d69a1a8c3b983, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: e45a133a181a7a5438a282e0311edf3a, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: ab0ec82b84bb8bd43b00c412a0dbb620, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 326308fea69a7ca41995a089a5bc5be7, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: e0dce1f3300d42541bb5571a226732d3, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 4ea4c09a90b35294d8fc1cbd4217d439, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 59e3098987740d44c85edce444e450f8, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 5ac5024d1d564144e9d2c50f56a2f337, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 6300c8f1e8e79344ab3f24b34fde5c0e, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 0a9a9f66032dca244aa662525bd0deae, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 360f3d9b64b0e1d4eadd09fe5bd08c55, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: c1cc0a9f3c2783c42aedeb673daff08f, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 3d377abd44eaf11448105138510afa0f, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 1c7af54dbd8412e4dab49867c1eac580, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 4d3f8739520be7747bdc30fb5f3f8513, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: e41139562aeb4034b8816b4663f76275, type: 2}
-    quantity: 1
-    priceCopper: 0
   buysTrash: 1
   interactionDistance: 5
   interactionMask:
@@ -2338049,9 +2337995,6 @@ MonoBehaviour:
   displayNameOverride: Quartermaster Grakka
   title: General Goods Merchant
   stock:
-  - item: {fileID: 11400000, guid: eb7d340a3de5a2a458f7b3250453e381, type: 2}
-    quantity: 1
-    priceCopper: 0
   - item: {fileID: 11400000, guid: 64e8f12602b3d9f4e88b59c0e51d220a, type: 2}
     quantity: 1
     priceCopper: 16
@@ -2338061,57 +2338004,6 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: 8cd35ccd954df2246a964425152d14ee, type: 2}
     quantity: 1
     priceCopper: 2500
-  - item: {fileID: 11400000, guid: 9d146e485a7802446838f24183575d5c, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 3c9fdb45d073dd94aa1d69a1a8c3b983, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: e45a133a181a7a5438a282e0311edf3a, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: ab0ec82b84bb8bd43b00c412a0dbb620, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 326308fea69a7ca41995a089a5bc5be7, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: e0dce1f3300d42541bb5571a226732d3, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 4ea4c09a90b35294d8fc1cbd4217d439, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 59e3098987740d44c85edce444e450f8, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 5ac5024d1d564144e9d2c50f56a2f337, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 6300c8f1e8e79344ab3f24b34fde5c0e, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 0a9a9f66032dca244aa662525bd0deae, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 360f3d9b64b0e1d4eadd09fe5bd08c55, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: c1cc0a9f3c2783c42aedeb673daff08f, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 3d377abd44eaf11448105138510afa0f, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 1c7af54dbd8412e4dab49867c1eac580, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: 4d3f8739520be7747bdc30fb5f3f8513, type: 2}
-    quantity: 1
-    priceCopper: 0
-  - item: {fileID: 11400000, guid: e41139562aeb4034b8816b4663f76275, type: 2}
-    quantity: 1
-    priceCopper: 0
   buysTrash: 1
   interactionDistance: 5
   interactionMask:

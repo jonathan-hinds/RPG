@@ -17,8 +17,7 @@ MonoBehaviour:
   displayName: Orc Shaman
   raceDescription: Orcs are forceful frontline fighters. Blood Fury increases attack
     power and attack speed for a short time.
-  classDescription: Shaman mix melee and magic growth and can cast Healing Beam on
-    allies or themselves.
+  classDescription: Shamans pull with Lightning Bolt, fight in melee and mend wounds with Healing Beam.
   modelTint: {r: 0.4072, g: 0.5352, b: 0.4676, a: 1}
   startingProfile: {fileID: 11400000, guid: 7102b540003832f4bb802574c54a5cfc, type: 2}
   progression: {fileID: 11400000, guid: 67c3d9d542442c14396475ba295412bb, type: 2}
@@ -28,6 +27,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3c1aade4e9bf68c4c9c6ac4e85e35f96, type: 2}
   - {fileID: 11400000, guid: 21d7995c67e74da40b728c99626c6f50, type: 2}
   - {fileID: 11400000, guid: 9fb6ae801310b1241af686c8059f4ef2, type: 2}
+  - {fileID: 11400000, guid: 854fdc991eefb9b4a9d5c9cfd6a1e3ec, type: 2}
   startingInventoryItems: []
   startingEquipment:
   - {fileID: 11400000, guid: 6d87c5f87772b6c4ba02636d794f8efa, type: 2}

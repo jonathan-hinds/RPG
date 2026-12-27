@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36c86b9860fba74499c875bfa8a887e9, type: 3}
+  m_Name: lockpin_mace
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Inventory.MMOItemDefinition
+  itemId: lockpin_mace
+  displayName: Lockpin Mace
+  description: Built around a pin from the toll gate.
+  itemType: 3
+  quality: 2
+  icon: {fileID: 21300000, guid: 46bbcc53eb1f6ee48952493e9a70887d, type: 3}
+  maxStackSize: 1
+  vendorValueCopper: 16
+  containerSlotCount: 0
+  consumableType: 0
+  restoreHealthAmount: 0
+  restoreManaAmount: 0
+  experienceRewardAmount: 0
+  consumeDurationSeconds: 10
+  requiresStationary: 1
+  brewEffect: 0
+  equipmentSlot: 16
+  armorWeight: 0
+  requiredLevel: 8
+  statBonuses:
+    stamina: 0
+    strength: 0
+    agility: 0
+    intellect: 1
+    spirit: 0
+    armor: 0
+    attackPower: 0
+    spellPower: 0
+    spellDamage: 0
+    healingPower: 2
+    meleeMinDamage: 0
+    meleeMaxDamage: 0
+    meleeAttackSpeed: 2
+    meleeRange: 3
+  equipmentVisual: {fileID: 11400000, guid: b2bcbf43aeb6e184da4f37f68eec5492, type: 2}
+  weaponType: 4
+  weaponMinDamage: 9
+  weaponMaxDamage: 14
+  weaponSpeedSeconds: 2.55
+  shieldBlockValue: 0
+  allowedClasses: 0000000002000000
+  wellFedBonus: 0
+  mealEffect: 0
+  wandSchool: 0

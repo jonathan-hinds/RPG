@@ -1,6 +1,6 @@
 # Redwater • The missing wagons
 
-**Review draft · Levels 7–10 · No content added to the game**
+**Historical proposal for levels 7–10.** See [current rewards and route projections](Progression-validation.md) for the implemented version.
 
 I’d offer **24 quests across seven trips**. Eighteen tell the story. Six let players explore farther, catch up on XP, or earn something useful. A solo player who fights through the camps should reach 10 around the last turn-in. A player who slips past guards should have interesting work left to do.
 

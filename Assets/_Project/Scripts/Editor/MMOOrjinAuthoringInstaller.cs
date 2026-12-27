@@ -130,18 +130,18 @@ namespace RPGClone.EditorTools
             string id = sun ? "SunscaleOrjin" : "Orjin";
             string suffix = level == 4 || level == 7 ? "" : "_Level" + level;
             var profile = CloneOrLoad<MMOCharacterProfile>("Assets/_Project/Configs/Characters/Wolf.asset", $"Assets/_Project/Configs/Characters/{id}{suffix}.asset");
-            var stats = new MMOCharacterStats(); int hp, xp;
+            var stats = new MMOCharacterStats(); int hp;
             switch (level)
             {
-                case 4: stats.Configure(12, 15, 15, 3, 6, 12, 17, 0, 5.5f, 9.5f, 2.3f, 3.1f); hp = 140; xp = 75; break;
-                case 5: stats.Configure(14, 17, 16, 3, 7, 15, 20, 0, 6.5f, 11f, 2.3f, 3.1f); hp = 165; xp = 90; break;
-                case 7: stats.Configure(18, 22, 19, 3, 9, 22, 29, 0, 9f, 14f, 2.3f, 3.2f); hp = 220; xp = 125; break;
-                case 8: stats.Configure(21, 25, 21, 3, 10, 26, 33, 0, 10.5f, 16.5f, 2.3f, 3.2f); hp = 255; xp = 145; break;
+                case 4: stats.Configure(12, 15, 15, 3, 6, 52, 17, 0, 8, 11, 2.3f, 3.1f); hp = 92; break;
+                case 5: stats.Configure(14, 17, 16, 3, 7, 106, 20, 0, 10, 14, 2.3f, 3.1f); hp = 109; break;
+                case 7: stats.Configure(18, 22, 19, 3, 9, 199, 29, 0, 13, 18, 2.3f, 3.2f); hp = 142; break;
+                case 8: stats.Configure(21, 25, 21, 3, 10, 253, 33, 0, 15, 20, 2.3f, 3.2f); hp = 162; break;
                 default: throw new ArgumentOutOfRangeException(nameof(level));
             }
             profile.Configure(sun ? "Sunscale Orjin" : "Orjin", level, hp, 0, sun ? new Color(.75f, .26f, .13f) : new Color(.35f, .55f, .17f), null, true, MMOEntityFaction.Hostile, stats); EditorUtility.SetDirty(profile);
             var enemy = CloneOrLoad<MMOEnemyDefinition>("Assets/_Project/Configs/Enemies/Wolf_Aggressive.asset", $"Assets/_Project/Configs/Enemies/{id}{suffix}_Aggressive.asset");
-            var e = new SerializedObject(enemy); e.FindProperty("characterProfile").objectReferenceValue = profile; e.FindProperty("experienceReward").intValue = xp; e.FindProperty("lootTable").objectReferenceValue = loot; e.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(enemy); return enemy;
+            var e = new SerializedObject(enemy); e.FindProperty("characterProfile").objectReferenceValue = profile; e.FindProperty("experienceReward").intValue = RPGClone.Quests.MMOExperienceScaling.NormalKillExperience(level); e.FindProperty("lootTable").objectReferenceValue = loot; e.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(enemy); return enemy;
         }
 
         private static MMOLootTable CreateLoot(string id, bool sun)

@@ -70,14 +70,15 @@ namespace RPGClone.EditorTests
             Assert.IsTrue(MMOSessionCombatAuthority.RequiresHostResolution(stance));
             Assert.IsTrue(stance.Icon && stance.IsToggled && stance.IsStance);
             Assert.AreEqual(MMOAbilityTargetType.Self,stance.TargetType);
-            Assert.AreEqual(23,bash.Effects.Single().FlatAmount);
-            Assert.AreEqual(.25f,bash.Effects.Single().Coefficient);
-            Assert.AreEqual(10,bash.CooldownSeconds);
+            Assert.AreEqual(5,bash.Effects.Single().FlatAmount);
+            Assert.AreEqual(.1f,bash.Effects.Single().Coefficient);
+            Assert.AreEqual(4f,bash.Effects.Single().WeaponDpsCoefficient);
+            Assert.AreEqual(8,bash.CooldownSeconds);
             var first = Resources.Load<MMORealmContent>("RPGClone/Realm/Content").FindAbility("warrior_bash");
             system.LearnAbility(first);
             typeof(MMOAbilitySystem).GetMethod("StartCooldown",Methods).Invoke(system,new object[]{bash});
             Assert.AreEqual(system.GetCooldownRemaining(bash),system.GetCooldownRemaining(first),.01f);
-            Assert.Greater(system.GetCooldownRemaining(bash),9);
+            Assert.Greater(system.GetCooldownRemaining(bash),7);
         }
 
         [Test]

@@ -15,8 +15,9 @@ namespace RPGClone.Quests
 
     public static class MMOExperienceScaling
     {
-        private const float GreenQuestExperienceMultiplier = 0.8f;
-        private const float GrayQuestExperienceMultiplier = 0.1f;
+        // Authored rewards express difficulty relative to a normal kill at the enemy's own level.
+        public static int NormalKillExperience(int level) => 45 + 5 * Mathf.Max(1, level);
+
         private const float HigherLevelMobExperiencePerLevel = 0.05f;
         private const float MaxHigherLevelMobExperienceMultiplier = 1.2f;
 
@@ -86,26 +87,22 @@ namespace RPGClone.Quests
                 return 0;
             }
 
-            MMOContentDifficulty difficulty = GetDifficulty(playerLevel, questLevel);
-            float multiplier = difficulty switch
-            {
-                MMOContentDifficulty.Gray => GrayQuestExperienceMultiplier,
-                MMOContentDifficulty.Green => GreenQuestExperienceMultiplier,
-                _ => 1f
-            };
-
-            return Mathf.Max(0, Mathf.RoundToInt(baseExperience * multiplier));
+            // Long chains can be handed in together without an abrupt penalty at the green boundary.
+            int overdue = Mathf.Max(0, playerLevel - questLevel - 5);
+            int percent = Mathf.Max(10, 100 - 20 * overdue);
+            return Mathf.RoundToInt(baseExperience * (percent / 100f));
         }
 
         public static int CalculateMobExperience(MMOEnemyDefinition enemy, MMOCharacterIdentity player)
         {
-            if (enemy == null || player == null || enemy.ExperienceReward <= 0)
-            {
-                return 0;
-            }
+            return enemy && player ? CalculateMobExperience(enemy.ExperienceReward, player.Level, enemy.Level) : 0;
+        }
 
-            int playerLevel = Mathf.Max(1, player.Level);
-            int enemyLevel = Mathf.Max(1, enemy.Level);
+        public static int CalculateMobExperience(int reward, int playerLevel, int enemyLevel)
+        {
+            if (reward <= 0) return 0;
+            playerLevel = Mathf.Max(1, playerLevel);
+            enemyLevel = Mathf.Max(1, enemyLevel);
             if (enemyLevel <= GetGrayLevel(playerLevel))
             {
                 return 0;
@@ -123,7 +120,9 @@ namespace RPGClone.Quests
                 multiplier = Mathf.Min(MaxHigherLevelMobExperienceMultiplier, 1f + levelDifference * HigherLevelMobExperiencePerLevel);
             }
 
-            return Mathf.Max(0, Mathf.RoundToInt(enemy.ExperienceReward * Mathf.Max(0f, multiplier)));
+            // Assess the level gap once. Named and elite rewards keep their authored premium.
+            float quality = reward / (float)NormalKillExperience(enemyLevel);
+            return Mathf.Max(0, Mathf.RoundToInt(NormalKillExperience(playerLevel) * quality * multiplier));
         }
 
         private static int GetGrayLevel(int playerLevel)

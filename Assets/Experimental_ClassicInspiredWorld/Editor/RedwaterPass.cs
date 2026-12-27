@@ -43,9 +43,10 @@ namespace ClassicStudy
             {
                 var p = enemy.transform.position;
                 var def = enemy.Definition;
+                // The realm hydrates health from the profile at spawn. Scene previews can predate tuning.
                 var identity = enemy.GetComponent<MMOCharacterIdentity>();
                 if (!def || !def.CharacterProfile || !identity || identity.Profile != def.CharacterProfile ||
-                    identity.Level != def.Level || identity.Health.MaxValue != def.CharacterProfile.MaxHealth ||
+                    identity.Level != def.Level || def.CharacterProfile.MaxHealth <= 0 ||
                     def.Level < 7 || def.Level > 10 || def.ExperienceReward <= 0)
                     throw new InvalidOperationException($"Check Redwater profile on {enemy.name} at {p}.");
 
@@ -57,7 +58,7 @@ namespace ClassicStudy
                 var corners = path.corners;
                 float distance = corners.Zip(corners.Skip(1), Vector3.Distance).Sum();
                 report.WriteLine(FormattableString.Invariant(
-                    $"{enemy.transform.parent.name}\t{enemy.SpawnId}\t{def.name}\t{def.Level}\t{identity.Health.MaxValue}\t{def.ExperienceReward}\t{p.x:F1}\t{p.z:F1}\t{distance:F1}"));
+                    $"{enemy.transform.parent.name}\t{enemy.SpawnId}\t{def.name}\t{def.Level}\t{def.CharacterProfile.MaxHealth}\t{def.ExperienceReward}\t{p.x:F1}\t{p.z:F1}\t{distance:F1}"));
             }
             Debug.Log($"Validated {enemies.Length} Redwater encounters. Routes saved to {file}");
         }

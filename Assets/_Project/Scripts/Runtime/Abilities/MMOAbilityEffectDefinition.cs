@@ -1,5 +1,6 @@
 using System;
 using RPGClone.Characters;
+using RPGClone.Combat;
 using UnityEngine;
 
 namespace RPGClone.Abilities
@@ -12,6 +13,7 @@ namespace RPGClone.Abilities
         [SerializeField] private MMODamageSchool damageSchool = MMODamageSchool.Physical;
         [SerializeField, Min(0f)] private float flatAmount = 1f;
         [SerializeField, Min(0f)] private float coefficient = 1f;
+        [SerializeField, Min(0f)] private float weaponDpsCoefficient;
         [SerializeField, Min(0f)] private float durationSeconds;
         [SerializeField, Min(0)] private int attackPowerBonus;
         [SerializeField, Min(0.1f)] private float attackPowerMultiplier = 1f;
@@ -34,6 +36,7 @@ namespace RPGClone.Abilities
         public MMODamageSchool DamageSchool => damageSchool;
         public float FlatAmount => flatAmount;
         public float Coefficient => coefficient;
+        public float WeaponDpsCoefficient => weaponDpsCoefficient;
         public bool IsPeriodicHeal => effectType == MMOAbilityEffectType.Heal && durationSeconds > 0f;
         public float DurationSeconds => durationSeconds;
         public int AttackPowerBonus => attackPowerBonus;
@@ -63,6 +66,15 @@ namespace RPGClone.Abilities
             return power * coefficient;
         }
 
+        // Instant attacks and bleeds use the weapon's listed DPS. Their AP term is already explicit.
+        private float AttackPowerAmount(MMOCharacterIdentity caster)
+        {
+            float amount = caster.Stats.AttackPower * coefficient;
+            if (weaponDpsCoefficient <= 0f) return amount;
+            var weapon = MMOCombatResolver.GetWeaponSnapshot(caster);
+            return amount + weaponDpsCoefficient * (weapon.MinDamage + weapon.MaxDamage) * .5f / weapon.SpeedSeconds;
+        }
+
         public int CalculateAmount(MMOCharacterIdentity caster)
         {
             MMOCharacterStats stats = caster != null ? caster.Stats : null;
@@ -72,8 +84,8 @@ namespace RPGClone.Abilities
             {
                 amount += amountSource switch
                 {
-                    MMOAbilityAmountSource.WeaponDamage => stats.RollMeleeWeaponDamage() * coefficient,
-                    MMOAbilityAmountSource.AttackPower => stats.AttackPower * coefficient,
+                    MMOAbilityAmountSource.WeaponDamage => MMOCombatResolver.RollSwing(caster, coefficient),
+                    MMOAbilityAmountSource.AttackPower => AttackPowerAmount(caster),
                     MMOAbilityAmountSource.SpellPower => SpellPowerBonus(stats),
                     _ => 0f
                 };
@@ -93,12 +105,9 @@ namespace RPGClone.Abilities
                 switch (amountSource)
                 {
                     case MMOAbilityAmountSource.WeaponDamage:
-                        stats.GetMeleeWeaponDamageRange(out float weaponMinimum, out float weaponMaximum);
-                        minimum += weaponMinimum * coefficient;
-                        maximum += weaponMaximum * coefficient;
-                        break;
+                        return MMOCombatResolver.CalculateWeaponDamageRange(caster, this);
                     case MMOAbilityAmountSource.AttackPower:
-                        minimum += stats.AttackPower * coefficient;
+                        minimum += AttackPowerAmount(caster);
                         maximum = minimum;
                         break;
                     case MMOAbilityAmountSource.SpellPower:
@@ -118,13 +127,15 @@ namespace RPGClone.Abilities
             MMOAbilityAmountSource newAmountSource,
             MMODamageSchool newDamageSchool,
             float newFlatAmount,
-            float newCoefficient)
+            float newCoefficient,
+            float newWeaponDpsCoefficient = 0f)
         {
             effectType = newEffectType;
             amountSource = newAmountSource;
             damageSchool = newDamageSchool;
             flatAmount = Mathf.Max(0f, newFlatAmount);
             coefficient = Mathf.Max(0f, newCoefficient);
+            weaponDpsCoefficient = Mathf.Max(0f, newWeaponDpsCoefficient);
             meleeDamageFromMaximumManaPercent = 0f;
             preventsMovement = false;
             harmfulEffect = effectType == MMOAbilityEffectType.Damage || effectType == MMOAbilityEffectType.PeriodicDamage;
@@ -269,9 +280,10 @@ namespace RPGClone.Abilities
             MMODamageSchool newDamageSchool,
             float newFlatAmount,
             float newCoefficient,
-            int newStackLimit)
+            int newStackLimit,
+            float newWeaponDpsCoefficient = 0f)
         {
-            Configure(MMOAbilityEffectType.PeriodicDamage, newAmountSource, newDamageSchool, newFlatAmount, newCoefficient);
+            Configure(MMOAbilityEffectType.PeriodicDamage, newAmountSource, newDamageSchool, newFlatAmount, newCoefficient, newWeaponDpsCoefficient);
             durationSeconds = Mathf.Max(0.1f, newDurationSeconds);
             tickSeconds = Mathf.Max(0.1f, newTickSeconds);
             stackLimit = Mathf.Max(1, newStackLimit);

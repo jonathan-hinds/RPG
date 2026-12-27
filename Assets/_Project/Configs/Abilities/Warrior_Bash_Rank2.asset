@@ -22,13 +22,14 @@ MonoBehaviour:
     impactOffset: {x: 0, y: 0, z: 0}
   abilityId: warrior_bash_rank2
   displayName: Bash (Rank 2)
-  description: A close-range shield bash that deals physical damage.
+  description: Strike at close range for physical damage based on attack power and
+    weapon DPS.
   icon: {fileID: 21300000, guid: a448bd99a18a3584799ec322e01beeb4, type: 3}
   targetType: 2
   autoAttack: 0
   toggled: 0
   range: 3
-  cooldownSeconds: 10
+  cooldownSeconds: 8
   manaCost: 0
   manaCostSource: 0
   maximumManaCostPercent: 0
@@ -45,8 +46,9 @@ MonoBehaviour:
   - effectType: 0
     amountSource: 2
     damageSchool: 0
-    flatAmount: 23
-    coefficient: 0.25
+    flatAmount: 5
+    coefficient: 0.1
+    weaponDpsCoefficient: 4
     durationSeconds: 0
     attackPowerBonus: 0
     attackPowerMultiplier: 1

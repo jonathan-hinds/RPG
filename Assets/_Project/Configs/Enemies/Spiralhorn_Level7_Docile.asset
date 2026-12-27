@@ -30,7 +30,7 @@ MonoBehaviour:
   walkSpeed: 1.65
   chaseSpeed: 8.7
   stoppingDistance: 2.2
-  experienceReward: 125
+  experienceReward: 80
   lootTable: {fileID: 11400000, guid: 8f744fca4a7683c4382e9a6db2d59c09, type: 2}
   lootedCorpseDespawnSeconds: 2.5
   emptyCorpseDespawnSeconds: 6

@@ -38,7 +38,7 @@ MonoBehaviour:
     flatAmount: 0
     coefficient: 0
     durationSeconds: 15
-    attackPowerBonus: 20
+    attackPowerBonus: 0
     attackPowerMultiplier: 1.15
     attackSpeedMultiplier: 1.1
     healthRegenMultiplier: 1

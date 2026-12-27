@@ -15,8 +15,8 @@ namespace RPGClone.EditorTests
         static MMOAbilityDefinition Spell(string id) =>
             Resources.Load<MMORealmContent>("RPGClone/Realm/Content").FindAbility(id);
 
-        [TestCase("shaman_healing_beam_rank2", 8, 50, 2.2f)]
-        [TestCase("shaman_cleansing_rain", 9, 60, 0f)]
+        [TestCase("shaman_healing_beam_rank2", 8, 36, 2.2f)]
+        [TestCase("shaman_cleansing_rain", 9, 42, 0f)]
         public void ShamanTrainerOffersPackagedFriendlyHeals(string id, int level, int mana, float cast)
         {
             var spell = Spell(id);

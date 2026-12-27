@@ -1,0 +1,727 @@
+definition,spawn,area,x,z,equalLevelNeighbors,twoBelowNeighbors,twoAboveNeighbors,neighborRoamEnvelope,bothRoamEnvelopes
+AshGeneral_Aggressive,4189b7481f984780888494703bb6c98e,Last picket,418,2511,0,0,0,0,1
+Ash_Canyon_Aggressive,0989a4a1ebf1477db5846a3ecc4d8c5e,Ash cut,1797,789,0,0,0,1,2
+Ash_Canyon_Aggressive,18379b08250f475a9a7e24e373bbb0be,Ash cut,1886,768,0,0,0,1,2
+Ash_Canyon_Aggressive,1b204dd67c404a6b9768df204cfe0b84,Ash cut,1854,781,0,1,0,1,2
+Ash_Canyon_Aggressive,6d39bad08d9c42a495ec9b7aba139ece,Ash cut,1829,790,0,0,0,0,2
+Ash_Canyon_Aggressive,8c78edef6e8941069f7e4c414d8e8ac7,Ash cut,1921,768,0,0,0,0,1
+Ash_Canyon_Aggressive,976a1e67af544f2990f4c4b7be925c7f,Ash cut,1902,781,0,0,0,1,2
+Ash_Canyon_Aggressive,9c607aed18584723a865af5ccebaa273,Ash cut,1955,781,0,0,0,0,0
+Ash_Canyon_Aggressive,baeb6980efaf4c94bed46a08dd4200a9,Ash cut,1761,811,0,0,0,0,1
+Ash_Canyon_Aggressive,d42ffb9173c441eb8ff49c8b54d2a340,Ash cut,1780,799,0,0,0,1,2
+Ash_Canyon_Aggressive,ede253ff07f74231994b864d75ad4a13,Ash cut,1869,787,0,1,0,1,2
+Ash_Canyon_Aggressive,f00e2a7be38340bf90924e38fdff1b65,Ash cut,1809,811,0,0,0,0,2
+Ash_Canyon_Level10_Aggressive,1a06d2e750074a2f89971c9529657215,Furnace,402,1323,0,0,0,0,2
+Ash_Canyon_Level10_Aggressive,3de32e987e1346f5bac8d37160188812,Furnace,378.558,1315.405,0,0,0,0,2
+Ash_Canyon_Level10_Aggressive,aa7d49e0ddd64fb098347d1243893ad0,Chamber sentries,356,1320,0,0,0,0,1
+Ash_Canyon_Level9_Aggressive,1f049d48af3b444aa8be7d44afef9882,Furnace,423,1316,0,0,0,1,2
+Ash_Canyon_Level9_Aggressive,25895c54adc64fe483b240253f1d17a6,Furnace,446,1315,0,0,0,0,1
+Ash_Canyon_Level9_Aggressive,f6ee9c3018d54119b35669c3a107cf0c,Furnace,463,1340,0,0,0,0,0
+Boar_Aggressive,03bf9cf22fb8418aa1fef99f41ecf7a5,Hide meadows,2253.96,496.18,0,0,0,0,0
+Boar_Aggressive,08604c9a2c1f448d9c7a26088757f791,Hide meadows,2326.95,392.42,0,0,0,0,0
+Boar_Aggressive,122f372205604871ad7994711e25283f,South meadows,2488.38,529.48,0,0,0,0,0
+Boar_Aggressive,1ce0f25db1d9413fb4f887979aa6631d,Hide meadows,2269.17,458.31,0,0,0,0,0
+Boar_Aggressive,218d2d9c7daf46a49a7070571e9c54c6,Rune foothills,1654.3,481,0,0,0,0,0
+Boar_Aggressive,29b267c4877c4a9bb3a7d5872146fe2e,Hide meadows,2151.98,506.39,0,0,0,0,0
+Boar_Aggressive,38beaf30b52e4dc281dc3d457cbd991c,South meadows,2029.81,329.8,0,0,0,0,0
+Boar_Aggressive,40c97a68726340c4aae9e665c6f74884,Hide meadows,2369.2,561.37,0,0,0,0,0
+Boar_Aggressive,4462db79001f4837bb3401ae6a708c9c,Hide meadows,2274.9,582.94,0,0,0,0,0
+Boar_Aggressive,4d981b268c5f434195693431d0bdb6e8,Rune foothills,1570.86,408.55,0,0,0,0,0
+Boar_Aggressive,529714aee43d4a39abad065e94a06b08,Rune foothills,1535.3,420.3,0,0,0,0,0
+Boar_Aggressive,5b10641d07614a5e84627ad4c5aa6e63,Hide meadows,2234.17,436.47,0,0,0,0,0
+Boar_Aggressive,6b542228a90c43a09791c0f8726d6941,Hide meadows,2326.92,555.75,0,0,0,0,0
+Boar_Aggressive,98c260bae2ae4cc0a23a5f8782890f7e,Rune foothills,1903.73,348.53,0,0,0,0,0
+Boar_Aggressive,a6a046691ca84f45bbb021bb5664663c,Hide meadows,2274.36,528.5,0,0,0,0,0
+Boar_Aggressive,abe4e9b79c9b453aa3c7e35329a4bfba,Hide meadows,2147.17,422.27,0,0,0,0,0
+Boar_Aggressive,ac0d158086f74340812485b0477d7cdf,Rune foothills,1922.1,544.2,0,0,0,0,0
+Boar_Aggressive,b2ac2475ab154c4faf2fc10d382f60f0,Hide meadows,2293.49,482.77,0,0,0,0,0
+Boar_Aggressive,dcca37edeebe4f968f97c0a0521a07f6,South meadows,2001.52,339.37,0,0,0,0,0
+Boar_Aggressive,de97e3aac9f04e308a9ac3698aeeda02,Hide meadows,2198.89,469.88,0,0,0,0,0
+Boar_Aggressive,f48ba542a58249a7a65d26c07bd2d8b2,Rune foothills,1697.61,481.5,0,0,0,0,0
+Boar_Aggressive,f80cd9da40c648dcb6962b9c3e67f77f,Hide meadows,2376,444,0,0,0,0,0
+Boar_Level4_Aggressive,394f07f0542945f59237151f3e1d0ccf,Long return,1741.63,1210.51,0,0,0,0,1
+Boar_Level4_Aggressive,3fee63a6cddd45bd9f69525629dc80ae,Orchard steppe,1761.22,1841.42,0,0,0,0,0
+Boar_Level4_Aggressive,5c2847bea10a412b880f576cf1958acb,Long return,2136.36,1743.89,0,0,0,0,0
+Boar_Level4_Aggressive,6ac8cca3ee1b4f1fb8e2368f3b7aad25,Long return,2182.57,1759.21,0,0,0,0,0
+Boar_Level4_Aggressive,8466aac554a3455a91f2c50c4e808dd4,Long return,1735.81,1619.31,0,0,0,0,0
+Boar_Level4_Aggressive,9b66f45cb8a440759879a26700d90935,East den,2067,708,0,0,0,0,0
+Boar_Level4_Aggressive,b69e2ef61d6b446dacd6bea0439ec3f3,Long return,2211.25,1736.4,0,0,0,0,0
+Boar_Level4_Aggressive,bbb0141ab41e4f8f80546ae828f0df46,Ash slopes,1743,708,0,0,0,0,0
+Boar_Level4_Aggressive,d07ff9ba56be4813b754bd63bc88a625,East den,2284.7,877.11,0,0,0,0,0
+Boar_Level4_Aggressive,d48d7fd6c7cc426287673f557550da2c,Long return,2193,1140,0,0,0,0,0
+Boar_Level4_Aggressive,e2ade5cd05c54c23a5f7097db1d0b2f7,Orchard steppe,2051.72,1806.21,0,0,0,0,0
+Boar_Level5_Aggressive,056292015a624057b81218ebd33e4980,Orchard,2258.79,2121.32,0,0,0,0,0
+Boar_Level5_Aggressive,070983cdf8d64d6bbab65000ff3dde9d,Orchard steppe,1869,1716,0,0,0,0,0
+Boar_Level5_Aggressive,084162c34a4041c3b8e5f017053e0fc6,Long return,2814.98,1453.86,0,0,0,0,0
+Boar_Level5_Aggressive,0b7f075f7c9a4861b74c9d190337a27a,Dry falls ridge,374.27,2120.5,0,0,0,0,0
+Boar_Level5_Aggressive,1026544fd5ea4413bf2d6f316c2ee0e8,North watch,1825.43,2850.53,0,0,0,0,1
+Boar_Level5_Aggressive,13f0279bcab64967a2a3aed351cf3ec2,Vault ridges,1194.83,2276.36,0,0,0,0,0
+Boar_Level5_Aggressive,17eb963c4f944e0ba98a8e02b9680289,North watch,2166,2436,0,0,0,0,0
+Boar_Level5_Aggressive,18df54aa1d6443e291de2860a4eb26e5,Dry falls ridge,672,2067,0,0,0,0,0
+Boar_Level5_Aggressive,2de49e876d1a438eb55f37038d417917,Orchard,2520.01,2309.04,0,0,0,0,0
+Boar_Level5_Aggressive,30f40bffa85a47b38105ece5b64c51b3,Vault ridges,968.02,2380.74,0,0,0,0,0
+Boar_Level5_Aggressive,32c06e8f5b93405ebf8a6c45767f8652,Long return,1988.04,1572.65,0,0,0,0,0
+Boar_Level5_Aggressive,33be9bd5502d49f1a89f25d4d1208d2f,Breach flats,617.35,2830.78,0,0,0,0,0
+Boar_Level5_Aggressive,33dc1ccbebb644ecabe1b5110d6ff47e,North watch,1825.26,2380.96,0,0,0,0,0
+Boar_Level5_Aggressive,35636bbdec9645a993dceaa7bb566148,Breach flats,673.96,2255.58,0,0,0,0,0
+Boar_Level5_Aggressive,362251645f7346ed9e657d43ad2e2e9f,Long return,2696.08,1724.85,0,0,0,0,0
+Boar_Level5_Aggressive,3625e26a66ce4a2d979542c1cb90764e,North watch,2355.58,2393.02,0,0,0,0,0
+Boar_Level5_Aggressive,3d89b663594d4ef59a61d866ae22fa2a,Vault ridges,1371.62,2436.16,0,0,0,0,0
+Boar_Level5_Aggressive,408c42c82e0c4b2286290c134180935f,North watch,1969.26,2743.49,0,0,0,0,0
+Boar_Level5_Aggressive,452a9ab8080a4ad5babb406892772ce0,Orchard,2595.99,2409.54,0,0,0,0,0
+Boar_Level5_Aggressive,4a82c14f99254838bb3d1d61654cc537,Breach flats,321,2733,0,0,0,0,0
+Boar_Level5_Aggressive,4ad142a69070402787d0e405df131266,North watch,1995,2517,0,0,0,0,0
+Boar_Level5_Aggressive,506b542011424986a52454f8611b8b08,Dry falls ridge,444.32,1885.78,0,0,0,0,0
+Boar_Level5_Aggressive,5bda407075ef4bef876c7cbe74da758b,Orchard,2479.1,2288.87,0,0,0,0,0
+Boar_Level5_Aggressive,618432d7cd794a7082460d4d0eea6cd8,Orchard,2577.28,2097.86,0,0,0,0,0
+Boar_Level5_Aggressive,623d81a40db242f9ba1c43e7bf89304e,Breach flats,392.74,2398.45,0,0,0,0,1
+Boar_Level5_Aggressive,6243cb6adc9349aa94a2557ab369849a,North watch,1788,2256,0,0,0,0,0
+Boar_Level5_Aggressive,624f8bfedd7e4509b71811c74e15518b,Breach flats,725.12,2303.05,0,0,0,0,0
+Boar_Level5_Aggressive,693d86782c3e4f2db862d3bcfe994a7c,Long return,1751.87,1187.71,0,0,0,0,1
+Boar_Level5_Aggressive,6bdda84183e04926ae682f4a7464e5f6,Mill country,2839.41,1843.57,0,0,0,0,0
+Boar_Level5_Aggressive,6be8454f3e82468295c7f2553b922864,Dry falls ridge,457.13,1923.12,0,0,0,0,1
+Boar_Level5_Aggressive,741c05a1f5b34e028f950ca7cd2f623a,North watch,1842,2562,0,0,0,0,0
+Boar_Level5_Aggressive,7a5a6c1e58c74adf96b36a14ac9ce430,Breach flats,710.43,2274.39,0,0,0,0,1
+Boar_Level5_Aggressive,7baa741c92fb4abc845055acf91c8cd2,Orchard steppe,1554,2085,0,0,0,0,0
+Boar_Level5_Aggressive,801efa0101a540e5be1c0651f9962edc,North watch,2276.49,2461.55,0,0,0,0,0
+Boar_Level5_Aggressive,81586bee74624c3786f9c3fe0f3a37bf,Breach flats,734.24,2275.94,0,0,0,0,1
+Boar_Level5_Aggressive,81afe95de55749a5bdeb24d0f3867518,Vault ridges,1167,2418,0,0,0,0,1
+Boar_Level5_Aggressive,846a171344ab4a308343ef7fafc108e2,Orchard,2531.33,1965.86,0,0,0,0,0
+Boar_Level5_Aggressive,850e6d0a37234544aa2b9f3fb99c5823,North watch,2031,2193,0,0,0,0,0
+Boar_Level5_Aggressive,869c1cd1fd5f439d854714f8d8ff7138,Vault ridges,1187.42,2446.53,0,0,0,0,0
+Boar_Level5_Aggressive,86cc9a5dff3e42c1a5aa277e075e687f,Vault ridges,1625.95,2283.64,0,0,0,0,0
+Boar_Level5_Aggressive,8b2250e38fd1499a85431d00c3014759,Vault ridges,1501.48,2338.71,0,0,0,0,0
+Boar_Level5_Aggressive,8e8f63bb48af4cb2b33a34b3a77d4fd2,North watch,1958.69,2715.23,0,0,0,0,0
+Boar_Level5_Aggressive,937458e1beee4e82adc67200d2ec0fe9,Long return,2174.45,1434.84,0,0,0,0,0
+Boar_Level5_Aggressive,951c347bb49e4b9ea331fc3d1fd795dd,Orchard,2700.41,1967.63,0,0,0,0,0
+Boar_Level5_Aggressive,99836fd5690744cf8500892c9f89fcd5,North watch,2355,2580,0,0,0,0,0
+Boar_Level5_Aggressive,9a7b1ee9d15b4db0afa6e360e3e766ae,Vault ridges,1032,2598,0,0,0,0,0
+Boar_Level5_Aggressive,9b4f1b09d3844820abd3afde0f53ad84,Vault ridges,1534.97,2320.23,0,0,0,0,0
+Boar_Level5_Aggressive,9f01b0bb67a3420ba72a610e18423774,Long return,2668.08,1749.72,0,0,0,0,0
+Boar_Level5_Aggressive,a8f672588b8d4018b584649bc8aee5bf,North watch,2317.89,2443.34,0,0,0,0,0
+Boar_Level5_Aggressive,af4db11e2ba3484e826dcdc8fc52b08d,Orchard,2587.23,2307.27,0,0,0,0,0
+Boar_Level5_Aggressive,b1ecfa02febf42a2b0f874ac3ed244b1,Breach flats,419.31,2579.48,0,0,0,0,0
+Boar_Level5_Aggressive,b2ade2b0ae8e439aa2bb902f384d2509,Long return,1697.33,1228.26,0,0,0,0,0
+Boar_Level5_Aggressive,b347ae0e7fa34efeba4c84fb90101715,Vault ridges,1634.59,2236.32,0,0,0,0,0
+Boar_Level5_Aggressive,b6050091309b497fa577dd944446029d,Breach flats,312,2301,0,0,0,0,0
+Boar_Level5_Aggressive,b94425e0d9824e7bb5092c0f061e0667,North watch,2330.25,2408.34,0,0,0,0,0
+Boar_Level5_Aggressive,bbc3f1101ef64068b03258b5b2544664,Breach flats,528,2292,0,0,0,0,0
+Boar_Level5_Aggressive,c915381605e34c228a2fcf47c2e46a2a,Vault ridges,1455.76,2640.86,0,0,0,0,0
+Boar_Level5_Aggressive,caddd8d1543b434ab2d42d678d862dbc,Mill country,2733,2067,0,0,0,0,0
+Boar_Level5_Aggressive,d12e161750c74f95bbe4c77e7fb07653,Vault ridges,1347.43,2420.29,0,0,0,0,0
+Boar_Level5_Aggressive,db49a35f6c284f81a5518d32e2e8f568,Long return,1988.46,1617.51,0,0,0,0,0
+Boar_Level5_Aggressive,dbb0e6af377b433c8d41e2b9dc7af8f1,Dry falls ridge,480.26,1931.99,0,0,0,0,1
+Boar_Level5_Aggressive,dc657de308fc45689bfa1b2336827818,Orchard steppe,1749.64,1803.27,0,0,0,0,0
+Boar_Level5_Aggressive,de93b0c02e3b4693b3f6abd7d45a22bb,Long return,2632.62,1751.22,0,0,0,0,0
+Boar_Level5_Aggressive,e5d209927535491ab7219e33881c32fd,Orchard,2553.1,2049.22,0,0,0,0,0
+Boar_Level5_Aggressive,ed1b13027ba74246b953abc92bbd1087,Long return,1733.02,1167.25,0,0,0,0,0
+Boar_Level5_Aggressive,ed28cce9c4dd4d0cbfcfb31a87a09d74,Orchard,2386.8,2110.81,0,0,0,0,0
+Boar_Level5_Aggressive,f465a30b6f32406d830e5835a97acd00,Orchard,2603.74,1976.63,0,0,0,0,0
+Boar_Level5_Aggressive,f4b083f46b7f48c9ba8e08fa4bbc1a6f,Long return,2031.48,1600.76,0,0,0,0,0
+Boar_Level5_Aggressive,f7c6bd443a6a4c7e82fde94e1ab8fd5d,Long return,2159.72,1781.26,0,0,0,0,0
+Boar_Level5_Aggressive,f87332a74c604023beddc42840f38a5c,Vault ridges,1149.48,2435,0,0,0,0,1
+Boar_Level5_Aggressive,fb865ea954ef44e782af1d9b36fea6e4,Vault ridges,1147.76,2471.61,0,0,0,0,0
+Boar_Level5_Aggressive,fd9ae425bb944e6984b176c063f2c824,Orchard steppe,2037.76,1771,0,0,0,0,0
+Boar_Level5_Aggressive,fda5f9506d714786914af368ec76390f,Orchard,2395.86,2176.21,0,0,0,0,0
+Boar_Level5_Aggressive,fe32311b08f043cb917224f2ba67330a,Long return,2706.96,1299.33,0,0,0,0,0
+Boar_Level7_Aggressive,04336a7b1b0645a48f263281dd09cea6,Tusk flats,783.32,971.19,0,0,0,0,0
+Boar_Level7_Aggressive,112d742aed49447f8922e580168b5613,Tusk plains,1077,1005,0,0,0,0,0
+Boar_Level7_Aggressive,12ba1182f0724116ad861dc13a7cc5d7,Tusk plains,916.77,1175.45,0,0,0,0,0
+Boar_Level7_Aggressive,288e5cdbddd34ea6908af01ef44a2474,Tusk plains,952.9,1177.94,0,0,0,0,0
+Boar_Level7_Aggressive,31d3f642e3ce4cd0904a1a581de75f7c,Pass country,1275,933,0,0,0,0,0
+Boar_Level7_Aggressive,546262a459334d588d8e6899a5dd2c8e,Redwater range,1176,1347,0,0,0,0,0
+Boar_Level7_Aggressive,69528250214e415f887ebfa65fc39a64,Tusk flats,869.95,1013.6,0,0,0,0,0
+Boar_Level7_Aggressive,87d8237c72f04321af19fbb6185b672a,Tusk flats,868.83,916.92,0,0,0,0,0
+Boar_Level7_Aggressive,97548539cc5548f2a434c66dbe6c66d8,Pass country,1516.84,1096.99,0,0,0,0,0
+Boar_Level7_Aggressive,ab03013efde744a19ccfa9e1895dbacc,Tusk plains,966.52,1212.44,0,0,0,0,0
+Boar_Level7_Aggressive,f8f0f00faaf748488d6e144604704887,Tusk plains,913.02,1130.62,0,0,0,0,0
+Boar_Level8_Aggressive,02f1e6a33cd64d569b58b5c9b4594229,Tusk flats,764.97,1017.12,0,0,0,0,0
+Boar_Level8_Aggressive,16335a8c216d49d7a0648ed2289c86d5,Redwater range,1221,1473,0,0,0,0,0
+Boar_Level8_Aggressive,1c89a25ebfe74d3f8bb3869a30cca18c,Dry wash,751.73,1098.5,0,0,0,0,0
+Boar_Level8_Aggressive,29d6b0114c874cbf830e5bbb67dbe491,Dry wash,636.28,1096.15,0,0,0,0,0
+Boar_Level8_Aggressive,2f8176cbb96d475f8e0511cd992fcd2d,Tusk flats,744.27,985.23,0,0,0,0,0
+Boar_Level8_Aggressive,30b0d2f6ed354b10918519fdf66167ee,Tusk flats,577.56,899.68,0,0,0,0,0
+Boar_Level8_Aggressive,3aa7a5a321da4196942593aa2ead0644,Dry wash,592.21,1158.66,0,0,0,0,0
+Boar_Level8_Aggressive,4154a101f486456ea00fab0c6b3bb79d,Dry wash,566.18,1119.87,0,0,0,0,0
+Boar_Level8_Aggressive,417a63aaeca84f7c924ddc45794407ce,Tusk flats,549.47,977.56,0,0,0,0,0
+Boar_Level8_Aggressive,5f296b010a3d4f84a8c26a6dc2f22edb,Furnace scrub,777.55,1220.01,0,0,0,0,0
+Boar_Level8_Aggressive,5f4d640fe69d4f8ea6a08e848c4d9f1a,Furnace scrub,718.74,1470.27,0,0,0,0,0
+Boar_Level8_Aggressive,70104aaff8d446bfb06ac6c42f3f884e,Tusk flats,666.24,955.58,0,0,0,0,0
+Boar_Level8_Aggressive,7481ab74d28544a1a1aef5096c5f61a7,Tusk flats,776.06,889.4,0,0,0,0,0
+Boar_Level8_Aggressive,7a734d880b7c4ef78df75e92afe299e8,Dry wash,651.79,1156.57,0,0,0,0,0
+Boar_Level8_Aggressive,7cf9be01d4814a23919388106ab8d2df,Tusk flats,717.4,1029.95,0,0,0,0,0
+Boar_Level8_Aggressive,8827c45cb3a04efc932fea154faf62ea,Redwater range,1311,1599,0,0,0,0,0
+Boar_Level8_Aggressive,9a3f48618e054d3a912f4cbc55715590,Furnace scrub,879,1401,0,0,0,0,0
+Boar_Level8_Aggressive,b52cf84c32c64032994efc802d8dbe96,Furnace scrub,743.89,1191.99,0,0,0,0,0
+Boar_Level8_Aggressive,b6e961369f6e4ad69e4ec43b62d95fd8,Furnace scrub,727.06,1167.01,0,0,0,0,0
+Boar_Level8_Aggressive,c80f9aeec35f4a1c92bd88ab20554c5d,Tusk flats,718.68,832.82,0,0,0,0,0
+Boar_Level8_Aggressive,e9a7f25207ac450da26a18feb1aae209,Tusk flats,596.27,994.7,0,0,0,0,0
+Boar_Level8_Aggressive,f38f47ef24e2441c9b433641db509823,Dry wash,689.8,1105.88,0,0,0,0,0
+Boar_Level8_Aggressive,fdee107368e344c18ff493be5039bc41,Tusk flats,688.3,880.73,0,0,0,0,0
+Boar_Level9_Aggressive,0191cc650998499dbfc43256a22dcfa8,Dry falls ridge,1084.54,1853.1,0,0,0,0,0
+Boar_Level9_Aggressive,04c9c45f3a934775a90e0b49afca8ab6,Dry falls ridge,752.21,1760.73,0,0,0,0,1
+Boar_Level9_Aggressive,060bbfe39d784400aa2a1a5a01a32b7d,Orchard steppe,1356.69,1772.61,0,0,0,0,0
+Boar_Level9_Aggressive,0643f7ccbf3141d7bac6d72e68c3ec7d,Orchard steppe,1283.91,1816.68,0,0,0,0,0
+Boar_Level9_Aggressive,1a5e7995a1ea4725a59bb231c8a3fdb0,Furnace scrub,392.67,1447.48,0,0,0,0,0
+Boar_Level9_Aggressive,209d814f143e448e8031e530c166e833,Tusk plains,312,870,0,0,0,0,0
+Boar_Level9_Aggressive,245e5239d3974a4e89964ba649694f20,Redwater range,1222.85,1668.65,0,0,0,0,0
+Boar_Level9_Aggressive,48daff8026f14b70a1d0687c85c6b3a8,Furnace scrub,484.13,1507.45,0,0,0,0,0
+Boar_Level9_Aggressive,50d6e71e2f3a4600876447dda16d9d79,Orchard steppe,1337.32,1806.43,0,0,0,0,0
+Boar_Level9_Aggressive,56fcc8fd4ca045cc8c44443310138ba3,Redwater range,1184.91,1698.48,0,0,0,0,0
+Boar_Level9_Aggressive,6353e789b81844b2ae8068e0f74c6770,Furnace scrub,788.23,1592.4,0,0,0,0,0
+Boar_Level9_Aggressive,71761b346c7647879a62921cb8e523a2,Furnace scrub,474.72,1543.08,0,0,0,0,0
+Boar_Level9_Aggressive,87c94f43813044418bfa91ca30ccd939,Furnace scrub,457.42,1564.47,0,0,0,0,0
+Boar_Level9_Aggressive,8b8e18ee86314c62bc1d0072f96bfc90,Dry falls ridge,563.73,1785.49,0,0,0,0,0
+Boar_Level9_Aggressive,a1e743b3952e4ca5bb2d887bc7e67f3c,Dry falls ridge,763.85,1707.33,0,0,0,0,0
+Boar_Level9_Aggressive,a3d3e4f684724a13b2d1a6385a116c2c,Tusk plains,483.04,1058.72,0,0,0,0,0
+Boar_Level9_Aggressive,a8aaf7dae0e442c980b9e89d2a6247cd,Furnace scrub,725.43,1615.16,0,0,0,0,0
+Boar_Level9_Aggressive,b8203b78cfbf44ab9b67a422beb0ed48,Dry falls ridge,1067.27,1822.59,0,0,0,0,0
+Boar_Level9_Aggressive,b853933c6f524c4e8e022874a7abb42b,Orchard steppe,1277.06,1753.57,0,0,0,0,1
+Boar_Level9_Aggressive,cc54eea7f0854e9ba2d856d9765c731f,Dry falls ridge,770,1741.93,0,0,0,0,1
+Boar_Level9_Aggressive,ee6de64b30a84f6fac5aac1a5a9eccc5,Furnace scrub,538.78,1337.08,0,0,0,0,0
+Boar_Level9_Aggressive,f1287aa5d0cb4b3c873ad149d036094a,Furnace scrub,753.27,1605.81,0,0,0,0,0
+Bristleback_Aggressive,009744ead9914dfba5e1a0c2d738cb80,Hide thieves,1916.13,652.22,0,0,0,0,0
+Bristleback_Aggressive,03915b5d017f4d3cb0a4c60868f79ac8,Raider gate,1705.99,544.98,0,0,0,0,0
+Bristleback_Aggressive,191312045c7f4dc6854147023efe01a5,Bone market,1756.76,612.38,0,0,0,0,0
+Bristleback_Aggressive,1cf57d10872246d880939ad11f2b5bf0,Raider gate,1653.56,537.8,0,0,0,0,0
+Bristleback_Aggressive,31b1f1beacca462590d93cfbe77843ca,Redoubt scouts,1427,2291,0,0,0,0,0
+Bristleback_Aggressive,355ed2a7e5d04f8fb09a02a3a7f80f7f,Raider gate,1669.7,589.85,0,0,0,0,0
+Bristleback_Aggressive,3692c738a0f84134bf717e62f61ac977,Bone market,1802.14,572.49,0,0,0,0,1
+Bristleback_Aggressive,3b94702df7a94fff972f05dccbe22469,Raider gate,1703.44,587.39,0,0,0,0,1
+Bristleback_Aggressive,4e72ed6d332242fca3567ea74aedbda9,Hidden line,1320,2268,0,0,0,0,0
+Bristleback_Aggressive,55bff963f61c499787f60e0b5acef12b,Hide thieves,1871.72,665.08,0,0,0,0,1
+Bristleback_Aggressive,596aa933adab481d9ed4583c9e36e078,Hide thieves,1841.33,671.87,0,0,0,0,0
+Bristleback_Aggressive,62307cd168b84d09875c94aa2458dd3e,Bone market,1804.18,601.97,0,0,0,0,1
+Bristleback_Aggressive,629a90b4e43c4e28bc09680967c51e55,Bone market,1765.23,580.34,0,0,0,0,1
+Bristleback_Aggressive,76fbd41d55b848b9b5540e864fa3529a,Raider gate,1668.71,561.56,0,0,0,0,2
+Bristleback_Aggressive,88ebadc52e9047d7b92a279c6639fe1d,Hidden line,1290,2243,0,0,0,1,1
+Bristleback_Aggressive,9a58fb567fc54d8b9458d59bf6f605e6,Bone market,1788.79,632.55,0,0,0,0,0
+Bristleback_Aggressive,9f2d4662e2f8437999b535dd3d44f58e,Hidden line,1324,2236,0,0,0,1,2
+Bristleback_Aggressive,a177ada00e4540009b9ed59880549f3b,Hidden line,1317.132,2210.28,0,0,0,0,1
+Bristleback_Aggressive,ab29d8f010744117b84a58416a936241,Hidden line,1305,2236,0,0,0,2,2
+Bristleback_Aggressive,b6f84de770324a47a204fa99bb3eba11,Hidden line,1286,2216,0,0,0,0,0
+Bristleback_Aggressive,bb12e72b1e3242bf9b7c08050d7ff84f,Hide thieves,1881.07,644.76,0,0,0,0,1
+Bristleback_Aggressive,c9459f66a26d4898bb19130668ef167d,Redoubt scouts,1181,2376,0,0,0,0,0
+Bristleback_Aggressive,cfd07c68339c4fa4bbb19fae40ce83aa,Bone market,1779.93,551.64,0,0,0,0,0
+Bristleback_Aggressive,d0741f3e7ee245da8c6cd47d75de4821,Hide thieves,1855.1,640,0,0,0,0,0
+Bristleback_Aggressive,d5e9eb6b66f946de9395aed01cde5ae3,Raider gate,1682.55,517.59,0,0,0,0,0
+Bristleback_Aggressive,d8ccdb9bfa7941a0aa441f370f3e743a,Raider gate,1689.89,566.87,0,0,0,0,2
+Bristleback_Aggressive,e029cc2abfbe423faa1c99783e92f5e4,Raider gate,1647.58,570.15,0,0,0,0,1
+Bristleback_Aggressive,e0f5039a3e5d446eba2c62a9c9837e7c,Bone market,1829.13,591.9,0,0,0,0,0
+Bristleback_Aggressive,eebde45704894241b22fa1a3fb30b4a5,Hide thieves,1870.5,609.29,0,0,0,0,0
+Bristleback_Aggressive,fa2a38219ffc48cbb5b4c6ca0f690303,Bone market,1786.41,592.31,0,0,0,0,3
+Bristleback_Aggressive,fb3d2d22a0ea4d20a6ed89c198132dfa,Hidden line,1341,2218,0,0,0,0,2
+Bristleback_Docile,4533f4ec7f9f418fbd00bfa67dd58109,Scavengers,1676.44,453.73,0,0,0,0,0
+Bristleback_Docile,65a41b4e242e44f9a8ec6cef71df29cc,Scavengers,1740.32,414.94,0,0,0,0,0
+Bristleback_Docile,8b3f845fde1c4ec9a15ccf42ba1652b2,Scavengers,1662.95,415.23,0,0,0,0,0
+Bristleback_Docile,c43a57130ba443f5bdf132d735f407f3,Scavengers,1754.21,443.66,0,0,0,0,0
+Bristleback_Invader_Aggressive,070351f032ed4a64b74c047fba591675,Invaders 5,2488,713,0,0,0,1,3
+Bristleback_Invader_Aggressive,0e5245b49f2e44e0b35e2525a703495a,Invaders 2,2378,729,0,0,0,1,3
+Bristleback_Invader_Aggressive,12e59c29283e4eddbb87ff970522901f,Invaders 4,2423,715,0,0,0,0,1
+Bristleback_Invader_Aggressive,15b520562e874d1b83e11aa635afa02e,Invaders 1,2341,759,0,0,0,1,1
+Bristleback_Invader_Aggressive,1d42747ecc2d40778727cc4c46f8c0d6,Invaders 4,2454,682,0,0,0,0,0
+Bristleback_Invader_Aggressive,23a5f34479db46d797a87c49a1090fc9,Invaders 3,2403,672,0,0,0,1,2
+Bristleback_Invader_Aggressive,308408216102445f98fa05369adae11e,Banner hill,1461.05,2538.31,0,0,0,0,1
+Bristleback_Invader_Aggressive,31ca762e79bc41e0adab5f50d9543fbf,First orders,1575.05,2412.02,0,0,0,0,2
+Bristleback_Invader_Aggressive,336f6cdcdca34efb84834ff6d219a71a,Banner hill,1462.25,2563.28,0,0,0,0,1
+Bristleback_Invader_Aggressive,3b2a536b5bf34188a05c391a54bc97a0,Vault entrance,1328,2647,0,0,0,1,1
+Bristleback_Invader_Aggressive,3b83d97121b740f1884669fbf09baaf7,Invaders 2,2396,735,0,0,0,1,2
+Bristleback_Invader_Aggressive,41fcee369ac34cf082d6323fa3530551,Invaders 3,2419,664,0,0,0,1,1
+Bristleback_Invader_Aggressive,4be6b91a10c54299a4af0eeb247ed04b,Vault entrance,1310,2641,0,0,0,1,1
+Bristleback_Invader_Aggressive,51aa89f68f404457846fa63b86848e19,Invaders 3,2378,679,0,0,0,0,0
+Bristleback_Invader_Aggressive,52671e9b0fe447b3856c6e64c5d7a605,Invaders 5,2493,731,0,0,0,1,2
+Bristleback_Invader_Aggressive,597b6eec80ba413d8df4d18af80fd285,Invaders 5,2538,727,0,1,0,1,1
+Bristleback_Invader_Aggressive,634687507744459bb9383ea51710209a,First orders,1585.66,2395.76,0,0,0,0,2
+Bristleback_Invader_Aggressive,66f5826bce57449b8c9555f5231a46cb,First orders,1596.97,2415.56,0,0,0,0,2
+Bristleback_Invader_Aggressive,68a5bbcf37d7429894b5361fbdf0a000,Invaders 5,2469,720,0,0,0,0,1
+Bristleback_Invader_Aggressive,69d0953dfb0c418880c2f6fa80aa6c7d,Horn sentries,1145,2616,0,0,0,2,3
+Bristleback_Invader_Aggressive,75cdcc1abc28449d8fb644abf126dd4d,Invaders 1,2358,721,0,0,0,0,3
+Bristleback_Invader_Aggressive,761688ef37ae4d4f8fc3770519ca3208,Horn sentries,1127,2614,0,0,0,1,1
+Bristleback_Invader_Aggressive,77e2d6e5f49343dca0c19fcf1deda282,Invaders 5,2511,719,0,0,0,0,3
+Bristleback_Invader_Aggressive,7fa2eb1bc7414554b7baddf2ecfadee6,Invaders 1,2323,737,0,1,0,1,1
+Bristleback_Invader_Aggressive,808cc826405749ce84f5a9f47304657e,Chamber sentries,1320,2690,0,0,0,1,1
+Bristleback_Invader_Aggressive,8868cac6ab57486aac929b7a3b7d6827,Horn sentries,1135,2637,0,0,0,0,1
+Bristleback_Invader_Aggressive,9101d3b870134557a1d07eea0579f92f,Ledger guards,1310.53,2559.43,0,0,0,0,1
+Bristleback_Invader_Aggressive,93b8a31091a641f6ae59bf64b6967ee0,Invaders 4,2447.558,706.405,0,0,0,0,1
+Bristleback_Invader_Aggressive,9af62485b66746cb98bb215ebb8be31c,Invaders 4,2432,694,0,0,0,0,2
+Bristleback_Invader_Aggressive,a1721adcc6d747bd872838b720d2d9a7,Ledger guards,1311.34,2535.4,0,0,0,0,1
+Bristleback_Invader_Aggressive,a9baf66a68c44fb0a653c88a8aa5f5d8,Horn sentries,1161,2610,0,0,0,1,1
+Bristleback_Invader_Aggressive,aa5a03f44dd64d9984104ded50315151,Invaders 1,2352,744,0,0,0,1,3
+Bristleback_Invader_Aggressive,d6764453af2e4098abee45c4bb74f97d,Invaders 3,2390,655,0,0,0,1,2
+Bristleback_Invader_Aggressive,da0e2b942a624b1e8f52f6e9ef738b04,Invaders 3,2405,644,0,0,0,1,1
+Bristleback_Invader_Aggressive,df27bfa8ed354998a0c63f2cfd303153,Invaders 1,2336,730,0,1,0,1,3
+Bristleback_Invader_Aggressive,eb06fe5f722b4749bcdc08686a06781d,Invaders 2,2381,752,0,0,0,0,2
+Bristleback_Invader_Aggressive,ec83614f46d5481ea56f2f395e5f2c61,Banner hill,1443.77,2549.55,0,0,0,0,2
+Bristleback_Invader_Aggressive,ed531e8dbf3c42ba905e9e52e66bb652,Invaders 2,2398,711,0,0,0,0,0
+Bristleback_Invader_Aggressive,ef8d520447e448a885e62b2aed056f0e,Ledger guards,1327.59,2549.68,0,0,0,0,2
+Bristleback_Invader_Aggressive,f1c8a623e7c64e42a82b16fa03bb5095,Vault entrance,1307.632,2700.825,0,0,0,1,1
+Bristleback_Invader_Aggressive,faff2df9a9d343d0b063d21345adeb19,Invaders 5,2531,714,0,1,0,1,2
+Bristleback_Invader_Level10_Aggressive,4861b6c699c846f9845aafcf3a81f6fc,Spear line,682.63,1680.73,0,0,0,0,0
+Bristleback_Invader_Level10_Aggressive,4c0c48ef1d6c46bd949aaf49fe6fae46,Spear line,710.43,1660.86,0,0,0,0,0
+Bristleback_Invader_Level10_Aggressive,8d19bad691f645cc8f58faa6d6617a00,Spear line,650.33,1664.54,0,0,0,0,0
+Bristleback_Invader_Level9_Aggressive,260cfdb58a934793b309b690d1ee4482,Western probes,754.59,1565.88,0,0,0,0,0
+Bristleback_Invader_Level9_Aggressive,68b4154837654a5d98d9948f2495dd26,Western probes,719.2,1580.27,0,0,0,0,0
+Cinderhook_Mystic_Aggressive,2876c9fc36ec40349cf79d8432481932,03 Counting house,467.021,966.263,0,1,0,1,2
+Cinderhook_Mystic_Aggressive,376422ecf92f4e20a2cc281dc6b9cef2,06 Roadmen's lodge,451.464,943.636,0,0,0,2,2
+Cinderhook_Mystic_Aggressive,7b95e8913140438f9433ced7946404a0,05 South lookout,453.586,921.716,0,0,0,1,2
+Cinderhook_Mystic_Aggressive,b0c3f3d04b7e4d57a8af777dcddf781f,04 Cook tents,452.172,972.627,1,1,0,3,4
+Cinderhook_Mystic_Aggressive,d9e23d83457049aab44645562355562a,02 Seized freight,464.899,942.929,0,0,0,2,2
+Cinderhook_Mystic_Aggressive,f9ecc125bf934b34ae67b99b735a37c9,06 Roadmen's lodge,428.837,947.879,2,2,2,2,2
+Cinderhook_Outrunner_Aggressive,3a61f0dbe26847299760561cd7111e46,01 Toll cut,488.941,947.172,0,0,0,1,2
+Cinderhook_Outrunner_Aggressive,609382dcb1d8483e9f538bac322c9857,03 Counting house,463.27,975.76,2,2,0,2,3
+Cinderhook_Outrunner_Aggressive,8613e17dd18b4468aa1aa01935faabd8,06 Roadmen's lodge,411.159,952.828,0,0,0,0,2
+Cinderhook_Outrunner_Aggressive,96fd9659fb204008b314681662186e7f,01 Toll cut,510.154,948.586,0,0,0,0,1
+Cinderhook_Outrunner_Aggressive,b5569e856f304e7eb3f9caeb5e1f09ad,04 Cook tents,445.101,975.456,2,2,1,2,3
+Cinderhook_Outrunner_Aggressive,dabeacdd856f4ec1ac14bc46059d0d08,05 South lookout,440.151,922.423,0,2,0,2,3
+Cinderhook_Outrunner_Aggressive,e883f661c9d049aaad5c1d0b0bb8ac24,02 Seized freight,474.799,948.586,1,1,0,2,3
+Cinderhook_Outrunner_Aggressive,f14f2642ed234762beded522b57385da,05 South lookout,469.142,924.544,0,0,0,0,2
+Cinderhook_Roadman_Aggressive,3c6dd4b3565d4fa89b2eeb49a56104ad,05 South lookout,425.301,925.958,0,0,0,0,1
+Cinderhook_Roadman_Aggressive,77d266075cec4db1aed789179d1bb0e4,06 Roadmen's lodge,438.737,964.849,0,0,0,1,3
+Cinderhook_Roadman_Aggressive,9b54f635b1ec4646a2f5f3aee4066150,06 Roadmen's lodge,435.908,943.636,2,2,1,2,3
+Cinderhook_Roadman_Aggressive,dfe7357fb0ac4395930980167528c4b6,06 Roadmen's lodge,432.373,950,2,2,2,2,3
+Embercrest_Aggressive,041d3e74ab98459f9bbd848edf7d526e,Redwater Embercrests,1401,919,0,0,0,0,0
+Embercrest_Aggressive,055e65eaf8f04fe1a10a15f78a0db739,Redwater Embercrests,1244,898,0,0,0,0,0
+Embercrest_Aggressive,07070b06a54b426a870592220de031fa,Redwater Embercrests,996,1263,0,0,0,0,0
+Embercrest_Aggressive,3a1fd0fe0df540f088611ffbcd826601,Redwater Embercrests,1205,970,0,0,0,0,0
+Embercrest_Aggressive,3ab49eb8c74c428aa42f923984bf6149,Redwater Embercrests,1162,948,0,0,0,0,0
+Embercrest_Aggressive,945f5e0c25d24a7eafec934a75514b9a,Redwater Embercrests,1089.282,1222.479,0,0,0,0,0
+Embercrest_Aggressive,9fc6ab72ee104898a0e60fa6db4b0234,Redwater Embercrests,1065.459,1244.011,0,0,0,0,0
+Embercrest_Aggressive,ab8cd2aabc3c4998933b45524e38c1e0,Redwater Embercrests,1448.792,956.315,0,0,0,0,0
+Embercrest_Aggressive,abcdbc31aa514123a43310f1c6fec28f,Redwater Embercrests,1362.459,911.011,0,0,0,0,0
+Embercrest_Aggressive,bcb720de1b654c3aaaf417c36958e7f3,Redwater Embercrests,1178.141,909.285,0,0,0,0,0
+Embercrest_Aggressive,be8026ec1ae34846ae62e1f8668478c9,Redwater Embercrests,1370,968,0,0,0,0,0
+Embercrest_Aggressive,c9fe6eabbb644c6d955b14062d163d66,Redwater Embercrests,911,906,0,0,0,0,0
+Embercrest_Aggressive,e1726071af624a4cb87c47e6f1197f96,Redwater Embercrests,1417,960,0,0,0,0,0
+Embercrest_Aggressive,e292af9f93d44e4fad7d5c673e64fc72,Redwater Embercrests,1213,936,0,0,0,0,0
+Embercrest_Aggressive,e9f307b8fe3342e7af776b520923de11,Redwater Embercrests,946,946,0,0,0,0,0
+Embercrest_Level8_Aggressive,36964e0aab3941cea7d4c13ee8415774,Redwater Embercrests,934,843,0,0,0,0,0
+Embercrest_Level8_Aggressive,3e67dfe7e55745be98cfa1a164feb4d6,Redwater Embercrests,1109.636,1270.55,0,0,0,0,0
+Embercrest_Level8_Aggressive,81d3a77e8230457ab0228c61c13f9351,Redwater Embercrests,1077,1296,0,0,0,0,0
+Embercrest_Level8_Aggressive,ae4a19dc8eb34ebb98993234812d556b,Redwater Embercrests,885,850,0,0,0,0,0
+Embercrest_Level8_Aggressive,e7cd9749b40c4b88965f3e3939c1da99,Redwater Embercrests,955,886,0,0,0,0,0
+Ogre_Aggressive,03d41ce0780048fda10bb9ca85db7f7e,Dry falls,486,2042,0,0,0,0,0
+Ogre_Aggressive,1b360ab8d72b4dde9e00c6e234eb00cc,Dry falls,611,2221,0,0,0,0,1
+Ogre_Aggressive,2420079a9c97404ab2bdd58aa3988b3f,Bone orchard,2234,1616,0,0,0,0,1
+Ogre_Aggressive,3a443065264444c289333c9d2d3ceceb,Bone orchard,1938,1812,0,0,0,0,0
+Ogre_Aggressive,486ab28e1e484e8aa6022d4486bce864,Dry falls,479,2014,0,0,0,0,1
+Ogre_Aggressive,5cd664b2ff8c49308b3d3569966df322,Bone orchard,1980,1826,0,0,0,1,1
+Ogre_Aggressive,5d6fe5d86b204966b6268efba257b86c,Dry falls,560,2185,0,0,0,0,0
+Ogre_Aggressive,6b060a9ad101460390630fcfc2400be5,Dry falls,466,1975,0,0,0,0,0
+Ogre_Aggressive,992854f1eb6d4e8b808daaa60267f702,Bone orchard,2212,1630,0,0,0,0,0
+Ogre_Aggressive,a0a7e1f67a484116ab56c9deff7a0b0d,Dry falls,591,2209,0,0,0,0,1
+Ogre_Aggressive,a421ab24f0954a738d10b7513d78a99b,Dry falls,497.132,2002.28,0,0,0,0,1
+Ogre_Aggressive,c671bbc0667b491c8847d40ccf265320,Bone orchard,1963,1824,0,0,0,1,1
+Ogre_Aggressive,d4d3d1810c874bcb82537f547dd69700,Bone orchard,2012,1803,0,0,0,0,0
+Ogre_Aggressive,e8d7c78a94a14ca1a27afa303622a800,Bone orchard,2252.818,1622.791,0,0,0,0,1
+Ogre_Aggressive,ed5314de562d4279a6e48141ea8c4837,Bone orchard,2280,1606,0,0,0,0,0
+Orjin_Aggressive,0476a962c54f4810a9f85e427039e96e,East den,2177.74,698.06,0,0,0,0,1
+Orjin_Aggressive,09404527b2054b64904ff533d737342b,South meadows,2534.51,539.74,0,0,0,0,0
+Orjin_Aggressive,2035866cb2e44f27befae233ea305ce9,Orchard steppe,1274.03,1959.14,0,0,0,0,0
+Orjin_Aggressive,20fae0f6922d4cae9df768592595a22b,Orchard steppe,1553.77,1916.39,0,0,0,0,0
+Orjin_Aggressive,2538b57313c344c982920de80b339bd1,Pass country,2418.97,1041.97,0,0,0,0,0
+Orjin_Aggressive,2f549f996045471abaa59d50ceb3c896,Ash slopes,1672.29,741.75,0,0,0,0,0
+Orjin_Aggressive,44225bc9f75a4e51bd1812f5cadcf455,Long return,2408.69,1563.83,0,0,0,0,0
+Orjin_Aggressive,597d81ddf8a94b6abca51551729ac031,Ash slopes,1816.69,701.47,0,0,0,0,0
+Orjin_Aggressive,599c0f60c6ea4c8c88e77c8be1da4734,Orchard steppe,1193.83,1940.92,0,0,0,0,0
+Orjin_Aggressive,6212f47dccdf47ee97cde8f56e803f4c,Long return,2138.46,1418.79,0,0,0,0,0
+Orjin_Aggressive,66d3bc50f59c4c3c81f4f7ea09131c4a,South meadows,2496.59,564.23,0,0,0,0,0
+Orjin_Aggressive,6d26dadac7f54b42b5d920c3909b2e2e,East den,2497.58,629.16,0,0,0,0,0
+Orjin_Aggressive,6f3c7f52d1a547949fb86542e9b88d3b,East den,2210.27,897.21,0,0,0,0,0
+Orjin_Aggressive,7709a5c3c1a541f98b99c7d254a23ad3,East den,2190.83,718.21,0,0,0,0,1
+Orjin_Aggressive,781c6062cb8948e19a2a4451c8a475da,Ash slopes,1698.51,714.46,0,0,0,0,0
+Orjin_Aggressive,7e98369cfdcc48a48bd08b102a5feffb,Long return,2381.57,1601.29,0,0,0,0,0
+Orjin_Aggressive,99e70c078a6b43e0ab4f849b99e39f2b,Long return,2022.78,1545.62,0,0,0,0,0
+Orjin_Aggressive,ac41f16061f147d9900e0656d677ca73,Ash slopes,1916.54,815.35,0,0,0,0,1
+Orjin_Aggressive,b37c68e2c11a43159c9506ed8c950437,Ash slopes,1848.93,706.84,0,0,0,0,0
+Orjin_Aggressive,b95c6b4498c0469ca5ca20e34c67e5c3,East den,2212.02,861.53,0,0,0,0,1
+Orjin_Aggressive,bab39e6ff16e42e4a553f6441661d31c,East den,2461.6,646.46,0,0,0,0,0
+Orjin_Aggressive,c59ace9c69044717a166a6b0e5df09e2,East den,2291.01,843.63,0,0,0,0,0
+Orjin_Aggressive,c932022a6b09458cb718c383a3fe0ced,Ash slopes,1672.14,705.32,0,0,0,0,0
+Orjin_Aggressive,ce0fa32d00f1416bad77a423e3ea3e65,Orchard steppe,1464.53,1894.29,0,0,0,0,0
+Orjin_Aggressive,e44069542cd348cba5d4518bc7f99543,Ash slopes,1977.95,817.87,0,0,0,0,0
+Orjin_Aggressive,f053aa0c12fc4539babdc4a6f31f852d,Long return,1664.63,1213.69,0,0,0,0,0
+Orjin_Aggressive,ff795460badc4747b7a8b21ef8166a62,East den,2310,609,0,0,0,0,0
+Orjin_Level5_Aggressive,03b3f89b27c740fd8e048a90623408c3,Pass country,2437.16,1021.05,0,0,0,0,0
+Orjin_Level5_Aggressive,05c9662799fe4aa19d79295f28cee121,Orchard steppe,1560.72,2132.72,0,0,0,0,0
+Orjin_Level5_Aggressive,0d017162a8f34fe1b0d8a68643a4bf76,Mill country,2913.96,2006.25,0,0,0,0,0
+Orjin_Level5_Aggressive,0e8e3664f83d4197af936ea877ed5fa1,Dry falls ridge,312,2049,0,0,0,0,1
+Orjin_Level5_Aggressive,1809ddd6e3874caca9d964bd43ecb6f3,Orchard steppe,1493.45,1869.67,0,0,0,0,0
+Orjin_Level5_Aggressive,2636f20b48f94118907f4ab0ca693f13,Vault ridges,1421.41,2649.76,0,0,0,0,1
+Orjin_Level5_Aggressive,3383e323df574b6693f1c683fcf7d293,North watch,1797.64,2426.97,0,0,0,0,0
+Orjin_Level5_Aggressive,4ef1618cb040418684903caedf9796d3,North watch,2022.34,2109.55,0,0,0,0,1
+Orjin_Level5_Aggressive,60d9e83e4d4b429dab7ba5dc970ec432,Vault ridges,1569.88,2473.25,0,0,0,0,0
+Orjin_Level5_Aggressive,651f1867f96e4a6db13c8911e4463097,Long return,2742,1338,0,0,0,1,1
+Orjin_Level5_Aggressive,6545b8e6cda942748ba044678b75f498,Orchard steppe,1527.06,2073.42,0,0,0,0,0
+Orjin_Level5_Aggressive,66618c74743d4544b3d4f8833a30bd9f,Pass country,2381.54,1024.48,0,0,0,0,0
+Orjin_Level5_Aggressive,6eee67280e914df6914e8cdac7c213b3,East den,2077.18,744.31,0,0,0,0,0
+Orjin_Level5_Aggressive,7176902837be4a649714e7e51b4af596,Breach flats,354.27,2750.45,0,0,0,0,0
+Orjin_Level5_Aggressive,77e0ad0e535446debce7fd6330a5b330,Orchard steppe,1508.95,2040.74,0,0,0,0,0
+Orjin_Level5_Aggressive,7bdb01330e8143efa15fb34dc2252c00,Long return,1771.36,1642.3,0,0,0,0,1
+Orjin_Level5_Aggressive,7c95142b006448049197b89244102737,North watch,2321.08,2561.94,0,0,0,0,0
+Orjin_Level5_Aggressive,7e7524a1a58e4c7ba07ac4ad23ffec1b,North watch,1948.79,2456.59,0,0,0,0,0
+Orjin_Level5_Aggressive,8f5dba7fe5be478caf6b21b2676116d6,Breach flats,444.88,2598.34,0,0,0,0,0
+Orjin_Level5_Aggressive,8fb10c2162864b738322a9b9a2b59b95,Long return,2725.08,1328.69,0,0,0,1,1
+Orjin_Level5_Aggressive,929c1d15ac25466d9eac808817787f3c,Dry falls ridge,701.29,2065.44,0,0,0,0,0
+Orjin_Level5_Aggressive,95bbc214829940d686ba48b9491ba9ad,North watch,2347.89,2546.57,0,0,0,0,0
+Orjin_Level5_Aggressive,96379cc5a78f407da3afe7f2d5a326c2,Mill country,2876.7,1974.32,0,0,0,0,0
+Orjin_Level5_Aggressive,9897c80461534bf696659397f0aa5074,Orchard steppe,1507.32,1903.87,0,0,0,0,0
+Orjin_Level5_Aggressive,9a0e68a90d144f52ab292929bd2c45ba,Breach flats,644.88,2851.88,0,0,0,0,0
+Orjin_Level5_Aggressive,a4ef00940dc2467fafeb2f0716040766,Mill country,2887.33,2023.91,0,0,0,0,0
+Orjin_Level5_Aggressive,a542d70a05a14345b18a61ee185f2adf,Long return,2172.79,1713.32,0,0,0,0,0
+Orjin_Level5_Aggressive,a962fb75be164c508b41c01dbb3b498d,Long return,2714.58,1687.69,0,0,0,0,0
+Orjin_Level5_Aggressive,ab2c977bb4504feb8f9999f7e6c32ed8,Breach flats,350.48,2533.1,0,0,0,0,0
+Orjin_Level5_Aggressive,ad9430ebea7b425c86a409ac3e5d11b1,Orchard steppe,1943.2,1904.5,0,0,0,0,2
+Orjin_Level5_Aggressive,aeab8328fa5d4e699899e85388deb8ed,Breach flats,570.89,2832.95,0,0,0,0,0
+Orjin_Level5_Aggressive,b75a5be412834d07a6348f7f57dca772,Orchard steppe,1535.66,2110.85,0,0,0,0,0
+Orjin_Level5_Aggressive,cf024fa767734f47b4655df5d80b6da9,Vault ridges,1402.11,2635.81,0,0,0,0,1
+Orjin_Level5_Aggressive,d38cefae89d4410d9c7f3e0dae2261fd,Long return,2418.29,1526.65,0,0,0,0,0
+Orjin_Level5_Aggressive,d41c9748811c486bab9c70bd3f9d2e54,Vault ridges,1408.99,2609.37,0,0,0,0,0
+Orjin_Level5_Aggressive,e1f27f4e86a14044abaac7534e0dc4f7,Breach flats,301.29,2759.43,0,0,0,0,0
+Orjin_Level5_Aggressive,e672ecc6abc9420d8a63a1db19ad5227,North watch,2159.55,2389.03,0,0,0,0,0
+Orjin_Level5_Aggressive,e9ac5a05146f4b088b3dc8d544637fb2,Breach flats,321,2517,0,0,0,0,0
+Orjin_Level5_Aggressive,ee93f584a33642d69d052c05b008a0bc,Breach flats,331.24,2769.25,0,0,0,0,0
+Orjin_Level5_Aggressive,f307aa30ea2d4e0ea9c3890902cb16c3,East den,2191.46,844.7,0,0,0,0,0
+Orjin_Level5_Aggressive,f7dae6837e2e4a0ab3afa82decb69ac1,Orchard steppe,1232.64,1957.01,0,0,0,0,0
+Orjin_Level5_Aggressive,fef90b2cc8634478b4b044552f6a7a22,Breach flats,304.18,2551.82,0,0,0,0,0
+Orjin_Level7_Aggressive,0703856d3302426bb78311e5deba2ba2,Pass country,1390.6,1087.97,0,0,0,0,0
+Orjin_Level7_Aggressive,393b54ff46674edda49dc9bfb3603b95,Pass country,1237.24,1057.68,0,0,0,0,0
+Orjin_Level7_Aggressive,436cf241634d422586f49dffc76d63e4,Redwater range,1125,1322,0,0,0,0,0
+Orjin_Level7_Aggressive,4ff61a1e5abc44a9b2ee1aff6c1559dd,Pass country,1499.75,1068.12,0,0,0,0,0
+Orjin_Level7_Aggressive,763d7af0220d4dfcbee2923b1afff66c,Pass country,1533.58,1130,0,0,0,0,0
+Orjin_Level7_Aggressive,79681fd40c644f89904c7f347055398a,Pass country,1290.32,903.27,0,0,0,0,0
+Orjin_Level7_Aggressive,9d6b689a117e465f8d1a51d690c4fe44,Tusk plains,815.8,889.32,0,0,0,0,0
+Orjin_Level7_Aggressive,abe58629fcbe469eaf10b2c5a7257451,Pass country,1193.43,1078.17,0,0,0,0,0
+Orjin_Level7_Aggressive,d270dc47eacb4cd295f1bec3e7e2b6e1,Pass country,1417.9,1069.11,0,0,0,0,0
+Orjin_Level7_Aggressive,d355b46d3c4f4ed2928d227c564c15fe,Tusk plains,1110.68,995.62,0,0,0,0,0
+Orjin_Level7_Aggressive,d55ea67543184ee387be55715d09c7c8,Tusk plains,859.27,876.49,0,0,0,0,0
+Orjin_Level7_Aggressive,d5adc9f82f88449faae556acd27ec96f,Pass country,1265.72,1034.22,0,0,0,0,0
+Orjin_Level7_Aggressive,eb9d8efda4d34885a38f4d15a4f9063f,Redwater range,1159.31,1321.67,0,0,0,0,0
+Orjin_Level7_Aggressive,fdd46f7ea7a842a2a9b81514e12494f1,Pass country,1381.17,1041.18,0,0,0,0,0
+Orjin_Level8_Aggressive,0906ce675ee94884901bdfc45aafca32,Redwater range,950.86,1562.58,0,0,0,0,0
+Orjin_Level8_Aggressive,0927ae4b63484bcbae707ad0d82a6b08,Furnace scrub,877.63,1321.18,0,0,0,0,0
+Orjin_Level8_Aggressive,19a3cd99ebdf4bff87f732154b5e3a59,Tusk plains,600,1122,0,0,0,0,0
+Orjin_Level8_Aggressive,2aa28e4c074d43cf8cefaf86df793670,Tusk plains,744,1059,0,0,0,0,0
+Orjin_Level8_Aggressive,43e9db1d39c74d7c9ad672b576be527f,Furnace scrub,662.14,1282.56,0,0,0,0,0
+Orjin_Level8_Aggressive,604f1be7992a415c955ac03418459d5c,Redwater range,1003.27,1511.51,0,0,0,0,0
+Orjin_Level8_Aggressive,72bf9f55bfae4780be6c9be19a5904a2,Redwater range,1276.15,1511.37,0,0,0,0,0
+Orjin_Level8_Aggressive,740d5877ce14445188880079b5b4b0ce,Furnace scrub,826.8,1345.15,0,0,0,0,0
+Orjin_Level8_Aggressive,79056a5539844ec4905282d66d7edffb,Redwater range,1311.17,1489.29,0,0,0,0,0
+Orjin_Level8_Aggressive,7c69967baead413f8b99db7b89425070,Redwater range,985.8,1580.54,0,0,0,0,0
+Orjin_Level8_Aggressive,8c034b374b58480a87213ec05b510b4d,Redwater range,953.12,1516.35,0,0,0,0,0
+Orjin_Level8_Aggressive,9b514aff994e40b1bfd8b0202a3fd4d7,Furnace scrub,854.38,1339.58,0,0,0,0,0
+Orjin_Level8_Aggressive,9ce09fd52f0941259ad50c8cd40df7ee,Tusk plains,618,951,0,0,0,0,0
+Orjin_Level8_Aggressive,a9600005960f4ecc93e79eac86b019b4,Furnace scrub,781.7,1258.21,0,0,0,0,0
+Orjin_Level8_Aggressive,cfd70ac323f94cc98e6cae3df8fb6554,Furnace scrub,845.2,1426.82,0,0,0,0,0
+Orjin_Level8_Aggressive,f57c9882ee814cdb830441c0c495418d,Furnace scrub,636.35,1274.29,0,0,0,0,0
+Orjin_Level9_Aggressive,0a8bf52035b345018c1603f98daaf478,Tusk plains,293.93,844.72,0,0,0,0,0
+Orjin_Level9_Aggressive,17953dc4cc6d441a8330d0960729fb60,Furnace scrub,489.31,1376.5,0,0,0,0,0
+Orjin_Level9_Aggressive,249346cf683b457eb4d7d7ef66009213,Tusk plains,328.71,815.58,0,0,0,0,0
+Orjin_Level9_Aggressive,52e641f416614b7da0ac7b63e576b7ac,Dry falls ridge,582,1851,0,0,0,0,0
+Orjin_Level9_Aggressive,61fc1ead03f54abeb97714abbc008b2f,Furnace scrub,508.56,1346.2,0,0,0,0,0
+Orjin_Level9_Aggressive,7664def397ff4b9094f53e02c70a27d7,Dry falls ridge,951.28,1826.5,0,0,0,0,0
+Orjin_Level9_Aggressive,8c21aa8e95f44a41ba3984679d4b1d7b,Tusk plains,455.94,1058.94,0,0,0,0,0
+Orjin_Level9_Aggressive,91038f9778f64f2a8ebb246a4a89a0d9,Redwater range,1221,1698,0,0,0,0,0
+Orjin_Level9_Aggressive,bc2f86077ca147c88fd429f61e345514,Tusk plains,286.87,809.56,0,0,0,0,0
+Orjin_Level9_Aggressive,dd855d0fccea404ab5043decb6280160,Orchard steppe,1402.37,1780.82,0,0,0,0,0
+Orjin_Level9_Aggressive,e1ace16165664d33bc5ec24282d32b06,Orchard steppe,1392.62,1751.23,0,0,0,0,0
+Orjin_Level9_Aggressive,f7be446095ef4dfbbaad7ac9a5e66295,Orchard steppe,1430.68,1806.81,0,0,0,0,0
+Orjin_Level9_Aggressive,f81016980d0b4a36af97ef67b8972769,Furnace scrub,482.97,1184.99,0,0,0,0,0
+RustmaneSpiralhorn_Docile,939b4296362c4be69b7c7bc8164154db,Redwater range,1010.175,1304.157,0,0,0,0,0
+RustmaneSpiralhorn_Level8_Docile,3c509548faf94393936173f449ec2ab1,Dry wash,616.058,1143.388,0,0,0,0,0
+RustmaneSpiralhorn_Level8_Docile,b9b544a7f1a44016b9a8f755aaf565a1,Redwater range,1051,1520,0,0,0,0,0
+RustmaneSpiralhorn_Level8_Docile,d74f50491ef04c37ac8946a91de164ac,Tusk flats,647.192,924.816,0,0,0,0,0
+RustmaneSpiralhorn_Level8_Docile,da143d0193264d8caf90d8ccda6f88d3,Tusk flats,635.661,933.361,0,0,0,0,1
+RustmaneSpiralhorn_Level8_Docile,fbb351d4f906454297856e3019044abb,Redwater range,1067,1510,0,0,0,0,0
+RustmaneSpiralhorn_Level9_Docile,2d6c478913cd4b2d99720fb6ad2c5c0b,Dry falls ridge,871,1739,0,0,0,0,0
+RustmaneSpiralhorn_Level9_Docile,5809617103594d6c8a7e71233d6496d6,Furnace scrub,705.192,1291.816,0,0,0,0,0
+RustmaneSpiralhorn_Level9_Docile,a95393b4f690409ba52b44c6e9ca1c0a,Dry falls ridge,856.045,1719.7,0,0,0,0,0
+RustmaneSpiralhorn_Level9_Docile,ae5864cfce65482a8ba2e2118d244fed,Furnace scrub,688.617,1290.41,0,0,0,0,0
+Spiralhorn_Level7_Docile,031bae11bcc94e4a9dea8019897e026b,Redwater range,978.118,1298.504,0,0,0,0,0
+Spiralhorn_Level7_Docile,18dc93498d42467dbdd42c56b9285c99,Redwater range,990,1289,0,0,0,0,0
+Spiralhorn_Level7_Docile,3abf34018098450f932ced7469212637,Pass country,1217.474,1078.396,0,0,0,0,1
+Spiralhorn_Level7_Docile,3e55c1930e5c45f3bf7750b864e6d72d,Pass country,1251.868,1078.315,0,0,0,0,1
+Spiralhorn_Level7_Docile,53d32f6d861f42a8817d836929ecc92b,Pass country,1326,1001,0,0,0,0,0
+Spiralhorn_Level7_Docile,55943e14575b42b6b42092f67bf10fab,Tusk plains,1022,949,0,0,0,0,0
+Spiralhorn_Level7_Docile,5bda9d31b32d4c05817fe7152ca047f6,Tusk plains,1006,941,0,0,0,0,0
+Spiralhorn_Level7_Docile,ee77cece5e404a088553658f593c91d4,Pass country,1340,990,0,0,0,0,0
+Spiralhorn_Level8_Docile,52d25abc7ddd4bfeae8abc21f1a3e6d9,Dry wash,719,1144,0,0,0,0,1
+Spiralhorn_Level8_Docile,771cfd281f254d0a85e50aed220b6f45,Tusk flats,840.229,960.047,0,0,0,0,0
+Spiralhorn_Level8_Docile,a8fb78c42b0c4ae5a8beb81e215436b7,Dry wash,702.265,1169.515,0,0,0,0,2
+Spiralhorn_Level8_Docile,bae4b99c662f4e8c84474800770de40a,Tusk flats,822,973,0,0,0,0,0
+Spiralhorn_Level8_Docile,c599ff70213a4243860bb63bd8ce0122,Supply trail,1171.23,1372.287,0,0,0,0,1
+Spiralhorn_Level8_Docile,c6636070185f4ad3bba933df224e208f,Supply trail,1186.15,1378.192,0,0,0,0,0
+SunscaleOrjin_Aggressive,0275b01673574cb8b375b3069bc4b2f1,Long return,2733,1284,0,0,0,0,0
+SunscaleOrjin_Aggressive,047c183dc45747b79ed4ff419f568b6b,Orchard steppe,1960.11,1921.97,0,0,0,0,0
+SunscaleOrjin_Aggressive,069fe4b7344e46ef9f528d0924cf5784,North watch,1821.47,2589.6,0,0,0,0,1
+SunscaleOrjin_Aggressive,09e83d33339840659143f683f03afe81,Breach flats,363.31,2417.46,0,0,0,0,0
+SunscaleOrjin_Aggressive,0fa5586dde4b4571875cf6bbb25b549a,North watch,1796.13,2532.77,0,0,0,0,0
+SunscaleOrjin_Aggressive,0fb32c99d28247c6b6193b7affc7e4c5,Redwater range,987.62,1374.13,0,0,0,0,0
+SunscaleOrjin_Aggressive,10751e3454004af6bef2b139829239f0,Vault ridges,1168.03,2254.27,0,0,0,0,0
+SunscaleOrjin_Aggressive,13f257dbeaee4670aabd7733a015c576,Redwater range,941.26,1338.81,0,0,0,0,0
+SunscaleOrjin_Aggressive,15aca58db3c444b7bb298a508a52e1d6,North watch,2497.72,2337.31,0,0,0,0,0
+SunscaleOrjin_Aggressive,17ab68a991004665a415b60783c51e9d,Orchard steppe,1925.4,1931.45,0,0,0,0,0
+SunscaleOrjin_Aggressive,1a632449bf3d417c8ea9931f1af2eb18,North watch,1799.14,2562.31,0,0,0,0,0
+SunscaleOrjin_Aggressive,1ab9d1a6e46d40aa9661611443c9997c,North watch,2346.8,2464.37,0,0,0,0,0
+SunscaleOrjin_Aggressive,1fd29c2a56414c8390ed8acf60a9d3d0,Orchard steppe,1382.67,2213.17,0,0,0,0,0
+SunscaleOrjin_Aggressive,23fb56c9f22c4db78d9a638eed209e17,Tusk plains,953.74,1129.43,0,0,0,0,0
+SunscaleOrjin_Aggressive,25cc11cd1519450db2b5a56db4e0ace4,Long return,2372.02,1572.6,0,0,0,0,0
+SunscaleOrjin_Aggressive,25dcc494a179481ca8a7d694a03cf64d,Breach flats,808.4,2401.13,0,0,0,0,0
+SunscaleOrjin_Aggressive,271f5c96342f4c3e88c89507bd7b897a,North watch,2047.82,2157.67,0,0,0,0,0
+SunscaleOrjin_Aggressive,294f801d6b3a473cb616ed3d746d578f,Dry falls ridge,527.7,2055.34,0,0,0,0,0
+SunscaleOrjin_Aggressive,2b189efc80bf44bf8092ec7eddb9f217,Mill country,2670,2004,0,0,0,0,0
+SunscaleOrjin_Aggressive,2e4bdb1a66c84992b046309ad42b1a4e,North watch,2453.89,2523.8,0,0,0,0,0
+SunscaleOrjin_Aggressive,388182d36c454944ace166efaa9dfed6,Long return,2821.15,1515.79,0,0,0,0,0
+SunscaleOrjin_Aggressive,39cabb0293024e8999f6218808495abb,Dry falls ridge,408.95,2157.81,0,0,0,0,0
+SunscaleOrjin_Aggressive,3c0c482e11de401cbb994f97fdd0852d,Orchard steppe,2012.17,2139.06,0,0,0,0,0
+SunscaleOrjin_Aggressive,3e3b53c6e3a444a7964ec0b0f8fd5daa,Mill country,2821.71,1868.38,0,0,0,0,0
+SunscaleOrjin_Aggressive,3fe778a9e7ca4094a59ea8285ed6cd06,North watch,1799.55,2600.49,0,0,0,0,1
+SunscaleOrjin_Aggressive,3fe8e006a88443ea8bf63825af9517a5,Orchard steppe,1966.96,1895.72,0,0,0,0,0
+SunscaleOrjin_Aggressive,40e1d92af6004eef92923b5abaa96635,Breach flats,458.62,2636.55,0,0,0,0,0
+SunscaleOrjin_Aggressive,412ec2a77d3a473a85a4cc9b4d2cc892,Long return,2832,1491,0,0,0,0,0
+SunscaleOrjin_Aggressive,4748b4a444444f17ad30389fe7453945,Orchard steppe,1978.81,2136.66,0,0,0,0,0
+SunscaleOrjin_Aggressive,488fbeaaa23b432c862b28fd3cd2a11c,Dry falls ridge,381.71,2085.5,0,0,0,0,0
+SunscaleOrjin_Aggressive,4b1f354bf24c4b8ab04935351556aa19,Breach flats,283.83,2282.42,0,0,0,0,0
+SunscaleOrjin_Aggressive,58367ab298be4909a587b41f60707dff,North watch,1806,2868,0,0,0,0,0
+SunscaleOrjin_Aggressive,59429e0bd47a41b6a800025a57c58658,North watch,1967.75,2779.16,0,0,0,0,0
+SunscaleOrjin_Aggressive,5965c1aebd884c2ab514b99392d46952,Redwater range,997.16,1326.67,0,0,0,0,0
+SunscaleOrjin_Aggressive,5bb07b293329475d8682d215960e53ce,Vault ridges,998.11,2598.6,0,0,0,0,0
+SunscaleOrjin_Aggressive,5bd76a50989143399a8fa3f887f12467,North watch,1967.69,2427.94,0,0,0,0,0
+SunscaleOrjin_Aggressive,64c3a2687e154ea593433e303fd2fc50,North watch,2012.62,2167.04,0,0,0,0,0
+SunscaleOrjin_Aggressive,67592397607144638762d253f0fabcab,Mill country,2843.71,1813.33,0,0,0,0,0
+SunscaleOrjin_Aggressive,67842ada4033477eb2a6f4ac8df124da,North watch,2068.38,2579.34,0,0,0,0,0
+SunscaleOrjin_Aggressive,6cc82f82fc434bfc9279000a054e40af,North watch,1779.81,2195.1,0,0,0,0,0
+SunscaleOrjin_Aggressive,6cfb78aa3a4b4dbc84faa1839a061e14,Long return,1779,1617,0,0,0,0,0
+SunscaleOrjin_Aggressive,71ba446003b848acbab5bccf9680786d,Vault ridges,1185,2481,0,0,0,0,0
+SunscaleOrjin_Aggressive,7e93a60fd6ba4db8ab38da16463b09b7,Breach flats,566.37,2517.8,0,0,0,0,0
+SunscaleOrjin_Aggressive,83f6b1d8cdae40248dd1da24e4ca0cb1,Breach flats,690,2301,0,0,0,0,0
+SunscaleOrjin_Aggressive,872781fae0114511ac1fafd2f4ab628c,Redwater range,939.95,1375.68,0,0,0,0,0
+SunscaleOrjin_Aggressive,8c0337992ac2471eac524ae486d8f379,Orchard steppe,1786.96,2047.78,0,0,0,0,0
+SunscaleOrjin_Aggressive,8f7a9e41fb9f4edb90430f15a95e0277,Long return,2859.88,1453.23,0,0,0,0,0
+SunscaleOrjin_Aggressive,976de1eeab064ab49226f97a2ca674bf,Vault ridges,977.17,2464.73,0,0,0,0,0
+SunscaleOrjin_Aggressive,9a31c43a4bc94a41a18f311de9cdf2e8,Orchard steppe,1743,1869,0,0,0,0,0
+SunscaleOrjin_Aggressive,a0ff6933d0d044f68ad6b3ec1304af98,North watch,2455.6,2347.28,0,0,0,0,0
+SunscaleOrjin_Aggressive,a3b458635fe843bbbefb408e45a15d6f,North watch,2274.15,2263.47,0,0,0,0,0
+SunscaleOrjin_Aggressive,a5215e74eae2482a9999990c26276655,Vault ridges,1011.61,2622.81,0,0,0,0,0
+SunscaleOrjin_Aggressive,ab301354301c4e35b80abd0e21408bb9,Breach flats,824.44,2428.5,0,0,0,0,0
+SunscaleOrjin_Aggressive,ab3cfb0c3691482b9ff0fff9bef7cfcc,Long return,2760,1293,0,0,0,0,0
+SunscaleOrjin_Aggressive,b3329f79fc1c47289248cf223cfbfffe,Breach flats,528.2,2487.51,0,0,0,0,0
+SunscaleOrjin_Aggressive,c87ee45df27b4a1bab2d15a1188a9d23,North watch,1795.54,2222.58,0,0,0,0,0
+SunscaleOrjin_Aggressive,ce174f060d414cdb9ecf60b3e032777c,North watch,1842.49,2884.14,0,0,0,0,0
+SunscaleOrjin_Aggressive,d5dd3434ad4547b180df884280d7528a,Vault ridges,1049.02,2632.6,0,0,0,0,0
+SunscaleOrjin_Aggressive,d8a0bbe9901246f68a0f55d63f37d070,North watch,2010.78,2443.67,0,0,0,0,0
+SunscaleOrjin_Aggressive,de14cfffeb3a433a8dc9bc1afc7e765c,North watch,2487.6,2470.4,0,0,0,0,0
+SunscaleOrjin_Aggressive,e6b1273694ea47599ab8eb21d5739d67,Vault ridges,959.67,2424.31,0,0,0,0,0
+SunscaleOrjin_Aggressive,e751e041cc56408389c32fcece917020,Vault ridges,995.98,2370.53,0,0,0,0,0
+SunscaleOrjin_Aggressive,e7682a03c05b4663845fd4768d8ff3e7,Breach flats,376.14,2775.66,0,0,0,0,0
+SunscaleOrjin_Aggressive,ea01c3c16fb04b8a8e0c3875016954b2,Breach flats,535.36,2515.2,0,0,0,0,0
+SunscaleOrjin_Aggressive,eaf3507ef77d430490c7917b1231c628,Orchard steppe,1759.98,2029.78,0,0,0,0,0
+SunscaleOrjin_Aggressive,f2d8c95b96344d138bde696312e1e544,Vault ridges,1491.72,2373.59,0,0,0,0,0
+SunscaleOrjin_Aggressive,f5ec328d4e2a45748c314b390e63221e,North watch,2497.4,2496.88,0,0,0,0,0
+SunscaleOrjin_Aggressive,f9bf3e0c82574c95a264638a36f4ec45,North watch,1758.96,2240.43,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,07ff3476807e4b16bf57c2fa91f75f31,North watch,2148,2481,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,0b8e252a5be74ae6852ef301ab1ef826,North watch,2230.22,2275,0,0,0,0,1
+SunscaleOrjin_Level8_Aggressive,0e450008113c4e5db218943d08bc81ff,Vault ridges,1133.64,2238.01,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,1b8d46b2379f42b9a135373008643eb7,North watch,2501.35,2527.83,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,249e25e08fef4c46a27272ce0eef4dbf,Dry falls ridge,429.77,1943.57,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,2e09e112b2cf4ad4bf8f6ead164ae11b,Dry falls ridge,346.97,2004.44,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,361f2da0fa464c6cb6c7252fcc2e17f2,Dry falls ridge,332.6,2031.53,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,3e48b1a49a944a4db282b34ffa8f06b5,Vault ridges,1580.44,2507.06,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,5012897f90884d80b8458ca75c78fc25,North watch,1876.71,2867.28,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,50d8d73f86934718a2adab9bb358649c,North watch,1823.15,2217.77,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,50ea0ec13c584f3f9a7f8bec891d1382,North watch,1984.82,2482.64,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,52d8d2f87d104f96b5cc201b0edacc83,North watch,2164.14,2505.83,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,6489f52bc42b4cdab9011f0e1863a97d,Breach flats,286.33,2320.16,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,6aa1a4e5ed80470fa6912ebb1bc2aa60,Vault ridges,1625.86,2201.27,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,704b9fdd8abc4e79a8afca1f69d48436,Breach flats,319.77,2272.54,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,82197a98778d47caa500fedb7387e45f,Furnace scrub,843.04,1400.83,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,89df8acd23f14c17a7df9e840be7a32a,Vault ridges,1220.28,2636.29,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,8a16ff6ffd1441579a4fb741cbe6905b,North watch,2248.51,2293.07,0,0,0,0,1
+SunscaleOrjin_Level8_Aggressive,9093848c47644a60bd93fc0b50b275a2,Breach flats,376.72,2374.32,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,94af7c055fb0432c98814fbddf095686,North watch,1776.45,2390.66,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,95ea0ce844eb42c5a403b19180770f07,Breach flats,814.46,2362.25,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,96b2f84daf0f4fb8921796c7e752e447,North watch,2137.1,2545.78,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,971fdcf8eb45469a82d7718388f32d82,Orchard steppe,2047.8,2121.2,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,9de3bfb0c25542839a91bf7c64b84e5c,Furnace scrub,867.29,1464.9,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,9f42c1ed398f46ff927e40efadd08dbc,North watch,2280.73,2564.53,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,a585db6335384f389ec3610aa3488930,Orchard steppe,1770.6,2077.94,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,ad6e7d59c377457d8942b4afcb8f79f7,Furnace scrub,690.73,1466.46,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,b7c2a05f11ac4f75b2d0c129064ca6d1,Breach flats,291.55,2236.4,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,b84454867d194b958b7943dd5e1b1255,Orchard steppe,1950.99,2103.07,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,bddaa7e235224748bab2db328d294fd8,North watch,1816.28,2896.3,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,be779bcc0f7546d0ae24727cae04f6f4,Furnace scrub,608.99,1258.52,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,bf2c8b89c76a4bc2a2517ba023512c3c,Redwater range,988.49,1543.62,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,c2e569756b954d70b68a7f980ac5d7b9,North watch,2030.72,2581.15,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,c8c783b4a7b44bdf96eee06bc78ca5f4,Vault ridges,1249.3,2622.96,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,d865e48ddc5c460f8c18fde387917c2f,Vault ridges,1022.97,2650.6,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,f45c402b925c4c099fa62a74542225d1,Mill country,2840.35,2010.91,0,0,0,0,0
+SunscaleOrjin_Level8_Aggressive,f6aa648bfe874169ae78af83c4ca7cfa,Vault ridges,935.15,2361.47,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,063a61ddaec24e50a884389f163fe6ab,Furnace scrub,537.1,1240.39,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,113ae95a21cb4647b1283ca4692519ee,Furnace scrub,403.44,1475.66,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,11698568186f47c9b37e3b25c8c39c08,Furnace scrub,678.44,1499.33,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,2df266d9ccef4016bd049440f52a6c10,Furnace scrub,430.44,1535.32,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,4a7991bf49d64c44badf834ff0e3538e,Furnace scrub,435.29,1437.26,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,76ef33fa07bd4f709a6aa208edf6b0ac,Dry falls ridge,877.94,1822.65,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,8735dc75fae145659cf0bf15207c50cb,Furnace scrub,368.38,1409.28,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,e13a999060c142fa8b8d426d827f41d0,Tusk plains,453.53,1011.52,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,e703ecf1b9de4ce88275f21feb68636f,Tusk plains,337.53,851.8,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,e7e3f9e099d9452288758110d8b81fb4,Furnace scrub,472.32,1220.6,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,e88a15d945cd4897bd864445bdc5cf9a,Dry falls ridge,1110.55,1814.09,0,0,0,0,0
+SunscaleOrjin_Level9_Aggressive,e9801273df8e4dcb898b3354b3ff524e,Dry falls ridge,917.7,1822.49,0,0,0,0,0
+Trog_Caster_Aggressive,068f59db718248d5ad62f59cd86fd15a,Breach,584,2434,0,0,0,1,2
+Trog_Caster_Aggressive,2c5a45540d12467bb7b8b4092fb8016f,Breach,486,2495,0,0,0,0,0
+Trog_Caster_Aggressive,3b78e942f55446db97f199d6efb41664,Breach,554,2453,0,0,0,0,0
+Trog_Caster_Aggressive,45134d73a1a64418bda2660cf867bf4a,Breach,631,2449,0,0,0,0,0
+Trog_Caster_Aggressive,60e724e0256644d89913058f54aa03d2,Breach,762,2481,0,0,0,0,0
+Trog_Caster_Aggressive,9034d8177ed343d899f6336d5d7783db,Breach,603,2435,0,0,0,2,2
+Trog_Caster_Aggressive,a32bff192b0f445f898117fcd07d2d36,Breach,733,2491,0,0,0,0,0
+Trog_Caster_Aggressive,c56b1513b47d40f08ae6e499d91ed58d,Breach,680,2469,0,0,0,0,0
+Trog_Caster_Aggressive,cc3c6d9947b7425facb03bb7bdcbfbcb,Breach,457,2506,0,0,0,1,1
+Trog_Caster_Aggressive,f8f19bd535f648e283dcfc1c31333a8e,Breach,596,2416,0,0,0,1,2
+Trog_Caster_Aggressive,fe1dd0459d0e48aeacf349cd700f11dc,Breach,438,2499,0,0,0,2,2
+Wolf_Aggressive,021cc7a6c5ef443f9edc35cf45581cab,Ash slopes,1749.51,661.9,0,0,0,0,0
+Wolf_Aggressive,02df6cc543814879b86e8ca74ad9458a,Vault ridges,1166.88,2506.11,0,0,0,0,0
+Wolf_Aggressive,034027a224874155bdf324c75171b697,Wolf run,2155,596,0,0,0,0,0
+Wolf_Aggressive,036d2980c72d4cc4b6af666ed870c4e0,East den,2346.81,602.25,0,0,0,0,0
+Wolf_Aggressive,03e2981ce99a4140a448edde77793619,South meadows,2480.46,502.51,0,0,0,0,0
+Wolf_Aggressive,06cf7b246db94602b605e59aa1658e25,Long return,2373,1536,0,0,0,0,0
+Wolf_Aggressive,072a5072f33f4dd0b4130bca9fa34add,Mill country,2472,2319,0,0,0,0,0
+Wolf_Aggressive,081f396b7baa49f39738a00958268083,Long return,2323.59,1380.76,0,0,0,0,0
+Wolf_Aggressive,0b7a08211fdc4bb7a062381b0795c763,Orchard steppe,1707.38,1886.77,0,0,0,0,0
+Wolf_Aggressive,0bdec83ade8145f6b5f1511bd0f8657d,East den,2479.39,787.54,0,0,0,0,0
+Wolf_Aggressive,0f03a761a7c74e82ad0e20a47bfefc42,Vault ridges,996,2409,0,0,0,0,0
+Wolf_Aggressive,118dc160f5684e1a8311d3834c297f52,Breach flats,520.48,2327.34,0,0,0,0,1
+Wolf_Aggressive,14e8f0872dd841dc8f0b923e90acfb6b,Long return,1960.92,2598.14,0,0,0,0,0
+Wolf_Aggressive,157527b06c3444308432e0c219973d05,Orchard steppe,1880.67,1763.26,0,0,0,0,0
+Wolf_Aggressive,158d9663c9e447c08dd08a470c793093,North watch,2111.82,2353.35,0,0,0,0,0
+Wolf_Aggressive,16fbd327dc46488790f7bad82ab6a14e,Ash slopes,1717.84,663.82,0,0,0,0,0
+Wolf_Aggressive,1869bea99af1454fa8b80bf7dd1e24b1,East den,2194.19,590.97,0,0,0,0,0
+Wolf_Aggressive,1a798f665deb408390045f501c7dc544,Vault ridges,1092.4,2227.25,0,0,0,0,0
+Wolf_Aggressive,1dbf7212002d48beb48ebb2811676340,Orchard steppe,1978.46,2182.86,0,0,0,0,0
+Wolf_Aggressive,1ff296b346e44c85bb4f08dc383d0692,Mill country,2696.08,2122.63,0,0,0,0,0
+Wolf_Aggressive,219d5f3d672941ec82cb853a53f6d041,Wolf run,2222,786,0,0,0,0,0
+Wolf_Aggressive,22da6283cc61422d8524ef8e6bb024c6,Orchard steppe,1950,1950,0,0,0,0,1
+Wolf_Aggressive,2809f005751c403daf1e1360397a4149,Hide hollow,2356.53,642.06,0,0,0,0,0
+Wolf_Aggressive,2945767f76cd472199bbda64c4263ccd,Wolf run,2165,645,0,0,0,0,0
+Wolf_Aggressive,2c9ba7fb70e04f0eba7c06505a3a7889,Dry falls ridge,724.97,2078.22,0,0,0,0,1
+Wolf_Aggressive,2ca473c16cbd4a479cc8cf15aa0c832b,Long return,2178.83,1299.97,0,0,0,0,0
+Wolf_Aggressive,2d1db53eeebd4840b11ebc384d8fa870,Long return,2209.52,1102.66,0,0,0,0,0
+Wolf_Aggressive,3001a9eeb0ab4d16b785751f61e48eeb,East den,2519.28,797.9,0,0,0,0,0
+Wolf_Aggressive,308ddbf9627f45d4af054b688d9e5e0d,South meadows,2078.12,330.48,0,0,0,0,0
+Wolf_Aggressive,338b5c77e8d64691ada56ffc2576147d,Hide hollow,2297.22,639.57,0,0,0,0,0
+Wolf_Aggressive,35973431263e4621b5cb23dbf296c686,Dry falls ridge,348,2058,0,0,0,0,0
+Wolf_Aggressive,365fe6c8484b4026a830d06419c35d4e,Hide hollow,2336.87,672.27,0,0,0,0,0
+Wolf_Aggressive,38ce6d0332fd4d93b8643e168c01993f,Breach flats,500.04,2311.47,0,0,0,0,1
+Wolf_Aggressive,3914f70264ec405c99abd507aa269f32,Pass country,2409,1014,0,0,0,0,0
+Wolf_Aggressive,3940e6d3ce944747b74afc6181c20baf,Mill country,2913,2040,0,0,0,0,0
+Wolf_Aggressive,397f68e28a3a4272aba010bdb78dfd88,Rune foothills,1534.91,376.81,0,0,0,0,0
+Wolf_Aggressive,3c63ee48686a450faf26462d05c8cbd0,North watch,2122.42,2381.06,0,0,0,0,0
+Wolf_Aggressive,3eb801e688ef43e69292196b20c02e15,East den,2031.07,736.72,0,0,0,0,0
+Wolf_Aggressive,3fa29ed69bb04e7bac7ab836e8deb5a9,South meadows,2445.38,508.69,0,0,0,0,0
+Wolf_Aggressive,43648463b9ea44499dc1b3fba5be036d,East den,2380.45,610.96,0,0,0,0,0
+Wolf_Aggressive,4aeb49bcbb784871817807a1b66af619,Wolf run,2125,617,0,0,0,0,0
+Wolf_Aggressive,4c1efe14c7ce47059245a85bdc6b9adc,Hide hollow,2329.11,828.46,0,0,0,0,0
+Wolf_Aggressive,4c88919cb5634020b7e60aea20d26e3d,East den,2011.78,763.45,0,0,0,0,0
+Wolf_Aggressive,4e87a96b4a5c4f5fb058dffa9305ec4f,Rune foothills,1564.11,448.13,0,0,0,0,0
+Wolf_Aggressive,50084f4508c946c5bd69bbd54d490a57,Long return,2796,1491,0,0,0,0,0
+Wolf_Aggressive,558211f8beba44779d43515a7cd1ded4,Long return,2293.37,1281.03,0,0,0,0,0
+Wolf_Aggressive,5ca10863ca4f46e7b84f538829359620,Long return,2112,1761,0,0,0,0,0
+Wolf_Aggressive,5f4e8fc817674faa93bd9bc8ec9b28c5,East den,2029.56,698.58,0,0,0,0,0
+Wolf_Aggressive,5f63e2b8da2d40368b19b84c913d7d0f,Long return,2131.23,1565.41,0,0,0,0,0
+Wolf_Aggressive,619d1661af2c4a2bb246815d6a49adb4,Wolf run,2280,781,0,0,0,0,0
+Wolf_Aggressive,630cf66cc2fa43b1b4c927e1ad9d2281,Dry falls ridge,566.45,2030.78,0,0,0,0,0
+Wolf_Aggressive,6477a23b40f84b178fd0c2d35e92adca,Ash slopes,1940.5,814.47,0,0,0,0,1
+Wolf_Aggressive,6a63c56abaa64dc195bd12b0fce455e5,Rune foothills,1886.23,543.55,0,0,0,0,0
+Wolf_Aggressive,6fa78dfa63ed4bbfb22c176dee3687ef,Wolf run,2274,671,0,0,0,0,0
+Wolf_Aggressive,747c51772f324916aa032561f9ae964a,Orchard steppe,1903.25,1700.38,0,0,0,0,0
+Wolf_Aggressive,74a3b7142f8e4a3999cebaa82002a41a,Long return,1994.22,2566.16,0,0,0,0,0
+Wolf_Aggressive,7a55f06d124c4f28a1e7bfda80f5cdd1,Orchard steppe,1896.18,1733.85,0,0,0,0,0
+Wolf_Aggressive,7b820be8f76641998d49bcd60730a9be,Mill country,2688,2076,0,0,0,0,1
+Wolf_Aggressive,8021e5d4b40a47978092e058cf6f70f5,North watch,2083.06,2343.29,0,0,0,0,0
+Wolf_Aggressive,82e95a6181c74152b63801adde065c34,Wolf run,2140,688,0,0,0,0,0
+Wolf_Aggressive,839b2dce2c544f72b57651f547a35ffc,Mill country,2704.97,2057.91,0,0,0,0,1
+Wolf_Aggressive,85326b061abf4ba5a61450653bb324a2,Dry falls ridge,1074.77,1879.64,0,0,0,0,1
+Wolf_Aggressive,855d8fe3b5464956b920742da3a44640,North watch,2301,2418,0,0,0,0,0
+Wolf_Aggressive,885c6d13fca14737afe24e8c148651e8,Long return,2238.58,1146.85,0,0,0,0,0
+Wolf_Aggressive,88ca8c18d8f643408b59d40b13ab0621,Long return,2159.52,1573.6,0,0,0,0,0
+Wolf_Aggressive,8b869a51cf134df4b06543df4ada8398,Vault ridges,1590,2265,0,0,0,0,0
+Wolf_Aggressive,8d775b71e9914370bed37866b0557a90,Rune foothills,1959.33,529.94,0,0,0,0,0
+Wolf_Aggressive,9518d6c8bc5a4f96a49071142d3e96e3,Wolf run,2202,672,0,0,0,0,0
+Wolf_Aggressive,975ccf2a2db945c993a6a4c6755259d1,Wolf run,2255,818,0,0,0,0,0
+Wolf_Aggressive,9a8f483e7a41492884c7e3285c04ac43,Orchard steppe,1853.43,1743.04,0,0,0,0,0
+Wolf_Aggressive,9b79ff5038994f3a8478b9b0aca8c17b,Long return,2154.59,1599.71,0,0,0,0,0
+Wolf_Aggressive,9eccc7f065b048b4a17425bbd3a05ce5,Hide hollow,2383.32,830.99,0,0,0,0,0
+Wolf_Aggressive,9ee21d6f80444b9b8de93c23d80bc210,Wolf run,2245.528,625.101,0,0,0,0,0
+Wolf_Aggressive,a26ad2761995408f98f770c6e30186c5,Long return,2193.24,1397.64,0,0,0,0,0
+Wolf_Aggressive,a87bc32a41a84474a00b4fc272fcb124,Rune foothills,1869.06,358.04,0,0,0,0,0
+Wolf_Aggressive,a9cab0138f0b4ead86b2ce29df6bc243,Orchard steppe,1527,1878,0,0,0,0,0
+Wolf_Aggressive,ac60e9b9d4cc4b74bbd3ff814ef367c6,North watch,1835.09,2623.35,0,0,0,0,0
+Wolf_Aggressive,ae08a1ece33f48528e62c48e07242d74,Dry falls ridge,429,1914,0,0,0,0,1
+Wolf_Aggressive,b2fea5e99e3344618b424f0708b1549a,East den,2239.79,588.87,0,0,0,0,0
+Wolf_Aggressive,b54d9dd249d44893a36b7cbc92384980,Wolf run,2230,688,0,0,0,0,0
+Wolf_Aggressive,b619ede5327544dd8d9898682f7da8fc,Long return,2187.64,1061.22,0,0,0,0,0
+Wolf_Aggressive,baf119e149844fc89f53b6a06af06cae,Dry falls ridge,652.37,2092.41,0,0,0,0,0
+Wolf_Aggressive,c900ec9a6c584b93b1391d5e9817bc41,Long return,2040,1572,0,0,0,0,0
+Wolf_Aggressive,cc68804f17f841eb993d67e4ff0251bc,Breach flats,789.32,2589.26,0,0,0,0,1
+Wolf_Aggressive,cd69ef5e777a426cb6996c8bbf5fb1c5,Mill country,2730.41,2104.76,0,0,0,0,0
+Wolf_Aggressive,cd7ced3675d048d2b77ee22bbf6e0e86,Vault ridges,1446,2607,0,0,0,0,0
+Wolf_Aggressive,ce720e963aa74e1b8f60043776349d7d,Breach flats,384,2553,0,0,0,0,0
+Wolf_Aggressive,d20282503b6d417ea0857dfdb10dd10c,Breach flats,823.9,2543.85,0,0,0,0,0
+Wolf_Aggressive,d2aa4ba91d574bc59fcb0ea95ba9bf71,North watch,2382.01,2561.43,0,0,0,0,0
+Wolf_Aggressive,d91eb531cfa344e0b0af32473b42d056,Breach flats,814.3,2586.29,0,0,0,0,1
+Wolf_Aggressive,ddecc621857e4725b21787fb47eeaa11,Breach flats,493.88,2272.09,0,0,0,0,0
+Wolf_Aggressive,ddfeff7dac884d69a8ffef74cebd3bd3,North watch,1851,2913,0,0,0,0,0
+Wolf_Aggressive,de004c4abe4d4161a74ec066f88c0114,Orchard steppe,1418.48,2220.71,0,0,0,0,0
+Wolf_Aggressive,df2920a3e67c49b194340cfbaa13774d,South meadows,2265,429,0,0,0,0,0
+Wolf_Aggressive,e10d944b47aa497eaaa590cf81734e6e,Breach flats,520.05,2257.89,0,0,0,0,0
+Wolf_Aggressive,e9f088e950204fad9e33daf44fce4f69,Dry falls ridge,687.41,2021.94,0,0,0,0,0
+Wolf_Aggressive,f6f83984c1a04742be950a4bc5aa580d,East den,2553,816,0,0,0,0,0
+Wolf_Aggressive,fa19e70d70404aff8ad51784c70e2eb6,Long return,2164.14,1202.57,0,0,0,0,0
+Wolf_Aggressive,fd41556a3a044f08b67bc9c421d239da,Dry falls ridge,681.78,2102.52,0,0,0,0,0
+Wolf_Aggressive,fe3c235301f14d96a71aa5108b13da16,Long return,1707,1194,0,0,0,0,0
+Wolf_Level7_Aggressive,0456eb544c7e4551869b07a34bca981e,Supply trail,1147.63,1376.35,0,0,0,0,0
+Wolf_Level7_Aggressive,1958a9e99cac47be9d8ad1a9aeb85a98,Supply trail,1110.42,1347.44,0,0,0,0,0
+Wolf_Level7_Aggressive,20836770e4c7494a8e5024f5a906670b,Tusk plains,1113.67,968.74,0,0,0,0,0
+Wolf_Level7_Aggressive,2f2b8461ef9a4473b9c66665c3faa707,Pass country,1330.25,941.6,0,0,0,0,2
+Wolf_Level7_Aggressive,364c47cd87e24e93add47ebbb76ecdea,Pass country,1304.6,944.15,0,0,0,0,1
+Wolf_Level7_Aggressive,3c4e05f201714d2e93f2e7626a95756b,Tusk plains,1103.68,1021.78,0,0,0,0,0
+Wolf_Level7_Aggressive,3f0f757d958b42a79f247ab9c5faff03,Supply trail,1096.68,1439.77,0,0,0,0,0
+Wolf_Level7_Aggressive,4417b12ae7da4d00b1a63d2ea036561c,Supply trail,1236.35,1421.65,0,0,0,0,0
+Wolf_Level7_Aggressive,5e350d0928c34b7d97f36c476df6acd6,Pass country,1330.16,917.09,0,0,0,0,1
+Wolf_Level7_Aggressive,82fd059770bf4e54b1e74a241d067a86,Tusk plains,1068.59,961.63,0,0,0,0,0
+Wolf_Level7_Aggressive,df9b0bfa735746ad875ed9ebd6c4ba76,Supply trail,1244.87,1379.74,0,0,0,0,0
+Wolf_Level7_Aggressive,e44a3eded1d94f7bba4928d6a92f6eaa,Pass country,1446,1077,0,0,0,0,0
+Wolf_Level7_Aggressive,f0ea5427aaa948aaabff4cb08a6ab6cb,Tusk plains,933,1203,0,0,0,0,0
+Wolf_Level8_Aggressive,079f3284ece246839c5cf1dc9a20dfe8,Supply trail,1195.29,1512.35,0,0,0,0,0
+Wolf_Level8_Aggressive,16f24bd5f960482c8741df362142c17f,Furnace scrub,833.74,1463.24,0,0,0,0,0
+Wolf_Level8_Aggressive,19fb3e06dc2341509d3245c8ff1bae9a,Supply trail,1193.55,1454.49,0,0,0,0,0
+Wolf_Level8_Aggressive,21e31f125ca64aebbe868e34958384d6,Supply trail,1236.63,1517.14,0,0,0,0,0
+Wolf_Level8_Aggressive,3887f19f7f464e499879a7decaa4672f,Supply trail,1303.58,1541.46,0,0,0,0,0
+Wolf_Level8_Aggressive,443f8e9faffa481f9eca37a992fbda7c,Furnace scrub,620.24,1303.29,0,0,0,0,0
+Wolf_Level8_Aggressive,50d74134bd09450eaf4846fbfcc2f1b2,Tusk plains,744,906,0,0,0,0,0
+Wolf_Level8_Aggressive,534d5510fb3841d6a36b61b603b55cc6,Supply trail,1284.43,1447.79,0,0,0,0,0
+Wolf_Level8_Aggressive,5f52b18282fe4341a81c7263d83be195,Redwater range,1014,1563,0,0,0,0,0
+Wolf_Level8_Aggressive,67e00b52e6ad4f2aa40e8abd4eef2f44,Tusk plains,564.19,933.77,0,0,0,0,0
+Wolf_Level8_Aggressive,ae06eae02ee644e4a634d72b25cb1653,Tusk plains,589.04,949.43,0,0,0,0,0
+Wolf_Level8_Aggressive,c0b4155af7b648d29c1db78623043b0d,Supply trail,1280.91,1573.79,0,0,0,0,0
+Wolf_Level8_Aggressive,cdb9e4377ff447a4bfdae4adb25ed41e,Tusk plains,690,1149,0,0,0,0,0
+Wolf_Level8_Aggressive,d0a148df49584b50b297846e07663cb9,Supply trail,1152.89,1441.47,0,0,0,0,0
+Wolf_Level8_Aggressive,f38a36d87c4342fd839480a09e4def2b,Furnace scrub,876.64,1354.4,0,0,0,0,0
+Wolf_Level9_Aggressive,06e6fc2826614452afadcb25abc03e83,Tusk plains,426.76,1032.49,0,0,0,0,0
+Wolf_Level9_Aggressive,1590fee861384d3498a4d919c49719fe,Dry falls ridge,610.16,1831.47,0,0,0,0,0
+Wolf_Level9_Aggressive,1e375c1ecb4140309b9084777f1224c4,Supply trail,1097.19,1603.35,0,0,0,0,0
+Wolf_Level9_Aggressive,282f75e9e8ae4a408e68c7ca2c4c1793,Dry falls ridge,602.73,1805.28,0,0,0,0,0
+Wolf_Level9_Aggressive,355e120a440540c1ba9b5a99bfd24239,Furnace scrub,438,1500,0,0,0,0,0
+Wolf_Level9_Aggressive,64e8c7144a0c4e6ba870dadd89fff293,Furnace scrub,498.37,1213.36,0,0,0,0,0
+Wolf_Level9_Aggressive,87f999737a5f4d6cb331d77e3309cb88,Supply trail,1165.21,1730.07,0,0,0,0,0
+Wolf_Level9_Aggressive,8ad2a95763fa437bbab9921d66f37cc9,Furnace scrub,708,1500,0,0,0,0,0
+Wolf_Level9_Aggressive,908f2c71d99e4165a04079378a501912,Supply trail,1165.98,1655.26,0,0,0,0,0
+Wolf_Level9_Aggressive,913a94875fc34145bd4c3eccb6cfe189,Supply trail,1142.35,1606.7,0,0,0,0,0
+Wolf_Level9_Aggressive,a684727fe69a4a8d8f4a538474cd8015,Supply trail,1359.77,1624.34,0,0,0,0,0
+Wolf_Level9_Aggressive,a9c129dbe8084d4c87aa7243675867ec,Dry falls ridge,571.7,1816.9,0,0,0,0,0
+Wolf_Level9_Aggressive,aa96f87d6fce4dada9bb4bd4a4381d33,Orchard steppe,1264.89,1776.48,0,0,0,0,1
+Wolf_Level9_Aggressive,cc12a92799294a15a82cb58bcd57101c,Orchard steppe,1374,1806,0,0,0,0,0
+Wolf_Level9_Aggressive,e7f2a4f895d44d13b79d2165074372d7,Supply trail,1325.52,1678.91,0,0,0,0,0
+Wolf_Level9_Aggressive,f387cc7c70924d05b4d65056e6916300,Supply trail,1209.54,1631.62,0,0,0,0,0
+Wolf_Level9_Aggressive,f3fb37b142c844c7b085eeb37846984b,Dry falls ridge,771,1662,0,0,0,0,0
+Wolf_Level9_Aggressive,f7b151b19eaf405d8e3716bf2e8bec69,Supply trail,1283.13,1615.45,0,0,0,0,0
+Wolf_Level9_Aggressive,fe23c1a858e546b9aeaf43e82072547a,Supply trail,1260.69,1666.93,0,0,0,0,0

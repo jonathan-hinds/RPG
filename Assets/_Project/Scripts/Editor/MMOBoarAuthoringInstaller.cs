@@ -119,19 +119,19 @@ namespace RPGClone.EditorTools
             var profile = CloneOrLoad<MMOCharacterProfile>(ProfilePath, profilePath);
             var stats = new MMOCharacterStats();
             if (level == 4)
-                stats.Configure(12, 14, 15, 3, 6, 12, 16, 0, 5f, 9f, 2.1f, 2.8f);
+                stats.Configure(12, 14, 15, 3, 6, 75, 16, 0, 7f, 10f, 2.1f, 2.8f);
             else if (level == 5)
-                stats.Configure(14, 16, 16, 3, 7, 15, 19, 0, 6f, 10f, 2.1f, 2.8f);
+                stats.Configure(14, 16, 16, 3, 7, 123, 19, 0, 9f, 12f, 2.1f, 2.8f);
             else
                 throw new ArgumentOutOfRangeException(nameof(level));
-            profile.Configure("Boar", level, level == 4 ? 130 : 150, 0, sourceProfile.PortraitTint,
+            profile.Configure("Boar", level, level == 4 ? 94 : 114, 0, sourceProfile.PortraitTint,
                 sourceProfile.Portrait, sourceProfile.Selectable, sourceProfile.Faction, stats);
             EditorUtility.SetDirty(profile);
 
             var definition = CloneOrLoad<MMOEnemyDefinition>(EnemyPath, enemyPath);
             var serialized = new SerializedObject(definition);
             serialized.FindProperty("characterProfile").objectReferenceValue = profile;
-            serialized.FindProperty("experienceReward").intValue = level == 4 ? 75 : 90;
+            serialized.FindProperty("experienceReward").intValue = RPGClone.Quests.MMOExperienceScaling.NormalKillExperience(level);
             serialized.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(definition);
             return definition;

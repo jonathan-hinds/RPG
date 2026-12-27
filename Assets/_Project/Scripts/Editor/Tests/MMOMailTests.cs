@@ -29,6 +29,21 @@ namespace RPGClone.EditorTests
 
         [TearDown] public void Cleanup() => UnityEngine.Object.DestroyImmediate(player);
 
+        [Test]
+        public void RetiredTestStockCannotChargeCodOrBlockValidAttachments()
+        {
+            var letter = new MMOLetter { id = "test", cod = 20, stacks = new[] {
+                new MMOMailStack { item = CharacterSelection.MMOCharacterSaveData.RetiredTestCoin, quantity = 10 },
+                new MMOMailStack { item = dust.ItemId, quantity = 2 } } };
+            var command = new MMORealmCommand { id = letter.id, index = -1, flag = true, quantity = 20 };
+            Assert.Throws<InvalidOperationException>(() => MMORealmMail.Take(pack, wallet, letter, command, catalog));
+            Assert.AreEqual(500, wallet.Copper);
+            letter.cod = 0;
+            Assert.AreEqual(-1, MMORealmMail.Take(pack, wallet, letter, command, catalog).index);
+            Assert.AreEqual(6, pack.CountItem(dust));
+            Assert.AreEqual(500, wallet.Copper);
+        }
+
         private MMOMailStack At(int slot) => new()
         {
             slot = slot, item = pack.GetSlot(slot).Item.ItemId, quantity = pack.GetSlot(slot).Quantity

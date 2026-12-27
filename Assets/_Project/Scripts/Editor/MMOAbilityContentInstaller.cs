@@ -79,7 +79,7 @@ namespace RPGClone.EditorTools
             heal.Configure(MMOAbilityEffectType.Heal, original.AmountSource, original.DamageSchool, 58f, original.Coefficient);
             var beam = GetOrCreateAbility("Shaman_Healing_Beam_Rank2");
             beam.Configure(MMOAbilityDefinition.HealingBeamRank2Id, "Healing Beam (Rank 2)", first.Description,
-                first.TargetType, false, false, first.Range, 0f, 50, first.CastTimeSeconds + .2f, true, true, new[] { heal });
+                first.TargetType, false, false, first.Range, 0f, 36, first.CastTimeSeconds + .2f, true, true, new[] { heal });
             beam.SetIcon(first.Icon);
             beam.SetAnimationStyle(first.AnimationStyle);
             beam.SetVisualEffects(first.VisualEffects);
@@ -90,7 +90,7 @@ namespace RPGClone.EditorTools
             showers.ConfigurePeriodicHeal(heal, 15f, 3f);
             rain.Configure(MMOAbilityDefinition.CleansingRainId, "Cleansing Rain",
                 "Calls down healing rain on an ally or yourself. Recasting refreshes the duration without stacking.",
-                first.TargetType, false, false, first.Range, 0f, 60, 0f, false, true, new[] { showers });
+                first.TargetType, false, false, first.Range, 0f, 42, 0f, false, true, new[] { showers });
             rain.SetIcon(AssetDatabase.LoadAssetAtPath<Sprite>(AbilityIconFolder + "/Active/abilities_shaman_cleansing_rain_256.png"));
             rain.SetAnimationStyle(MMOAbilityAnimationStyle.SpellCast);
             EditorUtility.SetDirty(rain);
@@ -123,9 +123,9 @@ namespace RPGClone.EditorTools
             var first = AssetDatabase.LoadAssetAtPath<MMOAbilityDefinition>(AbilityFolder + "/Warrior_Bash.asset");
             var bash = GetOrCreateAbility("Warrior_Bash_Rank2");
             var damage = new MMOAbilityEffectDefinition();
-            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 23f, .25f);
+            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 5f, .1f, 4f);
             bash.Configure("warrior_bash_rank2", "Bash (Rank 2)", first.Description,
-                MMOAbilityTargetType.Hostile, false, false, first.Range, 10f, 0, new[] { damage });
+                MMOAbilityTargetType.Hostile, false, false, first.Range, first.CooldownSeconds, 0, new[] { damage });
             bash.SetIcon(first.Icon);
             bash.SetAnimationStyle(first.AnimationStyle);
             bash.SetVisualEffects(first.VisualEffects);
@@ -159,9 +159,9 @@ namespace RPGClone.EditorTools
             var first = AssetDatabase.LoadAssetAtPath<MMOAbilityDefinition>(AbilityFolder + "/Mage_Fireball.asset");
             var second = GetOrCreateAbility("Mage_Fireball_Rank2");
             var damage = new MMOAbilityEffectDefinition();
-            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Fire, 46f, 1f);
+            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.SpellPower, MMODamageSchool.Fire, 42f, .69f);
             second.Configure("mage_fireball_rank2", "Fireball (Rank 2)", first.Description,
-                MMOAbilityTargetType.Hostile, false, false, first.Range, 0f, 40, 2.7f, true, false, new[] { damage });
+                MMOAbilityTargetType.Hostile, false, false, first.Range, 0f, 40, 2.4f, true, false, new[] { damage });
             second.SetIcon(first.Icon);
             second.SetAnimationStyle(first.AnimationStyle);
             second.SetVisualEffects(first.VisualEffects);
@@ -312,10 +312,10 @@ namespace RPGClone.EditorTools
         {
             MMOAbilityDefinition ability = GetOrCreateAbility("Warrior_Gouge");
             MMOAbilityEffectDefinition strike = new();
-            strike.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.WeaponDamage, MMODamageSchool.Physical, 4f, 0.425f);
+            strike.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.WeaponDamage, MMODamageSchool.Physical, 2f, .56f);
 
             MMOAbilityEffectDefinition bleed = new();
-            bleed.ConfigurePeriodicDamage(9f, 3f, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 18f, 0.25f, 3);
+            bleed.ConfigurePeriodicDamage(9f, 3f, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 14f, .2f, 3, 4f);
 
             ability.Configure(
                 "warrior_gouge",
@@ -407,7 +407,7 @@ namespace RPGClone.EditorTools
             ability.Configure(
                 "shaman_empower_weapon",
                 "Empower Weapon",
-                "Empowers your weapon with elemental energy, causing your melee attacks to deal additional damage equal to 10% of your maximum Mana.",
+                "Adds elemental damage equal to 10% of maximum Mana per 6 seconds of base weapon speed.",
                 MMOAbilityTargetType.Self,
                 false,
                 false,
@@ -449,7 +449,7 @@ namespace RPGClone.EditorTools
                 false,
                 0f,
                 20f,
-                0,
+                24,
                 0f,
                 false,
                 false,
@@ -584,7 +584,6 @@ namespace RPGClone.EditorTools
             AddOffer(offers, "Mage_Petrify", MMOPlayableClass.Mage, 10, 300);
             AddOffer(offers, "Mage_Molten_Armor", MMOPlayableClass.Mage, 11, 350);
             AddOffer(offers, "Shaman_Water_Shield", MMOPlayableClass.Shaman, 3, 75);
-            AddOffer(offers, "Shaman_Lightning_Bolt", MMOPlayableClass.Shaman, 3, 75);
             AddOffer(offers, frostShock, MMOPlayableClass.Shaman, 5, 125);
             AddOffer(offers, earthquake, MMOPlayableClass.Shaman, 7, 200);
             AddOffer(offers, empowerWeapon, MMOPlayableClass.Shaman, 8, 250);

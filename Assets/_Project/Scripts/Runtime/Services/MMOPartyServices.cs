@@ -215,7 +215,7 @@ namespace RPGClone.Services
             }
         }
 
-        private static int CalculatePartyExperience(int baseExperience, int eligibleCount)
+        public static int CalculatePartyExperience(int baseExperience, int eligibleCount)
         {
             if (baseExperience <= 0)
             {

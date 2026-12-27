@@ -264,6 +264,9 @@ namespace RPGClone.Buffs
             }
         }
 
+        // At 240 mana this gives 4 bonus DPS, before per-swing rounding.
+        public const float EmpowerReferenceSeconds = 6f;
+
         public int CalculateMeleeAttackBonusDamage()
         {
             if (identity == null)
@@ -282,7 +285,10 @@ namespace RPGClone.Buffs
                 maximumManaPercent += buff.MeleeDamageFromMaximumManaPercent;
             }
 
-            return Mathf.Max(0, Mathf.RoundToInt(identity.Mana.MaxValue * maximumManaPercent));
+            if (maximumManaPercent <= 0f) return 0;
+            // Base speed keeps damage per second comparable. Haste still grants extra attacks.
+            float speed = MMOCombatResolver.GetWeaponSnapshot(identity).SpeedSeconds;
+            return Mathf.RoundToInt(identity.Mana.MaxValue * maximumManaPercent * speed / EmpowerReferenceSeconds);
         }
 
         private bool RemoveBuff(string buffId, bool stopAfterFirst)

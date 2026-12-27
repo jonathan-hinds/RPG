@@ -129,6 +129,7 @@ namespace RPGClone.Multiplayer
             abilities = GetComponent<Abilities.MMOAbilitySystem>();
             buffs = GetComponent<Buffs.MMOCharacterBuffController>() ?? gameObject.AddComponent<Buffs.MMOCharacterBuffController>();
             persistence = GetComponent<MMOCharacterPersistenceAgent>();
+            admission.characterData.RetireTestStock();
             Bank = new Inventory.MMOBank(admission.characterData.bank, MMORealmContent.Current.FindItem);
             // Public participant snapshots must never contain the contents of the vault.
             admission.characterData.bank = null;

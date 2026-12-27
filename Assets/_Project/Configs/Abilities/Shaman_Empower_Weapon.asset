@@ -12,10 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a4c6e6fb7e37634a9d9ad2a12dc7533, type: 3}
   m_Name: Shaman_Empower_Weapon
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Abilities.MMOAbilityDefinition
+  projectile:
+    enabled: 0
+    speed: 18
+    lifetime: 4
+    minimumTravelSeconds: 0
+    maximumTravelSeconds: 0
+    originOffset: {x: 0, y: 0, z: 0}
+    impactOffset: {x: 0, y: 0, z: 0}
   abilityId: shaman_empower_weapon
   displayName: Empower Weapon
-  description: Empowers your weapon with elemental energy, causing your melee attacks
-    to deal additional damage equal to 10% of your maximum Mana.
+  description: Adds elemental damage equal to 10% of maximum Mana per 6 seconds
+    of base weapon speed.
   icon: {fileID: 21300000, guid: d5b5e3b53f57eba4f9e9cb85076cb031, type: 3}
   targetType: 0
   autoAttack: 0
@@ -40,6 +48,7 @@ MonoBehaviour:
     damageSchool: 0
     flatAmount: 0
     coefficient: 0
+    weaponDpsCoefficient: 0
     durationSeconds: 300
     attackPowerBonus: 0
     attackPowerMultiplier: 1

@@ -51,7 +51,7 @@ namespace RPGClone.EditorTests
                     "The tooltip must show the caster-specific numeric Mana cost.");
 
                 Assert.That(buffs.ApplyTemporaryModifiers(ability, null), Is.True);
-                Assert.That(buffs.CalculateMeleeAttackBonusDamage(), Is.EqualTo(14));
+                Assert.That(buffs.CalculateMeleeAttackBonusDamage(), Is.EqualTo(5), "Unarmed swings use the 2 second base speed.");
                 Assert.That(ability.Effects.Single().DurationSeconds, Is.EqualTo(300f).Within(0.001f));
                 Assert.That(ability.VisualEffects, Is.Not.Null);
                 Assert.That(ability.VisualEffects.CastPrefab, Is.Not.Null);
@@ -83,6 +83,7 @@ namespace RPGClone.EditorTests
                 MMOCharacterBuffController buffs = targetObject.AddComponent<MMOCharacterBuffController>();
 
                 Assert.That(ability.TargetType, Is.EqualTo(MMOAbilityTargetType.Self));
+                Assert.AreEqual(24, ability.ManaCost);
                 Assert.That(ability.AreaRadius, Is.EqualTo(8f).Within(0.001f));
                 Assert.That(ability.AreaTargetFilter, Is.EqualTo(MMOAbilityAreaTargetFilter.Hostile));
                 Assert.That(ability.CooldownSeconds, Is.EqualTo(20f).Within(0.001f));

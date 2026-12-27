@@ -39,11 +39,11 @@ namespace RPGClone.EditorTools
                 "Hostile Creature",
                 "Bristleback",
                 3,
-                90,
-                45,
+                76,
+                0,
                 new Color(0.72f, 0.18f, 0.16f),
                 MMOEntityFaction.Hostile,
-                CreateStats(9, 11, 8, 4, 5, 8, 10, 0, 4f, 7f, 2.4f, 3f));
+                CreateStats(9, 11, 8, 4, 5, 36, 10, 0, 5f, 8f, 2.4f, 3f));
             MMOCharacterProfile dummyProfile = GetOrCreateProfile(
                 "Training Dummy",
                 "Training Dummy",
@@ -66,7 +66,7 @@ namespace RPGClone.EditorTools
                 1.45f,
                 MMOClassicEnemyPursuitDefaults.StandardChaseSpeed,
                 2.4f,
-                55,
+                RPGClone.Quests.MMOExperienceScaling.NormalKillExperience(bristlebackProfile.Level),
                 bristlebackLootTable);
             GetOrCreateEnemyDefinition(
                 "Bristleback_Docile",
@@ -80,7 +80,7 @@ namespace RPGClone.EditorTools
                 1.25f,
                 MMOClassicEnemyPursuitDefaults.StandardChaseSpeed,
                 2.4f,
-                45,
+                RPGClone.Quests.MMOExperienceScaling.NormalKillExperience(bristlebackProfile.Level),
                 bristlebackLootTable);
             GetOrCreateEnemyDefinition(
                 "Training_Dummy_Docile",

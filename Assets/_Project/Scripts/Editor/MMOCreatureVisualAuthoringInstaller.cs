@@ -613,8 +613,8 @@ namespace RPGClone.EditorTools
             }
 
             MMOCharacterStats stats = new();
-            stats.Configure(8, 10, 13, 3, 5, 5, 11, 0, 3.5f, 6.5f, 2.1f, 2.8f);
-            profile.Configure("Wolf", 3, 80, 0, new Color(0.55f, 0.62f, 0.64f), null, true, MMOEntityFaction.Hostile, stats);
+            stats.Configure(8, 10, 13, 3, 5, 5, 11, 0, 4f, 7f, 2.1f, 2.8f);
+            profile.Configure("Wolf", 2, 60, 0, new Color(0.55f, 0.62f, 0.64f), null, true, MMOEntityFaction.Hostile, stats);
             EditorUtility.SetDirty(profile);
 
             MMOLootTable lootTable = AssetDatabase.LoadAssetAtPath<MMOLootTable>(WolfLootPath);
@@ -653,7 +653,7 @@ namespace RPGClone.EditorTools
                 1.65f,
                 MMOClassicEnemyPursuitDefaults.FastBeastChaseSpeed,
                 2.2f,
-                50,
+                55,
                 lootTable);
             EditorUtility.SetDirty(definition);
             return definition;
@@ -673,8 +673,8 @@ namespace RPGClone.EditorTools
             }
 
             MMOCharacterStats stats = new();
-            stats.Configure(15, 18, 9, 6, 8, 16, 18, 0, 6.5f, 11f, 2.5f, 3f);
-            profile.Configure("Ash General", 5, 170, 60, new Color(0.72f, 0.23f, 0.12f), null, true, MMOEntityFaction.Hostile, stats);
+            stats.Configure(15, 18, 9, 6, 8, 204, 18, 0, 15f, 22f, 2.5f, 3f);
+            profile.Configure("Ash General", 7, 188, 0, new Color(0.72f, 0.23f, 0.12f), null, true, MMOEntityFaction.Hostile, stats);
             EditorUtility.SetDirty(profile);
 
             MMOLootTable lootTable = AssetDatabase.LoadAssetAtPath<MMOLootTable>(AshGeneralLootPath);
@@ -723,7 +723,7 @@ namespace RPGClone.EditorTools
                 1.5f,
                 MMOClassicEnemyPursuitDefaults.StandardChaseSpeed,
                 2.4f,
-                85,
+                100,
                 lootTable);
             EditorUtility.SetDirty(definition);
             return definition;

@@ -481,7 +481,7 @@ namespace RPGClone.UI
             var view = MMOSlotView.Attach(image.gameObject);
             view.UseHudStyle();
             var item = stack != null ? MMORealmContent.Current.FindItem(stack.item) : null;
-            view.Present(item ? MMOItemSlotAdapter.Present(item, stack.quantity) : new MMOSlotPresentation(centerText:"+"));
+            view.Present(item ? MMOItemSlotAdapter.Present(item, stack.quantity) : new MMOSlotPresentation(centerText:stack?.Retired == true ? "Void" : "+"));
             if (item) MMOItemTooltipTrigger.Bind(image.gameObject, item);
             var b = image.gameObject.AddComponent<Button>();
             b.transition = Selectable.Transition.None;

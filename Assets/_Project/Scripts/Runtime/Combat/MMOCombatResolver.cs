@@ -45,27 +45,38 @@ namespace RPGClone.Combat
 
             MMOWeaponSnapshot weapon = GetWeaponSnapshot(source.Identity);
             int weaponSkill = GetWeaponSkill(source.Identity, weapon.WeaponType);
-            int targetDefense = GetDefenseSkill(target.Identity);
-            if (RollMiss(weaponSkill, targetDefense))
+            float scale = 1f;
+            bool critical;
+            if (PlayerAgainstCreature(source, target))
             {
-                target.NotifyMiss(source, ability);
-                return 0;
+                if (!RollMeleeContact(source, target, ability, weaponSkill, ability && ability.IsAutoAttack,
+                        out scale, out critical)) return 0;
+            }
+            else
+            {
+                int defense = GetDefenseSkill(target.Identity);
+                if (RollMiss(weaponSkill, defense) || RollDodge(target.Identity))
+                {
+                    target.NotifyMiss(source, ability);
+                    return 0;
+                }
+
+                critical = RollCritical(source.Identity);
+                if (!critical && source.Identity.Faction == MMOEntityFaction.Hostile &&
+                    target.Identity.Faction == MMOEntityFaction.Player && ability && ability.IsAutoAttack &&
+                    Random.value < CrushingChance(weaponSkill - defense))
+                    scale = 1.5f;
             }
 
-            if (RollDodge(target.Identity))
-            {
-                target.NotifyMiss(source, ability);
-                return 0;
-            }
-
-            float amount = effect.FlatAmount + CalculateWeaponDamage(source.Identity, weapon, effect.Coefficient, weaponSkill);
+            var range = SwingRange(source.Identity, weapon, weaponSkill, effect.Coefficient);
+            float amount = effect.FlatAmount + Random.Range(range.MinDamage, range.MaxDamage);
             MMOCharacterBuffController sourceBuffs = source.GetComponent<MMOCharacterBuffController>();
             int elementalBonus = sourceBuffs != null ? sourceBuffs.CalculateMeleeAttackBonusDamage() : 0;
-            int damage = target.ApplyHit(source, ability, amount, RollCritical(source.Identity),
+            int damage = target.ApplyHit(source, ability, amount * scale, critical,
                 publishToCombatEventStream: true, applyArmor: true, weaponSkill: weaponSkill, elementalBonus: elementalBonus);
 
-            MMOWeaponSkillController skillController = GetOrAddWeaponSkills(source.Identity);
-            skillController?.TryAwardSkillUp(weapon.WeaponType);
+            if (source.Identity.Faction == MMOEntityFaction.Player)
+                GetOrAddWeaponSkills(source.Identity)?.TryAwardSkillUp(weapon.WeaponType);
             return damage;
         }
 
@@ -81,12 +92,73 @@ namespace RPGClone.Combat
                 return 0;
             }
 
-            bool canSpellCrit = effect != null
-                && effect.EffectType == MMOAbilityEffectType.Damage
-                && effect.DamageSchool != MMODamageSchool.Physical;
-            bool isCritical = canSpellCrit && RollSpellCritical(source != null ? source.Identity : null);
-            target.ApplyDamage(source, ability, amount, isCritical, damageSchool: effect?.DamageSchool ?? MMODamageSchool.Physical);
-            return amount;
+            bool physical = effect == null || effect.DamageSchool == MMODamageSchool.Physical;
+            bool critical = false;
+            if (physical && PlayerAgainstCreature(source, target))
+            {
+                int skill = GetWeaponSkill(source.Identity, GetWeaponSnapshot(source.Identity).WeaponType);
+                if (!RollMeleeContact(source, target, ability, skill, false, out _, out critical)) return 0;
+            }
+            if (!physical && effect.EffectType == MMOAbilityEffectType.Damage)
+            {
+                if (!TrySpellContact(source, target, ability)) return 0;
+                critical = RollSpellCritical(source ? source.Identity : null);
+            }
+            return target.ApplyHit(source, ability, amount, critical, true, physical);
+        }
+
+        private static bool PlayerAgainstCreature(MMOCombatant source, MMOCombatant target) =>
+            source && source.Identity && source.Identity.Faction == MMOEntityFaction.Player &&
+            target && target.Identity && target.Identity.Faction == MMOEntityFaction.Hostile;
+
+        // Percentages occupy adjacent segments. A glancing blow cannot also crit.
+        private static bool RollMeleeContact(MMOCombatant source, MMOCombatant target,
+            MMOAbilityDefinition ability, int skill, bool white, out float scale, out bool critical)
+        {
+            scale = 1f;
+            critical = false;
+            int defense = GetDefenseSkill(target.Identity);
+            int deficit = defense - skill;
+            int gap = target.Identity.Level - source.Identity.Level;
+            float roll = Random.value * 100f - CalculateMissChance(skill, defense);
+            // Even a fresh weapon must occasionally connect to earn skill at high levels.
+            float dodge = Mathf.Clamp(5f + .1f * deficit, 0f, 14f);
+            bool front = Vector3.Dot(target.transform.forward, source.transform.position - target.transform.position) >= 0;
+            roll -= dodge;
+            if (front) roll -= gap >= 3 ? 14f : dodge;
+            if (roll < 0)
+            {
+                target.NotifyMiss(source, ability);
+                return false;
+            }
+
+            if (white && gap >= 0)
+            {
+                roll -= Mathf.Min(60f, 10f + 2f * deficit);
+                if (roll < 0)
+                {
+                    scale = Random.Range(Mathf.Clamp(1.3f - .05f * deficit, .01f, .91f),
+                        Mathf.Clamp(1.2f - .03f * deficit, .2f, .99f));
+                    return true;
+                }
+            }
+            critical = roll < Mathf.Max(0, source.Identity.Stats.CriticalStrikeChance - Mathf.Max(0, gap));
+            return true;
+        }
+
+        // Incoming white hits only. Conditional on passing avoidance and not critting.
+        private static float CrushingChance(int advantage) =>
+            advantage < 15 ? 0f : Mathf.Min(.85f, .02f * advantage - .15f);
+
+        public static float SpellMissPercent(int levelGap) =>
+            levelGap <= 2 ? Mathf.Max(1, 4 + levelGap) : Mathf.Min(99, 6 + 11 * (levelGap - 2));
+
+        internal static bool TrySpellContact(MMOCombatant source, MMOCombatant target, MMOAbilityDefinition ability)
+        {
+            if (!PlayerAgainstCreature(source, target) ||
+                Random.value * 100f >= SpellMissPercent(target.Identity.Level - source.Identity.Level)) return true;
+            target.NotifyMiss(source, ability);
+            return false;
         }
 
         public static MMOWeaponSnapshot GetWeaponSnapshot(MMOCharacterIdentity identity)
@@ -97,6 +169,11 @@ namespace RPGClone.Combat
             {
                 return new MMOWeaponSnapshot(mainHand.WeaponType, mainHand.WeaponMinDamage, mainHand.WeaponMaxDamage, mainHand.WeaponSpeedSeconds);
             }
+
+            // Natural attacks are authored as final, unmitigated hit ranges. Haste affects cadence only.
+            if (identity && identity.Faction == MMOEntityFaction.Hostile && identity.Stats is { } natural)
+                return new MMOWeaponSnapshot(MMOWeaponType.Unarmed, natural.MeleeMinDamage,
+                    natural.MeleeMaxDamage, natural.BaseMeleeAttackSpeed);
 
             return new MMOWeaponSnapshot(MMOWeaponType.Unarmed, UnarmedMinDamage, UnarmedMaxDamage, UnarmedSpeedSeconds);
         }
@@ -121,38 +198,44 @@ namespace RPGClone.Combat
                     : new MMOAbilityAmountRange(0, 0);
             }
 
-            MMOWeaponSnapshot weapon = GetWeaponSnapshot(source);
-            MMOCharacterStats stats = source.Stats;
-            float attackPowerBonus = stats != null
-                ? stats.AttackPower / AttackPowerDamageDivisor * weapon.SpeedSeconds
-                : 0f;
-            int weaponSkill = GetWeaponSkillForPreview(source, weapon.WeaponType);
-            float skillMultiplier = Mathf.Clamp(
-                weaponSkill / (float)Mathf.Max(1, GetDefenseSkill(source)),
-                0.5f,
-                1.15f);
-            float coefficient = Mathf.Max(0f, effect.Coefficient) * WeaponMultiplier(source);
-            int minimum = Mathf.Max(
-                0,
-                Mathf.RoundToInt(effect.FlatAmount + (weapon.MinDamage + attackPowerBonus) * coefficient * skillMultiplier));
-            int maximum = Mathf.Max(
-                minimum,
-                Mathf.RoundToInt(effect.FlatAmount + (weapon.MaxDamage + attackPowerBonus) * coefficient * skillMultiplier));
-            return new MMOAbilityAmountRange(minimum, maximum);
+            return PreviewSwing(source, effect.FlatAmount, effect.Coefficient);
         }
+
+        internal static float RollSwing(MMOCharacterIdentity source, float coefficient)
+        {
+            var weapon = GetWeaponSnapshot(source);
+            var range = SwingRange(source, weapon, GetWeaponSkillForPreview(source, weapon.WeaponType), coefficient);
+            return Random.Range(range.MinDamage, range.MaxDamage);
+        }
+
+        public static MMOAbilityAmountRange PreviewSwing(MMOCharacterIdentity source, float flat = 0f, float coefficient = 1f)
+        {
+            var weapon = GetWeaponSnapshot(source);
+            var range = SwingRange(source, weapon, GetWeaponSkillForPreview(source, weapon.WeaponType), coefficient);
+            return new MMOAbilityAmountRange(Mathf.Max(0, Mathf.RoundToInt(flat + range.MinDamage)),
+                Mathf.Max(0, Mathf.RoundToInt(flat + range.MaxDamage)));
+        }
+
+        // The sheet, tooltips and the realm all use the same pre-crit, pre-mitigation endpoints.
+        private static MMOWeaponSnapshot SwingRange(MMOCharacterIdentity source, MMOWeaponSnapshot weapon,
+            int weaponSkill, float coefficient)
+        {
+            bool natural = source.Faction == MMOEntityFaction.Hostile && weapon.WeaponType == MMOWeaponType.Unarmed;
+            float bonus = natural || source.Stats == null ? 0f
+                : source.Stats.AttackPower / AttackPowerDamageDivisor * weapon.SpeedSeconds;
+            float skill = Mathf.Clamp(weaponSkill / (float)GetDefenseSkill(source), .5f, 1f);
+            float scale = Mathf.Max(0, coefficient) * skill;
+            return new MMOWeaponSnapshot(weapon.WeaponType, (weapon.MinDamage + bonus) * scale,
+                (weapon.MaxDamage + bonus) * scale, weapon.SpeedSeconds);
+        }
+
+        public static float OutgoingDamageMultiplier(MMOCharacterIdentity source) =>
+            source && source.Stats.protectiveStance ? .5f : 1f;
 
         public static float ArmorReduction(int armor, int attackerLevel)
         {
             float rating = Mathf.Max(0, armor);
             return Mathf.Min(0.75f, rating / (rating + 400f + 85f * Mathf.Max(1, attackerLevel)));
-        }
-
-        // Offset the new gear budget on NPC swings only. Ease in through the starter levels.
-        private static float WeaponMultiplier(MMOCharacterIdentity source)
-        {
-            return source.Faction == MMOEntityFaction.Hostile
-                ? Mathf.Lerp(1.12f, 1.22f, Mathf.InverseLerp(2f, 5f, source.Level))
-                : 1f;
         }
 
         public static bool CanBlock(MMOCharacterIdentity identity)
@@ -186,15 +269,6 @@ namespace RPGClone.Combat
             int shieldValue = shield != null ? shield.ShieldBlockValue : 0;
             int strengthValue = identity.Stats != null ? Mathf.FloorToInt(identity.Stats.Strength / 20f) : 0;
             return Mathf.Max(0, shieldValue + strengthValue) * (identity.Stats?.protectiveStance == true ? 3 : 1);
-        }
-
-        private static float CalculateWeaponDamage(MMOCharacterIdentity source, MMOWeaponSnapshot weapon, float coefficient, int weaponSkill)
-        {
-            MMOCharacterStats stats = source.Stats;
-            float baseDamage = Random.Range(weapon.MinDamage, weapon.MaxDamage);
-            float attackPowerBonus = stats != null ? stats.AttackPower / AttackPowerDamageDivisor * weapon.SpeedSeconds : 0f;
-            float skillMultiplier = Mathf.Clamp(weaponSkill / (float)Mathf.Max(1, GetDefenseSkill(source)), 0.5f, 1.15f);
-            return (baseDamage + attackPowerBonus) * Mathf.Max(0f, coefficient) * skillMultiplier * WeaponMultiplier(source);
         }
 
         private static bool RollMiss(int weaponSkill, int defenseSkill)
@@ -256,6 +330,7 @@ namespace RPGClone.Combat
 
         private static int GetWeaponSkill(MMOCharacterIdentity identity, MMOWeaponType weaponType)
         {
+            if (identity && identity.Faction == MMOEntityFaction.Hostile) return GetDefenseSkill(identity);
             MMOWeaponSkillController skills = GetOrAddWeaponSkills(identity);
             if (skills == null)
             {
@@ -267,10 +342,10 @@ namespace RPGClone.Combat
 
         private static int GetWeaponSkillForPreview(MMOCharacterIdentity identity, MMOWeaponType weaponType)
         {
-            MMOWeaponSkillController skills = identity != null
-                ? identity.GetComponent<MMOWeaponSkillController>()
-                : null;
-            return skills != null ? skills.GetSkill(weaponType) : GetDefenseSkill(identity);
+            if (identity.Faction == MMOEntityFaction.Hostile) return GetDefenseSkill(identity);
+            var skills = identity.GetComponent<MMOWeaponSkillController>();
+            return skills ? skills.PreviewSkill(weaponType)
+                : weaponType == MMOWeaponType.Unarmed ? GetDefenseSkill(identity) : 1;
         }
 
         private static MMOWeaponSkillController GetOrAddWeaponSkills(MMOCharacterIdentity identity)

@@ -18,7 +18,7 @@ MonoBehaviour:
   experienceGrowthMultiplier: 1.12
   defaultStatGainsPerLevel:
     stamina: 2
-    strength: 2
+    strength: 1
     agility: 1
     intellect: 2
     spirit: 2

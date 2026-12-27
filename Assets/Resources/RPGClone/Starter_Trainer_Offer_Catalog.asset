@@ -61,10 +61,6 @@ MonoBehaviour:
     requiredClass: 2
     requiredLevel: 3
     priceCopper: 75
-  - ability: {fileID: 11400000, guid: 854fdc991eefb9b4a9d5c9cfd6a1e3ec, type: 2}
-    requiredClass: 2
-    requiredLevel: 3
-    priceCopper: 75
   - ability: {fileID: 11400000, guid: ee0ca491f2f5b934d8c855d731658aab, type: 2}
     requiredClass: 2
     requiredLevel: 5

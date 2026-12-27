@@ -126,7 +126,7 @@ namespace RPGClone.Combat
 
             // Apply once at impact, including periodic hits, elixirs and elemental weapon bonuses.
             // Replicated damage is already final and bypasses this method.
-            float multiplier = (isCritical ? 2f : 1f) * (source && source.Identity.Stats.protectiveStance ? .5f : 1f);
+            float multiplier = (isCritical ? 2f : 1f) * MMOCombatResolver.OutgoingDamageMultiplier(source ? source.Identity : null);
             int mitigatedAmount = applyArmor
                 ? CalculatePhysicalMitigation(amount * multiplier, source != null ? source.Identity.Level : identity.Level)
                 : Mathf.RoundToInt(amount * multiplier);

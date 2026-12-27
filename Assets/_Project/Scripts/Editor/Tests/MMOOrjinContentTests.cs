@@ -63,7 +63,7 @@ namespace RPGClone.EditorTests
         [Test]
         public void AllFourLevelProfilesAndLootUseNormalRuntimeContent()
         {
-            int[] levels = { 4, 5, 7, 8 }; int[] hp = { 140, 165, 220, 255 }; int[] xp = { 75, 90, 125, 145 };
+            int[] levels = { 4, 5, 7, 8 }; int[] hp = { 92, 109, 142, 162 }; int[] xp = { 65, 70, 80, 85 };
             string[] ids = { "Orjin", "Orjin_Level5", "SunscaleOrjin", "SunscaleOrjin_Level8" };
             for (int i = 0; i < ids.Length; i++)
             {
@@ -119,7 +119,7 @@ namespace RPGClone.EditorTests
                 var all = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MMOEnemyController>(true)).ToArray();
                 var orjins = all.Where(e => e.Definition != null && (e.Definition.name.StartsWith("Orjin_") || e.Definition.name.StartsWith("SunscaleOrjin_"))).ToArray();
                 Assert.That(all.Select(e => e.SpawnId).Distinct().Count(), Is.EqualTo(all.Length));
-                CollectionAssert.AreEquivalent(new[] { 4, 5, 7, 8 }, orjins.Select(e => e.Definition.Level).Distinct());
+                CollectionAssert.AreEquivalent(new[] { 4, 5, 7, 8, 9 }, orjins.Select(e => e.Definition.Level).Distinct());
                 var spawn = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WorldRegionMarker>(true)).Single(m => m.MarkerType == WorldRegionMarkerType.PlayerSpawn);
                 var wolves = all.Where(e => e.Definition.name.StartsWith("Wolf_")).ToArray();
                 var boars = all.Where(e => e.Definition.name.StartsWith("Boar_")).ToArray();

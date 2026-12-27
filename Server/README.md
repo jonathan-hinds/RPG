@@ -1,8 +1,32 @@
 # Dedicated realm operations and acceptance
 
+**Active release** is Razorcrag Highlands, `dedicated-20261227-classic47`, game protocol 47. Use the [Windows client](D:/Unity/RPGCloneBuilds/Classic47/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Classic47/RPG-Clone-Windows-2026-12-27-Classic47.zip). Match client and server versions for combat timing, equipment and trainer stock.
+
+See the [combat review](../Docs/Classic-combat.md) for the changes and encounter benchmarks. Both builds matched across 1,491 methods in 45 classes. Package checks verified the 40 combat profiles, practice target, six starting profiles, 40 weapon and shield definitions, 44 quest rewards and 42 enemy rewards. Windows startup and ZIP integrity passed. All 20 backend tests passed locally and on the host. The rehearsal preserved accounts, characters and mail.
+
+The empty-realm switch verified `/var/backups/rpg-clone/classic47-switch-20261227T065413Z/20261227T065413Z.sqlite`. Both services, database integrity, login enforcement, mail authorization and 732/732 navigation agents passed after activation. No authenticated gameplay test was run. With the realm empty and saves compatible, `sudo /opt/rpg-clone/releases/dedicated-20261227-classic47/Api/switch_classic47.sh rollback` restores Progression 46 using the live database. Match the client and review resource caps and Shaman starting abilities before rollback.
+
+### Previous Progression 46 deployment
+
+Razorcrag Highlands, `dedicated-20261227-progression46`, game protocol 46. Use the [Windows client](D:/Unity/RPGCloneBuilds/Progression46Release/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Progression46Release/RPG-Clone-Windows-2026-12-27-Progression46.zip). Use matching clients because merchant stock indices changed.
+
+The [progression guide](../Docs/Progression.md) and [audit](../Docs/Progression-validation.md) cover combat, recovery, XP, retired stock and playtesting. Both strict builds passed. The check matched 1,484 methods across 45 classes and verified the packaged rewards for 44 quests and 42 enemy definitions. Creation templates match. Windows startup and ZIP integrity passed. All 20 backend tests passed locally and on the host. The rehearsal preserved accounts, characters and mail. There was one existing inventory reference to the retired coin before deployment, and no mail references. Realm admission removes the coin and retains earned XP.
+
+The empty-realm switch verified `/var/backups/rpg-clone/progression46-switch-20261227T045349Z/20261227T045349Z.sqlite`. Both services, database integrity, login enforcement, mail authorization and 732/732 navigation agents passed after activation. No authenticated gameplay test was run. For an empty realm with compatible saves, `sudo /opt/rpg-clone/releases/dedicated-20261227-progression46/Api/switch_progression46.sh rollback` restores Weapons 45 with the live database. Match client versions and account for the previous Mage mana cap and test merchant stock before rollback.
+
 The deployment uses the existing OVHcloud VPS-1 in Virginia, `135.148.16.173`. Its reviewed order quoted $5.35/month including tax. No additional VM, managed database, domain, paid monitoring or other paid add-on was purchased. Renewal/promotion terms remain those of the user's OVH order; the authorized total ceiling is $20/month.
 
-**Active starting zone** is Razorcrag Highlands, release `dedicated-20261225-cleansingrain43`, game protocol 43. Use the [Windows client](D:/Unity/RPGCloneBuilds/CleansingRain43/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/CleansingRain43/RPG-Clone-Windows-2026-12-25-CleansingRain43.zip).
+### Previous Weapons 45 deployment
+
+Razorcrag Highlands, release `dedicated-20261226-weapons45`, game protocol 45. Use the [Windows client](D:/Unity/RPGCloneBuilds/Weapons45/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Weapons45/RPG-Clone-Windows-2026-12-26-Weapons45.zip).
+
+The [Oathfire guide](../Docs/Oathfire-weapons.md) lists Runa Ironhand's stock, all 30 drops and the combat changes. Both strict builds passed. Both packages contain the 40 new items, class growth defaults and updated attack coefficients. All 2,861 compared release methods matched. The Windows startup check ran without logging in. The 20 backend tests passed locally and on the host.
+
+The empty-realm switch verified `/var/backups/rpg-clone/weapons45-switch-20261227T013551Z/20261227T013551Z.sqlite`. Both services, navigation, database integrity and unauthenticated request checks passed. Before rollback check inventory, equipment, banks and mail for the new items, including vendor variants. On an empty realm with compatible saves, `sudo /opt/rpg-clone/releases/dedicated-20261226-weapons45/Api/switch_weapons45.sh rollback` switches to Cleansing Rain 43 using the live database.
+
+### Previous Cleansing Rain 43 deployment
+
+Razorcrag Highlands, release `dedicated-20261225-cleansingrain43`, game protocol 43. Use the [Windows client](D:/Unity/RPGCloneBuilds/CleansingRain43/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/CleansingRain43/RPG-Clone-Windows-2026-12-25-CleansingRain43.zip).
 
 Shaman trainers teach Healing Beam (Rank 2) at level 8 for 250 copper and Cleansing Rain at level 9 for 275 copper. Find both in **Earth's Healing** after training. The [playtest guide](D:/Unity/RPGCloneBuilds/CleansingRain43/Verification.md) covers the five healing ticks, refresh timing and casting with another player.
 

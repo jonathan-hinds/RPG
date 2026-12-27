@@ -7,7 +7,6 @@ namespace RPGClone.Characters
     [Serializable]
     public sealed class MMOCharacterStats
     {
-        private const float AttackPowerDamageDivisor = 14f;
         private const int HealthPerStamina = 10;
         private const int ManaPerIntellect = 15;
         private const float HealthRegenPerSpiritPerSecond = 0.35f;
@@ -70,7 +69,8 @@ namespace RPGClone.Characters
         public int HealingPower => SpellPower + healingPower + bonusHealing + MealBonus(MMOMealEffect.HealingPower);
         public float MeleeMinDamage => meleeMinDamage;
         public float MeleeMaxDamage => Mathf.Max(meleeMinDamage, meleeMaxDamage);
-        public float MeleeAttackSpeed => meleeAttackSpeed / AttackSpeedMultiplier;
+        public float BaseMeleeAttackSpeed => meleeAttackSpeed;
+        public float MeleeAttackSpeed => BaseMeleeAttackSpeed / AttackSpeedMultiplier;
         public float AttackSpeedMultiplier => Mathf.Max(0.1f, runtimeAttackSpeedMultiplier * (1f + bonusHaste + enchantHaste * .01f));
         [NonSerialized] internal float castingSpeedDebuff = 1f;
         public float CastSpeedMultiplier => Mathf.Max(.1f, castingSpeedDebuff * (1f + bonusHaste));
@@ -92,20 +92,6 @@ namespace RPGClone.Characters
             BaseDodgeChance + Agility / AgilityPerDodgePercent,
             0f,
             75f);
-
-        public float RollMeleeWeaponDamage()
-        {
-            float baseDamage = UnityEngine.Random.Range(MeleeMinDamage, MeleeMaxDamage);
-            float attackPowerBonus = AttackPower / AttackPowerDamageDivisor * MeleeAttackSpeed;
-            return baseDamage + attackPowerBonus;
-        }
-
-        public void GetMeleeWeaponDamageRange(out float minimum, out float maximum)
-        {
-            float attackPowerBonus = AttackPower / AttackPowerDamageDivisor * MeleeAttackSpeed;
-            minimum = MeleeMinDamage + attackPowerBonus;
-            maximum = MeleeMaxDamage + attackPowerBonus;
-        }
 
         public void Configure(
             int newStamina,

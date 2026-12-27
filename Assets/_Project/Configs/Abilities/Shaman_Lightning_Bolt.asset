@@ -22,7 +22,7 @@ MonoBehaviour:
   range: 30
   cooldownSeconds: 0
   manaCost: 14
-  castTimeSeconds: 2
+  castTimeSeconds: 1.6
   channeled: 0
   interruptOnMovement: 1
   castOnSelfWhenFriendlyTargetInvalid: 0
@@ -35,8 +35,8 @@ MonoBehaviour:
   - effectType: 0
     amountSource: 3
     damageSchool: 3
-    flatAmount: 22
-    coefficient: 0.75
+    flatAmount: 18
+    coefficient: 0.46
     durationSeconds: 0
     attackPowerBonus: 0
     attackPowerMultiplier: 1

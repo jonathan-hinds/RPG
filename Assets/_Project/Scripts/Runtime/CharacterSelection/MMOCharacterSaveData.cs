@@ -51,6 +51,22 @@ namespace RPGClone.CharacterSelection
         public List<string> completedQuestIds = new();
         public string pendingUsableItemId;
 
+        // Retire only the former test grant. Unknown IDs still fail normal load validation.
+        public const string RetiredTestCoin = "lucky_copper_coin";
+
+        public void RetireTestStock()
+        {
+            inventory?.RemoveAll(slot => slot?.itemId == RetiredTestCoin);
+            bank?.items?.RemoveAll(slot => slot?.itemId == RetiredTestCoin);
+            if (actionBarSlots == null) return;
+            foreach (var slot in actionBarSlots)
+                if (slot?.itemId == RetiredTestCoin && slot.bindingType == MMOActionBarSlotBindingType.Item)
+                {
+                    slot.itemId = "";
+                    slot.bindingType = MMOActionBarSlotBindingType.Empty;
+                }
+        }
+
         public string DisplayName => string.IsNullOrWhiteSpace(characterName) ? $"{race} {characterClass}" : characterName;
     }
 

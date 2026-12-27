@@ -15,7 +15,8 @@ MonoBehaviour:
   characterProfile: {fileID: 11400000, guid: 566e44f4b38f84d44befcc243d9bb456, type: 2}
   disposition: 1
   autoAttackAbility: {fileID: 11400000, guid: 3c1aade4e9bf68c4c9c6ac4e85e35f96, type: 2}
-  abilities: []
+  abilities:
+  - {fileID: 11400000, guid: 379100a294980a14288d05e0f35b3f3f, type: 2}
   aggroRadius: 11
   leashRadius: 39
   leashGraceSeconds: 15
@@ -29,7 +30,7 @@ MonoBehaviour:
   walkSpeed: 1.45
   chaseSpeed: 8.285715
   stoppingDistance: 2.2
-  experienceReward: 160
+  experienceReward: 90
   lootTable: {fileID: 11400000, guid: 71a3f29545c62304ea4adc3d4ddf33e5, type: 2}
   lootedCorpseDespawnSeconds: 2.5
   emptyCorpseDespawnSeconds: 6

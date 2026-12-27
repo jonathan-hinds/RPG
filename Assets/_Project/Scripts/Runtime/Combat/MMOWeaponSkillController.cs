@@ -51,6 +51,16 @@ namespace RPGClone.Combat
             return Mathf.Clamp(entry.SkillValue, 1, SkillCap);
         }
 
+        // Inspecting another weapon or opening the sheet must not grant a saved skill entry.
+        public int PreviewSkill(MMOWeaponType weaponType)
+        {
+            if (weaponType == MMOWeaponType.None) return SkillCap;
+            foreach (var entry in weaponSkills)
+                if (entry != null && entry.WeaponType == weaponType)
+                    return Mathf.Clamp(entry.SkillValue, 1, SkillCap);
+            return weaponType == MMOWeaponType.Unarmed ? SkillCap : 1;
+        }
+
         public void SetSkill(MMOWeaponType weaponType, int value)
         {
             if (weaponType == MMOWeaponType.None)

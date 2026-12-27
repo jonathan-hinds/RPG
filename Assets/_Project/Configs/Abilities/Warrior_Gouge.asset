@@ -12,6 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a4c6e6fb7e37634a9d9ad2a12dc7533, type: 3}
   m_Name: Warrior_Gouge
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Abilities.MMOAbilityDefinition
+  projectile:
+    enabled: 0
+    speed: 18
+    lifetime: 4
+    minimumTravelSeconds: 0
+    maximumTravelSeconds: 0
+    originOffset: {x: 0, y: 0, z: 0}
+    impactOffset: {x: 0, y: 0, z: 0}
   abilityId: warrior_gouge
   displayName: Gouge
   description: Cuts a hostile target for weapon damage and applies a stacking bleed.
@@ -23,6 +31,8 @@ MonoBehaviour:
   range: 3
   cooldownSeconds: 10
   manaCost: 0
+  manaCostSource: 0
+  maximumManaCostPercent: 0
   castTimeSeconds: 0
   channeled: 0
   interruptOnMovement: 0
@@ -36,8 +46,9 @@ MonoBehaviour:
   - effectType: 0
     amountSource: 1
     damageSchool: 0
-    flatAmount: 4
-    coefficient: 0.425
+    flatAmount: 2
+    coefficient: 0.56
+    weaponDpsCoefficient: 0
     durationSeconds: 0
     attackPowerBonus: 0
     attackPowerMultiplier: 1
@@ -46,6 +57,8 @@ MonoBehaviour:
     manaRegenMultiplier: 1
     movementSpeedMultiplier: 1
     damageTakenAsManaPercent: 0
+    meleeDamageFromMaximumManaPercent: 0
+    preventsMovement: 0
     harmfulEffect: 1
     tickSeconds: 1
     stackLimit: 1
@@ -55,8 +68,9 @@ MonoBehaviour:
   - effectType: 4
     amountSource: 2
     damageSchool: 0
-    flatAmount: 18
-    coefficient: 0.25
+    flatAmount: 14
+    coefficient: 0.2
+    weaponDpsCoefficient: 4
     durationSeconds: 9
     attackPowerBonus: 0
     attackPowerMultiplier: 1
@@ -65,6 +79,8 @@ MonoBehaviour:
     manaRegenMultiplier: 1
     movementSpeedMultiplier: 1
     damageTakenAsManaPercent: 0
+    meleeDamageFromMaximumManaPercent: 0
+    preventsMovement: 0
     harmfulEffect: 1
     tickSeconds: 3
     stackLimit: 3

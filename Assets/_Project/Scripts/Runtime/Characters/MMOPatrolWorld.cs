@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using RPGClone.Multiplayer;
 using RPGClone.Services;
 using RPGClone.UI;
+using RPGClone.Vendors;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -78,6 +79,7 @@ namespace RPGClone.Characters
             Instance.PlaceTrainer(Crafting.MMOProfession.Leatherworking, OathfireLeatherworkerLocation,
                 new MMOHighlandPatrols.Walker(41, "Tavra", "Leatherworking Trainer", "", "hair_copper",
                     "raincaller_mantlecoat", "stormdrum_grips", "red_mesa_leggings", "cloudstep_boots", null));
+            if (Instance.terrain) Instance.PlaceWeaponMerchant();
             foreach (var walker in MMOHighlandPatrols.Create())
                 Instance.patrols.Add(walker.Id, new Patrol { Walker = walker, Schedule = new MMOPatrolSchedule { id = walker.Id } });
         }
@@ -96,6 +98,7 @@ namespace RPGClone.Characters
         public static Vector3 VendorSite(string id) => id switch
         {
             "quartermaster_grakka" => new(2050, 0, 450),
+            "oathfire_weapon_merchant" => new(2054, 0, 459),
             "blacksmith_durgan" => new(2050, 0, 460),
             "tailor_velara" => new(2042, 0, 460),
             "huntsman_roka" => new(2046, 0, 462),
@@ -185,6 +188,37 @@ namespace RPGClone.Characters
             mailbox = null;
             town = null;
             return false;
+        }
+
+        // Stock order is part of the vendor.buy command. Both builds use the same catalog and indices.
+        public static MMOVendorStockEntry[] WeaponStock(MMORealmContent content)
+        {
+            MMOVendorStockEntry Offer(string id, int copper) => new(content.FindItem(id), 1, copper);
+            return new[]
+            {
+                Offer("picket_shield", 30),
+                Offer("oathfire_mallet", 45),
+                Offer("wayfarers_staff", 75),
+                Offer("watch_saber", 85),
+                Offer("barracks_maul", 140),
+                Offer("patrol_hammer", 200),
+                Offer("garrison_greatsword", 250),
+                Offer("roadwardens_guard", 190),
+                Offer("hearthkeepers_staff", 265),
+                Offer("smiths_sledge", 320),
+            };
+        }
+
+        private void PlaceWeaponMerchant()
+        {
+            const string id = "oathfire_weapon_merchant";
+            var smith = new MMOHighlandPatrols.Walker(42, "Runa Ironhand", "Weapons Merchant", "", "hair_dark_brown",
+                "wolfpelt_vest", "stormdrum_grips", "red_mesa_leggings", "duskhide_treads", null);
+            var visual = CreateVisual(smith, VendorSite(id));
+            visual.gameObject.SetActive(false);
+            visual.gameObject.AddComponent<MMOVendorNpc>()
+                .Configure(id, smith.Name, smith.Title, WeaponStock(MMORealmContent.Current), true);
+            visual.gameObject.SetActive(true);
         }
 
         private void PlaceTrainer(Crafting.MMOProfession job, Vector3 position, MMOHighlandPatrols.Walker trainer)

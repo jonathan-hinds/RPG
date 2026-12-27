@@ -329,9 +329,13 @@ namespace RPGClone.UI
                 && effect.DamageSchool == MMODamageSchool.Physical
                 && (ability != null && ability.IsAutoAttack
                     || effect.AmountSource == MMOAbilityAmountSource.WeaponDamage);
-            return usesCombatWeaponResolution
+            var amount = usesCombatWeaponResolution
                 ? MMOCombatResolver.CalculateWeaponDamageRange(caster, effect)
                 : effect.CalculateAmountRange(caster);
+            if (effect.EffectType is not (MMOAbilityEffectType.Damage or MMOAbilityEffectType.Charge or MMOAbilityEffectType.PeriodicDamage))
+                return amount;
+            float scale = MMOCombatResolver.OutgoingDamageMultiplier(caster);
+            return new MMOAbilityAmountRange(Mathf.RoundToInt(amount.Minimum * scale), Mathf.RoundToInt(amount.Maximum * scale));
         }
 
         private static string BuildTemporaryModifierSummary(MMOAbilityEffectDefinition effect)
@@ -354,7 +358,7 @@ namespace RPGClone.UI
 
             if (effect.MeleeDamageFromMaximumManaPercent > 0f)
             {
-                clauses.Add($"causes melee attacks to deal additional damage equal to {effect.MeleeDamageFromMaximumManaPercent * 100f:0.#}% of maximum Mana");
+                clauses.Add($"adds {effect.MeleeDamageFromMaximumManaPercent * 100f:0.#}% of maximum Mana as damage per {MMOCharacterBuffController.EmpowerReferenceSeconds:0.#} seconds of base weapon speed");
             }
 
             if (effect.PreventsMovement)

@@ -7,32 +7,15 @@ namespace RPGClone.Characters
     [RequireComponent(typeof(MMOCombatant))]
     public sealed class MMOCharacterRegeneration : MonoBehaviour
     {
-        private const float OutOfCombatDelaySeconds = 10f;
+        public const float ManaDelaySeconds = 5f;
         [SerializeField, Min(0.1f)] private float tickSeconds = 1f;
 
         private MMOCharacterIdentity identity;
         private MMOCombatant combatant;
-        private float nextRegenTime, nextManaPulse;
-        private float nextAllowedRegenTime;
+        private float nextRegenTime, nextManaPulse, manaResumesAt;
+        private float healthFraction, manaFraction;
 
-        private void Awake()
-        {
-            EnsureReferences();
-        }
-
-        private void OnEnable()
-        {
-            EnsureReferences();
-            combatant.CombatStateChanged += OnCombatStateChanged;
-        }
-
-        private void OnDisable()
-        {
-            if (combatant != null)
-            {
-                combatant.CombatStateChanged -= OnCombatStateChanged;
-            }
-        }
+        public void RecordManaSpend() => manaResumesAt = Time.time + ManaDelaySeconds;
 
         private void Update()
         {
@@ -48,48 +31,41 @@ namespace RPGClone.Characters
                 if (identity.Mana.CurrentValue < identity.Mana.MaxValue)
                     identity.Mana.SetCurrent(identity.Mana.CurrentValue + pulse);
             }
-            // Holding a target in stone is continuous combat, even without damage events.
-            if (combatant.IsInCombat || (combatant.PetrifiedTarget && combatant.PetrifiedTarget.IsPetrified))
-            {
-                return;
-            }
-            if (!combatant.IsAlive || Time.time < nextAllowedRegenTime || Time.time < nextRegenTime)
-            {
-                return;
-            }
-
+            if (!combatant.IsAlive || Time.time < nextRegenTime) return;
             nextRegenTime = Time.time + tickSeconds;
-            ApplyRegeneration();
-        }
-
-        private void ApplyRegeneration()
-        {
-            MMOCharacterStats stats = identity.Stats;
-            if (stats == null)
+            if (identity.Health.CurrentValue == identity.Health.MaxValue && identity.Mana.CurrentValue == identity.Mana.MaxValue)
             {
+                healthFraction = manaFraction = 0f;
                 return;
             }
-
-            int healthAmount = Mathf.FloorToInt(stats.HealthRegenPerSecond * tickSeconds);
-            int manaAmount = Mathf.FloorToInt(stats.ManaRegenPerSecond * tickSeconds);
-
-            if (healthAmount > 0 && identity.Health.CurrentValue < identity.Health.MaxValue)
-            {
-                identity.Health.SetCurrent(identity.Health.CurrentValue + healthAmount);
-            }
-
-            if (manaAmount > 0 && identity.Mana.CurrentValue < identity.Mana.MaxValue)
-            {
-                identity.Mana.SetCurrent(identity.Mana.CurrentValue + manaAmount);
-            }
+            Regenerate(Time.time);
         }
 
-        private void OnCombatStateChanged(MMOCombatant source, bool inCombat)
+        private void Regenerate(float now)
         {
-            if (!inCombat)
+            // The combatant already owns combat exit, including death, leash and disengage.
+            if (combatant.IsPetrified || (combatant.PetrifiedTarget && combatant.PetrifiedTarget.IsPetrified)) return;
+            var stats = identity.Stats;
+            if (stats == null) return;
+            if (!combatant.IsInCombat)
+                Restore(identity.Health, stats.HealthRegenPerSecond * tickSeconds, ref healthFraction);
+
+            // A wand or melee finish allows mana recovery. NPC casters retain finite combat pools.
+            if (now >= manaResumesAt && (!combatant.IsInCombat || identity.Faction == MMOEntityFaction.Player))
+                Restore(identity.Mana, stats.ManaRegenPerSecond * tickSeconds, ref manaFraction);
+        }
+
+        private static void Restore(MMOCharacterResource resource, float amount, ref float fraction)
+        {
+            if (resource.CurrentValue >= resource.MaxValue)
             {
-                nextAllowedRegenTime = Time.time + OutOfCombatDelaySeconds;
+                fraction = 0f;
+                return;
             }
+            fraction += amount;
+            int whole = Mathf.FloorToInt(fraction);
+            fraction -= whole;
+            if (whole > 0) resource.SetCurrent(resource.CurrentValue + whole);
         }
 
         private void EnsureReferences()

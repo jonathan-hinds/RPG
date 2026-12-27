@@ -17,7 +17,7 @@ The Highlands use roughly the same separation between materials. The absolute bu
 | Level 5 vendor sets | 47 | 127 | 249 |
 | Redwater through Paid Twice | 59 | 154 | 300 |
 
-Chest carries the most armor, followed by legs, boots and gloves. The level 5 chests give 15, 40 and 78. The level 9 Caravan Guard reward gives 22, 56 and 108. A level 10 Stormglass Tunic gives 24 and Last Stand Hauberk gives 116. The best available leather chest in this band gives 56. Across all four body slots, the highest available totals by level 10 are 69 cloth, 183 leather and 342 mail. Shields add up to 60 separately. Compare the secondary attributes when choosing between drops and quest rewards. See [wild drops](Highlands-Wild-Loot.md) and [quest choices](Redwater-implementation.md).
+Chest carries the most armor, followed by legs, boots and gloves. The level 5 chests give 15, 40 and 78. The level 9 Caravan Guard reward gives 22, 56 and 108. A level 10 Stormglass Tunic gives 24 and Last Stand Hauberk gives 116. The best available leather chest in this band gives 56. Across all four body slots, the highest available totals by level 10 are 69 cloth, 183 leather and 342 mail. Shields add armor separately. Runa’s Roadwarden’s Guard adds 90 at level 10. Compare the secondary attributes when choosing between drops and quest rewards. See [wild drops](Highlands-Wild-Loot.md) and [quest choices](Redwater-implementation.md).
 
 ## Hit resolution
 
@@ -27,11 +27,13 @@ Use the [Classic mitigation curve](https://us.forums.blizzard.com/en/wow/t/the-a
 
 For example, 250 total armor prevents 30.5% against level 2, 23.3% against level 5 and 16.7% against level 10. Armor includes two points per agility. Agility still grants dodge, each extra stamina adds 10 health, and a shield's block value includes one point per 20 strength. The base chance to block remains 5% at equal skill.
 
-Weapon swings check miss and dodge. A critical hit doubles damage before armor. The defender carries rounding fractions within combat so that a small upgrade can prevent a point across several hits. Successful blocks subtract their flat value after armor and can fully stop the physical part. Empower Weapon adds elemental damage separately. Spells, wand shots and periodic damage including Gouge's bleed bypass armor. Water Shield acts on the remaining damage. A client receiving resolved damage never applies mitigation again.
+Player melee against creatures can miss, be dodged or be parried from the front. Ordinary swings can glance. Higher-level creatures can land crushing blows. A critical hit doubles damage before armor. The defender carries rounding fractions within combat so that a small upgrade can prevent a point across several hits. Successful blocks subtract their flat value after armor and can fully stop the physical part. Empower Weapon adds elemental damage separately. Spells, wand shots and periodic damage including Gouge's bleed bypass armor. Water Shield acts on the remaining damage. A client receiving resolved damage never applies mitigation again.
 
-Hostile NPC weapon damage increases by 12% through level 2 and ramps linearly to 22% at level 5, then stays there. This offsets much of the extra physical protection while leaving player attacks, NPC spell coefficients, health and swing timing alone.
+Natural hostile swings use the final profile damage range and base speed. Armed enemies use the equipped weapon plus AP. The former 12–22% hostile bonus has been removed. See [current combat rules](Classic-combat.md) and the [future armor budget](Progression.md).
 
-## Balance check
+## Historical balance check before protocol 46
+
+The following numbers used the old fallback attack and hostile multiplier. Do not use them to tune current enemies.
 
 These are estimates from 100,000 attempted swings per case with Orc profiles, equal trained skills, no food and no healing. The models include misses, dodge, critical hits, block and secondary attributes. The shaman uses Water Shield from level 3. The first encounter is a level 2 boar against level 1 starters. The others use a level 3 hostile creature, level 5 and 8 boars, and a level 10 Ash Canyon creature. Shields are the starter buckler, Watchman’s Tower Shield at 5 and Reinforced Mill Buckler at 8–10.
 

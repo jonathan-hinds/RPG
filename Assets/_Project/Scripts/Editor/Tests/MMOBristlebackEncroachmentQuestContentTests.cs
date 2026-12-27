@@ -49,7 +49,7 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
-        public void BristlebackEncroachment_UsesRequestedObjectivesAndCurrencyExperienceRewardsOnly()
+        public void BristlebackEncroachment_HasObjectivesCurrencyExperienceAndFinalCloakChoice()
         {
             MMOQuestDefinition wolves = LoadQuest("Wolves_at_the_Palisade");
             MMOQuestDefinition invaders = LoadQuest("Break_the_First_Wave");
@@ -186,7 +186,12 @@ namespace RPGClone.EditorTests
             Assert.That(quest.Rewards.Experience, Is.EqualTo(experience));
             Assert.That(quest.Rewards.MoneyCopper, Is.EqualTo(copper));
             Assert.That(quest.Rewards.GuaranteedItems, Is.Empty);
-            Assert.That(quest.Rewards.ChoiceItems, Is.Empty);
+            if (quest.QuestId == "bristleback_encroachment_04")
+            {
+                Assert.AreEqual(4, quest.Rewards.ChoiceItems.Count);
+                Assert.IsTrue(quest.Rewards.ChoiceItems.All(item => item && item.EquipmentSlot == MMOEquipmentSlotType.Back));
+            }
+            else Assert.That(quest.Rewards.ChoiceItems, Is.Empty);
         }
 
         private static void AssertNpcAppearance(
