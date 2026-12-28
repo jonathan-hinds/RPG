@@ -42,6 +42,13 @@ namespace RPGClone.Abilities
         public MMOAbilityTargetType TargetType => targetType;
         public bool IsAutoAttack => autoAttack;
         public const string ProtectiveStanceId = "warrior_protective_stance";
+        public const string ChallengeId = "warrior_challenge";
+        public const string BraceId = "warrior_brace";
+        public const string ReprisalId = "warrior_shield_reprisal";
+        public int ProtectiveLevel => AbilityId switch
+        {
+            ChallengeId => 10, BraceId => 12, ReprisalId => 14, _ => 0
+        };
         public bool IsStance => AbilityId == ProtectiveStanceId;
         public const string CleansingRainId = "shaman_cleansing_rain";
         public const string HealingBeamRank2Id = "shaman_healing_beam_rank2";
@@ -59,7 +66,8 @@ namespace RPGClone.Abilities
         public int RageCost => AbilityId switch
         {
             "warrior_bash" or "warrior_gouge" => 15,
-            "warrior_bash_rank2" or "warrior_thunderclap" => 10,
+            "warrior_bash_rank2" or "warrior_thunderclap" or BraceId => 10,
+            ReprisalId => 5,
             _ => 0
         };
         public int RageOnImpact => AbilityId == "warrior_charge" ? 10 : 0;

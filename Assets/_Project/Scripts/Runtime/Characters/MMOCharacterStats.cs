@@ -46,12 +46,13 @@ namespace RPGClone.Characters
         [NonSerialized] internal MMOItemDefinition wellFed;
         private int MealBonus(MMOMealEffect effect) => wellFed && wellFed.MealEffect == effect ? wellFed.WellFedBonus : 0;
         [NonSerialized] internal int enchantMovement, enchantHaste, manaPerFive, enchantBlock, enchantMeleeCrit;
-        public int BlockChanceBonus => enchantBlock;
+        public int BlockChanceBonus => enchantBlock + (protectiveStance ? (braced ? 55 : 15) : 0);
+        [NonSerialized] internal bool braced;
         public int ManaPerFive => manaPerFive;
         [NonSerialized] internal int bonusArmor, bonusHealing, bonusSpellPower;
         [NonSerialized] internal float bonusAttackThreat, bonusMovement, bonusHaste;
         [NonSerialized] internal bool protectiveStance;
-        public float AttackThreatMultiplier => (1f + bonusAttackThreat) * (protectiveStance ? 3f : 1f);
+        public float AttackThreatMultiplier => (1f + bonusAttackThreat) * (protectiveStance ? 2f : 1f);
         public int Stamina => stamina + MealBonus(MMOMealEffect.StaminaAndSpirit);
         public int Strength => strength;
         public int Agility => agility + MealBonus(MMOMealEffect.Agility);

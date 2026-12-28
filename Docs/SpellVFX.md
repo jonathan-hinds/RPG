@@ -119,3 +119,28 @@ The study used stills and spell descriptions. The geometry and timing are origin
 - [Final Fantasy XIII, Medic](https://jegged.com/Games/Final-Fantasy-XIII/Datalog/Primers-Battle.html) informed the bright focal point on the healed character. A short green pulse at the chest connects the water to Healing Beam's palette.
 - [Black Desert Online, Wizard Awakening](https://www.tw.playblackdesert.com/zh-TW/News/Detail?countryType=zh-TW&groupContentNo=1599) informed the contrast between heavy water and fine airborne spray. Let individual droplets spring away from the shoulders and turn back toward the wearer.
 - [Dark Souls, Magic Barrier](https://darksouls.wikidot.com/magic-barrier/noredirect/true) informed the close coating. [Elden Ring's incantations](https://cuboldgaming.com/blogs/gaming/best-incantations-in-elden-ring-ultimate-guide-for-faith-builds) informed the overhead emphasis. Catch the light on the crown first and let the shifting waterline reveal the armor as it drains.
+
+## Guardian abilities
+
+A release event starts each effect. Cosmetic motion never moves a combatant or delays combat resolution.
+
+- **Challenge** triggers the [same three-second reaction](../Assets/_Project/Scripts/Runtime/Vfx/WarriorGuardVfx.Challenge.cs) on the Warrior and target at the instant the cast is confirmed. Both shudder as red light flares around their shoulders and steam rises from their brows. Four [beveled scarlet exclamation marks](../Assets/_Project/Scripts/Runtime/Vfx/ChallengeMark.cs), each half the original height and width, form a ring around the Warrior's head. They appear 140 ms apart, starting on the left and continuing around the ring. The ring rotates at 450 degrees per second while the marks wobble rapidly around their dots. The fourth mark arrives at 0.42 seconds. All four disappear together at 1.064 seconds, after the first has traveled about 479 degrees. Only the Warrior gets the ring. The server applies the taunt immediately.
+- **Brace** forms a ridged tower shield, holds it aloft and accelerates it into the ground at 0.54 seconds. Chunks of earth and low dust spread from the landing. A mint wave travels back over the Warrior's animated armor. The buff starts immediately and continues after the visual clears. The return wave has no dispel effect.
+- **Shield Reprisal** forms a bronze boss, then twelve solid wedges turn edge-first into place around it, carrying their own studs. At 0.32 seconds the joints close. The assembled shield pulls back, launches at 0.39 seconds and shatters at 0.525 seconds. Those same pieces break free alongside smaller fragments and sparks. The visual follows its target through the rush and stops tracking at impact. This is a single-target strike. The release animation can also play on a miss.
+
+[Guard rendering](../Assets/_Project/Scripts/Runtime/Vfx/WarriorGuardVfx.cs) uses [faceted shields](../Assets/_Project/Scripts/Runtime/Vfx/GuardShieldMesh.cs), [procedural metal and returning light](../Assets/Resources/WarriorGuard.shader), the existing pooled renderer and the mage volume and ground shaders. The action icons are separate paintings. No sprite sheet or billboard supplies the combat effect.
+
+### Reference review
+
+The study compared ability descriptions, stills, interface art and the Guardian animation. All final geometry, timing and shading are original.
+
+For the revision, I reviewed [Braggart's Roar](https://eldenring.wiki.gg/wiki/Braggart%27s_Roar), [the Warrior shout Fear Me!](https://wiki.guildwars2.com/wiki/%22Fear_Me%21%22) and the Sentinel's use of Provoke in the [Final Fantasy XIII guide](https://www.piggyback.com/us/wp-content/uploads/sites/6/2020/04/FFXIII_E_SamplePages.pdf#page=6). The Warrior's existing Charge and Bash effects set the palette and weight. The Warrior and the challenged creature share the same angry reaction. The ring of exclamation marks identifies the caster. Challenge and Reprisal were checked in Unity against an animated Trog in bright and dim lighting. The preview checks included the view from behind the Warrior.
+
+- [World of Warcraft Retail, Shockwave](https://www.wowhead.com/spell=46968/shockwave) and [the dust cloud in the screenshot gallery](https://wow.zamimg.com/uploads/screenshots/small/540497.jpg) show how suspended grit can convey power after a brief hit. Keep Brace's debris close to the ground.
+- [Guild Wars 2, Shield of Absorption](https://wiki.guildwars2.com/wiki/File:Shield_of_Absorption_animation.gif) shows a moving, bright edge with the environment visible through it. The final Challenge revision leaves the space between the characters clear.
+- [Final Fantasy XIII, Steelguard](https://jegged.com/Games/Final-Fantasy-XIII/Walkthrough/Chapter-03-Lake-Bresha-Part-2.html) concentrates blue-white light near the defender in a busy battle. Brace returns the brightest moving seam to the Warrior.
+- [Black Desert Online, Warrior](https://www.naeu.playblackdesert.com/en-US/GameInfo/Class?classType=0) pairs a low guard with dust and directional accents. Reprisal drives the mass of the shield along the line to its target.
+- [Dark Souls, Wrath of the Gods](https://vgkami.com/dark-souls-where-to-find-all-miracles/) pairs a bright center with a spreading shock. Challenge carries over the short, emphatic timing, with the Warrior and the creature reacting together.
+- [Elden Ring, Shield Crash](https://eldenring.wiki.gg/wiki/Skill%3A_Shield_Crash) and [its skill art](https://eldenring.wiki.gg/wiki/Ash_of_War:_Shield_Crash) emphasize the forward guard and finishing bash. Reprisal compresses the movement into one short lunge.
+
+See [Guardian rules and test cases](Warrior-guard.md).

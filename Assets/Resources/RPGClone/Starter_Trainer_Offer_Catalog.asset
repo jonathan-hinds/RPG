@@ -85,14 +85,6 @@ MonoBehaviour:
     requiredClass: 1
     requiredLevel: 11
     priceCopper: 350
-  - ability: {fileID: 11400000, guid: c4b1afe60b0a4c24ba07c80ff1d3371f, type: 2}
-    requiredClass: 0
-    requiredLevel: 8
-    priceCopper: 250
-  - ability: {fileID: 11400000, guid: ac266a76b1946554baf8085e344cab5b, type: 2}
-    requiredClass: 0
-    requiredLevel: 9
-    priceCopper: 275
   - ability: {fileID: 11400000, guid: 3a8a137ad8aa51f4bad24f032cf81b7d, type: 2}
     requiredClass: 2
     requiredLevel: 8
@@ -101,3 +93,23 @@ MonoBehaviour:
     requiredClass: 2
     requiredLevel: 9
     priceCopper: 275
+  - ability: {fileID: 11400000, guid: c4b1afe60b0a4c24ba07c80ff1d3371f, type: 2}
+    requiredClass: 0
+    requiredLevel: 8
+    priceCopper: 250
+  - ability: {fileID: 11400000, guid: ac266a76b1946554baf8085e344cab5b, type: 2}
+    requiredClass: 0
+    requiredLevel: 9
+    priceCopper: 275
+  - ability: {fileID: 11400000, guid: f5f34dab1128d1342946e459fda52182, type: 2}
+    requiredClass: 0
+    requiredLevel: 10
+    priceCopper: 300
+  - ability: {fileID: 11400000, guid: d94ce255f718f6c4eac9dcbef38ae517, type: 2}
+    requiredClass: 0
+    requiredLevel: 12
+    priceCopper: 375
+  - ability: {fileID: 11400000, guid: 82672ed1a7c215f4184dc1c6ffae275f, type: 2}
+    requiredClass: 0
+    requiredLevel: 14
+    priceCopper: 450

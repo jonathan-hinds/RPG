@@ -327,7 +327,7 @@ namespace RPGClone.Crafting
         public double serverTime;
         public string profession, recipe, status, food, wellFed, tracking, gathering;
         public string stance;
-        public double stanceStarted;
+        public double stanceStarted, stanceReady, reprisalUntil;
         public float duration;
         public int crafts;
         public float craftSeconds, eatingSeconds, wellFedSeconds, gatherLootSeconds;

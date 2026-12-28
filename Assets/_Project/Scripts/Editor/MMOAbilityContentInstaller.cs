@@ -133,16 +133,46 @@ namespace RPGClone.EditorTools
 
             var stance = GetOrCreateAbility("Warrior_Protective_Stance");
             stance.Configure(MMOAbilityDefinition.ProtectiveStanceId, "Protective Stance",
-                "Triples threat generated, block value and armor from your shield. Reduces all damage dealt by 50%. Requires a shield. Click again to leave the stance.",
-                MMOAbilityTargetType.Self, false, true, 0, 0, 0, System.Array.Empty<MMOAbilityEffectDefinition>());
+                "Doubles threat, shield armor and total block value. Adds 15 percentage points to block chance. You deal 25% less damage to creatures and 50% less to players. Requires a shield. Switching locks the stance for 5 seconds. Removing the shield early keeps the player damage penalty until the initial lock ends.",
+                MMOAbilityTargetType.Self, false, true, 0, 5, 0, System.Array.Empty<MMOAbilityEffectDefinition>());
             stance.SetIcon(AssetDatabase.LoadAssetAtPath<Sprite>(AbilityIconFolder + "/Buffs/buffs_warrior_protective_stance_256.png"));
             stance.SetAnimationStyle(MMOAbilityAnimationStyle.None);
             EditorUtility.SetDirty(stance);
-            UpdateAbilityCatalog(new[] { bash, stance });
+            var challenge = GetOrCreateAbility("Warrior_Challenge");
+            challenge.Configure(MMOAbilityDefinition.ChallengeId, "Challenge",
+                "Match the highest threat and force a hostile creature to attack you for 3 seconds. Has no effect on players. Requires Protective Stance.",
+                MMOAbilityTargetType.Hostile, false, false, 15, 10, 0, System.Array.Empty<MMOAbilityEffectDefinition>());
+            var brace = GetOrCreateAbility("Warrior_Brace");
+            var guard = new MMOAbilityEffectDefinition();
+            guard.ConfigureTemporaryStatModifier(5, 0, 1, 1, 1);
+            brace.Configure(MMOAbilityDefinition.BraceId, "Brace",
+                "Gain 40 percentage points of block chance and 50% more block value for 5 seconds. Requires Protective Stance.",
+                MMOAbilityTargetType.Self, false, false, 0, 12, 0, new[] { guard });
+            var reprisal = GetOrCreateAbility("Warrior_Shield_Reprisal");
+            var strike = new MMOAbilityEffectDefinition();
+            strike.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.BlockValue, MMODamageSchool.Physical, 8, 1);
+            reprisal.Configure(MMOAbilityDefinition.ReprisalId, "Shield Reprisal",
+                "Strike for 8 plus your block value before damage modifiers, generating 25 extra threat. Use once within 5 seconds of blocking in Protective Stance.",
+                MMOAbilityTargetType.Hostile, false, false, 3, 6, 0, new[] { strike });
+            foreach (var skill in new[] { challenge, brace, reprisal })
+            {
+                skill.SetAnimationStyle(skill == reprisal ? MMOAbilityAnimationStyle.WeaponAttack : MMOAbilityAnimationStyle.None);
+                skill.SetIcon(AssetDatabase.LoadAssetAtPath<Sprite>($"{AbilityIconFolder}/Active/abilities_{skill.AbilityId}_256.png"));
+                EditorUtility.SetDirty(skill);
+            }
+            var warrior = new[] { bash, stance, challenge, brace, reprisal, GetOrCreateThunderclap() };
+            UpdateAbilityCatalog(warrior);
+            var realm = AssetDatabase.LoadAssetAtPath<Multiplayer.MMORealmContent>(TrainerOfferFolder + "/Realm/Content.asset");
+            if (realm)
+            {
+                foreach (var skill in warrior) AddAbility(realm.abilities, skill);
+                EditorUtility.SetDirty(realm);
+            }
             var catalog = AssetDatabase.LoadAssetAtPath<MMOTrainerOfferCatalog>(TrainerOfferCatalogPath);
             if (!catalog) return;
             var offers = new List<MMOTrainerOfferEntry>(catalog.Offers);
-            offers.RemoveAll(entry => entry.Ability == bash || entry.Ability == stance);
+            offers.RemoveAll(entry => entry.Ability == bash || entry.Ability == stance ||
+                entry.Ability == challenge || entry.Ability == brace || entry.Ability == reprisal);
             AddWarriorOffers(offers);
             catalog.Configure(offers);
             EditorUtility.SetDirty(catalog);
@@ -152,6 +182,9 @@ namespace RPGClone.EditorTools
         {
             AddOffer(offers, "Warrior_Bash_Rank2", MMOPlayableClass.Warrior, 8, 250);
             AddOffer(offers, "Warrior_Protective_Stance", MMOPlayableClass.Warrior, 9, 275);
+            AddOffer(offers, "Warrior_Challenge", MMOPlayableClass.Warrior, 10, 300);
+            AddOffer(offers, "Warrior_Brace", MMOPlayableClass.Warrior, 12, 375);
+            AddOffer(offers, "Warrior_Shield_Reprisal", MMOPlayableClass.Warrior, 14, 450);
         }
 
         public static void InstallMageSpells()
@@ -212,7 +245,7 @@ namespace RPGClone.EditorTools
             ability.Configure(
                 "warrior_thunderclap",
                 "Thunderclap",
-                "Blasts nearby enemies with physical damage and reduces their attack speed.",
+                "Blasts nearby enemies with physical damage and reduces their attack speed. Generates 15 extra threat per enemy hit in Protective Stance.",
                 MMOAbilityTargetType.Self,
                 false,
                 false,

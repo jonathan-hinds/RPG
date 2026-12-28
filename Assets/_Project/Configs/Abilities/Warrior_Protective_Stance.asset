@@ -22,15 +22,16 @@ MonoBehaviour:
     impactOffset: {x: 0, y: 0, z: 0}
   abilityId: warrior_protective_stance
   displayName: Protective Stance
-  description: Triples threat generated, block value and armor from your shield.
-    Reduces all damage dealt by 50%. Requires a shield. Click again to leave the
-    stance.
+  description: Doubles threat, shield armor and total block value. Adds 15 percentage
+    points to block chance. You deal 25% less damage to creatures and 50% less to
+    players. Requires a shield. Switching locks the stance for 5 seconds. Removing
+    the shield early keeps the player damage penalty until the initial lock ends.
   icon: {fileID: 21300000, guid: 787df5f3d737a324db51b6cb4979056a, type: 3}
   targetType: 0
   autoAttack: 0
   toggled: 1
   range: 0
-  cooldownSeconds: 0
+  cooldownSeconds: 5
   manaCost: 0
   manaCostSource: 0
   maximumManaCostPercent: 0

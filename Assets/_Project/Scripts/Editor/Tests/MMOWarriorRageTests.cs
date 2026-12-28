@@ -178,7 +178,7 @@ namespace RPGClone.EditorTests
             const BindingFlags local = BindingFlags.NonPublic | BindingFlags.Instance;
             typeof(MMOCharacterBuffController).GetMethod("SetStance", local)
                 .Invoke(buffs, new object[] { realm.FindAbility("warrior_protective_stance") });
-            Assert.AreEqual(3f, Hero.Stats.AttackThreatMultiplier);
+            Assert.AreEqual(2f, Hero.Stats.AttackThreatMultiplier);
             var barrier = typeof(MMOCombatant).GetMethod("ResolveBarrier", local);
             var swing = realm.FindAbility("auto_attack");
             var clap = realm.FindAbility("warrior_thunderclap");

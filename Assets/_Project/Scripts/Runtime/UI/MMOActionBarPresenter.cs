@@ -550,6 +550,8 @@ namespace RPGClone.UI
                     index++;
                     bool active = buffs && buffs.Stance == stance;
                     view.UpdateAbility(stance, active, active || abilitySystem.CanUseOnBar(stance, null));
+                    float remaining = abilitySystem.GetCooldownRemaining(stance);
+                    view.SetCooldown(abilitySystem.GetCooldownNormalized(stance), remaining > 0 ? FormatCooldown(remaining) : null);
                 }
             }
             while (stanceSlots.Count > index)

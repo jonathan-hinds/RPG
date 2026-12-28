@@ -184,6 +184,8 @@ namespace RPGClone.Abilities
             if (ability.IsStance)
             {
                 var buffs = GetComponent<MMOCharacterBuffController>();
+                if (IsOnCooldown(ability, out _))
+                    return Fail(ability, identity, "Protective Stance is not ready yet.", out failureReason);
                 bool exiting = buffs && buffs.FindBuff(ability.AbilityId) != null;
                 if (!exiting && StanceFailure() is string error)
                     return Fail(ability, identity, error, out failureReason);
@@ -350,12 +352,29 @@ namespace RPGClone.Abilities
             if (!ability || !Identity || !ability.HasRequiredRage(identity) || ability.CalculateManaCost(identity) > identity.Mana.CurrentValue)
                 return false;
             if (ability.IsStance) return StanceFailure() == null;
+            if (GuardFailure(ability, target) != null) return false;
             if (ability.IsWandShot && !MMOAutoAttackController.EquippedWand(this)) return false;
             if (!target || ability.RequiresGroundTarget || ability.TargetType == MMOAbilityTargetType.Self)
                 return true;
             if (ability.TargetType == MMOAbilityTargetType.Friendly && ability.CastOnSelfWhenFriendlyTargetInvalid &&
                 !IsFriendlyTarget(target)) return true;
             return IsInAbilityRange(ability, target);
+        }
+
+        private string GuardFailure(MMOAbilityDefinition ability, MMOCharacterIdentity target)
+        {
+            if (ability.ProtectiveLevel == 0) return null;
+            if (StanceFailure() is string reason) return reason;
+            if (identity.Level < ability.ProtectiveLevel) return $"Requires level {ability.ProtectiveLevel}.";
+            if (!TryGetComponent(out MMOCharacterBuffController guard) || !guard.Stance)
+                return "Requires Protective Stance.";
+            if (ability.AbilityId == MMOAbilityDefinition.ReprisalId && !guard.ReprisalReady)
+                return "Requires a block within the last 5 seconds.";
+            if (ability.AbilityId == MMOAbilityDefinition.ChallengeId && target &&
+                (target.Faction != MMOEntityFaction.Hostile || !target.TryGetComponent(out MMOEnemyController enemy)
+                 || !enemy.CanReceiveHostileActions))
+                return "Challenge requires a hostile creature.";
+            return null;
         }
 
         private string StanceFailure()
@@ -370,6 +389,8 @@ namespace RPGClone.Abilities
         {
             failureReason = string.Empty;
             targetCombatant = null;
+            if (GuardFailure(ability, resolvedTarget) is string reason)
+                return Fail(ability, resolvedTarget, reason, out failureReason);
             if (ability.RequiresGroundTarget)
             {
                 return Fail(ability, null, "Choose an area to target.", out failureReason);
@@ -571,6 +592,8 @@ namespace RPGClone.Abilities
         public float GetCooldownRemaining(MMOAbilityDefinition ability)
         {
             if (!ability) return 0;
+            if (ability.IsStance && TryGetComponent(out MMOCharacterBuffController guard))
+                return guard.SwitchRemaining;
             cooldownReadyTimes.TryGetValue(ability, out float ready);
             if (UsesGlobalCooldown(ability)) ready = Mathf.Max(ready, globalReadyTime);
             return Mathf.Max(0f, ready - Time.time);
@@ -579,6 +602,8 @@ namespace RPGClone.Abilities
         public float GetCooldownNormalized(MMOAbilityDefinition ability)
         {
             if (!ability) return 0;
+            if (ability.IsStance && ability.CooldownSeconds > 0)
+                return Mathf.Clamp01(GetCooldownRemaining(ability) / ability.CooldownSeconds);
             float own = ability.CooldownSeconds > 0 && cooldownReadyTimes.TryGetValue(ability, out float ready)
                 ? (ready - Time.time) / ability.CooldownSeconds : 0;
             float global = UsesGlobalCooldown(ability) ? (globalReadyTime - Time.time) / GlobalCooldown : 0;
@@ -768,6 +793,11 @@ namespace RPGClone.Abilities
                 return false;
             }
 
+            if (ability.ProtectiveLevel > 0 && request.hasGroundTarget)
+            {
+                failureReason = "Invalid ground target.";
+                return false;
+            }
             if (ability.IsStance)
                 return !request.hasGroundTarget && TryUseAbility(ability, null, out failureReason);
             if (ability.IsWandShot)
@@ -860,6 +890,8 @@ namespace RPGClone.Abilities
 
         private void SpendResourceCost(MMOAbilityDefinition ability)
         {
+            if (ability && ability.AbilityId == MMOAbilityDefinition.ReprisalId)
+                GetComponent<MMOCharacterBuffController>().ConsumeReprisal();
             // Preparation validates every cast path immediately before this debit.
             // The cost belongs to the action, including a miss or a multi-target cast.
             if (ability && ability.RageCost > 0)
@@ -914,6 +946,11 @@ namespace RPGClone.Abilities
 
         private void ApplyEffects(MMOAbilityDefinition ability, MMOCombatant target)
         {
+            if (ability.AbilityId == MMOAbilityDefinition.ChallengeId)
+            {
+                target.GetComponent<MMOEnemyController>().Challenge(identity);
+                return;
+            }
             bool appliedTemporaryModifiers = false;
             bool appliedPeriodicEffect = false;
             foreach (MMOAbilityEffectDefinition effect in ability.Effects)

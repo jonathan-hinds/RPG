@@ -56,7 +56,8 @@ namespace RPGClone.Abilities
                     return id switch
                     {
                         MMOAbilityDefinition.ProtectiveStanceId or "warrior_bash" or "warrior_bash_rank2"
-                            or "warrior_thunderclap" => MMOSpecialization.Guardian,
+                            or "warrior_thunderclap" or MMOAbilityDefinition.ChallengeId
+                            or MMOAbilityDefinition.BraceId or MMOAbilityDefinition.ReprisalId => MMOSpecialization.Guardian,
                         "warrior_berzerkitis" or "warrior_gouge" => MMOSpecialization.Berzerking,
                         "warrior_charge" or "warrior_press_the_attack" => MMOSpecialization.Strategist,
                         _ => MMOSpecialization.General

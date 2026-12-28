@@ -153,6 +153,11 @@ namespace RPGClone.Vfx
             bool hasGroundTarget)
         {
             if (source != abilitySystem || ability == null) return;
+            if (ability.ProtectiveLevel > 0)
+            {
+                WarriorGuardVfx.Play(ability.AbilityId, source.transform, target ? target.transform : null, targetPosition);
+                return;
+            }
             if (ability.IsWandShot)
             {
                 MMOWandBolt.Launch(source, ability, target, targetPosition);

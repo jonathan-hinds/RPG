@@ -220,7 +220,8 @@ namespace RPGClone.Trainers
                     return true;
                 }
 
-                if (abilityId is "warrior_bash_rank2" or MMOAbilityDefinition.ProtectiveStanceId || abilityId == "warrior_bash" || abilityId == "warrior_berzerkitis" || abilityId == "warrior_charge" || abilityId == "warrior_thunderclap")
+                if (abilityId is "warrior_bash_rank2" or MMOAbilityDefinition.ProtectiveStanceId
+                    or MMOAbilityDefinition.ChallengeId or MMOAbilityDefinition.BraceId or MMOAbilityDefinition.ReprisalId || abilityId == "warrior_bash" || abilityId == "warrior_berzerkitis" || abilityId == "warrior_charge" || abilityId == "warrior_thunderclap")
                 {
                     playerClass = MMOPlayableClass.Warrior;
                     return true;

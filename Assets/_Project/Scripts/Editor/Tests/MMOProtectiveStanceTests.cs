@@ -97,13 +97,13 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
-        public void OnlyShieldArmorAndFullBlockAreTripled()
+        public void OnlyShieldArmorAndFullBlockAreDoubled()
         {
             Assert.IsTrue(equipment.TryEquip(shield));
             int armor = system.Identity.Stats.Armor, block = MMOCombatResolver.GetBlockValue(system.Identity);
             Set(stance);
-            Assert.AreEqual(armor+74,system.Identity.Stats.Armor);
-            Assert.AreEqual(block*3,MMOCombatResolver.GetBlockValue(system.Identity));
+            Assert.AreEqual(armor+37,system.Identity.Stats.Armor);
+            Assert.AreEqual(block*2,MMOCombatResolver.GetBlockValue(system.Identity));
             var buff = buffs.ActiveBuffs.Single();
             Assert.AreSame(stance.Icon,buff.Icon);
             Assert.IsFalse(buff.IsExpired);
@@ -114,9 +114,9 @@ namespace RPGClone.EditorTests
             Assert.IsEmpty(buffs.ActiveBuffs);
         }
 
-        [TestCase(2, false, false, 1)]
-        [TestCase(20, true, false, 10)]
-        [TestCase(20, false, true, 20)]
+        [TestCase(2, false, false, 2)]
+        [TestCase(20, true, false, 15)]
+        [TestCase(20, false, true, 30)]
         public void NatureRetaliationPeriodicAndCriticalDamage(int damage, bool periodic, bool critical, int expected)
         {
             Assert.IsTrue(equipment.TryEquip(shield));
@@ -124,9 +124,84 @@ namespace RPGClone.EditorTests
             int before = foe.Health.CurrentValue;
             foe.GetComponent<MMOCombatant>().ApplyDamage(system.Combatant,null,damage,critical,false,MMODamageSchool.Nature,periodic);
             Assert.AreEqual(expected,before-foe.Health.CurrentValue);
-            Assert.AreEqual(3f,system.Identity.Stats.AttackThreatMultiplier);
+            Assert.AreEqual(2f,system.Identity.Stats.AttackThreatMultiplier);
             Set(null);
             Assert.AreEqual(1f,system.Identity.Stats.AttackThreatMultiplier);
+        }
+
+        [TestCase("warrior_challenge",10,0,10,15)]
+        [TestCase("warrior_brace",12,10,12,0)]
+        [TestCase("warrior_shield_reprisal",14,5,6,3)]
+        public void GuardianTrainerAndPrerequisites(string id,int level,int rage,int cooldown,int range)
+        {
+            var skill = Resources.Load<MMORealmContent>("RPGClone/Realm/Content").FindAbility(id);
+            var offer = Resources.Load<MMOTrainerOfferCatalog>("RPGClone/Starter_Trainer_Offer_Catalog").Offers
+                .Single(o=>o.Ability == skill && o.RequiredClass == MMOPlayableClass.Warrior);
+            Assert.AreEqual(level,offer.RequiredLevel);
+            Assert.AreEqual(level,skill.ProtectiveLevel);
+            Assert.AreEqual(rage,skill.RageCost);
+            Assert.AreEqual(cooldown,skill.CooldownSeconds);
+            Assert.AreEqual(range,skill.Range);
+            Assert.IsTrue(skill.Icon && MMOSessionCombatAuthority.RequiresHostResolution(skill));
+            system.LearnAbility(skill);
+            system.Identity.SetLevel(14);
+            Assert.IsTrue(equipment.TryEquip(shield));
+            system.Identity.Rage.Gain(40);
+            Assert.IsFalse(system.TryUseAbility(skill,foe,out var message));
+            StringAssert.Contains("Protective Stance",message);
+            Assert.AreEqual(0,system.GetCooldownRemaining(skill));
+            Set(stance);
+            Assert.AreEqual(5,stance.CooldownSeconds);
+            if (id==MMOAbilityDefinition.ChallengeId) Assert.IsFalse(Usable(skill,system.Identity));
+            else if (id==MMOAbilityDefinition.BraceId) Assert.IsTrue(Usable(skill,null));
+            else
+            {
+                Assert.IsFalse(Usable(skill,foe));
+                typeof(MMOCharacterBuffController).GetMethod("RecordBlock",Methods).Invoke(buffs,null);
+                Assert.IsTrue(Usable(skill,foe));
+                typeof(MMOCharacterBuffController).GetMethod("ConsumeReprisal",Methods).Invoke(buffs,null);
+                Assert.IsFalse(Usable(skill,foe));
+            }
+        }
+
+        [Test]
+        public void ShieldValueDrivesBraceAndReprisalAndExitClearsBoth()
+        {
+            var realm = Resources.Load<MMORealmContent>("RPGClone/Realm/Content");
+            var brace = realm.FindAbility(MMOAbilityDefinition.BraceId);
+            var strike = realm.FindAbility(MMOAbilityDefinition.ReprisalId).Effects.Single();
+            Assert.IsTrue(equipment.TryEquip(shield));
+            var normal = MMOCombatResolver.GetBlockValue(system.Identity);
+            Set(stance);
+            Assert.AreEqual(15,system.Identity.Stats.BlockChanceBonus);
+            Assert.AreEqual(8+normal*2,strike.CalculateAmount(system.Identity));
+            Assert.IsTrue(buffs.ApplyTemporaryModifiers(brace,system.Combatant));
+            Assert.AreEqual(5,buffs.FindBuff(brace.AbilityId).DurationSeconds);
+            Assert.AreEqual(55,system.Identity.Stats.BlockChanceBonus);
+            Assert.AreEqual(normal*3,MMOCombatResolver.GetBlockValue(system.Identity));
+            Assert.AreEqual(8+normal*3,strike.CalculateAmountRange(system.Identity).Maximum);
+            Set(null);
+            Assert.IsNull(buffs.FindBuff(brace.AbilityId));
+            Assert.AreEqual(0,system.Identity.Stats.BlockChanceBonus);
+            Assert.AreEqual(normal,MMOCombatResolver.GetBlockValue(system.Identity));
+        }
+
+        [Test]
+        public void DamageAndFlatThreatArePerVictim()
+        {
+            var realm = Resources.Load<MMORealmContent>("RPGClone/Realm/Content");
+            float Threat(string id,int hit) => (float)typeof(RPGClone.Enemies.MMOEnemyController)
+                .GetMethod("AttackThreat",BindingFlags.Static|BindingFlags.NonPublic)
+                .Invoke(null,new object[]{system.Identity.Stats,realm.FindAbility(id),hit});
+            Assert.IsTrue(equipment.TryEquip(shield));
+            Assert.AreEqual(7,Threat("warrior_thunderclap",7));
+            Set(stance);
+            Assert.AreEqual(.5f,MMOCombatResolver.OutgoingDamageMultiplier(system.Identity,system.Identity));
+            Assert.AreEqual(.75f,MMOCombatResolver.OutgoingDamageMultiplier(system.Identity,foe));
+            Assert.AreEqual(29,Threat("warrior_thunderclap",7));
+            Assert.AreEqual(39,Threat(MMOAbilityDefinition.ReprisalId,7));
+            Assert.AreEqual(14,Threat("warrior_bash_rank2",7));
+            Assert.Zero(Threat("warrior_thunderclap",0));
         }
 
         [Test]

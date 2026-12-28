@@ -1,6 +1,6 @@
 # Progression and combat standard
 
-Razorcrag Highlands is the first part of a 60-level game. The current route ends around 10. Extend the zone toward 14 when its encounters, rewards and trainers are ready. See the [protocol 50 Warrior Rage review](Warrior-rage.md), [protocol 49 growth and recovery review](Recovery-balance.md), [protocol 48 regional creatures and loot](Regional-creatures.md), [protocol 47 combat audit](Classic-combat.md), [earlier implementation audit and playtest plan](Progression-validation.md) and [Classic evidence](Progression-research.md). All money here is copper unless specified.
+Razorcrag Highlands is the first part of a 60-level game. The current route ends around 10. Extend the zone toward 14 when its encounters, rewards and trainers are ready. See [protocol 51 Guardian abilities](Warrior-guard.md), the [protocol 50 Warrior Rage review](Warrior-rage.md), [protocol 49 growth and recovery review](Recovery-balance.md), [protocol 48 regional creatures and loot](Regional-creatures.md), [protocol 47 combat audit](Classic-combat.md), [earlier implementation audit and playtest plan](Progression-validation.md) and [Classic evidence](Progression-research.md). All money here is copper unless specified.
 
 ## Use this when adding content
 

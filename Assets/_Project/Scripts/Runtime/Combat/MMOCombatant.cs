@@ -128,7 +128,7 @@ namespace RPGClone.Combat
 
             // Apply once at impact, including periodic hits, elixirs and elemental weapon bonuses.
             // Replicated damage is already final and bypasses this method.
-            float multiplier = (isCritical ? 2f : 1f) * MMOCombatResolver.OutgoingDamageMultiplier(source ? source.Identity : null);
+            float multiplier = (isCritical ? 2f : 1f) * MMOCombatResolver.OutgoingDamageMultiplier(source ? source.Identity : null, identity);
             // Only accepted, live contacts earn Rage. Misses exit in the resolver,
             // and replayed combat events never enter this path.
             bool liveHit = publishToCombatEventStream && source && source != this;
@@ -311,6 +311,8 @@ namespace RPGClone.Combat
 
             source?.RegisterCombatActivity(this);
             RegisterCombatActivity(source);
+            if (publishToCombatEventStream && MMOGameplaySessionService.IsHostAuthority &&
+                TryGetComponent(out MMOCharacterBuffController guard)) guard.RecordBlock();
             Blocked?.Invoke(source, this, ability, blockedAmount);
             if (publishToCombatEventStream)
             {

@@ -469,10 +469,11 @@ namespace RPGClone.Buffs
             if (FindBuff(MMOAbilityDefinition.MoltenArmorId) is { IsExpired: false })
                 armor += MMOAbilityDefinition.MoltenArmorBonus;
             identity.Stats.protectiveStance = FindBuff(MMOAbilityDefinition.ProtectiveStanceId) != null;
+            identity.Stats.braced = identity.Stats.protectiveStance && FindBuff(MMOAbilityDefinition.BraceId) != null;
             if (identity.Stats.protectiveStance && TryGetComponent(out MMOCharacterEquipment equipment))
             {
                 var shield = equipment.GetEquippedItem(MMOEquipmentSlotType.OffHand);
-                if (shield && shield.IsShield) armor += 2 * shield.StatBonuses.BaseArmor;
+                if (shield && shield.IsShield) armor += shield.StatBonuses.BaseArmor;
             }
             identity.SetBuffBonuses(armor, healing, spellPower, threat, speed, haste);
             identity.SetWellFed(FindBuff("well_fed")?.Meal);

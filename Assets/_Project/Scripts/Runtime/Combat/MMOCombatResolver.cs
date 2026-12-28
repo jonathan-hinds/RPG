@@ -229,8 +229,15 @@ namespace RPGClone.Combat
                 (weapon.MaxDamage + bonus) * scale, weapon.SpeedSeconds);
         }
 
-        public static float OutgoingDamageMultiplier(MMOCharacterIdentity source) =>
-            source && source.Stats.protectiveStance ? .5f : 1f;
+        public static float OutgoingDamageMultiplier(MMOCharacterIdentity source, MMOCharacterIdentity target = null)
+        {
+            if (!source) return 1f;
+            // Resolve per victim, including mixed Thunderclap hits, bleeds and retaliation.
+            if (target && target.Faction == MMOEntityFaction.Player &&
+                (source.Stats.protectiveStance || source.TryGetComponent(out MMOCharacterBuffController guard) && guard.EarlyShieldExit))
+                return .5f;
+            return source.Stats.protectiveStance ? .75f : 1f;
+        }
 
         public static float ArmorReduction(int armor, int attackerLevel)
         {
@@ -268,7 +275,7 @@ namespace RPGClone.Combat
             MMOItemDefinition shield = equipment != null ? equipment.GetEquippedItem(MMOEquipmentSlotType.OffHand) : null;
             int shieldValue = shield != null ? shield.ShieldBlockValue : 0;
             int strengthValue = identity.Stats != null ? Mathf.FloorToInt(identity.Stats.Strength / 20f) : 0;
-            return Mathf.Max(0, shieldValue + strengthValue) * (identity.Stats?.protectiveStance == true ? 3 : 1);
+            return Mathf.Max(0, shieldValue + strengthValue) * (identity.Stats?.protectiveStance == true ? (identity.Stats.braced ? 3 : 2) : 1);
         }
 
         private static bool RollMiss(int weaponSkill, int defenseSkill)

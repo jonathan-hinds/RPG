@@ -24,7 +24,8 @@ namespace RPGClone.Abilities
         Flat = 0,
         WeaponDamage = 1,
         AttackPower = 2,
-        SpellPower = 3
+        SpellPower = 3,
+        BlockValue = 4
     }
 
     public enum MMOAbilityManaCostSource

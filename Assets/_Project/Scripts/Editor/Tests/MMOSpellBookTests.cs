@@ -40,7 +40,7 @@ namespace RPGClone.EditorTests
         private string[] Entries => book.GetComponentsInChildren<MMOSpellBookAbilityView>(true)
             .Select(view => view.transform.Find("Name").GetComponent<Text>().text).ToArray();
 
-        [TestCase(MMOPlayableClass.Warrior, "Guardian", "warrior_bash warrior_bash_rank2 warrior_protective_stance warrior_thunderclap")]
+        [TestCase(MMOPlayableClass.Warrior, "Guardian", "warrior_bash warrior_bash_rank2 warrior_protective_stance warrior_thunderclap warrior_challenge warrior_brace warrior_shield_reprisal")]
         [TestCase(MMOPlayableClass.Warrior, "Berzerking", "warrior_gouge warrior_berzerkitis")]
         [TestCase(MMOPlayableClass.Warrior, "Strategist", "warrior_charge warrior_press_the_attack")]
         [TestCase(MMOPlayableClass.Mage, "Arcanic", "mage_arcane_missile mage_mage_armor mage_petrify")]

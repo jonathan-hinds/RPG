@@ -86,6 +86,7 @@ namespace RPGClone.Abilities
                 {
                     MMOAbilityAmountSource.WeaponDamage => MMOCombatResolver.RollSwing(caster, coefficient),
                     MMOAbilityAmountSource.AttackPower => AttackPowerAmount(caster),
+                    MMOAbilityAmountSource.BlockValue => MMOCombatResolver.GetBlockValue(caster),
                     MMOAbilityAmountSource.SpellPower => SpellPowerBonus(stats),
                     _ => 0f
                 };
@@ -106,6 +107,9 @@ namespace RPGClone.Abilities
                 {
                     case MMOAbilityAmountSource.WeaponDamage:
                         return MMOCombatResolver.CalculateWeaponDamageRange(caster, this);
+                    case MMOAbilityAmountSource.BlockValue:
+                        minimum = maximum = CalculateAmount(caster);
+                        break;
                     case MMOAbilityAmountSource.AttackPower:
                         minimum += AttackPowerAmount(caster);
                         maximum = minimum;

@@ -1,6 +1,16 @@
 # Dedicated realm operations and acceptance
 
-**Active release** is Razorcrag Highlands, `dedicated-20261227-rage50`, game protocol 50. Use the [Windows client](D:/Unity/RPGCloneBuilds/Rage50/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Rage50/RPG-Clone-Windows-2026-12-27-Rage50.zip). [Warrior Rage and barrier tests](../Docs/Warrior-rage.md) cover the resource, costs, timing and balance. The live player snapshot now includes a Rage byte. Both sides must match.
+**Active release** is Razorcrag Highlands, `dedicated-20261228-guard51`, game protocol 51. Use the revised [Windows client](../Builds/Guard51Together/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Guard51Together/RPG-Clone-Windows-2026-12-28-Guard51Together.zip). [Protective Stance and Guardian abilities](../Docs/Warrior-guard.md) covers training, PvP damage, threat and connected tests. Player snapshots now carry the stance switch lock and the Shield Reprisal window.
+
+The Guard51Together client starts [Challenge](../Docs/SpellVFX.md#guardian-abilities) on the Warrior and target together. Both show red light and steam for three seconds. Four half-sized red exclamation marks appear 140 ms apart around the Warrior's head. The ring rotates at 450 degrees per second and disappears 1.064 seconds after the cast. The change preserves Shield Reprisal and all combat timing. The dedicated server is unchanged. The revised Windows build matched 1,841 methods across 59 classes and both content exports against Guard 51. The comparison covers gameplay and networking. Separate client checks verified the mark count, rotation speed, stagger, lifetime and simultaneous start. The packaged Unity assets match the audited Guard51Orbit client.
+
+For the original Guard 51 deployment, both strict builds passed. Checks matched 1,862 methods in 61 classes, verified the packaged world and ability data, and found all three new icons and the guard shader in the client. All 212 selected Unity tests, 20 backend tests and 11 Build Planner tests passed. Windows startup and ZIP integrity passed. The migration rehearsal preserved every account and character. No authenticated gameplay test was run.
+
+The empty-realm switch verified `/var/backups/rpg-clone/guard51-switch-20261228T024143Z/20261228T024143Z.sqlite`. Both services, database integrity, login enforcement, mail authorization and 732/732 navigation agents passed after activation. With an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261228-guard51/Api/switch_guard51.sh rollback` restores Rage 50 using the live database. Its client and server lack the new Guardian spells.
+
+### Previous Rage 50 deployment
+
+The previous release was Razorcrag Highlands, `dedicated-20261227-rage50`, game protocol 50. Use the [Windows client](D:/Unity/RPGCloneBuilds/Rage50/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Rage50/RPG-Clone-Windows-2026-12-27-Rage50.zip). [Warrior Rage and barrier tests](../Docs/Warrior-rage.md) cover the resource, costs, timing and balance. The live player snapshot now includes a Rage byte. Both sides must match.
 
 Both strict builds passed. Checks matched 1,790 methods in 56 classes and verified 726 regional placements, 52 combat profiles, all 30 tables, 44 quest rewards and 55 enemy rewards. All 192 selected Unity tests and 20 backend tests passed. Windows startup and archive checks passed. The migration rehearsal preserved every account and character. No authenticated gameplay test was run.
 

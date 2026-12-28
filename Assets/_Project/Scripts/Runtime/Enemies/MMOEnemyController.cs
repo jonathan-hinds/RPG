@@ -53,6 +53,7 @@ namespace RPGClone.Enemies
         private NavMeshAgent agent;
         private MMOLootableCorpse lootableCorpse;
         private MMOCharacterIdentity currentTarget;
+        private float challengeUntil;
         private Vector3 homePosition;
         private Quaternion homeRotation;
         private float nextAggroScanTime;
@@ -178,6 +179,13 @@ namespace RPGClone.Enemies
             {
                 UpdateReturnHome();
                 return;
+            }
+
+            if (challengeUntil > 0 && (Time.time >= challengeUntil || !IsValidTarget(currentTarget)))
+            {
+                challengeUntil = 0;
+                var leader = ThreatLeader(out _);
+                if (leader) EnterCombat(leader);
             }
 
             if (leashState.Phase == MMOEnemyLeashPhase.Engaged && !IsValidTarget(currentTarget) && !TryRetarget())
@@ -773,6 +781,32 @@ namespace RPGClone.Enemies
             SetReturnDestination();
         }
 
+        // Keep recording damage during a Challenge. Re-evaluate even if nobody hits on expiry.
+        private MMOCharacterIdentity ThreatLeader(out float highest)
+        {
+            highest = -1;
+            MMOCharacterIdentity leader = null;
+            foreach (var pair in attackThreat)
+            {
+                if (pair.Value < highest || (pair.Value == highest && pair.Key != currentTarget)
+                    || !IsValidTarget(pair.Key)) continue;
+                highest = pair.Value;
+                leader = pair.Key;
+            }
+            return leader;
+        }
+
+        internal void Challenge(MMOCharacterIdentity caster)
+        {
+            if (!IsAuthorityOwner || !CanReceiveHostileActions || !IsValidTarget(caster)) return;
+            ThreatLeader(out float highest);
+            EnterCombat(caster);
+            if (currentTarget != caster) return;
+            attackThreat[caster] = Mathf.Max(0f, highest);
+            challengeUntil = Time.time + 3f;
+            leashState.RecordCombatActivity(transform.position, Time.time);
+        }
+
         private bool TryRetarget()
         {
             float highest = 0;
@@ -791,6 +825,7 @@ namespace RPGClone.Enemies
 
         private void ClearCombat(bool evading)
         {
+            challengeUntil = 0;
             attackThreat.Clear();
             shoreArrival = shoreApproach = -1;
             committedUntil = 0f;
@@ -880,6 +915,20 @@ namespace RPGClone.Enemies
                 source && IsValidTarget(source.Identity)) EnterCombat(source.Identity);
         }
 
+        private static float AttackThreat(MMOCharacterStats stats, MMOAbilityDefinition ability, int amount)
+        {
+            if (amount <= 0) return 0;
+            float threat = amount * stats.AttackThreatMultiplier;
+            // Flat threat is per damaged creature, after all multipliers. It never awards kill credit.
+            if (!ability || !stats.protectiveStance) return threat;
+            return threat + (ability.AbilityId switch
+            {
+                "warrior_thunderclap" => 15,
+                MMOAbilityDefinition.ReprisalId => 25,
+                _ => 0
+            });
+        }
+
         private void OnDamaged(MMOCombatant source, MMOCombatant target, MMOAbilityDefinition ability, int amount)
         {
             if (target != combatant || source == null || source.Identity == null)
@@ -893,10 +942,11 @@ namespace RPGClone.Enemies
             {
                 // Credit stays with the actual damage source. Threat is accumulated at impact.
                 attackThreat.TryGetValue(source.Identity, out float score);
-                score += amount * source.Identity.Stats.AttackThreatMultiplier;
+                score += AttackThreat(source.Identity.Stats, ability, amount);
                 attackThreat[source.Identity] = score;
                 bool acquired = currentTarget != source.Identity;
-                if (!currentTarget || !attackThreat.TryGetValue(currentTarget, out float held) || score > held)
+                if (challengeUntil > Time.time && IsValidTarget(currentTarget)) acquired = false;
+                else if (!currentTarget || !attackThreat.TryGetValue(currentTarget, out float held) || score > held)
                     EnterCombat(source.Identity);
                 leashState.RecordCombatActivity(transform.position, Time.time);
                 // The AI update may already have run this tick. Start the approach
