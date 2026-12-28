@@ -123,7 +123,7 @@ namespace RPGClone.EditorTools
             var first = AssetDatabase.LoadAssetAtPath<MMOAbilityDefinition>(AbilityFolder + "/Warrior_Bash.asset");
             var bash = GetOrCreateAbility("Warrior_Bash_Rank2");
             var damage = new MMOAbilityEffectDefinition();
-            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 5f, .1f, 4f);
+            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 7f, .1f, 3f);
             bash.Configure("warrior_bash_rank2", "Bash (Rank 2)", first.Description,
                 MMOAbilityTargetType.Hostile, false, false, first.Range, first.CooldownSeconds, 0, new[] { damage });
             bash.SetIcon(first.Icon);
@@ -204,10 +204,10 @@ namespace RPGClone.EditorTools
         {
             MMOAbilityDefinition ability = GetOrCreateAbility("Warrior_Thunderclap");
             MMOAbilityEffectDefinition damage = new();
-            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 8f, 0.125f);
+            damage.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 5f, 0.075f);
 
             MMOAbilityEffectDefinition attackSpeedDebuff = new();
-            attackSpeedDebuff.ConfigureTemporaryStatModifier(10f, 0, 1f, 0.75f, 1f, 1f, 0f, 1f, true);
+            attackSpeedDebuff.ConfigureTemporaryStatModifier(10f, 0, 1f, 0.9f, 1f, 1f, 0f, 1f, true);
 
             ability.Configure(
                 "warrior_thunderclap",
@@ -315,7 +315,7 @@ namespace RPGClone.EditorTools
             strike.Configure(MMOAbilityEffectType.Damage, MMOAbilityAmountSource.WeaponDamage, MMODamageSchool.Physical, 2f, .56f);
 
             MMOAbilityEffectDefinition bleed = new();
-            bleed.ConfigurePeriodicDamage(9f, 3f, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 14f, .2f, 3, 4f);
+            bleed.ConfigurePeriodicDamage(9f, 3f, MMOAbilityAmountSource.AttackPower, MMODamageSchool.Physical, 10f, .12f, 3, 2f);
 
             ability.Configure(
                 "warrior_gouge",

@@ -134,6 +134,7 @@ namespace RPGClone.Multiplayer
             // Public participant snapshots must never contain the contents of the vault.
             admission.characterData.bank = null;
             persistence.ApplyRealmState(admission.characterData, true);
+            identity.Rage.Reset();
             if (buffs && admission.characterData.brews != null)
             {
                 long elapsed = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - admission.characterData.brewSavedAt;
@@ -228,7 +229,8 @@ namespace RPGClone.Multiplayer
                 nextRuntime = Time.unscaledTime + 0.05f;
                 MMOSharedSessionState.UpsertParticipantRuntime(MMORealmConfiguration.RealmId, CharacterId,
                     transform.position, transform.eulerAngles, identity.Health.CurrentValue, identity.Mana.CurrentValue, ResolveGroundPose(),
-                    inputSequence, inputOrigin, ++poseSequence, abilities.ChargeElapsed, buffs ? buffs.PetrifySeconds : 0);
+                    inputSequence, inputOrigin, ++poseSequence, abilities.ChargeElapsed, buffs ? buffs.PetrifySeconds : 0,
+                    (byte)identity.Rage.Meter.CurrentValue);
             }
         }
     }

@@ -72,7 +72,6 @@ namespace RPGClone.EditorTests
         }
 
         [TestCase("Boar", "boar_meat")]
-        [TestCase("Wolf", "wolf_ribs")]
         [TestCase("Wolf", "wolf_meat")]
         [TestCase("Wolf", "dull_wolf_fang")]
         [TestCase("Embercrest", "embercrest_scale")]
@@ -195,11 +194,14 @@ namespace RPGClone.EditorTests
             var broth = job.Find("wolf_broth");
             Assert.AreEqual(1, broth.required);
             Assert.AreEqual("wolf_meat", broth.ingredients.Single().item.ItemId);
-            var table = AssetDatabase.LoadAssetAtPath<MMOLootTable>("Assets/_Project/Configs/Loot/Wolf_Trash_Loot.asset");
-            var ribs = table.Entries.Single(e => e.Item.ItemId == "wolf_ribs");
-            Assert.False(ribs.IncludesLevel(6));
-            Assert.True(ribs.IncludesLevel(7));
-            Assert.True(ribs.IncludesLevel(9));
+            var wolves = AssetDatabase.LoadAssetAtPath<RPGClone.Animation.MMOCreatureVisualDefinition>(
+                "Assets/Characters/Wolf/Wolf_Visual.asset").MatchingEnemyDefinitions;
+            foreach (var wolf in wolves)
+            {
+                var ribs = wolf.LootTable.Entries.SingleOrDefault(e => e.Item == content.FindItem("wolf_ribs"));
+                Assert.AreEqual(wolf.Level >= 7, ribs != null && ribs.DropChance > 0
+                    && ribs.IncludesLevel(wolf.Level) && ribs.RequiredQuest == null, wolf.name);
+            }
         }
 
         [Test]

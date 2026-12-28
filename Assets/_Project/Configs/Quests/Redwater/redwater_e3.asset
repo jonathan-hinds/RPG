@@ -24,10 +24,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a0680554d0935d4a93e5e790cfb78b3, type: 2}
   offerText: Climb past the Spear line to Dry Falls ridge. I want a clear view of
     the valley and a safe place to keep watch.
-  progressText: Find the ridge lookout and defeat 3 local wolves, Orjins or Sunscales.
+  progressText: Find the ridge lookout and defeat 3 Flint Wolves, Reed Orjins or Sunscale Orjins on Dry Falls ridge.
   completionText: "You can see both roads from there. We\u2019ll keep our own watch
     from now on."
-  objectiveSummary: Find the ridge lookout and defeat 3 local wolves, Orjins or Sunscales.
+  objectiveSummary: Find the ridge lookout and defeat 3 Flint Wolves, Reed Orjins or Sunscale Orjins on Dry Falls ridge.
   objectives:
   - objectiveId: ridge
     objectiveType: 2

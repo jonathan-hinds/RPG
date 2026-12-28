@@ -27,15 +27,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b20a27842a0b2cc428345878ac17b8f5, type: 2}
   offerText: The last patrol never finished its circuit. Head north beyond the first
     pack and look for their abandoned camp above the trail.
-  progressText: Slay 4 middle or upper Supply Trail wolves and find the patrol camp.
+  progressText: Slay 4 Flint Wolves on the middle or upper Supply Trail and find the patrol camp.
   completionText: "An empty camp and a cold fire. I\u2019ll send riders up at first
     light."
-  objectiveSummary: Slay 4 middle or upper Supply Trail wolves and find the patrol
+  objectiveSummary: Slay 4 Flint Wolves on the middle or upper Supply Trail and find the patrol
     camp.
   objectives:
   - objectiveId: upper
     objectiveType: 2
-    summary: Upper trail wolves
+    summary: Upper trail Flint Wolves
     requiredCount: 4
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}

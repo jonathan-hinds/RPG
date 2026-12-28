@@ -318,60 +318,17 @@ namespace RPGClone.UI
                         continue;
                     }
 
-                    bool matchesCreature = objective.IsScopedKill ? objective.IncludesSpawn(enemy.SpawnId)
-                        : objective.RequiredCreature != null && objective.RequiredCreature == enemy.Definition;
-                    if (matchesCreature && objective.ObjectiveType == MMOQuestObjectiveType.KillCreature)
+                    if (objective.ObjectiveType == MMOQuestObjectiveType.KillCreature
+                        && objective.MatchesCreature(enemy.Definition, enemy.name, enemy.SpawnId))
                     {
                         int remaining = objective.RequiredCount - state.GetProgress(i);
                         AppendQuestLine(builder, quest, $"Kill objective: {remaining} remaining");
                     }
 
-                    if (matchesCreature && IsCollectObjective(objective) && objective.RequiredItem != null)
+                    if (IsCollectObjective(objective) && objective.MatchesLootSource(enemy, quest))
                     {
                         int remaining = objective.RequiredCount - state.GetProgress(i);
                         AppendQuestLine(builder, quest, $"Drops {objective.RequiredItem.DisplayName}: {remaining} remaining");
-                    }
-                }
-            }
-
-            AppendLootTableQuestContext(builder, enemy);
-        }
-
-        private void AppendLootTableQuestContext(StringBuilder builder, MMOEnemyController enemy)
-        {
-            MMOLootTable lootTable = enemy.Definition != null ? enemy.Definition.LootTable : null;
-            if (lootTable == null)
-            {
-                return;
-            }
-
-            foreach (MMOLootTableEntry entry in lootTable.Entries)
-            {
-                if (entry == null || entry.Item == null)
-                {
-                    continue;
-                }
-
-                foreach (MMOQuestRuntimeState state in questLog.ActiveQuests)
-                {
-                    MMOQuestDefinition quest = state.Quest;
-                    if (quest == null)
-                    {
-                        continue;
-                    }
-
-                    for (int i = 0; i < quest.Objectives.Count; i++)
-                    {
-                        MMOQuestObjectiveDefinition objective = quest.Objectives[i];
-                        if (!IsCollectObjective(objective)
-                            || objective.RequiredItem != entry.Item
-                            || state.GetProgress(i) >= objective.RequiredCount)
-                        {
-                            continue;
-                        }
-
-                        int remaining = objective.RequiredCount - state.GetProgress(i);
-                        AppendQuestLine(builder, quest, $"Loot {entry.Item.DisplayName}: {remaining} remaining");
                     }
                 }
             }

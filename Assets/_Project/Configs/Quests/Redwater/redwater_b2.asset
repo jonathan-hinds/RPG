@@ -19,16 +19,16 @@ MonoBehaviour:
   offeredByNpcId: rw_kanruk
   turnedInToNpcId: rw_kanruk
   prerequisiteQuests: []
-  offerText: Our search party can hear the pack from the south end of the trail.
+  offerText: Our search party can hear the Flint Wolves from the south end of the trail.
     Open a path while there is still daylight.
-  progressText: Slay 4 wolves along the Supply Trail north of Redwater.
+  progressText: Slay 4 Flint Wolves along the Supply Trail north of Redwater.
   completionText: "Keep those boots. Tomorrow we\u2019ll be following tracks farther
     afield."
-  objectiveSummary: Slay 4 wolves along the Supply Trail north of Redwater.
+  objectiveSummary: Slay 4 Flint Wolves along the Supply Trail north of Redwater.
   objectives:
   - objectiveId: trail
     objectiveType: 2
-    summary: Supply Trail wolves
+    summary: Supply Trail Flint Wolves
     requiredCount: 4
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}

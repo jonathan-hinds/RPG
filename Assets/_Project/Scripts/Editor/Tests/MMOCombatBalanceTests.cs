@@ -15,8 +15,8 @@ namespace RPGClone.EditorTests
 {
     public sealed class MMOCombatBalanceTests
     {
-        [TestCase("warrior_charge", MMOAbilityAmountSource.AttackPower, 5f, .175f)]
-        [TestCase("warrior_thunderclap", MMOAbilityAmountSource.AttackPower, 8f, .125f)]
+        [TestCase("warrior_charge", MMOAbilityAmountSource.AttackPower, 1f, .05f)]
+        [TestCase("warrior_thunderclap", MMOAbilityAmountSource.AttackPower, 5f, .075f)]
         [TestCase("warrior_gouge", MMOAbilityAmountSource.WeaponDamage, 2f, .56f)]
         public void WarriorDirectHit(string id, MMOAbilityAmountSource source, float flat, float coefficient)
         {
@@ -34,9 +34,9 @@ namespace RPGClone.EditorTests
             var gouge = Resources.Load<MMORealmContent>("RPGClone/Realm/Content").FindAbility("warrior_gouge");
             var bleed = gouge.Effects.Single(e => e.EffectType == MMOAbilityEffectType.PeriodicDamage);
             Assert.AreEqual(MMOAbilityAmountSource.AttackPower, bleed.AmountSource);
-            Assert.AreEqual(14f, bleed.FlatAmount);
-            Assert.AreEqual(.2f, bleed.Coefficient);
-            Assert.AreEqual(4f, bleed.WeaponDpsCoefficient);
+            Assert.AreEqual(10f, bleed.FlatAmount);
+            Assert.AreEqual(.12f, bleed.Coefficient);
+            Assert.AreEqual(2f, bleed.WeaponDpsCoefficient);
             Assert.AreEqual(9f, bleed.DurationSeconds);
             Assert.AreEqual(3f, bleed.TickSeconds);
             Assert.AreEqual(3, bleed.StackLimit);
@@ -96,9 +96,9 @@ namespace RPGClone.EditorTests
             }
         }
 
-        [TestCase("Warrior", 1870, 0)]
-        [TestCase("Shaman", 1275, 1815)]
-        [TestCase("Mage", 670, 2755)]
+        [TestCase("Warrior", 1650, 0)]
+        [TestCase("Shaman", 1215, 1815)]
+        [TestCase("Mage", 740, 2755)]
         public void BothRacesUseTheFullProgression(string job, int health, int mana)
         {
             const string folder = "Assets/_Project/Configs/";
@@ -228,8 +228,9 @@ namespace RPGClone.EditorTests
                 Assert.AreEqual(10, identity.Health.CurrentValue);
                 combat.DisengageFromAllCombat();
                 Tick(Time.time + 6f);
+                Assert.AreEqual(10, identity.Health.CurrentValue, "Natural health uses two-second pulses.");
                 Tick(Time.time + 7f);
-                Assert.AreEqual(17, identity.Health.CurrentValue, "two 3.5 HP ticks must carry the fraction");
+                Assert.AreEqual(17, identity.Health.CurrentValue, "one two-second pulse at 3.5 HP per second");
                 Assert.Greater(identity.Mana.CurrentValue, expected);
             }
             finally { Object.DestroyImmediate(actor); }

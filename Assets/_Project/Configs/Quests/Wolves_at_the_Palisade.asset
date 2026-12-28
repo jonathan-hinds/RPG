@@ -21,16 +21,16 @@ MonoBehaviour:
   prerequisiteQuests:
   - {fileID: 11400000, guid: 7cc3ee4cdbb2f1f4399e5a99514773b4, type: 2}
   offerText: Gorrek's raids bloodied the bristlebacks, but their new invaders have
-    driven the wolf packs toward our supply trail. Thin the pack before hunger turns
+    driven the Briar Wolves toward our supply trail. Thin the pack before hunger turns
     the beasts on every runner leaving Razorcrag.
   progressText: The supply trail is still full of howls.
   completionText: The road can breathe again. Now we can deal with what drove them
     here.
-  objectiveSummary: Kill 6 Wolves.
+  objectiveSummary: Kill 6 Briar Wolves near Oathfire.
   objectives:
   - objectiveId: thin_displaced_wolves
     objectiveType: 2
-    summary: Wolves slain
+    summary: Briar Wolves slain
     requiredCount: 6
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}

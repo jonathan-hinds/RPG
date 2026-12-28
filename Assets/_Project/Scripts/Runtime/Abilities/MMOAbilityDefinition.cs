@@ -54,6 +54,19 @@ namespace RPGClone.Abilities
         public float Range => range;
         public float CooldownSeconds => cooldownSeconds;
         public int ManaCost => manaCost;
+
+        // Stable spell IDs keep trainer ranks, generated books and existing assets in sync.
+        public int RageCost => AbilityId switch
+        {
+            "warrior_bash" or "warrior_gouge" => 15,
+            "warrior_bash_rank2" or "warrior_thunderclap" => 10,
+            _ => 0
+        };
+        public int RageOnImpact => AbilityId == "warrior_charge" ? 10 : 0;
+        public bool HasRequiredRage(MMOCharacterIdentity caster) =>
+            RageCost == 0 || (caster && caster.UsesRage && caster.Rage.Meter.CurrentValue >= RageCost);
+        public string RageHint => RageCost > 0 ? $"{RageCost} Rage" :
+            RageOnImpact > 0 ? $"Generates {RageOnImpact} Rage on hit" : string.Empty;
         public MMOAbilityManaCostSource ManaCostSource => manaCostSource;
         public float MaximumManaCostPercent => Mathf.Clamp01(maximumManaCostPercent);
         public float CastTimeSeconds => castTimeSeconds;

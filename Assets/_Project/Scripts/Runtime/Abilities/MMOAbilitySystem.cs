@@ -347,7 +347,7 @@ namespace RPGClone.Abilities
         internal bool CanUseOnBar(MMOAbilityDefinition ability, MMOCharacterIdentity target)
         {
             // The tint is a resource and range hint. Casting still validates the target separately.
-            if (!ability || !Identity || ability.CalculateManaCost(identity) > identity.Mana.CurrentValue)
+            if (!ability || !Identity || !ability.HasRequiredRage(identity) || ability.CalculateManaCost(identity) > identity.Mana.CurrentValue)
                 return false;
             if (ability.IsStance) return StanceFailure() == null;
             if (ability.IsWandShot && !MMOAutoAttackController.EquippedWand(this)) return false;
@@ -406,6 +406,11 @@ namespace RPGClone.Abilities
                 return Fail(ability, resolvedTarget, "Not enough mana.", out failureReason);
             }
 
+            if (!ability.HasRequiredRage(identity))
+            {
+                return Fail(ability, resolvedTarget, $"Not enough Rage. Requires {ability.RageCost}.", out failureReason);
+            }
+
             return true;
         }
 
@@ -425,6 +430,11 @@ namespace RPGClone.Abilities
             if (ability.CalculateManaCost(identity) > identity.Mana.CurrentValue)
             {
                 return Fail(ability, null, "Not enough mana.", out failureReason);
+            }
+
+            if (!ability.HasRequiredRage(identity))
+            {
+                return Fail(ability, null, $"Not enough Rage. Requires {ability.RageCost}.", out failureReason);
             }
 
             return true;
@@ -850,6 +860,10 @@ namespace RPGClone.Abilities
 
         private void SpendResourceCost(MMOAbilityDefinition ability)
         {
+            // Preparation validates every cast path immediately before this debit.
+            // The cost belongs to the action, including a miss or a multi-target cast.
+            if (ability && ability.RageCost > 0)
+                identity.Rage.TrySpend(ability.RageCost);
             int manaCost = ability != null ? ability.CalculateManaCost(identity) : 0;
             if (manaCost > 0)
             {

@@ -360,7 +360,7 @@ namespace RPGClone.Inventory
             allowedClasses = newAllowedClasses != null ? new List<MMOPlayableClass>(newAllowedClasses) : new List<MMOPlayableClass>();
         }
 
-        private static bool IsTwoHandedWeaponType(MMOWeaponType type)
+        internal static bool IsTwoHandedWeaponType(MMOWeaponType type)
         {
             return type == MMOWeaponType.TwoHandSword || type == MMOWeaponType.TwoHandMace || type == MMOWeaponType.Staff;
         }

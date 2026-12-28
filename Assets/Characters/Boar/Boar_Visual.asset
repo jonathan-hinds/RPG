@@ -21,8 +21,11 @@ MonoBehaviour:
   defaultEnemyDefinition: {fileID: 11400000, guid: 24688d0b0d4c2ad4386dca5c3590fa79, type: 2}
   matchingEnemyDefinitions:
   - {fileID: 11400000, guid: 24688d0b0d4c2ad4386dca5c3590fa79, type: 2}
+  - {fileID: 11400000, guid: c27c4bc08c674175a75e04acfb3e2e1d, type: 2}
   - {fileID: 11400000, guid: 78ec6ad803287bf4c8b99b8fbb193fb8, type: 2}
+  - {fileID: 11400000, guid: b93a06e7378b42cf9ad0e5b503052e92, type: 2}
   - {fileID: 11400000, guid: 827dbf94eaa41024594f66256406c7ff, type: 2}
+  - {fileID: 11400000, guid: 56ac1f1b727447068d4b9c0ee931aa62, type: 2}
   - {fileID: 11400000, guid: 13660718a009be64e9f602f3e5d98771, type: 2}
   - {fileID: 11400000, guid: 669b04a0390fe5a4597690c953340c91, type: 2}
   - {fileID: 11400000, guid: 145be2146eb99f949bb7d88d6831b33c, type: 2}

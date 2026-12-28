@@ -85,6 +85,8 @@ namespace RPGClone.Combat
 
         private void Update()
         {
+            if (!inCombat && identity && identity.Rage.Points > 0 && !Multiplayer.MMONetcodeSessionService.IsClientOnly)
+                identity.Rage.Decay(Time.deltaTime);
             if (!inCombat)
             {
                 return;
@@ -127,6 +129,20 @@ namespace RPGClone.Combat
             // Apply once at impact, including periodic hits, elixirs and elemental weapon bonuses.
             // Replicated damage is already final and bypasses this method.
             float multiplier = (isCritical ? 2f : 1f) * MMOCombatResolver.OutgoingDamageMultiplier(source ? source.Identity : null);
+            // Only accepted, live contacts earn Rage. Misses exit in the resolver,
+            // and replayed combat events never enter this path.
+            bool liveHit = publishToCombatEventStream && source && source != this;
+            if (liveHit && !periodic && source.Identity.UsesRage && ability)
+            {
+                if (weaponSkill.HasValue && ability.IsAutoAttack && !ability.IsWandShot)
+                {
+                    var weapon = MMOCombatResolver.GetWeaponSnapshot(source.Identity);
+                    source.Identity.Rage.Gain(MMOWarriorRage.SwingGain(weapon.SpeedSeconds,
+                        Inventory.MMOItemDefinition.IsTwoHandedWeaponType(weapon.WeaponType), isCritical));
+                }
+                else if (ability.RageOnImpact > 0) source.Identity.Rage.Gain(ability.RageOnImpact);
+            }
+
             int mitigatedAmount = applyArmor
                 ? CalculatePhysicalMitigation(amount * multiplier, source != null ? source.Identity.Level : identity.Level)
                 : Mathf.RoundToInt(amount * multiplier);
@@ -135,11 +151,15 @@ namespace RPGClone.Combat
                 int blocked = MMOCombatResolver.TryApplyBlock(identity, weaponSkill.Value, ref mitigatedAmount);
                 if (blocked > 0) NotifyBlock(source, ability, blocked, publishToCombatEventStream);
                 mitigatedAmount += Mathf.RoundToInt(elementalBonus * multiplier);
-                if (mitigatedAmount == 0) return 0;
+                // Full blocks still count as contact for incoming Rage.
             }
 
             MMOCharacterBuffController buffController = GetComponent<MMOCharacterBuffController>();
             bool resolveBuffs = publishToCombatEventStream && MMOGameplaySessionService.IsHostAuthority && buffController;
+            int shieldAbsorbed = ResolveBarrier(liveHit, applyArmor ? amount * multiplier : 0,
+                (applyArmor ? elementalBonus : amount + elementalBonus) * multiplier, mitigatedAmount,
+                resolveBuffs ? buffController : null);
+            if (weaponSkill.HasValue && mitigatedAmount == 0) return 0;
             bool melee = weaponSkill.HasValue || (applyArmor && ability && !ability.HasArea && !ability.IsWandShot &&
                 source && ability.Range > 0 && ability.Range <= source.Identity.Stats.MeleeRange);
             bool retaliate = resolveBuffs && melee && source && source != this && mitigatedAmount > 0;
@@ -147,7 +167,6 @@ namespace RPGClone.Combat
             var molten = retaliate && buffController.FindBuff(MMOAbilityDefinition.MoltenArmorId) is { IsExpired: false } ward
                 ? ward.Ability : null;
             int fireDamage = molten ? molten.Effects[0].CalculateAmount(identity) : 0;
-            int shieldAbsorbed = resolveBuffs ? buffController.AbsorbGuardianDamage(mitigatedAmount) : 0;
             mitigatedAmount -= shieldAbsorbed;
             int absorbedAmount = buffController != null ? buffController.AbsorbDamageAsMana(mitigatedAmount) : 0;
             int appliedAmount = Mathf.Max(0, mitigatedAmount - absorbedAmount);
@@ -182,6 +201,7 @@ namespace RPGClone.Combat
 
             if (identity.Health.CurrentValue <= 0)
             {
+                identity.Rage.Reset();
                 ForceLeaveCombat();
                 Died?.Invoke(this);
                 if (publishToCombatEventStream)
@@ -198,6 +218,16 @@ namespace RPGClone.Combat
                     source.ApplyDamage(this, null, retaliation, damageSchool: MMODamageSchool.Nature);
             }
             return appliedAmount;
+        }
+
+        // Resolve resource credit and the heal-triggered barrier separately. Even a
+        // complete absorb only changes the damage budget passed on to health.
+        private int ResolveBarrier(bool liveHit, float physical, float unarmored, int mitigated,
+            MMOCharacterBuffController activeBuffs)
+        {
+            if (liveHit && Identity.UsesRage)
+                identity.Rage.Gain(MMOWarriorRage.IncomingGain(identity.Level, physical, unarmored));
+            return activeBuffs ? activeBuffs.AbsorbGuardianDamage(mitigated) : 0;
         }
 
         public void ApplyResolvedDamage(MMOCombatant source, MMOAbilityDefinition ability, int appliedAmount, bool isCritical = false, bool publishToCombatEventStream = true)

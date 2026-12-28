@@ -36,8 +36,8 @@ MonoBehaviour:
   - effectType: 0
     amountSource: 2
     damageSchool: 0
-    flatAmount: 8
-    coefficient: 0.125
+    flatAmount: 5
+    coefficient: 0.075
     durationSeconds: 0
     attackPowerBonus: 0
     attackPowerMultiplier: 1
@@ -60,7 +60,7 @@ MonoBehaviour:
     durationSeconds: 10
     attackPowerBonus: 0
     attackPowerMultiplier: 1
-    attackSpeedMultiplier: 0.75
+    attackSpeedMultiplier: 0.9
     healthRegenMultiplier: 1
     manaRegenMultiplier: 1
     movementSpeedMultiplier: 1

@@ -1,6 +1,28 @@
 # Dedicated realm operations and acceptance
 
-**Active release** is Razorcrag Highlands, `dedicated-20261227-classic47`, game protocol 47. Use the [Windows client](D:/Unity/RPGCloneBuilds/Classic47/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Classic47/RPG-Clone-Windows-2026-12-27-Classic47.zip). Match client and server versions for combat timing, equipment and trainer stock.
+**Active release** is Razorcrag Highlands, `dedicated-20261227-rage50`, game protocol 50. Use the [Windows client](D:/Unity/RPGCloneBuilds/Rage50/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Rage50/RPG-Clone-Windows-2026-12-27-Rage50.zip). [Warrior Rage and barrier tests](../Docs/Warrior-rage.md) cover the resource, costs, timing and balance. The live player snapshot now includes a Rage byte. Both sides must match.
+
+Both strict builds passed. Checks matched 1,790 methods in 56 classes and verified 726 regional placements, 52 combat profiles, all 30 tables, 44 quest rewards and 55 enemy rewards. All 192 selected Unity tests and 20 backend tests passed. Windows startup and archive checks passed. The migration rehearsal preserved every account and character. No authenticated gameplay test was run.
+
+The empty-realm switch verified `/var/backups/rpg-clone/rage50-switch-20261227T173727Z/20261227T173728Z.sqlite`. Both services, database integrity, login enforcement, mail authorization and 732/732 navigation agents passed after activation. With an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261227-rage50/Api/switch_rage50.sh rollback` restores Recovery 49 using the live database. Use its matching client.
+
+### Previous Recovery 49 deployment
+
+The previous release was Razorcrag Highlands, `dedicated-20261227-recovery49`, game protocol 49. Use the [Windows client](D:/Unity/RPGCloneBuilds/Recovery49/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Recovery49/RPG-Clone-Windows-2026-12-27-Recovery49.zip). The [growth and recovery review](../Docs/Recovery-balance.md) covers all three classes, Warrior actions and repeated fights.
+
+Both builds matched on 1,579 methods in 50 classes. Checks verified 52 combat profiles, six creation profiles, the practice profile, all 726 regional placements, 30 loot tables, 44 quest rewards and 55 enemy rewards. The 142 selected Unity tests and 20 backend tests passed. Windows startup and ZIP integrity passed. The migration rehearsal kept accounts and characters intact. No authenticated gameplay test was run.
+
+The empty-realm switch verified `/var/backups/rpg-clone/recovery49-switch-20261227T170621Z/20261227T170621Z.sqlite`. Both services, database integrity, login enforcement, mail authorization and all 732 navigation agents passed after activation. With the realm empty, `sudo /opt/rpg-clone/releases/dedicated-20261227-recovery49/Api/switch_recovery49.sh rollback` restores Regional 48 using the live database. Use its matching client and review health caps on reentry.
+
+### Previous Regional 48 deployment
+
+The previous release was Razorcrag Highlands, `dedicated-20261227-regional48`, game protocol 48. Use the [Windows client](D:/Unity/RPGCloneBuilds/Regional48/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Regional48/RPG-Clone-Windows-2026-12-27-Regional48.zip). See the [regional creatures and loot guide](../Docs/Regional-creatures.md).
+
+The empty-realm switch verified `/var/backups/rpg-clone/regional48-switch-20261227T155226Z/20261227T155226Z.sqlite`. Both services, login enforcement, database integrity, mail authorization and all 732 navigation agents passed after activation. With the realm empty, `sudo /opt/rpg-clone/releases/dedicated-20261227-regional48/Api/switch_regional48.sh rollback` restores Classic 47 using the live database. Use its matching client.
+
+### Previous Classic 47 deployment
+
+The previous release was Razorcrag Highlands, `dedicated-20261227-classic47`, game protocol 47. Use the [Windows client](D:/Unity/RPGCloneBuilds/Classic47/Client/RPG%20Clone.exe) or [Windows ZIP](D:/Unity/RPGCloneBuilds/Classic47/RPG-Clone-Windows-2026-12-27-Classic47.zip). Match client and server versions for combat timing, equipment and trainer stock.
 
 See the [combat review](../Docs/Classic-combat.md) for the changes and encounter benchmarks. Both builds matched across 1,491 methods in 45 classes. Package checks verified the 40 combat profiles, practice target, six starting profiles, 40 weapon and shield definitions, 44 quest rewards and 42 enemy rewards. Windows startup and ZIP integrity passed. All 20 backend tests passed locally and on the host. The rehearsal preserved accounts, characters and mail.
 

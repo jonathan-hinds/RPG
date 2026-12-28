@@ -203,7 +203,7 @@ namespace RPGClone.Multiplayer
                 transform.position,
                 transform.eulerAngles,
                 identity.Health.CurrentValue,
-                identity.Mana.CurrentValue);
+                identity.Mana.CurrentValue, currentRage: (byte)identity.Rage.Meter.CurrentValue);
         }
 
         private static string ResolveParticipantId()

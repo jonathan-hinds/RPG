@@ -126,7 +126,7 @@ namespace RPGClone.UI
             MMOTooltipContent content = new(ability.DisplayName, theme.PrimaryText);
             int manaCost = ability.CalculateManaCost(caster);
             content.AddDouble(
-                manaCost > 0 ? $"{manaCost} Mana" : string.Empty,
+                manaCost > 0 ? $"{manaCost} Mana" : ability.RageHint,
                 ability.Range > 0f ? $"{ability.Range:0.#} yd range" : string.Empty,
                 theme.BodyFontSize,
                 FontStyle.Normal,

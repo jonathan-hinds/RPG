@@ -21,15 +21,15 @@ MonoBehaviour:
   prerequisiteQuests:
   - {fileID: 11400000, guid: 7cc3ee4cdbb2f1f4399e5a99514773b4, type: 2}
   - {fileID: 11400000, guid: 9a4429df4c396f84cb4838ce7f3249ec, type: 2}
-  offerText: Now we act. Cut down the canyon creatures nearest the road and show
+  offerText: Now we act. Cut down the Ash Stalkers nearest the road and show
     the camp that the valley still belongs to us.
   progressText: The road is not clear yet.
   completionText: The watch reports the path is quieter.
-  objectiveSummary: Kill 4 Ash Canyon creatures.
+  objectiveSummary: Kill 4 Ash Stalkers.
   objectives:
   - objectiveId: kill_ash
     objectiveType: 2
-    summary: Ash creatures slain
+    summary: Ash Stalkers slain
     requiredCount: 4
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}

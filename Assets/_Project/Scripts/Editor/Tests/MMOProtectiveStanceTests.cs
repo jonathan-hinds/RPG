@@ -70,9 +70,9 @@ namespace RPGClone.EditorTests
             Assert.IsTrue(MMOSessionCombatAuthority.RequiresHostResolution(stance));
             Assert.IsTrue(stance.Icon && stance.IsToggled && stance.IsStance);
             Assert.AreEqual(MMOAbilityTargetType.Self,stance.TargetType);
-            Assert.AreEqual(5,bash.Effects.Single().FlatAmount);
+            Assert.AreEqual(7,bash.Effects.Single().FlatAmount);
             Assert.AreEqual(.1f,bash.Effects.Single().Coefficient);
-            Assert.AreEqual(4f,bash.Effects.Single().WeaponDpsCoefficient);
+            Assert.AreEqual(3f,bash.Effects.Single().WeaponDpsCoefficient);
             Assert.AreEqual(8,bash.CooldownSeconds);
             var first = Resources.Load<MMORealmContent>("RPGClone/Realm/Content").FindAbility("warrior_bash");
             system.LearnAbility(first);
@@ -187,8 +187,10 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
-        public void ActionAvailabilityReflectsTargetRangeAndMana()
+        public void ActionAvailabilityReflectsTargetRangeAndResources()
         {
+            Assert.IsFalse(Usable(bash,foe));
+            system.Identity.Rage.Gain(bash.RageCost);
             Assert.IsTrue(Usable(bash,null));
             Assert.IsFalse(system.TryUseAbility(bash,null,out string reason));
             StringAssert.Contains("no target",reason);

@@ -24,13 +24,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a0680554d0935d4a93e5e790cfb78b3, type: 2}
   offerText: A watcher on the northern ridge can see every wheel that leaves town.
     Start at the western probes and push on to the Spear line.
-  progressText: Defeat 3 Bristleback Invaders at Western probes or Spear line.
+  progressText: Defeat 3 Bristleback Lancers at Western probes or Spear line.
   completionText: Tracks from both posts lead back to the same signal station.
-  objectiveSummary: Defeat 3 Bristleback Invaders at Western probes or Spear line.
+  objectiveSummary: Defeat 3 Bristleback Lancers at Western probes or Spear line.
   objectives:
   - objectiveId: invaders
     objectiveType: 2
-    summary: Ridge Invaders
+    summary: Ridge Lancers
     requiredCount: 3
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}

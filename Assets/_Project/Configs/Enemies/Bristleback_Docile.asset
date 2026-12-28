@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0449a1f1d46998f4cb914f3bf2406fb6, type: 3}
   m_Name: Bristleback_Docile
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Enemies.MMOEnemyDefinition
-  characterProfile: {fileID: 11400000, guid: 592142d16b21c3940819fa00ff858559, type: 2}
+  characterProfile: {fileID: 11400000, guid: b19db607dce04cf294bcfe8b872bab42, type: 2}
   disposition: 0
   autoAttackAbility: {fileID: 11400000, guid: 3c1aade4e9bf68c4c9c6ac4e85e35f96, type: 2}
   abilities:
@@ -31,8 +31,9 @@ MonoBehaviour:
   chaseSpeed: 8.285714
   stoppingDistance: 2.4
   experienceReward: 60
-  lootTable: {fileID: 11400000, guid: a0e646c2d8b90664fb369c9ffb2ca16f, type: 2}
+  lootTable: {fileID: 11400000, guid: 910551b80a484b01a6e6d376bcbb2395, type: 2}
   lootedCorpseDespawnSeconds: 2.5
   emptyCorpseDespawnSeconds: 6
   unlootedCorpseDespawnSeconds: 120
   respawnSeconds: 300
+  populationId: bristleback_forager

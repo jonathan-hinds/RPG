@@ -39,8 +39,10 @@ namespace RPGClone.EditorTests
             var previous = original;
             for (int level = first; level <= last; level++)
             {
-                var variant = visual.MatchingEnemyDefinitions.Single(d => d.Level == level);
-                Assert.AreSame(original.LootTable, variant.LootTable);
+                var variant = visual.MatchingEnemyDefinitions.Single(d => d.Level == level
+                    && d.PopulationId != "dawnscale_orjin");
+                Assert.AreEqual(original.SharesPopulation(variant), original.LootTable == variant.LootTable);
+                if (level > first) Assert.AreSame(previous.LootTable, variant.LootTable);
                 Assert.AreSame(original.AutoAttackAbility, variant.AutoAttackAbility);
                 if (previous.Level < level)
                 {

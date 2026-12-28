@@ -20,11 +20,11 @@ MonoBehaviour:
   turnedInToNpcId: canyon_scout_rakka
   prerequisiteQuests:
   - {fileID: 11400000, guid: 06b503f7571d69d4795478e351024f29, type: 2}
-  offerText: The canyon beasts burn from inside. Bring me their ember cores and I
+  offerText: The Ash Stalkers burn from inside. Bring me their ember cores and I
     can tell whether this is sickness or sorcery.
   progressText: The cores cool quickly. Keep moving.
   completionText: These embers are wrong. They pulse like a drumbeat.
-  objectiveSummary: Collect 3 Ember Cores from ash canyon creatures.
+  objectiveSummary: Collect 3 Ember Cores from Ash Stalkers.
   objectives:
   - objectiveId: ember_cores
     objectiveType: 0

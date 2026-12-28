@@ -58,7 +58,7 @@ namespace RPGClone.EditorTests
             Assert.That(animator.avatar.isValid && !animator.avatar.isHuman, Is.True);
             Assert.That(visual.AnimationSet.ApplyRootMotion, Is.False);
             Assert.That(visual.AnimationSet.BaseController, Is.EqualTo(AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(MMOLayeredAnimationInstaller.BoarControllerPath)));
-            Assert.That(visual.DefaultEnemyDefinition.CharacterProfile.DisplayName, Is.EqualTo("Boar"));
+            Assert.That(visual.DefaultEnemyDefinition.CharacterProfile.DisplayName, Is.EqualTo("Thistle Boar"));
             Assert.That(visual.DefaultEnemyDefinition.AutoAttackAbility, Is.EqualTo(AssetDatabase.LoadAssetAtPath<RPGClone.Abilities.MMOAbilityDefinition>("Assets/_Project/Configs/Abilities/Auto_Attack.asset")));
             Assert.That(visual.DefaultEnemyDefinition.LootTable.Entries.Count, Is.GreaterThan(0));
         }

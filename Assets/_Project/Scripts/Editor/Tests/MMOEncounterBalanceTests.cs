@@ -69,7 +69,9 @@ namespace RPGClone.EditorTests
             try
             {
                 var realm = Resources.Load<MMORealmContent>("RPGClone/Realm/Content");
+                player.AddComponent<MMOCharacterCustomization>().Configure(default, MMOPlayableClass.Warrior);
                 var system = player.AddComponent<MMOAbilitySystem>();
+                system.Identity.Rage.Gain(40);
                 system.Identity.Configure(AssetDatabase.LoadAssetAtPath<MMOCharacterProfile>(Root + "Characters/Orc_Warrior.asset"));
                 var mob = target.AddComponent<MMOCombatant>();
                 mob.Identity.Configure(AssetDatabase.LoadAssetAtPath<MMOEnemyDefinition>(Root + "Enemies/Boar_Aggressive.asset").CharacterProfile);
@@ -150,11 +152,16 @@ namespace RPGClone.EditorTests
         [TestCase("Orc_Warrior", 1, "Orjin", 5, 65)]
         [TestCase("Orc_Warrior", 1, "Orjin_Level5", 0, 5)]
         [TestCase("Troll_Warrior", 1, "Orjin_Level5", 0, 5)]
-        [TestCase("Orc_Warrior", 3, "Orjin_Level5", 80, 100)]
+        // With fewer free HP per level, the starter loadout should be risky against
+        // a +2 and a late-zone target. Keep the success floors for accessible upgrades.
+        [TestCase("Orc_Warrior", 3, "Orjin_Level5", 50, 90)]
+        [TestCase("Orc_Warrior", 3, "Orjin_Level5", 80, 100, "cleavers_stone_maul")]
         [TestCase("Orc_Warrior", 5, "Orjin_Level5", 95, 100)]
         [TestCase("Orc_Warrior", 5, "Ogre", 85, 100)]
         [TestCase("Orc_Warrior", 8, "Boar_Level8", 90, 100)]
-        [TestCase("Orc_Warrior", 10, "Ash_Canyon_Level10", 85, 100)]
+        [TestCase("Orc_Warrior", 10, "Ash_Canyon_Level10", 30, 80)]
+        [TestCase("Orc_Warrior", 10, "Ash_Canyon_Level10", 85, 100, "garrison_greatsword")]
+        [TestCase("Orc_Warrior", 10, "Ash_Canyon_Level10", 85, 100, "patrol_hammer roadwardens_guard")]
         [TestCase("Orc_Warrior", 5, "Ogre", 95, 100, "tusknotch_saber cartside_shield ashguard_vest_mail")]
         [TestCase("Orc_Warrior", 8, "Boar_Level8", 95, 100, "quarry_sledge scaleguard_hauberk")]
         [TestCase("Orc_Warrior", 10, "Ash_Canyon_Level10", 95, 100, "bellfoundry_maul last_stand_hauberk")]
@@ -223,6 +230,8 @@ namespace RPGClone.EditorTests
                 for (int n = 0; n < trials; ++n)
                 {
                     hero.Identity.RestoreResources();
+                    var rage = hero.Identity.Rage;
+                    rage.Reset();
                     mob.Identity.RestoreResources();
                     // First contact is t=0. A ranged opener has finished casting by then.
                     float nextHero = 0, nextMob = interval, nextBash = mage || shaman ? float.PositiveInfinity : 0, t = 0;
@@ -230,7 +239,8 @@ namespace RPGClone.EditorTests
                     bool healing = false;
                     while (hero.IsAlive && mob.IsAlive && t < 120)
                     {
-                        t = Mathf.Min(nextMob, Mathf.Min(nextHero, nextBash));
+                        float special = bash.HasRequiredRage(hero.Identity) ? nextBash : float.PositiveInfinity;
+                        t = Mathf.Min(nextMob, Mathf.Min(nextHero, Mathf.Max(t, special)));
                         if (t == nextHero)
                         {
                             if (shaman && healing)
@@ -259,11 +269,11 @@ namespace RPGClone.EditorTests
                                 nextHero += healing ? heal.CastTimeSeconds : speed;
                             }
                         }
-                        if (mob.IsAlive && t == nextBash)
+                        if (mob.IsAlive && t >= nextBash && rage.TrySpend(bash.RageCost))
                         {
                             var effect = bash.Effects[0];
                             MMOCombatResolver.ApplyAbilityDamage(hero, mob, bash, effect, effect.CalculateAmount(hero.Identity));
-                            nextBash += bash.CooldownSeconds;
+                            nextBash = t + bash.CooldownSeconds;
                         }
                         if (mob.IsAlive && t == nextMob)
                         {

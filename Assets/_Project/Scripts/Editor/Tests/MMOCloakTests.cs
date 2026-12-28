@@ -31,7 +31,7 @@ namespace RPGClone.EditorTests
             var drops = AssetDatabase.FindAssets("t:MMOLootTable", new[]{"Assets/_Project/Configs/Loot"})
                 .Select(g => AssetDatabase.LoadAssetAtPath<MMOLootTable>(AssetDatabase.GUIDToAssetPath(g)))
                 .SelectMany(t => t.Entries).Where(e => e.DropChance > 0 && all.Contains(e.Item) && e.IncludesLevel(e.Item.RequiredLevel));
-            CollectionAssert.AreEquivalent(all, choices.Concat(drops.Select(e => e.Item)).Concat(sewn));
+            CollectionAssert.AreEquivalent(all, choices.Concat(drops.Select(e => e.Item).Distinct()).Concat(sewn));
             foreach (var item in all)
             {
                 Assert.AreSame(item, Realm.FindItem(item.ItemId));

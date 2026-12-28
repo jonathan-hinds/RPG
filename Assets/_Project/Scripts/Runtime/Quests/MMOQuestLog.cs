@@ -384,7 +384,7 @@ namespace RPGClone.Quests
                         continue;
                     }
 
-                    if (objective.IsScopedKill ? objective.IncludesSpawn(spawnId) : MatchesCreatureObjective(objective, creatureDefinition, creatureId))
+                    if (objective.MatchesCreature(creatureDefinition, creatureId, spawnId))
                     {
                         return true;
                     }
@@ -423,7 +423,7 @@ namespace RPGClone.Quests
                         continue;
                     }
 
-                    if (objective.IsScopedKill ? objective.IncludesSpawn(spawnId) : MatchesCreatureObjective(objective, creatureDefinition, creatureId))
+                    if (objective.MatchesCreature(creatureDefinition, creatureId, spawnId))
                     {
                         SetObjectiveProgress(state, i, state.GetProgress(i) + 1, true);
                         changed = true;
@@ -685,21 +685,6 @@ namespace RPGClone.Quests
             return objective != null
                 && (objective.ObjectiveType == MMOQuestObjectiveType.CollectItem
                     || objective.ObjectiveType == MMOQuestObjectiveType.CollectQuestItem);
-        }
-
-        private static bool MatchesCreatureObjective(MMOQuestObjectiveDefinition objective, MMOEnemyDefinition creatureDefinition, string creatureId)
-        {
-            if (objective == null)
-            {
-                return false;
-            }
-
-            bool matchesDefinition = objective.RequiredCreature != null && objective.RequiredCreature == creatureDefinition;
-            bool matchesId = !string.IsNullOrWhiteSpace(objective.RequiredCreatureId) && objective.RequiredCreatureId == creatureId;
-            bool matchesDefinitionName = creatureDefinition != null
-                && !string.IsNullOrWhiteSpace(objective.RequiredCreatureId)
-                && objective.RequiredCreatureId == creatureDefinition.name;
-            return matchesDefinition || matchesId || matchesDefinitionName;
         }
 
         private bool ConsumeTurnInItems(MMOQuestDefinition quest)

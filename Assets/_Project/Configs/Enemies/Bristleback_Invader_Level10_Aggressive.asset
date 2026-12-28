@@ -32,8 +32,9 @@ MonoBehaviour:
   chaseSpeed: 8.285715
   stoppingDistance: 2.4
   experienceReward: 95
-  lootTable: {fileID: 11400000, guid: 9d6d760a8be8cc349871968a28efc49f, type: 2}
+  lootTable: {fileID: 11400000, guid: c397425db9154976b912d81bb8109533, type: 2}
   lootedCorpseDespawnSeconds: 2.5
   emptyCorpseDespawnSeconds: 6
   unlootedCorpseDespawnSeconds: 120
   respawnSeconds: 300
+  populationId: bristleback_lancer

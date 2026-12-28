@@ -55,7 +55,8 @@ namespace RPGClone.EditorTests
                 else
                 {
                     Assert.IsNotEmpty(sources, item.name);
-                    Assert.IsTrue(sources.All(e => e.Level == item.RequiredLevel));
+                    foreach (var population in sources.GroupBy(e => e.PopulationId))
+                        Assert.IsTrue(population.Any(e => e.Level == item.RequiredLevel), item.name);
                     Assert.AreEqual(MMOItemQuality.Uncommon, item.Quality);
                 }
             }

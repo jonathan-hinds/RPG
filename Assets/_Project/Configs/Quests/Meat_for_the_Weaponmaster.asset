@@ -20,14 +20,14 @@ MonoBehaviour:
   turnedInToNpcId: huntmaster_krul
   prerequisiteQuests: []
   offerText: A weapon is only as good as the hand that feeds the camp. Bring wolf
-    meat from the valley packs and I will open the heavy racks to you.
+    meat from Briar Wolves near Oathfire and I will open the heavy racks to you.
   progressText: The racks stay closed until the meat is here.
   completionText: Good. The camp eats, and you earn a heavier weapon.
-  objectiveSummary: Collect 6 Wolf Meat from wolves.
+  objectiveSummary: Collect 6 Wolf Meat from Briar Wolves near Oathfire.
   objectives:
   - objectiveId: wolf_meat
     objectiveType: 1
-    summary: Wolf Meat
+    summary: Wolf Meat from Briar Wolves
     requiredCount: 6
     requiredItem: {fileID: 11400000, guid: 8c9851cbebb8c5d4ca3f7bd9de42014f, type: 2}
     usableItem: {fileID: 0}

@@ -30,8 +30,9 @@ MonoBehaviour:
   chaseSpeed: 8.285715
   stoppingDistance: 2.2
   experienceReward: 85
-  lootTable: {fileID: 11400000, guid: 71a3f29545c62304ea4adc3d4ddf33e5, type: 2}
+  lootTable: {fileID: 11400000, guid: 4b044de060ab4e12b06650821525f6ef, type: 2}
   lootedCorpseDespawnSeconds: 2.5
   emptyCorpseDespawnSeconds: 6
   unlootedCorpseDespawnSeconds: 120
   respawnSeconds: 300
+  populationId: cinderhook_outrunner

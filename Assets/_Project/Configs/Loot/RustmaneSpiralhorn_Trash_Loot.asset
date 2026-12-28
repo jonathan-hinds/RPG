@@ -81,7 +81,7 @@ MonoBehaviour:
     dropChance: 0.035
     minQuantity: 1
     maxQuantity: 1
-    minEnemyLevel: 9
-    maxEnemyLevel: 9
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0

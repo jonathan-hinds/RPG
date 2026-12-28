@@ -26,7 +26,7 @@ namespace RPGClone.Multiplayer
         private const int MaximumAbilityIdentifierLength = 128;
         private const int MaximumRememberedConsumableRequests = 4096;
         private const int MaximumJsonPayloadBytes = 2 * 1024 * 1024;
-        private const int RuntimeSnapshotWriterCapacity = (MaximumRuntimeIdentifierLength * 2) + 88;
+        private const int RuntimeSnapshotWriterCapacity = (MaximumRuntimeIdentifierLength * 2) + 89;
         private const NetworkDelivery SharedSessionDelivery = NetworkDelivery.ReliableFragmentedSequenced;
         private const NetworkDelivery RuntimeSnapshotDelivery = NetworkDelivery.UnreliableSequenced;
         private static NetworkManager registeredManager;
@@ -414,6 +414,9 @@ namespace RPGClone.Multiplayer
                 var buffs = player.Identity.GetComponent<Buffs.MMOCharacterBuffController>();
                 if (!buffs && snapshot.petrifySeconds > 0) buffs = player.Identity.gameObject.AddComponent<Buffs.MMOCharacterBuffController>();
                 if (buffs) buffs.ProjectPetrify(snapshot.petrifySeconds, snapshot.poseSequence);
+                // Only server-originated, sequenced poses can update this transient bar.
+                // Neither periodic character saves nor damage replays carry Rage.
+                player.Identity.Rage.Project(snapshot.currentRage);
             }
             if (MMOCharacterSession.HasSelectedCharacter
                 && MMOCharacterSession.SelectedCharacter.characterId == snapshot.characterId
@@ -875,6 +878,7 @@ namespace RPGClone.Multiplayer
             writer.WriteValueSafe(snapshot.acknowledgedInput);
             writer.WriteValueSafe(snapshot.inputOrigin);
             writer.WriteValueSafe(snapshot.poseSequence);
+            writer.WriteValueSafe(snapshot.currentRage);
             writer.WriteValueSafe(snapshot.chargeElapsed);
             writer.WriteValueSafe(snapshot.petrifySeconds);
             writer.WriteValueSafe(snapshot.updatedUtcTicks);
@@ -899,6 +903,8 @@ namespace RPGClone.Multiplayer
                 reader.ReadValueSafe(out uint acknowledgedInput);
                 reader.ReadValueSafe(out Vector3 inputOrigin);
                 reader.ReadValueSafe(out uint poseSequence);
+                reader.ReadValueSafe(out byte currentRage);
+                if (currentRage > Characters.MMOWarriorRage.Maximum) return false;
                 reader.ReadValueSafe(out float chargeElapsed);
                 reader.ReadValueSafe(out float petrifySeconds);
                 if (!IsFinite(petrifySeconds) || petrifySeconds < 0 || petrifySeconds > 20) return false;
@@ -917,6 +923,7 @@ namespace RPGClone.Multiplayer
                     acknowledgedInput = acknowledgedInput,
                     inputOrigin = inputOrigin,
                     poseSequence = poseSequence,
+                    currentRage = currentRage,
                     chargeElapsed = chargeElapsed,
                     petrifySeconds = petrifySeconds,
                     updatedUtcTicks = updatedUtcTicks

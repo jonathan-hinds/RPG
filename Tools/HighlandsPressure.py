@@ -1,4 +1,4 @@
-"""Print a damage budget for the protocol 47 ledger. Python 3.9+ and PyYAML.
+"""Compare incoming damage against both the old and current player growth. Python 3.9+ and PyYAML.
 
 Equal-level, constant melee contact for [0,15) seconds. No player actions or
 regeneration. This is a paper estimate to compare builds, not an AI simulation.
@@ -65,36 +65,43 @@ def incoming_attacks(row):
 def pressure(row):
     level = int(row["level"])
     swings, specials, physical, magic = incoming_attacks(row)
-    result = dict(definition=row["definition"], level=level, spawns=row["spawns"],
+    result = dict(population=row["population"], definition=row["definition"], level=level, spawns=row["spawns"],
                   swings=swings, specials=specials)
     crit = .05 + int(row["base_agility"]) / 2000
     average = (float(row["rawMin"]) + float(row["rawMax"])) / 2
     for job in ("Warrior", "Shaman", "Mage"):
         hero = asset(f"Characters/Orc_{job}")
         growth = asset(f"Progression/{job}_Level_Progression")
-        if any(r["overrideStatGains"] for r in growth["levelOverrides"]):
-            raise ValueError("Recalculate gains for " + job)
-        gain = growth["defaultStatGainsPerLevel"]
+        overrides = {r["level"]: r["statGains"] for r in growth["levelOverrides"] if r["overrideStatGains"]}
+        default = growth["defaultStatGainsPerLevel"]
+        gains = [overrides.get(l, default) for l in range(2, level + 1)]
 
         def value(stat):
-            return hero["baseStats"][stat] + (level - 1) * gain[stat]
+            return hero["baseStats"][stat] + sum(gain[stat] for gain in gains)
 
         # Protocol 47 threadbare set, with Recruit's Buckler on the two shield users.
         shield = job != "Mage"
         armor = value("armor") + value("agility") * 2 + 19 + (18 if shield else 0)
-        hp = hero["maxHealth"] + (level - 1) * gain["stamina"] * 10
+        old_hp = hero["maxHealth"] + (level - 1) * default["stamina"] * 10
+        hp = hero["maxHealth"] + sum(gain["stamina"] for gain in gains) * 10
+        result[job + "PreviousHp"] = old_hp
+        result[job + "Hp"] = hp
+        spirit = value("spirit")
+        per_point = {"Warrior": .35, "Shaman": .14, "Mage": .07}[job]
+        result[job + "RecoveryPerSecond"] = round(min(8, spirit) * .35 + max(0, spirit - 8) * per_point, 2)
         taken = 1 - min(.75, armor / (400 + 85 * level + armor))
         contact = .95 * (1 - .03 - value("agility") / 2000)
         expected_block = .05 * (1 + value("strength") // 20) if shield else 0
         melee = swings * contact * (average * (1 + crit) * taken - expected_block)
         total = melee + physical * taken + magic
+        result[job + "PreviousPctHp"] = round(100 * total / old_hp, 1)
         result[job + "Damage"] = round(total, 1)
         result[job + "PctHp"] = round(100 * total / hp, 1)
     return result
 
 
 if __name__ == "__main__":
-    with (PROJECT / "Docs/Highlands-creature-builds.csv").open(encoding="utf-8") as source:
+    with (PROJECT / "Docs/Highlands-regional-combat.csv").open(encoding="utf-8") as source:
         rows = [pressure(r) for r in csv.DictReader(source) if int(r["experienceReward"])]
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator="\n")
     writer.writeheader()

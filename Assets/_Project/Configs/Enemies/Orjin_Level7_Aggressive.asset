@@ -31,8 +31,9 @@ MonoBehaviour:
   chaseSpeed: 8.7
   stoppingDistance: 2.2
   experienceReward: 80
-  lootTable: {fileID: 11400000, guid: 98014880c51a7124fa3e3aa5dc8e2ad1, type: 2}
+  lootTable: {fileID: 11400000, guid: 2e8a3a17886e4ebc8428c785a05dc637, type: 2}
   lootedCorpseDespawnSeconds: 2.5
   emptyCorpseDespawnSeconds: 6
   unlootedCorpseDespawnSeconds: 120
   respawnSeconds: 300
+  populationId: reed_orjin

@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using RPGClone.Combat;
 using RPGClone.Enemies;
 using RPGClone.Inventory;
-using RPGClone.Loot;
 using RPGClone.Quests;
 using UnityEngine;
 
@@ -159,10 +158,11 @@ namespace RPGClone.World
             int added = 0;
             foreach (MMOEnemyController enemy in sources.Enemies)
             {
-                if (!IsTrackableEnemy(enemy) || !MatchesCreature(enemy, objective))
-                {
-                    continue;
-                }
+                if (!IsTrackableEnemy(enemy)) continue;
+                bool matches = objective.ObjectiveType == MMOQuestObjectiveType.KillCreature
+                    ? objective.MatchesCreature(enemy.Definition, enemy.name, enemy.SpawnId)
+                    : objective.MatchesLootSource(enemy, quest);
+                if (!matches) continue;
 
                 markers.Add(new MMOMapMarkerData(
                     $"{quest.QuestId}_{objective.ObjectiveId}_{objectiveIndex}_creature_{MarkerObjectId(enemy)}",
@@ -237,7 +237,7 @@ namespace RPGClone.World
 
             foreach (MMOEnemyController enemy in sources.Enemies)
             {
-                if (IsTrackableEnemy(enemy) && EnemyCanDropItem(enemy, requiredItem, quest))
+                if (IsTrackableEnemy(enemy) && objective.MatchesLootSource(enemy, quest))
                 {
                     markers.Add(new MMOMapMarkerData(
                         $"{quest.QuestId}_{objective.ObjectiveId}_{objectiveIndex}_loot_creature_{MarkerObjectId(enemy)}",
@@ -253,39 +253,6 @@ namespace RPGClone.World
             }
 
             return added;
-        }
-
-        private static bool EnemyCanDropItem(MMOEnemyController enemy, MMOItemDefinition requiredItem, MMOQuestDefinition quest)
-        {
-            MMOLootTable lootTable = enemy != null && enemy.Definition != null ? enemy.Definition.LootTable : null;
-            if (lootTable == null)
-            {
-                return false;
-            }
-
-            foreach (MMOLootTableEntry entry in lootTable.Entries)
-            {
-                if (entry == null || entry.Item != requiredItem)
-                {
-                    continue;
-                }
-
-                return entry.RequiredQuest == null || entry.RequiredQuest == quest;
-            }
-
-            return false;
-        }
-
-        private static bool MatchesCreature(MMOEnemyController enemy, MMOQuestObjectiveDefinition objective)
-        {
-            if (objective.IsScopedKill) return objective.IncludesSpawn(enemy.SpawnId);
-            if (objective.RequiredCreature != null && enemy.Definition == objective.RequiredCreature)
-            {
-                return true;
-            }
-
-            return !string.IsNullOrWhiteSpace(objective.RequiredCreatureId)
-                && (enemy.name == objective.RequiredCreatureId || (enemy.Definition != null && enemy.Definition.name == objective.RequiredCreatureId));
         }
 
         private static bool IsTrackableEnemy(MMOEnemyController enemy)

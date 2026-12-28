@@ -68,9 +68,9 @@ MonoBehaviour:
   - effectType: 4
     amountSource: 2
     damageSchool: 0
-    flatAmount: 14
-    coefficient: 0.2
-    weaponDpsCoefficient: 4
+    flatAmount: 10
+    coefficient: 0.12
+    weaponDpsCoefficient: 2
     durationSeconds: 9
     attackPowerBonus: 0
     attackPowerMultiplier: 1

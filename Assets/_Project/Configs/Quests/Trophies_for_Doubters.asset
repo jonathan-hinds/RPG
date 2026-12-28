@@ -21,18 +21,18 @@ MonoBehaviour:
   prerequisiteQuests:
   - {fileID: 11400000, guid: 38bcfd600ede493479d9c9bd40b0b491, type: 2}
   offerText: Some in camp only believe what they can hold. Bring cracked tusks from
-    the raiders. Let the doubters count them.
+    the Thistle Boars grazing near Oathfire. Let the doubters count them.
   progressText: A leader needs proof as much as courage.
   completionText: Good. Doubt shrinks when placed beside trophies.
-  objectiveSummary: Collect 3 Cracked Tusks.
+  objectiveSummary: Collect 3 Cracked Tusks from Thistle Boars.
   objectives:
   - objectiveId: cracked_tusks
     objectiveType: 1
-    summary: Cracked Tusks
+    summary: Cracked Tusks from Thistle Boars
     requiredCount: 3
     requiredItem: {fileID: 11400000, guid: 4789a63672a8c61469ebbb426a145cfe, type: 2}
     usableItem: {fileID: 0}
-    requiredCreature: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 24688d0b0d4c2ad4386dca5c3590fa79, type: 2}
     requiredCreatureId: 
     requiredWorldObjectId: 
     requiredNpcId: 

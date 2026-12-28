@@ -21,7 +21,9 @@ MonoBehaviour:
   defaultEnemyDefinition: {fileID: 11400000, guid: 0e1bf3a7bc8f2c540a61c22f49cfc094, type: 2}
   matchingEnemyDefinitions:
   - {fileID: 11400000, guid: 0e1bf3a7bc8f2c540a61c22f49cfc094, type: 2}
+  - {fileID: 11400000, guid: ae995caf6da94d1c84f3b9ef99499510, type: 2}
   - {fileID: 11400000, guid: 5ae36935ffeda7941b4e3b23c52d8c09, type: 2}
+  - {fileID: 11400000, guid: 04766fd1ae964a2f91676299d1a8e81a, type: 2}
   - {fileID: 11400000, guid: 22c1048641395ad46955a9108134e399, type: 2}
   sceneNamePrefixes:
   - Sunscale Orjin

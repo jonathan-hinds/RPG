@@ -1,6 +1,6 @@
 # Progression and combat standard
 
-Razorcrag Highlands is the first part of a 60-level game. The current route ends around 10. Extend the zone toward 14 when its encounters, rewards and trainers are ready. See the [protocol 47 combat audit](Classic-combat.md), [earlier implementation audit and playtest plan](Progression-validation.md) and [Classic evidence](Progression-research.md). All money here is copper unless specified.
+Razorcrag Highlands is the first part of a 60-level game. The current route ends around 10. Extend the zone toward 14 when its encounters, rewards and trainers are ready. See the [protocol 50 Warrior Rage review](Warrior-rage.md), [protocol 49 growth and recovery review](Recovery-balance.md), [protocol 48 regional creatures and loot](Regional-creatures.md), [protocol 47 combat audit](Classic-combat.md), [earlier implementation audit and playtest plan](Progression-validation.md) and [Classic evidence](Progression-research.md). All money here is copper unless specified.
 
 ## Use this when adding content
 
@@ -11,13 +11,15 @@ Razorcrag Highlands is the first part of a 60-level game. The current route ends
 
 ## Rules implemented in the game
 
-For n = L − 1, these are naked Orc baselines. Health and mana start at the profile maxima. Each **additional** Stamina gives 10 HP, Intellect 15 mana. Do not add the starting attributes a second time. The player classes have 59 authored XP transitions and use their default gains throughout. Use the class assets under `Assets/_Project/Configs/Progression`. The starter fallback is not a fourth class.
+For n = L − 1, these are naked Orc baselines. Health and mana start at the profile maxima. Each **additional** Stamina gives 10 HP, Intellect 15 mana. Do not add the starting attributes a second time. The 59 authored XP transitions use the class assets under `Assets/_Project/Configs/Progression`. Read each level's override before falling back to the default gains. The starter fallback is not a fourth class.
 
-| Class | HP | Mana | Str / Agi / Sta / Int / Spirit at 1 | Gains in that order | AP | Armor including Agi |
-|---|---:|---:|---|---|---|---|
-| Warrior |100+30n|0|16/9/15/4/8|2/1/3/0/1|35+5n|41+4n|
-| Shaman |95+20n|45+30n|12/8/12/6/8|1/1/2/2/2|33+3n|29+3n|
-| Mage |80+10n|100+45n|6/7/9/7/8|0/1/1/3/3|9|19+2n|
+| Class | HP at levels 1 / 3 / 4 / 10 / 20 / 60 | Mana | Str / Agi / Sta / Int / Spirit at 1 | Default gains in that order | AP | Armor including Agi |
+|---|---|---:|---|---|---|---|
+| Warrior |100 / 120 / 140 / 250 / 450 / 1650|0|16/9/15/4/8|2/1/3/0/1|35+5n|41+4n|
+| Shaman |95 / 115 / 135 / 235 / 415 / 1215|45+30n|12/8/12/6/8|1/1/2/2/2|33+3n|29+3n|
+| Mage |80 / 100 / 110 / 190 / 340 / 740|100+45n|6/7/9/7/8|0/1/1/3/3|9|19+2n|
+
+Stamina gains through level 20 depend on the level reached. Warrior gains 1 at 2, 3 and 8 and otherwise 2. Shaman gains 1 at 2, 3, 5, 8, 12 and 16 and otherwise 2. Mage gains 2 on odd levels from 7 through 19 and otherwise 1. Defaults resume at 21. Out of combat, health recovers in two-second pulses. The first eight Spirit give 0.35 HP/s each. Each extra point gives 0.35 for Warrior, 0.14 for Shaman or 0.07 for Mage.
 
 Compare the Troll assets as well. They have +2 Agility, +1 Spirit, −2 Strength, −1 base armor and −1 direct AP. Orc Blood Fury adds 15% AP and 10% swing speed for 15 s. Troll Regeneration multiplies ordinary healing from regeneration by four for 10 s. Check timing outside combat. Keep class milestones distinct.
 
@@ -46,21 +48,23 @@ Target equal-level physical reduction around 5–10% for opening wildlife, 10–
 | L | min | XP/h | quest % | Warrior HP / AP | Mage HP / MP | Shaman HP / MP | H | T s | D | 2H DPS | income target |
 |---:|---:|---:|---|---|---|---|---:|---:|---:|---:|---:|
 |1|8|2981|77|100 / 35|80 / 100|95 / 45|43|12.3|1.5|1.5|90|
-|3|14|5813|76|160 / 45|100 / 190|135 / 105|76|12.8|3.2|2.6|158|
-|5|21|7906|74|220 / 55|120 / 280|175 / 165|112|13.3|4.8|3.6|240|
-|8|32|10062|72|310 / 70|150 / 415|235 / 255|170|14.1|7.0|5.2|386|
-|10|40|11400|70|370 / 80|170 / 505|275 / 315|213|14.6|8.5|6.3|500|
-|12|48|12573|68|430 / 90|190 / 595|315 / 375|258|15.1|9.8|7.4|626|
-|14|57|13627|67|490 / 100|210 / 685|355 / 435|307|15.6|11.2|8.5|766|
-|15|61|14106|66|520 / 105|220 / 730|375 / 465|332|15.9|11.8|9.0|840|
-|20|85|16376|62|670 / 130|270 / 955|475 / 615|468|17.2|14.9|11.8|1260|
-|25|111|18337|58|820 / 155|320 / 1180|575 / 765|622|18.5|17.8|14.6|1760|
-|30|140|20314|54|970 / 180|370 / 1405|675 / 915|793|19.8|20.4|17.5|2340|
-|40|205|26546|46|1270 / 230|470 / 1855|875 / 1215|1188|22.4|25.1|23.4|3740|
-|50|280|31607|45|1570 / 280|570 / 2305|1075 / 1515|1653|25.0|29.1|29.5|5460|
-|60|cap|—|—|1870 / 330|670 / 2755|1275 / 1815|2188|27.6|32.7|35.8|7500|
+|3|14|5813|76|120 / 45|100 / 190|115 / 105|76|12.8|3.2|2.6|158|
+|5|21|7906|74|160 / 55|120 / 280|145 / 165|112|13.3|4.8|3.6|240|
+|8|32|10062|72|210 / 70|160 / 415|195 / 255|170|14.1|7.0|5.2|386|
+|10|40|11400|70|250 / 80|190 / 505|235 / 315|213|14.6|8.5|6.3|500|
+|12|48|12573|68|290 / 90|220 / 595|265 / 375|258|15.1|9.8|7.4|626|
+|14|57|13627|67|330 / 100|250 / 685|305 / 435|307|15.6|11.2|8.5|766|
+|15|61|14106|66|350 / 105|270 / 730|325 / 465|332|15.9|11.8|9.0|840|
+|20|85|16376|62|450 / 130|340 / 955|415 / 615|468|17.2|14.9|11.8|1260|
+|25|111|18337|58|600 / 155|390 / 1180|515 / 765|622|18.5|17.8|14.6|1760|
+|30|140|20314|54|750 / 180|440 / 1405|615 / 915|793|19.8|20.4|17.5|2340|
+|40|205|26546|46|1050 / 230|540 / 1855|815 / 1215|1188|22.4|25.1|23.4|3740|
+|50|280|31607|45|1350 / 280|640 / 2305|1015 / 1515|1653|25.0|29.1|29.5|5460|
+|60|cap|—|—|1650 / 330|740 / 2755|1215 / 1815|2188|27.6|32.7|35.8|7500|
 
 ### Combat and recovery checks
+
+For Warrior, begin at zero Rage and record the time to the first affordable action. Carry Rage and remaining cooldowns over each trip, with one point lost per second out of combat. Use the [current ability costs and measured recovery](Warrior-rage.md) when evaluating new gear, healing barriers and tank encounters.
 
 Multiply T by the class band below at **each** checkpoint. Count attack attempts as 1 + floor(contact seconds / weapon speed) when ready, plus independent specials. Count completed casts as floor(casting seconds / cast time). Record crits, misses, partial ticks, recovery and death separately. A 3.5 s Warrior at 15, 30 and 60 should attempt roughly 4–6, 5–7 and 6–9 whites, respectively. Actual rank timing and distance can change this.
 
@@ -79,7 +83,7 @@ These ranges describe a developed kit. Allow an opening Mage to use the whole po
 - For an uncommon chest or 2H use `B = round(2 + .25L)` points, 75% for legs, 50% for hands, boots, cloak, shield or 1H. Ordinary whites can have none. Use up to 1.3B for a rare. One point buys 1 primary, 2 AP, 1 general spell power, 1.5 damage or 2 healing. Round once and limit to two useful stat types per item. Check the whole loadout. A point in Intellect also improves Empower and Stamina can change how many hits a character survives. Value crit, haste and regeneration by measured trip benefit. Never price permanent haste as a primary stat.
 - Target geared physical reduction of 8–14% cloth, 15–22% leather and 22–30% mail before shields. Invert the armor equation, subtract naked armor, cloak and other occupied slots, then divide the remaining four-piece budget roughly 33/27/21/19% chest/legs/feet/hands. A shield may add 3–6 percentage points and block about 20–30% of a normal hit before Strength. Test Protective Stance separately. Delay plate decisions until a trainer and a distinct defense budget exist.
 - Review ranks every 4–6 levels or when a core spell drops below its role. For a main nuke start with `(H/T) × cast seconds / (1 + crit probability)` after accounting for average spell gear. Subtract expected gear × coefficient to find base damage. Start with cast seconds / 3.5 capped at one, discount slows, persistent area damage and instant burst. Price a full sequence at the class pool fraction above. Check zero spell gear, downranking, overheal, movement and the maximum number of ticks. A heal should restore about 18–28% of same-level Shaman HP, cost 10–16% of mana and trade throughput against efficiency. A HoT buys time to swing, so demand a premium for that freedom. Price area casts against two targets before testing a packed camp.
-- For example at 20, H = 468, T = 17.2. With 10 spell damage and 6% crit, try a 2.7 s bolt for 61 + .8 power and 68 mana. Seven casts spend 476 of 955. Try a 2.2 s heal of 100 + .8 healing at 72 mana for a 475 HP, 615 mana Shaman. These are design exercises. Test against earlier ranks before adding either.
+- For example at 20, H = 468, T = 17.2. With 10 spell damage and 6% crit, try a 2.7 s bolt for 61 + .8 power and 68 mana. Seven casts spend 476 of 955. Try a 2.2 s heal of 100 + .8 healing at 72 mana for a 415 HP, 615 mana Shaman. These are design exercises. Test against earlier ranks before adding either.
 - The income column is a proposed ordinary gross budget `C = 60 + 28L + 1.6L²` per level, combining quest coin, loose currency and actual trash sales. At cap use a level-equivalent play interval. Base the next hub on observed purses if these estimates diverge. Spread 60–80% through quest coin, remainder over expected eligible kills, taking resale value into account. Allow 30–50% for priority training averaged over a few levels, 10–20% for food, travel and supplies, leaving room to save. A dependable weapon should cost ~0.5–0.9 C, and sell for 8–20% of that price. Avoid vendor buyback or crafting arbitrage.
 - For each band provide plain food and drink restoring roughly 60–100% of an ordinary pool over 10 s. Target 3–6% C per use, with gathered meals saving money or granting a small temporary benefit. Model time spent gathering, vendor reagents, skill failures, sale value forgone, travel and bag pressure. Price a crafted substitute below its vendor counterpart in cash plus common inputs, reserving better stats for scarcer ingredients. Check enchanting plus a meal and alchemy together. Do not require professions, rare loot or trading to clear normals.
 

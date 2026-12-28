@@ -665,6 +665,8 @@ namespace RPGClone.UI
         {
             string details = MMOUiFactory.FormatEnumLabel(ability.TargetType);
             MMOCharacterIdentity caster = MMOGameplaySessionService.LocalPlayer.Identity;
+            if (!string.IsNullOrEmpty(ability.RageHint))
+                details += $"\n{ability.RageHint}";
             int manaCost = ability.CalculateManaCost(caster);
             if (manaCost > 0)
             {

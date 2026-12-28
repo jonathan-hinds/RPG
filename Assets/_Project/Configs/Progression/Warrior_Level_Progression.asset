@@ -30,270 +30,270 @@ MonoBehaviour:
   levelOverrides:
   - level: 2
     experienceRequired: 400
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 1
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 3
     experienceRequired: 900
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 1
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 4
     experienceRequired: 1400
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 5
     experienceRequired: 2100
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 6
     experienceRequired: 2800
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 7
     experienceRequired: 3600
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 8
     experienceRequired: 4500
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 1
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 9
     experienceRequired: 5400
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 10
     experienceRequired: 6500
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 11
     experienceRequired: 7600
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 12
     experienceRequired: 8800
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 13
     experienceRequired: 10100
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 14
     experienceRequired: 11400
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 15
     experienceRequired: 12900
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 16
     experienceRequired: 14400
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 17
     experienceRequired: 16000
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 18
     experienceRequired: 17700
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 19
     experienceRequired: 19400
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 20
     experienceRequired: 21300
-    overrideStatGains: 0
+    overrideStatGains: 1
     statGains:
-      stamina: 0
-      strength: 0
-      agility: 0
+      stamina: 2
+      strength: 2
+      agility: 1
       intellect: 0
-      spirit: 0
-      armor: 0
-      attackPower: 0
+      spirit: 1
+      armor: 2
+      attackPower: 1
       spellPower: 0
-      meleeMinDamage: 0
-      meleeMaxDamage: 0
+      meleeMinDamage: 0.35
+      meleeMaxDamage: 0.55
   - level: 21
     experienceRequired: 23200
     overrideStatGains: 0

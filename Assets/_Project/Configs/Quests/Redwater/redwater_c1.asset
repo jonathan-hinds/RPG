@@ -25,16 +25,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3948f957a52aa0645827d71c613782d0, type: 2}
   - {fileID: 11400000, guid: bc3d745be7c65ae489e7f5af881d79cd, type: 2}
   - {fileID: 11400000, guid: b20a27842a0b2cc428345878ac17b8f5, type: 2}
-  offerText: The boars follow spilled grain. Find the deepest ruts on the western
+  offerText: The Ironhide Boars follow spilled grain. Find the deepest ruts on the western
     flats and clear them before the next team comes through.
-  progressText: Slay 5 boars in Tusk flats or Dry wash.
+  progressText: Slay 5 Ironhide Boars in Tusk flats or Dry wash.
   completionText: The grain trail stops where the old cart road disappears into the
     wash.
-  objectiveSummary: Slay 5 boars in Tusk flats or Dry wash.
+  objectiveSummary: Slay 5 Ironhide Boars in Tusk flats or Dry wash.
   objectives:
   - objectiveId: tusks
     objectiveType: 2
-    summary: Flats and wash boars
+    summary: Flats and wash Ironhide Boars
     requiredCount: 5
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}

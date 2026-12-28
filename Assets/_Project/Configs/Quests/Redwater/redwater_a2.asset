@@ -19,16 +19,16 @@ MonoBehaviour:
   offeredByNpcId: rw_kanruk
   turnedInToNpcId: rw_kanruk
   prerequisiteQuests: []
-  offerText: Our drivers found bridles and cut reins on the pass. Clear the Orjins
+  offerText: Our drivers found bridles and cut reins on the pass. Clear the Reed Orjins
     out before another team bolts.
-  progressText: Slay 3 Orjins in the east pass.
+  progressText: Slay 3 Reed Orjins in the east pass.
   completionText: "These gloves will serve you better than the last driver\u2019s
     pair."
-  objectiveSummary: Slay 3 Orjins in the east pass.
+  objectiveSummary: Slay 3 Reed Orjins in the east pass.
   objectives:
   - objectiveId: pass_orjin
     objectiveType: 2
-    summary: Pass Orjins
+    summary: Pass Reed Orjins
     requiredCount: 3
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}

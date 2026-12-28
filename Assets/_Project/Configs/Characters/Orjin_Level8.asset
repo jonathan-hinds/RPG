@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbb8c593811fb25438e7596430f0a789, type: 3}
   m_Name: Orjin_Level8
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Characters.MMOCharacterProfile
-  displayName: Orjin
+  displayName: Reed Orjin
   level: 8
   portrait: {fileID: 0}
   portraitTint: {r: 0.35, g: 0.55, b: 0.17, a: 1}

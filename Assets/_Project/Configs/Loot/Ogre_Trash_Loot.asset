@@ -13,14 +13,6 @@ MonoBehaviour:
   m_Name: Ogre_Trash_Loot
   m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Loot.MMOLootTable
   entries:
-  - item: {fileID: 11400000, guid: 4789a63672a8c61469ebbb426a145cfe, type: 2}
-    dropChance: 0.55
-    minQuantity: 1
-    maxQuantity: 2
-    minEnemyLevel: 0
-    maxEnemyLevel: 0
-    requiredQuest: {fileID: 0}
-    onlyDropWhileQuestNeedsItem: 0
   - item: {fileID: 11400000, guid: 6b6c5acca72df7043b2c6da021e877ba, type: 2}
     dropChance: 0.03
     minQuantity: 1
@@ -81,8 +73,8 @@ MonoBehaviour:
     dropChance: 0.05
     minQuantity: 1
     maxQuantity: 1
-    minEnemyLevel: 5
-    maxEnemyLevel: 5
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0
   - item: {fileID: 11400000, guid: 33e71602ff694a6449d2aca784cb1cc9, type: 2}
@@ -97,15 +89,15 @@ MonoBehaviour:
     dropChance: 0.015
     minQuantity: 1
     maxQuantity: 1
-    minEnemyLevel: 5
-    maxEnemyLevel: 5
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0
   - item: {fileID: 11400000, guid: 0d31a06c793bc01499560cb35bae26bd, type: 2}
     dropChance: 0.015
     minQuantity: 1
     maxQuantity: 1
-    minEnemyLevel: 5
-    maxEnemyLevel: 5
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0

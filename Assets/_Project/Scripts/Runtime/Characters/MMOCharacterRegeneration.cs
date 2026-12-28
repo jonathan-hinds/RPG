@@ -13,7 +13,8 @@ namespace RPGClone.Characters
         private MMOCharacterIdentity identity;
         private MMOCombatant combatant;
         private float nextRegenTime, nextManaPulse, manaResumesAt;
-        private float healthFraction, manaFraction;
+        private const float HealthPulseSeconds = 2f;
+        private float healthFraction, manaFraction, healthElapsed;
 
         public void RecordManaSpend() => manaResumesAt = Time.time + ManaDelaySeconds;
 
@@ -31,6 +32,8 @@ namespace RPGClone.Characters
                 if (identity.Mana.CurrentValue < identity.Mana.MaxValue)
                     identity.Mana.SetCurrent(identity.Mana.CurrentValue + pulse);
             }
+            if (!combatant.IsAlive || combatant.IsInCombat || combatant.IsPetrified
+                || identity.Health.CurrentValue >= identity.Health.MaxValue) healthElapsed = 0;
             if (!combatant.IsAlive || Time.time < nextRegenTime) return;
             nextRegenTime = Time.time + tickSeconds;
             if (identity.Health.CurrentValue == identity.Health.MaxValue && identity.Mana.CurrentValue == identity.Mana.MaxValue)
@@ -47,8 +50,16 @@ namespace RPGClone.Characters
             if (combatant.IsPetrified || (combatant.PetrifiedTarget && combatant.PetrifiedTarget.IsPetrified)) return;
             var stats = identity.Stats;
             if (stats == null) return;
-            if (!combatant.IsInCombat)
-                Restore(identity.Health, stats.HealthRegenPerSecond * tickSeconds, ref healthFraction);
+            if (!combatant.IsInCombat && identity.Health.CurrentValue < identity.Health.MaxValue)
+            {
+                healthElapsed += tickSeconds;
+                if (healthElapsed >= HealthPulseSeconds)
+                {
+                    Restore(identity.Health, stats.HealthRegenPerSecond * healthElapsed, ref healthFraction);
+                    healthElapsed = 0;
+                }
+            }
+            else healthElapsed = 0;
 
             // A wand or melee finish allows mana recovery. NPC casters retain finite combat pools.
             if (now >= manaResumesAt && (!combatant.IsInCombat || identity.Faction == MMOEntityFaction.Player))

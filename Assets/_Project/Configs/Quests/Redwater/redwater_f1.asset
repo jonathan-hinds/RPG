@@ -24,13 +24,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a0680554d0935d4a93e5e790cfb78b3, type: 2}
   offerText: "There\u2019s a glow in the western canyon each time a caravan departs.
     Clear a path through the Furnace to its source."
-  progressText: Defeat 4 Ash Canyon creatures at the Furnace or inner chamber.
+  progressText: Defeat 4 Furnace Stalkers at the Furnace or inner chamber.
   completionText: The ash is full of ground glass. Someone is focusing the light.
-  objectiveSummary: Defeat 4 Ash Canyon creatures at the Furnace or inner chamber.
+  objectiveSummary: Defeat 4 Furnace Stalkers at the Furnace or inner chamber.
   objectives:
   - objectiveId: ash
     objectiveType: 2
-    summary: Furnace creatures
+    summary: Furnace Stalkers
     requiredCount: 4
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}

@@ -1,0 +1,310 @@
+Population,Levels,Spawns,Areas,Loot table,Item,Item ID,Type,Chance,Minimum,Maximum,Quest gate,Only while needed,Additional eligible spawns
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Ember Core,ember_core,Quest,45%,1,1,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Valley Rune Shard,valley_rune_shard,Quest,12%,1,1,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Crumbled Ashstone,crumbled_ashstone,Trash,20%,1,1,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Scaleguard Hauberk,scaleguard_hauberk,Equipment,1%,1,1,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Tribal Mystic's Grips,tribal_mystics_grips,Equipment,2%,1,1,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Kilnkeeper's Robe,kilnkeepers_robe,Equipment,1.5%,1,1,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Ridgewatch Legguards,ridgewatch_legguards,Equipment,1.5%,1,1,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Smoldering Cinder,smoldering_cinder,Trash,40%,1,1,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Canyon Peppers,canyon_peppers,Material,32%,1,1,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,General's Red Cape,cloak_generals_red_cape,Equipment,18%,1,1,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Highland Linen,highland_linen,Material,40%,1,3,,No,0
+Ash General,7,1,Last picket,AshGeneral_Trash_Loot,Ridgeway Greatsword,ridgeway_greatsword,Equipment,1.5%,1,1,,No,0
+Ash Stalker,5,11,Ash cut,Ash_Canyon_Quest_Loot,Crumbled Ashstone,crumbled_ashstone,Trash,18%,1,1,,No,0
+Ash Stalker,5,11,Ash cut,Ash_Canyon_Quest_Loot,Ember Core,ember_core,Quest,85%,1,1,Cores in the Ash,Yes,0
+Ash Stalker,5,11,Ash cut,Ash_Canyon_Quest_Loot,Scalehunter Treads,scalehunter_treads,Equipment,4%,1,1,,No,0
+Ash Stalker,5,11,Ash cut,Ash_Canyon_Quest_Loot,Kilnkeeper's Robe,kilnkeepers_robe,Equipment,1.2%,1,1,,No,0
+Ash Stalker,5,11,Ash cut,Ash_Canyon_Quest_Loot,Ironshod Marchers,ironshod_marchers,Equipment,1%,1,1,,No,0
+Ash Stalker,5,11,Ash cut,Ash_Canyon_Quest_Loot,Smoldering Cinder,smoldering_cinder,Trash,36%,1,1,,No,0
+Ash Stalker,5,11,Ash cut,Ash_Canyon_Quest_Loot,Frostvein Shard,frostvein_shard,Material,24%,1,1,,No,0
+Ash Stalker,5,11,Ash cut,Ash_Canyon_Quest_Loot,Canyon Peppers,canyon_peppers,Material,28%,1,1,,No,0
+Ash Stalker,5,11,Ash cut,Ash_Canyon_Quest_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Ash Stalker,5,11,Ash cut,Ash_Canyon_Quest_Loot,Highland Linen,highland_linen,Material,28%,1,2,,No,0
+Ash Stalker,5,11,Ash cut,Ash_Canyon_Quest_Loot,Drover Greatblade,drover_greatblade,Equipment,1.5%,1,1,,No,0
+Bramble Boar,4 / 5,24,"Ash slopes, East den, Long return, Orchard steppe",Bramble_Boar_Loot,Boar Meat,boar_meat,Material,75%,1,2,,No,0
+Bramble Boar,4 / 5,24,"Ash slopes, East den, Long return, Orchard steppe",Bramble_Boar_Loot,Hearthspark Cuffs,hearthspark_cuffs,Equipment,1.3%,1,1,,No,0
+Bramble Boar,4 / 5,24,"Ash slopes, East den, Long return, Orchard steppe",Bramble_Boar_Loot,Thornstep Boots,thornstep_boots,Equipment,1.4%,1,1,,No,0
+Bramble Boar,4 / 5,24,"Ash slopes, East den, Long return, Orchard steppe",Bramble_Boar_Loot,Bitterroot Gloves,bitterroot_gloves,Equipment,1%,1,1,,No,0
+Bramble Boar,4 / 5,24,"Ash slopes, East den, Long return, Orchard steppe",Bramble_Boar_Loot,Stiff Bristles,stiff_bristles,Trash,41%,1,1,,No,0
+Bramble Boar,4 / 5,24,"Ash slopes, East den, Long return, Orchard steppe",Bramble_Boar_Loot,Wild Tallow,wild_tallow,Material,30%,1,1,,No,0
+Bramble Boar,4 / 5,24,"Ash slopes, East den, Long return, Orchard steppe",Bramble_Boar_Loot,Briarwood Club,briarwood_club,Equipment,1.5%,1,1,,No,9
+Briar Wolf,2 / 3,38,"Ash slopes, East den, Hide hollow, Rune foothills, South meadows, Wolf run",Wolf_Trash_Loot,Matted Pelt,matted_pelt,Trash,45%,1,1,,No,0
+Briar Wolf,2 / 3,38,"Ash slopes, East den, Hide hollow, Rune foothills, South meadows, Wolf run",Wolf_Trash_Loot,Wolf Meat,wolf_meat,Material,55%,1,2,,No,0
+Briar Wolf,2 / 3,38,"Ash slopes, East den, Hide hollow, Rune foothills, South meadows, Wolf run",Wolf_Trash_Loot,Dull Wolf Fang,dull_wolf_fang,Material,22%,1,1,,No,0
+Briar Wolf,2 / 3,38,"Ash slopes, East den, Hide hollow, Rune foothills, South meadows, Wolf run",Wolf_Trash_Loot,Tribal Mystic's Treads,tribal_mystics_treads,Equipment,3%,1,1,,No,0
+Briar Wolf,2 / 3,38,"Ash slopes, East den, Hide hollow, Rune foothills, South meadows, Wolf run",Wolf_Trash_Loot,Tollgate Gauntlets,tollgate_gauntlets,Equipment,1.1%,1,1,,No,0
+Briar Wolf,2 / 3,38,"Ash slopes, East den, Hide hollow, Rune foothills, South meadows, Wolf run",Wolf_Trash_Loot,Hearthspark Cuffs,hearthspark_cuffs,Equipment,0.9%,1,1,,No,0
+Briar Wolf,2 / 3,38,"Ash slopes, East den, Hide hollow, Rune foothills, South meadows, Wolf run",Wolf_Trash_Loot,Chipped Wolf Claw,chipped_wolf_claw,Trash,36%,1,1,,No,0
+Briar Wolf,2 / 3,38,"Ash slopes, East den, Hide hollow, Rune foothills, South meadows, Wolf run",Wolf_Trash_Loot,Tough Sinew,tough_sinew,Material,23%,1,1,,No,0
+Briar Wolf,2 / 3,38,"Ash slopes, East den, Hide hollow, Rune foothills, South meadows, Wolf run",Wolf_Trash_Loot,Wolftrail Cape,cloak_wolftrail_cape,Equipment,8%,1,1,,No,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Cracked Hoof,cracked_hoof,Trash,38%,1,1,,No,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Greasy Snout,greasy_snout,Trash,24%,1,1,,No,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Bent Quill,bent_quill,Trash,20%,1,2,,No,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Bristleback War Charm,bristleback_war_charm,Quest,20%,1,1,Charms of Challenge,Yes,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Scalehunter Grips,scalehunter_grips,Equipment,4%,1,1,,No,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Mender's Slippers,menders_slippers,Equipment,1.1%,1,1,,No,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Tollgate Gauntlets,tollgate_gauntlets,Equipment,1.2%,1,1,,No,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Split Wooden Buckle,split_wooden_buckle,Trash,28%,1,1,,No,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Straight Quills,straight_quills,Material,23%,1,1,,No,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Mender's Shawl,cloak_menders_shawl,Equipment,8%,1,1,,No,0
+Bristleback,3,22,"Bone market, Hide thieves, Raider gate",Bristleback_Trash_Loot,Highland Linen,highland_linen,Material,24%,1,1,,No,0
+Bristleback Forager,3,4,Scavengers,Bristleback_Forager_Loot,Cracked Hoof,cracked_hoof,Trash,38%,1,1,,No,0
+Bristleback Forager,3,4,Scavengers,Bristleback_Forager_Loot,Greasy Snout,greasy_snout,Trash,24%,1,1,,No,0
+Bristleback Forager,3,4,Scavengers,Bristleback_Forager_Loot,Bent Quill,bent_quill,Trash,20%,1,2,,No,0
+Bristleback Forager,3,4,Scavengers,Bristleback_Forager_Loot,Scalehunter Grips,scalehunter_grips,Equipment,4%,1,1,,No,0
+Bristleback Forager,3,4,Scavengers,Bristleback_Forager_Loot,Mender's Slippers,menders_slippers,Equipment,1.1%,1,1,,No,0
+Bristleback Forager,3,4,Scavengers,Bristleback_Forager_Loot,Tollgate Gauntlets,tollgate_gauntlets,Equipment,1.2%,1,1,,No,0
+Bristleback Forager,3,4,Scavengers,Bristleback_Forager_Loot,Split Wooden Buckle,split_wooden_buckle,Trash,28%,1,1,,No,0
+Bristleback Forager,3,4,Scavengers,Bristleback_Forager_Loot,Straight Quills,straight_quills,Material,23%,1,1,,No,0
+Bristleback Forager,3,4,Scavengers,Bristleback_Forager_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Bristleback Forager,3,4,Scavengers,Bristleback_Forager_Loot,Mender's Shawl,cloak_menders_shawl,Equipment,8%,1,1,,No,0
+Bristleback Forager,3,4,Scavengers,Bristleback_Forager_Loot,Highland Linen,highland_linen,Material,24%,1,1,,No,0
+Bristleback Guard,4,17,"Banner hill, Chamber sentries, First orders, Horn sentries, Ledger guards, Vault entrance",Bristleback_Guard_Loot,Cracked Hoof,cracked_hoof,Trash,38%,1,1,,No,0
+Bristleback Guard,4,17,"Banner hill, Chamber sentries, First orders, Horn sentries, Ledger guards, Vault entrance",Bristleback_Guard_Loot,Greasy Snout,greasy_snout,Trash,24%,1,1,,No,0
+Bristleback Guard,4,17,"Banner hill, Chamber sentries, First orders, Horn sentries, Ledger guards, Vault entrance",Bristleback_Guard_Loot,Bent Quill,bent_quill,Trash,20%,1,2,,No,0
+Bristleback Guard,4,17,"Banner hill, Chamber sentries, First orders, Horn sentries, Ledger guards, Vault entrance",Bristleback_Guard_Loot,Scalehunter Grips,scalehunter_grips,Equipment,4%,1,1,,No,0
+Bristleback Guard,4,17,"Banner hill, Chamber sentries, First orders, Horn sentries, Ledger guards, Vault entrance",Bristleback_Guard_Loot,Mender's Slippers,menders_slippers,Equipment,1%,1,1,,No,0
+Bristleback Guard,4,17,"Banner hill, Chamber sentries, First orders, Horn sentries, Ledger guards, Vault entrance",Bristleback_Guard_Loot,Ironshod Marchers,ironshod_marchers,Equipment,1.3%,1,1,,No,0
+Bristleback Guard,4,17,"Banner hill, Chamber sentries, First orders, Horn sentries, Ledger guards, Vault entrance",Bristleback_Guard_Loot,Split Wooden Buckle,split_wooden_buckle,Trash,25%,1,1,,No,0
+Bristleback Guard,4,17,"Banner hill, Chamber sentries, First orders, Horn sentries, Ledger guards, Vault entrance",Bristleback_Guard_Loot,Straight Quills,straight_quills,Material,33.75%,1,1,,No,0
+Bristleback Guard,4,17,"Banner hill, Chamber sentries, First orders, Horn sentries, Ledger guards, Vault entrance",Bristleback_Guard_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Bristleback Guard,4,17,"Banner hill, Chamber sentries, First orders, Horn sentries, Ledger guards, Vault entrance",Bristleback_Guard_Loot,Highland Linen,highland_linen,Material,32%,1,2,,No,0
+Bristleback Invader,4,24,"Invaders 1, Invaders 2, Invaders 3, Invaders 4, Invaders 5",Bristleback_Invader_Quest_Loot,Cracked Hoof,cracked_hoof,Trash,38%,1,1,,No,0
+Bristleback Invader,4,24,"Invaders 1, Invaders 2, Invaders 3, Invaders 4, Invaders 5",Bristleback_Invader_Quest_Loot,Greasy Snout,greasy_snout,Trash,24%,1,1,,No,0
+Bristleback Invader,4,24,"Invaders 1, Invaders 2, Invaders 3, Invaders 4, Invaders 5",Bristleback_Invader_Quest_Loot,Bent Quill,bent_quill,Trash,20%,1,2,,No,0
+Bristleback Invader,4,24,"Invaders 1, Invaders 2, Invaders 3, Invaders 4, Invaders 5",Bristleback_Invader_Quest_Loot,Scalehunter Grips,scalehunter_grips,Equipment,4%,1,1,,No,0
+Bristleback Invader,4,24,"Invaders 1, Invaders 2, Invaders 3, Invaders 4, Invaders 5",Bristleback_Invader_Quest_Loot,Bristleback Signal Horn,bristleback_signal_horn,Quest,100%,1,1,The Horn That Calls,Yes,0
+Bristleback Invader,4,24,"Invaders 1, Invaders 2, Invaders 3, Invaders 4, Invaders 5",Bristleback_Invader_Quest_Loot,Mender's Slippers,menders_slippers,Equipment,1%,1,1,,No,0
+Bristleback Invader,4,24,"Invaders 1, Invaders 2, Invaders 3, Invaders 4, Invaders 5",Bristleback_Invader_Quest_Loot,Ironshod Marchers,ironshod_marchers,Equipment,1.3%,1,1,,No,0
+Bristleback Invader,4,24,"Invaders 1, Invaders 2, Invaders 3, Invaders 4, Invaders 5",Bristleback_Invader_Quest_Loot,Split Wooden Buckle,split_wooden_buckle,Trash,25%,1,1,,No,0
+Bristleback Invader,4,24,"Invaders 1, Invaders 2, Invaders 3, Invaders 4, Invaders 5",Bristleback_Invader_Quest_Loot,Straight Quills,straight_quills,Material,27%,1,1,,No,0
+Bristleback Invader,4,24,"Invaders 1, Invaders 2, Invaders 3, Invaders 4, Invaders 5",Bristleback_Invader_Quest_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Bristleback Invader,4,24,"Invaders 1, Invaders 2, Invaders 3, Invaders 4, Invaders 5",Bristleback_Invader_Quest_Loot,Highland Linen,highland_linen,Material,32%,1,2,,No,0
+Bristleback Lancer,9 / 10,5,"Spear line, Western probes",Bristleback_Lancer_Loot,Scalehunter Grips,scalehunter_grips,Equipment,4%,1,1,,No,0
+Bristleback Lancer,9 / 10,5,"Spear line, Western probes",Bristleback_Lancer_Loot,Thunderhide Grips,thunderhide_grips,Equipment,0.8%,1,1,,No,0
+Bristleback Lancer,9 / 10,5,"Spear line, Western probes",Bristleback_Lancer_Loot,Last Stand Hauberk,last_stand_hauberk,Equipment,0.75%,1,1,,No,0
+Bristleback Lancer,9 / 10,5,"Spear line, Western probes",Bristleback_Lancer_Loot,Frayed Red Sash,frayed_red_sash,Trash,33%,1,1,,No,0
+Bristleback Lancer,9 / 10,5,"Spear line, Western probes",Bristleback_Lancer_Loot,Straight Quills,straight_quills,Material,27%,1,1,,No,0
+Bristleback Lancer,9 / 10,5,"Spear line, Western probes",Bristleback_Lancer_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Bristleback Lancer,9 / 10,5,"Spear line, Western probes",Bristleback_Lancer_Loot,Bristleback War Cape,cloak_bristleback_war_cape,Equipment,3.5%,1,1,,No,2
+Bristleback Lancer,9 / 10,5,"Spear line, Western probes",Bristleback_Lancer_Loot,Highland Linen,highland_linen,Material,32%,1,2,,No,0
+Bristleback Lancer,9 / 10,5,"Spear line, Western probes",Bristleback_Lancer_Loot,Bristleback Officer's Saber,bristleback_officers_saber,Equipment,2%,1,1,,No,2
+Bristleback Lancer,9 / 10,5,"Spear line, Western probes",Bristleback_Lancer_Loot,Tollgate Breaker,tollgate_breaker,Equipment,1.5%,1,1,,No,3
+Bristleback Lancer,9 / 10,5,"Spear line, Western probes",Bristleback_Lancer_Loot,Gatekeeper's Aegis,gatekeepers_aegis,Equipment,2%,1,1,,No,2
+Bristleback Scout,3,9,"Hidden line, Redoubt scouts",Bristleback_Scout_Loot,Cracked Hoof,cracked_hoof,Trash,38%,1,1,,No,0
+Bristleback Scout,3,9,"Hidden line, Redoubt scouts",Bristleback_Scout_Loot,Greasy Snout,greasy_snout,Trash,24%,1,1,,No,0
+Bristleback Scout,3,9,"Hidden line, Redoubt scouts",Bristleback_Scout_Loot,Bent Quill,bent_quill,Trash,20%,1,2,,No,0
+Bristleback Scout,3,9,"Hidden line, Redoubt scouts",Bristleback_Scout_Loot,Scalehunter Grips,scalehunter_grips,Equipment,4%,1,1,,No,0
+Bristleback Scout,3,9,"Hidden line, Redoubt scouts",Bristleback_Scout_Loot,Mender's Slippers,menders_slippers,Equipment,1.1%,1,1,,No,0
+Bristleback Scout,3,9,"Hidden line, Redoubt scouts",Bristleback_Scout_Loot,Tollgate Gauntlets,tollgate_gauntlets,Equipment,1.2%,1,1,,No,0
+Bristleback Scout,3,9,"Hidden line, Redoubt scouts",Bristleback_Scout_Loot,Split Wooden Buckle,split_wooden_buckle,Trash,28%,1,1,,No,0
+Bristleback Scout,3,9,"Hidden line, Redoubt scouts",Bristleback_Scout_Loot,Straight Quills,straight_quills,Material,28.75%,1,1,,No,0
+Bristleback Scout,3,9,"Hidden line, Redoubt scouts",Bristleback_Scout_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Bristleback Scout,3,9,"Hidden line, Redoubt scouts",Bristleback_Scout_Loot,Mender's Shawl,cloak_menders_shawl,Equipment,8%,1,1,,No,0
+Bristleback Scout,3,9,"Hidden line, Redoubt scouts",Bristleback_Scout_Loot,Highland Linen,highland_linen,Material,24%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Razorcrag Jerky,razorcrag_jerky,Consumable,25%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Springwater Flask,springwater_flask,Consumable,20%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Stormglass Tunic,stormglass_tunic,Equipment,1%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Scree Runner Leggings,scree_runner_leggings,Equipment,1.1%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Thunderhide Grips,thunderhide_grips,Equipment,1.2%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Last Stand Hauberk,last_stand_hauberk,Equipment,0.9%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Rusted Grapnel,rusted_grapnel,Trash,22%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Blotted Orders,blotted_orders,Trash,20%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Frayed Red Sash,frayed_red_sash,Trash,13%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Canyon Peppers,canyon_peppers,Material,32%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Copper,copper,Currency,55%,1,2,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Highland Linen,highland_linen,Material,48%,1,3,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Tollhouse Backsword,tollhouse_backsword,Equipment,1.5%,1,1,,No,0
+Cinderhook Mystic,9,6,"02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Supplies,Tollroad Greatsword,tollroad_greatsword,Equipment,1.5%,1,1,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Razorcrag Jerky,razorcrag_jerky,Consumable,25%,1,1,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Springwater Flask,springwater_flask,Consumable,20%,1,1,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Scree Runner Leggings,scree_runner_leggings,Equipment,1.1%,1,1,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Thunderhide Grips,thunderhide_grips,Equipment,1.2%,1,1,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Wayfarer's Hauberk,wayfarers_hauberk,Equipment,1.25%,1,1,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Rusted Grapnel,rusted_grapnel,Trash,22%,1,1,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Blotted Orders,blotted_orders,Trash,20%,1,1,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Frayed Red Sash,frayed_red_sash,Trash,13%,1,1,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Canyon Peppers,canyon_peppers,Material,32%,1,1,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Highland Linen,highland_linen,Material,48%,1,3,,No,0
+Cinderhook Outrunner,8,8,"01 Toll cut, 02 Seized freight, 03 Counting house, 04 Cook tents, 05 South lookout, 06 Roadmen's lodge",Cinderhook_Outrunner_Loot,Lockpin Mace,lockpin_mace,Equipment,1.5%,1,1,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Razorcrag Jerky,razorcrag_jerky,Consumable,25%,1,1,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Springwater Flask,springwater_flask,Consumable,20%,1,1,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Stormglass Tunic,stormglass_tunic,Equipment,1%,1,1,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Scree Runner Leggings,scree_runner_leggings,Equipment,1.1%,1,1,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Thunderhide Grips,thunderhide_grips,Equipment,1.2%,1,1,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Last Stand Hauberk,last_stand_hauberk,Equipment,0.9%,1,1,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Rusted Grapnel,rusted_grapnel,Trash,22%,1,1,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Blotted Orders,blotted_orders,Trash,20%,1,1,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Frayed Red Sash,frayed_red_sash,Trash,13%,1,1,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Canyon Peppers,canyon_peppers,Material,32%,1,1,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Highland Linen,highland_linen,Material,48%,1,3,,No,0
+Cinderhook Roadman,10,4,"05 South lookout, 06 Roadmen's lodge",Cinderhook_Roadman_Loot,Bellfoundry Maul,bellfoundry_maul,Equipment,2%,1,1,,No,0
+Crag Wolf,4 / 5,62,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Pass country, Vault ridges",Crag_Wolf_Loot,Wolf Meat,wolf_meat,Material,55%,1,2,,No,0
+Crag Wolf,4 / 5,62,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Pass country, Vault ridges",Crag_Wolf_Loot,Dull Wolf Fang,dull_wolf_fang,Material,27.5%,1,1,,No,0
+Crag Wolf,4 / 5,62,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Pass country, Vault ridges",Crag_Wolf_Loot,Tribal Mystic's Treads,tribal_mystics_treads,Equipment,3%,1,1,,No,0
+Crag Wolf,4 / 5,62,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Pass country, Vault ridges",Crag_Wolf_Loot,Tollgate Gauntlets,tollgate_gauntlets,Equipment,1.1%,1,1,,No,0
+Crag Wolf,4 / 5,62,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Pass country, Vault ridges",Crag_Wolf_Loot,Hearthspark Cuffs,hearthspark_cuffs,Equipment,0.9%,1,1,,No,0
+Crag Wolf,4 / 5,62,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Pass country, Vault ridges",Crag_Wolf_Loot,Chipped Wolf Claw,chipped_wolf_claw,Trash,36%,1,1,,No,0
+Crag Wolf,4 / 5,62,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Pass country, Vault ridges",Crag_Wolf_Loot,Tough Sinew,tough_sinew,Material,23%,1,1,,No,0
+Crag Wolf,4 / 5,62,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Pass country, Vault ridges",Crag_Wolf_Loot,Wolftrail Cape,cloak_wolftrail_cape,Equipment,8%,1,1,,No,0
+Dawnscale Orjin,7 / 8,95,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Vault ridges",Dawnscale_Orjin_Loot,Sunscale Orjin Scale,sunscale_orjin_scale,Material,65%,1,2,,No,0
+Dawnscale Orjin,7 / 8,95,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Vault ridges",Dawnscale_Orjin_Loot,Orjin Meat,orjin_meat,Material,75%,1,2,,No,0
+Dawnscale Orjin,7 / 8,95,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Vault ridges",Dawnscale_Orjin_Loot,Stillwater Breeches,stillwater_breeches,Equipment,1.15%,1,1,,No,0
+Dawnscale Orjin,7 / 8,95,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Vault ridges",Dawnscale_Orjin_Loot,Thunderhide Grips,thunderhide_grips,Equipment,0.85%,1,1,,No,63
+Dawnscale Orjin,7 / 8,95,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Vault ridges",Dawnscale_Orjin_Loot,Wayfarer's Hauberk,wayfarers_hauberk,Equipment,1.45%,1,1,,No,0
+Dawnscale Orjin,7 / 8,95,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Vault ridges",Dawnscale_Orjin_Loot,Shed Sunscale Skin,shed_sunscale_skin,Trash,24%,1,1,,No,0
+Dawnscale Orjin,7 / 8,95,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Vault ridges",Dawnscale_Orjin_Loot,Orjin Secretion,orjin_secretion,Material,29%,1,1,,No,0
+Dawnscale Orjin,7 / 8,95,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Vault ridges",Dawnscale_Orjin_Loot,Golden Sap,golden_sap,Material,22.5%,1,1,,No,0
+Dawnscale Orjin,7 / 8,95,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Vault ridges",Dawnscale_Orjin_Loot,Reedcutter Falchion,reedcutter_falchion,Equipment,1.5%,1,1,,No,63
+Dawnscale Orjin,7 / 8,95,"Breach flats, Dry falls ridge, Long return, Mill country, North watch, Orchard steppe, Vault ridges",Dawnscale_Orjin_Loot,Sunscale Crook,sunscale_crook,Equipment,1.5%,1,1,,No,63
+Dun Spiralhorn,7 / 8,14,"Dry wash, Pass country, Redwater range, Supply trail, Tusk flats, Tusk plains",Dun_Spiralhorn_Loot,Spiralhorn Meat,spiralhorn_meat,Material,75%,1,2,,No,0
+Dun Spiralhorn,7 / 8,14,"Dry wash, Pass country, Redwater range, Supply trail, Tusk flats, Tusk plains",Dun_Spiralhorn_Loot,Stillwater Breeches,stillwater_breeches,Equipment,1.2%,1,1,,No,0
+Dun Spiralhorn,7 / 8,14,"Dry wash, Pass country, Redwater range, Supply trail, Tusk flats, Tusk plains",Dun_Spiralhorn_Loot,Ridgewatch Legguards,ridgewatch_legguards,Equipment,1.3%,1,1,,No,0
+Dun Spiralhorn,7 / 8,14,"Dry wash, Pass country, Redwater range, Supply trail, Tusk flats, Tusk plains",Dun_Spiralhorn_Loot,Marshlight Jerkin,marshlight_jerkin,Equipment,1%,1,1,,No,0
+Dun Spiralhorn,7 / 8,14,"Dry wash, Pass country, Redwater range, Supply trail, Tusk flats, Tusk plains",Dun_Spiralhorn_Loot,Marbled Flank,marbled_flank,Material,26%,1,1,,No,0
+Dun Spiralhorn,7 / 8,14,"Dry wash, Pass country, Redwater range, Supply trail, Tusk flats, Tusk plains",Dun_Spiralhorn_Loot,Hollow Horn Tip,hollow_horn_tip,Trash,46%,1,1,,No,0
+Dun Spiralhorn,7 / 8,14,"Dry wash, Pass country, Redwater range, Supply trail, Tusk flats, Tusk plains",Dun_Spiralhorn_Loot,Wild Tallow,wild_tallow,Material,22%,1,1,,No,0
+Dun Spiralhorn,7 / 8,14,"Dry wash, Pass country, Redwater range, Supply trail, Tusk flats, Tusk plains",Dun_Spiralhorn_Loot,Tough Sinew,tough_sinew,Material,22%,1,1,,No,0
+Embercrest,7 / 8,20,Redwater Embercrests,Embercrest_Trash_Loot,Embercrest Scale,embercrest_scale,Material,65%,1,2,,No,0
+Embercrest,7 / 8,20,Redwater Embercrests,Embercrest_Trash_Loot,Kilnkeeper's Robe,kilnkeepers_robe,Equipment,1.5%,1,1,,No,0
+Embercrest,7 / 8,20,Redwater Embercrests,Embercrest_Trash_Loot,Marshlight Jerkin,marshlight_jerkin,Equipment,1.35%,1,1,,No,0
+Embercrest,7 / 8,20,Redwater Embercrests,Embercrest_Trash_Loot,Scree Runner Leggings,scree_runner_leggings,Equipment,0.8%,1,1,,No,15
+Embercrest,7 / 8,20,Redwater Embercrests,Embercrest_Trash_Loot,Brittle Crest,brittle_crest,Trash,27%,1,1,,No,0
+Embercrest,7 / 8,20,Redwater Embercrests,Embercrest_Trash_Loot,Golden Sap,golden_sap,Material,28%,1,1,,No,0
+Embercrest,7 / 8,20,Redwater Embercrests,Embercrest_Trash_Loot,Cinderpeak Wand,cinderpeak_wand,Equipment,5.5%,1,1,,No,0
+Embercrest,7 / 8,20,Redwater Embercrests,Embercrest_Trash_Loot,Embercrest Veil,cloak_embercrest_veil,Equipment,4%,1,1,,No,0
+Falls Ogre,5,7,Dry falls,Falls_Ogre_Loot,Scaleguard Legguards,scaleguard_legguards,Equipment,3%,1,1,,No,0
+Falls Ogre,5,7,Dry falls,Falls_Ogre_Loot,Ironshod Marchers,ironshod_marchers,Equipment,1.4%,1,1,,No,0
+Falls Ogre,5,7,Dry falls,Falls_Ogre_Loot,Bitterroot Gloves,bitterroot_gloves,Equipment,1.5%,1,1,,No,0
+Falls Ogre,5,7,Dry falls,Falls_Ogre_Loot,Dented Pewter Cup,dented_pewter_cup,Trash,42.5%,1,1,,No,0
+Falls Ogre,5,7,Dry falls,Falls_Ogre_Loot,Wild Tallow,wild_tallow,Material,20%,1,1,,No,0
+Falls Ogre,5,7,Dry falls,Falls_Ogre_Loot,Canyon Peppers,canyon_peppers,Material,26%,1,1,,No,0
+Falls Ogre,5,7,Dry falls,Falls_Ogre_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Falls Ogre,5,7,Dry falls,Falls_Ogre_Loot,Stonehide Mantle,cloak_stonehide_mantle,Equipment,5%,1,1,,No,0
+Falls Ogre,5,7,Dry falls,Falls_Ogre_Loot,Highland Linen,highland_linen,Material,36%,1,2,,No,0
+Falls Ogre,5,7,Dry falls,Falls_Ogre_Loot,Tusknotch Saber,tusknotch_saber,Equipment,1.5%,1,1,,No,0
+Falls Ogre,5,7,Dry falls,Falls_Ogre_Loot,Fencepost Maul,fencepost_maul,Equipment,1.5%,1,1,,No,0
+Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Wolf Meat,wolf_meat,Material,55%,1,2,,No,0
+Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Tribal Mystic's Treads,tribal_mystics_treads,Equipment,3%,1,1,,No,0
+Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Wolf Ribs,wolf_ribs,Material,75%,1,2,,No,0
+Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Stillwater Breeches,stillwater_breeches,Equipment,1.1%,1,1,,No,0
+Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Scree Runner Leggings,scree_runner_leggings,Equipment,0.8%,1,1,,No,13
+Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Gnawed Marrowbone,gnawed_marrowbone,Trash,34%,1,1,,No,0
+Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Tough Sinew,tough_sinew,Material,23%,1,1,,No,0
+Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Wolfjaw Hammer,wolfjaw_hammer,Equipment,1.5%,1,1,,No,34
+Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Houndmaster's Edge,houndmasters_edge,Equipment,1.5%,1,1,,No,32
+Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Whisperwind Staff,whisperwind_staff,Equipment,1.5%,1,1,,No,28
+Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Rushbank Targe,rushbank_targe,Equipment,1.5%,1,1,,No,34
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Crumbled Ashstone,crumbled_ashstone,Trash,18%,1,1,,No,0
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Scalehunter Treads,scalehunter_treads,Equipment,4%,1,1,,No,0
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Stormglass Tunic,stormglass_tunic,Equipment,0.95%,1,1,,No,0
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Wayfarer's Hauberk,wayfarers_hauberk,Equipment,1%,1,1,,No,0
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Frostvein Shard,frostvein_shard,Material,24%,1,1,,No,0
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Canyon Peppers,canyon_peppers,Material,28%,1,1,,No,0
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Blotted Orders,blotted_orders,Trash,30%,1,1,,No,0
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Canyonfire Cloak,cloak_canyonfire_cloak,Equipment,3.5%,1,1,,No,3
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Highland Linen,highland_linen,Material,28%,1,2,,No,0
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Ashguard Crusher,ashguard_crusher,Equipment,2%,1,1,,No,3
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Canyon Reckoner,canyon_reckoner,Equipment,2%,1,1,,No,3
+Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Ashreader's Staff,ashreaders_staff,Equipment,2%,1,1,,No,3
+Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Boar Meat,boar_meat,Material,75%,1,2,,No,0
+Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Marshlight Jerkin,marshlight_jerkin,Equipment,1.2%,1,1,,No,0
+Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Ridgewatch Legguards,ridgewatch_legguards,Equipment,1.4%,1,1,,No,0
+Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Scree Runner Leggings,scree_runner_leggings,Equipment,0.7%,1,1,,No,34
+Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Gnawed Marrowbone,gnawed_marrowbone,Trash,27%,1,1,,No,0
+Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Wild Tallow,wild_tallow,Material,30%,1,1,,No,0
+Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Briarhide Pounder,briarhide_pounder,Equipment,1.5%,1,1,,No,45
+Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Landing Guard,landing_guard,Equipment,1.5%,1,1,,No,33
+Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Tuskward Buckler,tuskward_buckler,Equipment,1.5%,1,1,,No,34
+Orchard Ogre,5,8,Bone orchard,Ogre_Trash_Loot,Scaleguard Legguards,scaleguard_legguards,Equipment,3%,1,1,,No,0
+Orchard Ogre,5,8,Bone orchard,Ogre_Trash_Loot,Ironshod Marchers,ironshod_marchers,Equipment,1.4%,1,1,,No,0
+Orchard Ogre,5,8,Bone orchard,Ogre_Trash_Loot,Bitterroot Gloves,bitterroot_gloves,Equipment,1.5%,1,1,,No,0
+Orchard Ogre,5,8,Bone orchard,Ogre_Trash_Loot,Dented Pewter Cup,dented_pewter_cup,Trash,34%,1,1,,No,0
+Orchard Ogre,5,8,Bone orchard,Ogre_Trash_Loot,Wild Tallow,wild_tallow,Material,20%,1,1,,No,0
+Orchard Ogre,5,8,Bone orchard,Ogre_Trash_Loot,Canyon Peppers,canyon_peppers,Material,26%,1,1,,No,0
+Orchard Ogre,5,8,Bone orchard,Ogre_Trash_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Orchard Ogre,5,8,Bone orchard,Ogre_Trash_Loot,Stonehide Mantle,cloak_stonehide_mantle,Equipment,5%,1,1,,No,0
+Orchard Ogre,5,8,Bone orchard,Ogre_Trash_Loot,Highland Linen,highland_linen,Material,36%,1,2,,No,0
+Orchard Ogre,5,8,Bone orchard,Ogre_Trash_Loot,Tusknotch Saber,tusknotch_saber,Equipment,1.5%,1,1,,No,0
+Orchard Ogre,5,8,Bone orchard,Ogre_Trash_Loot,Fencepost Maul,fencepost_maul,Equipment,1.5%,1,1,,No,0
+Orjin,4 / 5,33,"Ash slopes, East den, Long return, Pass country, South meadows",Orjin_Trash_Loot,Orjin Scale,orjin_scale,Trash,65%,1,2,,No,0
+Orjin,4 / 5,33,"Ash slopes, East den, Long return, Pass country, South meadows",Orjin_Trash_Loot,Orjin Meat,orjin_meat,Material,75%,1,2,,No,0
+Orjin,4 / 5,33,"Ash slopes, East den, Long return, Pass country, South meadows",Orjin_Trash_Loot,Mender's Slippers,menders_slippers,Equipment,1.3%,1,1,,No,0
+Orjin,4 / 5,33,"Ash slopes, East den, Long return, Pass country, South meadows",Orjin_Trash_Loot,Bitterroot Gloves,bitterroot_gloves,Equipment,1.6%,1,1,,No,0
+Orjin,4 / 5,33,"Ash slopes, East den, Long return, Pass country, South meadows",Orjin_Trash_Loot,Ironshod Marchers,ironshod_marchers,Equipment,1.2%,1,1,,No,0
+Orjin,4 / 5,33,"Ash slopes, East den, Long return, Pass country, South meadows",Orjin_Trash_Loot,Torn Orjin Fin,torn_orjin_fin,Trash,24%,1,1,,No,0
+Orjin,4 / 5,33,"Ash slopes, East den, Long return, Pass country, South meadows",Orjin_Trash_Loot,Orjin Secretion,orjin_secretion,Material,24%,1,1,,No,0
+Orjin,4 / 5,33,"Ash slopes, East den, Long return, Pass country, South meadows",Orjin_Trash_Loot,Mistcaller's Drape,cloak_mistcallers_drape,Equipment,7%,1,1,,No,0
+Reed Orjin,7 / 8 / 9,43,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk plains",Reed_Orjin_Loot,Orjin Scale,orjin_scale,Trash,65%,1,2,,No,0
+Reed Orjin,7 / 8 / 9,43,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk plains",Reed_Orjin_Loot,Orjin Meat,orjin_meat,Material,75%,1,2,,No,0
+Reed Orjin,7 / 8 / 9,43,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk plains",Reed_Orjin_Loot,Kilnkeeper's Robe,kilnkeepers_robe,Equipment,1.3%,1,1,,No,0
+Reed Orjin,7 / 8 / 9,43,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk plains",Reed_Orjin_Loot,Marshlight Jerkin,marshlight_jerkin,Equipment,1.5%,1,1,,No,0
+Reed Orjin,7 / 8 / 9,43,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk plains",Reed_Orjin_Loot,Thunderhide Grips,thunderhide_grips,Equipment,0.7%,1,1,,No,30
+Reed Orjin,7 / 8 / 9,43,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk plains",Reed_Orjin_Loot,Gnawed Marrowbone,gnawed_marrowbone,Trash,24%,1,1,,No,0
+Reed Orjin,7 / 8 / 9,43,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk plains",Reed_Orjin_Loot,Orjin Secretion,orjin_secretion,Material,24%,1,1,,No,0
+Reed Orjin,7 / 8 / 9,43,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk plains",Reed_Orjin_Loot,Fordstone Hammer,fordstone_hammer,Equipment,1.5%,1,1,,No,30
+Reed Orjin,7 / 8 / 9,43,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk plains",Reed_Orjin_Loot,Ferry Watch Blade,ferry_watch_blade,Equipment,1.5%,1,1,,No,29
+Reed Orjin,7 / 8 / 9,43,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk plains",Reed_Orjin_Loot,Quarry Sledge,quarry_sledge,Equipment,1.5%,1,1,,No,27
+Reed Orjin,7 / 8 / 9,43,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk plains",Reed_Orjin_Loot,Fordstone Staff,fordstone_staff,Equipment,1.5%,1,1,,No,29
+Ridgeback Boar,4 / 5,61,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard, Orchard steppe, Vault ridges",Ridgeback_Boar_Loot,Boar Meat,boar_meat,Material,75%,1,2,,No,0
+Ridgeback Boar,4 / 5,61,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard, Orchard steppe, Vault ridges",Ridgeback_Boar_Loot,Hearthspark Cuffs,hearthspark_cuffs,Equipment,1.3%,1,1,,No,0
+Ridgeback Boar,4 / 5,61,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard, Orchard steppe, Vault ridges",Ridgeback_Boar_Loot,Thornstep Boots,thornstep_boots,Equipment,1.4%,1,1,,No,0
+Ridgeback Boar,4 / 5,61,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard, Orchard steppe, Vault ridges",Ridgeback_Boar_Loot,Bitterroot Gloves,bitterroot_gloves,Equipment,1%,1,1,,No,0
+Ridgeback Boar,4 / 5,61,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard, Orchard steppe, Vault ridges",Ridgeback_Boar_Loot,Stiff Bristles,stiff_bristles,Trash,51.25%,1,1,,No,0
+Ridgeback Boar,4 / 5,61,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard, Orchard steppe, Vault ridges",Ridgeback_Boar_Loot,Wild Tallow,wild_tallow,Material,30%,1,1,,No,0
+Ridgeback Boar,4 / 5,61,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard, Orchard steppe, Vault ridges",Ridgeback_Boar_Loot,Briarwood Club,briarwood_club,Equipment,1.5%,1,1,,No,2
+Rustmane Spiralhorn,7 / 8 / 9,10,"Dry falls ridge, Dry wash, Furnace scrub, Redwater range, Tusk flats",RustmaneSpiralhorn_Trash_Loot,Spiralhorn Meat,spiralhorn_meat,Material,75%,1,2,,No,0
+Rustmane Spiralhorn,7 / 8 / 9,10,"Dry falls ridge, Dry wash, Furnace scrub, Redwater range, Tusk flats",RustmaneSpiralhorn_Trash_Loot,Scree Runner Leggings,scree_runner_leggings,Equipment,1.15%,1,1,,No,0
+Rustmane Spiralhorn,7 / 8 / 9,10,"Dry falls ridge, Dry wash, Furnace scrub, Redwater range, Tusk flats",RustmaneSpiralhorn_Trash_Loot,Wayfarer's Hauberk,wayfarers_hauberk,Equipment,1.6%,1,1,,No,0
+Rustmane Spiralhorn,7 / 8 / 9,10,"Dry falls ridge, Dry wash, Furnace scrub, Redwater range, Tusk flats",RustmaneSpiralhorn_Trash_Loot,Stillwater Breeches,stillwater_breeches,Equipment,1.1%,1,1,,No,0
+Rustmane Spiralhorn,7 / 8 / 9,10,"Dry falls ridge, Dry wash, Furnace scrub, Redwater range, Tusk flats",RustmaneSpiralhorn_Trash_Loot,Marbled Flank,marbled_flank,Material,32%,1,1,,No,0
+Rustmane Spiralhorn,7 / 8 / 9,10,"Dry falls ridge, Dry wash, Furnace scrub, Redwater range, Tusk flats",RustmaneSpiralhorn_Trash_Loot,Silent Herd Bell,silent_herd_bell,Trash,42%,1,1,,No,0
+Rustmane Spiralhorn,7 / 8 / 9,10,"Dry falls ridge, Dry wash, Furnace scrub, Redwater range, Tusk flats",RustmaneSpiralhorn_Trash_Loot,Tough Sinew,tough_sinew,Material,30%,1,1,,No,0
+Rustmane Spiralhorn,7 / 8 / 9,10,"Dry falls ridge, Dry wash, Furnace scrub, Redwater range, Tusk flats",RustmaneSpiralhorn_Trash_Loot,Golden Sap,golden_sap,Material,25%,1,1,,No,0
+Rustmane Spiralhorn,7 / 8 / 9,10,"Dry falls ridge, Dry wash, Furnace scrub, Redwater range, Tusk flats",RustmaneSpiralhorn_Trash_Loot,Rustmane Greatcloak,cloak_rustmane_greatcloak,Equipment,3.5%,1,1,,No,6
+Shale Orjin,4 / 5,36,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard steppe, Vault ridges",Shale_Orjin_Loot,Orjin Scale,orjin_scale,Trash,65%,1,2,,No,0
+Shale Orjin,4 / 5,36,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard steppe, Vault ridges",Shale_Orjin_Loot,Orjin Meat,orjin_meat,Material,75%,1,2,,No,0
+Shale Orjin,4 / 5,36,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard steppe, Vault ridges",Shale_Orjin_Loot,Mender's Slippers,menders_slippers,Equipment,1.3%,1,1,,No,0
+Shale Orjin,4 / 5,36,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard steppe, Vault ridges",Shale_Orjin_Loot,Bitterroot Gloves,bitterroot_gloves,Equipment,1.6%,1,1,,No,0
+Shale Orjin,4 / 5,36,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard steppe, Vault ridges",Shale_Orjin_Loot,Ironshod Marchers,ironshod_marchers,Equipment,1.2%,1,1,,No,0
+Shale Orjin,4 / 5,36,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard steppe, Vault ridges",Shale_Orjin_Loot,Torn Orjin Fin,torn_orjin_fin,Trash,30%,1,1,,No,0
+Shale Orjin,4 / 5,36,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard steppe, Vault ridges",Shale_Orjin_Loot,Orjin Secretion,orjin_secretion,Material,24%,1,1,,No,0
+Shale Orjin,4 / 5,36,"Breach flats, Dry falls ridge, Mill country, North watch, Orchard steppe, Vault ridges",Shale_Orjin_Loot,Mistcaller's Drape,cloak_mistcallers_drape,Equipment,7%,1,1,,No,0
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Sunscale Orjin Scale,sunscale_orjin_scale,Material,65%,1,2,,No,0
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Orjin Meat,orjin_meat,Material,75%,1,2,,No,0
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Stillwater Breeches,stillwater_breeches,Equipment,1.15%,1,1,,No,0
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Thunderhide Grips,thunderhide_grips,Equipment,0.85%,1,1,,No,5
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Wayfarer's Hauberk,wayfarers_hauberk,Equipment,1.45%,1,1,,No,0
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Stormglass Tunic,stormglass_tunic,Equipment,0.6%,1,1,,No,10
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Shed Sunscale Skin,shed_sunscale_skin,Trash,24%,1,1,,No,0
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Orjin Secretion,orjin_secretion,Material,29%,1,1,,No,0
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Golden Sap,golden_sap,Material,18%,1,1,,No,0
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Sunscale Shroud,cloak_sunscale_shroud,Equipment,3.5%,1,1,,No,10
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Reedcutter Falchion,reedcutter_falchion,Equipment,1.5%,1,1,,No,17
+Sunscale Orjin,7 / 8 / 9,22,"Dry falls ridge, Furnace scrub, Redwater range, Tusk plains",SunscaleOrjin_Trash_Loot,Sunscale Crook,sunscale_crook,Equipment,1.5%,1,1,,No,17
+Thistle Boar,2 / 3,22,"Hide meadows, Rune foothills, South meadows",Boar_Trash_Loot,Cracked Tusk,cracked_tusk,Trash,40%,1,1,,No,0
+Thistle Boar,2 / 3,22,"Hide meadows, Rune foothills, South meadows",Boar_Trash_Loot,Boar Meat,boar_meat,Material,75%,1,2,,No,0
+Thistle Boar,2 / 3,22,"Hide meadows, Rune foothills, South meadows",Boar_Trash_Loot,Hearthspark Cuffs,hearthspark_cuffs,Equipment,1.3%,1,1,,No,0
+Thistle Boar,2 / 3,22,"Hide meadows, Rune foothills, South meadows",Boar_Trash_Loot,Thornstep Boots,thornstep_boots,Equipment,1.4%,1,1,,No,0
+Thistle Boar,2 / 3,22,"Hide meadows, Rune foothills, South meadows",Boar_Trash_Loot,Stiff Bristles,stiff_bristles,Trash,41%,1,1,,No,0
+Thistle Boar,2 / 3,22,"Hide meadows, Rune foothills, South meadows",Boar_Trash_Loot,Wild Tallow,wild_tallow,Material,30%,1,1,,No,0
+Thistle Boar,2 / 3,22,"Hide meadows, Rune foothills, South meadows",Boar_Trash_Loot,Boarhide Cape,cloak_boarhide_cape,Equipment,8%,1,1,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Clouded Trog Eye,clouded_trog_eye,Trash,45%,1,1,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Wolf Meat,wolf_meat,Material,55%,1,2,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Tribal Seer's Vestments,tribal_seers_vestments,Equipment,5%,1,1,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Tribal Seer's Legwraps,tribal_seers_legwraps,Equipment,2%,1,1,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Mender's Slippers,menders_slippers,Equipment,0.9%,1,1,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Cracked Stone Idol,cracked_stone_idol,Trash,28%,1,1,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Frostvein Shard,frostvein_shard,Material,30%,1,1,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Dusknut Wand,dusknut_wand,Equipment,8%,1,1,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Springwater Drape,cloak_springwater_drape,Equipment,5%,1,1,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Highland Linen,highland_linen,Material,30%,1,2,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Cavern Divining Rod,cavern_divining_rod,Equipment,1.5%,1,1,,No,0
+Trog Caster,5,11,Breach,Trog_Trash_Loot,Cartside Shield,cartside_shield,Equipment,1.5%,1,1,,No,0

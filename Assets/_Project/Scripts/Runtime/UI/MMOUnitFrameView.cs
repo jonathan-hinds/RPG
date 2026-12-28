@@ -119,8 +119,10 @@ namespace RPGClone.UI
             boundCharacter = character;
             boundBuffController = null;
 
-            SubscribeToBoundCharacter();
+            // Party frames are instantiated inactive. Bind after Refresh activates
+            // the view so both resource meters can follow the first update.
             Refresh();
+            SubscribeToBoundCharacter();
         }
 
         public void Clear()
@@ -193,6 +195,7 @@ namespace RPGClone.UI
             boundCharacter.Changed += OnCharacterChanged;
             boundCharacter.Health.Changed += OnBoundResourceChanged;
             boundCharacter.Mana.Changed += OnBoundResourceChanged;
+            boundCharacter.Rage.Meter.Changed += OnBoundResourceChanged;
             // Many enemies acquire a controller only when the first effect lands.
             if (boundCharacter.TryGetComponent(out MMOCharacterBuffController controller))
             {
@@ -217,6 +220,7 @@ namespace RPGClone.UI
             boundCharacter.Changed -= OnCharacterChanged;
             boundCharacter.Health.Changed -= OnBoundResourceChanged;
             boundCharacter.Mana.Changed -= OnBoundResourceChanged;
+            boundCharacter.Rage.Meter.Changed -= OnBoundResourceChanged;
             boundCharacter.BuffControllerReady -= OnBuffControllerReady;
             if (boundBuffController != null)
             {
@@ -438,7 +442,11 @@ namespace RPGClone.UI
             portraitInitialText.color = resolvedTheme != null ? resolvedTheme.TextColor : Color.white;
 
             RefreshResource(boundCharacter.Health, healthFill, healthText, healthBar, true);
-            RefreshResource(boundCharacter.Mana, manaFill, manaText, manaBar, false);
+            bool warrior = boundCharacter.UsesRage;
+            manaFill.color = warrior ? new Color(.82f, .09f, .065f) :
+                resolvedTheme ? resolvedTheme.ManaColor : new Color(.07f, .28f, .76f);
+            RefreshResource(warrior ? boundCharacter.Rage.Meter : boundCharacter.Mana,
+                manaFill, manaText, manaBar, false);
             RefreshBuffs();
         }
 

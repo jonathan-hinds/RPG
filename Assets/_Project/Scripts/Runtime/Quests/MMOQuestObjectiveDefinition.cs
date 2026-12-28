@@ -50,6 +50,35 @@ namespace RPGClone.Quests
         public bool IsScopedKill => eligibleSpawnIds != null && eligibleSpawnIds.Count > 0;
         public bool IncludesSpawn(string spawnId) => IsScopedKill && eligibleSpawnIds.Contains(spawnId);
 
+        public bool MatchesCreature(MMOEnemyDefinition candidate, string creatureId, string spawnId)
+        {
+            // Patrols can include several species or only part of a pack.
+            if (IsScopedKill) return IncludesSpawn(spawnId);
+            if (requiredCreature != null) return requiredCreature.SharesPopulation(candidate);
+            return !string.IsNullOrWhiteSpace(requiredCreatureId)
+                && (requiredCreatureId == creatureId || (candidate != null && requiredCreatureId == candidate.name));
+        }
+
+        public bool MatchesLootSource(MMOEnemyController enemy, MMOQuestDefinition quest)
+        {
+            if (requiredItem == null || !string.IsNullOrWhiteSpace(requiredWorldObjectId)
+                || enemy == null || enemy.Definition == null || enemy.Definition.LootTable == null)
+                return false;
+
+            if ((IsScopedKill || requiredCreature != null || !string.IsNullOrWhiteSpace(requiredCreatureId))
+                && !MatchesCreature(enemy.Definition, enemy.name, enemy.SpawnId))
+                return false;
+
+            foreach (var entry in enemy.Definition.LootTable.Entries)
+            {
+                if (entry != null && entry.Item == requiredItem && entry.DropChance > 0f
+                    && entry.IncludesLevel(enemy.Definition.Level)
+                    && (entry.RequiredQuest == null || entry.RequiredQuest == quest))
+                    return true;
+            }
+            return false;
+        }
+
         public void ConfigureTargets(MMOQuestTargetRule rule, IEnumerable<MMOQuestTarget> sites,
             MMOQuestPartyCreditBehavior party = MMOQuestPartyCreditBehavior.ActorOnly)
         {

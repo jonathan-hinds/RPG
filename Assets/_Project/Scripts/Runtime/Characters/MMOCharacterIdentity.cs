@@ -39,6 +39,10 @@ namespace RPGClone.Characters
         public MMOCharacterStats Stats => stats;
         public MMOCharacterResource Health => health;
         public MMOCharacterResource Mana => mana;
+        public bool UsesRage => faction == MMOEntityFaction.Player &&
+            TryGetComponent(out MMOCharacterCustomization character) && character.CharacterClass == MMOPlayableClass.Warrior;
+        public MMOWarriorRage Rage { get; } = new();
+
 
         private void OnEnable()
         {

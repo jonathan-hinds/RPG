@@ -33,7 +33,7 @@ MonoBehaviour:
     dropChance: 0.01
     minQuantity: 1
     maxQuantity: 1
-    minEnemyLevel: 9
+    minEnemyLevel: 0
     maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0
@@ -53,19 +53,11 @@ MonoBehaviour:
     maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0
-  - item: {fileID: 11400000, guid: 62c1b86a21c212b4b8bd23b2a6ed711c, type: 2}
-    dropChance: 0.0125
-    minQuantity: 1
-    maxQuantity: 1
-    minEnemyLevel: 0
-    maxEnemyLevel: 8
-    requiredQuest: {fileID: 0}
-    onlyDropWhileQuestNeedsItem: 0
   - item: {fileID: 11400000, guid: 24f738b5e38a5344ca22275dca484be3, type: 2}
     dropChance: 0.009
     minQuantity: 1
     maxQuantity: 1
-    minEnemyLevel: 9
+    minEnemyLevel: 0
     maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0
@@ -117,35 +109,19 @@ MonoBehaviour:
     maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0
-  - item: {fileID: 11400000, guid: ee4ac28233abe674faa0f7d67733053b, type: 2}
-    dropChance: 0.015
-    minQuantity: 1
-    maxQuantity: 1
-    minEnemyLevel: 8
-    maxEnemyLevel: 8
-    requiredQuest: {fileID: 0}
-    onlyDropWhileQuestNeedsItem: 0
   - item: {fileID: 11400000, guid: c668b4166910f024b9764cc445515303, type: 2}
     dropChance: 0.015
     minQuantity: 1
     maxQuantity: 1
-    minEnemyLevel: 9
-    maxEnemyLevel: 9
-    requiredQuest: {fileID: 0}
-    onlyDropWhileQuestNeedsItem: 0
-  - item: {fileID: 11400000, guid: 66f1b8999cad9234c84a89a9e9115aca, type: 2}
-    dropChance: 0.02
-    minQuantity: 1
-    maxQuantity: 1
-    minEnemyLevel: 10
-    maxEnemyLevel: 10
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0
   - item: {fileID: 11400000, guid: 65eaea98bfd2cd4488ca8759c39667b3, type: 2}
     dropChance: 0.015
     minQuantity: 1
     maxQuantity: 1
-    minEnemyLevel: 9
-    maxEnemyLevel: 9
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
     requiredQuest: {fileID: 0}
     onlyDropWhileQuestNeedsItem: 0

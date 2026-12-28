@@ -46,10 +46,21 @@ namespace RPGClone.EditorTests
             }
         }
 
-        [TestCase(MMOPlayableClass.Warrior, 4, 50, 190)]
-        [TestCase(MMOPlayableClass.Warrior, 11, 85, 400)]
-        [TestCase(MMOPlayableClass.Shaman, 4, 42, 155)]
-        [TestCase(MMOPlayableClass.Shaman, 11, 63, 295)]
+        [TestCase(MMOPlayableClass.Warrior, 3, 120, 3.5f)]
+        [TestCase(MMOPlayableClass.Warrior, 10, 250, 5.95f)]
+        [TestCase(MMOPlayableClass.Shaman, 10, 235, 5.32f)]
+        [TestCase(MMOPlayableClass.Mage, 10, 190, 4.69f)]
+        public void HealthAndNaturalRecoveryFollowClassGrowth(MMOPlayableClass job, int level, int health, float rate)
+        {
+            Level(job, level);
+            Assert.AreEqual(health, identity.Health.MaxValue);
+            Assert.AreEqual(rate, identity.Stats.HealthRegenPerSecond, .001f);
+        }
+
+        [TestCase(MMOPlayableClass.Warrior, 4, 50, 140)]
+        [TestCase(MMOPlayableClass.Warrior, 11, 85, 270)]
+        [TestCase(MMOPlayableClass.Shaman, 4, 42, 135)]
+        [TestCase(MMOPlayableClass.Shaman, 11, 63, 255)]
         public void OffensiveGrowthPreservesHealth(MMOPlayableClass job, int level, int ap, int hp)
         {
             Level(job, level);
@@ -81,9 +92,9 @@ namespace RPGClone.EditorTests
             actor.AddComponent<MMOWeaponSkillController>().SetSkillToCap(MMOWeaponType.TwoHandMace);
         }
 
-        [TestCase(6, 10, 3.5f, 18, 23, 40)]
-        [TestCase(12, 18, 3.5f, 24, 31, 48)]
-        [TestCase(8, 16, 2.8f, 24, 31, 48)]
+        [TestCase(6, 10, 3.5f, 17, 22, 25)]
+        [TestCase(12, 18, 3.5f, 21, 28, 29)]
+        [TestCase(8, 16, 2.8f, 21, 28, 29)]
         public void BashRanksAndBleedUseListedDpsAndPreviewMatches(float min, float max, float speed, int firstRank, int bash, int bleed)
         {
             Level(MMOPlayableClass.Warrior, 11);

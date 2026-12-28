@@ -77,7 +77,23 @@ namespace RPGClone.Characters
         public float MeleeRange => meleeRange;
         public int MaxHealthBonus => Stamina * HealthPerStamina;
         public int MaxManaBonus => Intellect * ManaPerIntellect;
-        public float HealthRegenPerSecond => Spirit * HealthRegenPerSpiritPerSecond * Mathf.Max(0.1f, runtimeHealthRegenMultiplier);
+        // Caster profiles gain two or three Spirit per level for mana recovery.
+        // Keep the starter rate, but do not give every point the Warrior health return.
+        public float HealthRegenPerSecond
+        {
+            get
+            {
+                float rate = derivedStatClass switch
+                {
+                    MMOPlayableClass.Mage => .07f,
+                    MMOPlayableClass.Shaman => .14f,
+                    _ => HealthRegenPerSpiritPerSecond
+                };
+                int starter = Mathf.Min(8, Spirit);
+                return (starter * HealthRegenPerSpiritPerSecond + (Spirit - starter) * rate)
+                    * Mathf.Max(.1f, runtimeHealthRegenMultiplier);
+            }
+        }
         public float ManaRegenPerSecond => (Spirit * ManaRegenPerSpiritPerSecond + Intellect * 0.03f) * Mathf.Max(0.1f, runtimeManaRegenMultiplier);
         public float MovementSpeedMultiplier => Mathf.Max(0.1f, runtimeMovementSpeedMultiplier * (1f + bonusMovement + enchantMovement * .01f));
         public float CriticalStrikeChance => Mathf.Clamp(

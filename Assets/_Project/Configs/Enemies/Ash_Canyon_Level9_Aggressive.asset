@@ -31,8 +31,9 @@ MonoBehaviour:
   chaseSpeed: 8.285714
   stoppingDistance: 2.4
   experienceReward: 90
-  lootTable: {fileID: 11400000, guid: 438cb622699f03141a92335afec36bec, type: 2}
+  lootTable: {fileID: 11400000, guid: e2dc2bbcbeee47a8a1149f7d5c4d9a2e, type: 2}
   lootedCorpseDespawnSeconds: 2.5
   emptyCorpseDespawnSeconds: 6
   unlootedCorpseDespawnSeconds: 120
   respawnSeconds: 300
+  populationId: furnace_stalker

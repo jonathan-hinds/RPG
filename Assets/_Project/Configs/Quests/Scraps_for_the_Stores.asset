@@ -19,20 +19,20 @@ MonoBehaviour:
   offeredByNpcId: scout_gorrek
   turnedInToNpcId: scout_gorrek
   prerequisiteQuests: []
-  offerText: The camp eats through supplies faster than we can count them. The bristlebacks
-    tear up good hides and leave them to rot. Bring me pelts before the quartermaster
+  offerText: The camp eats through supplies faster than we can count them. The Briar Wolves
+    around Oathfire shed their winter coats in clumps. Bring me pelts before the quartermaster
     starts using tent cloth for bandages.
   progressText: The stores still look thin.
   completionText: Good. Rough work, but it keeps the camp moving.
-  objectiveSummary: Collect 5 Matted Pelts.
+  objectiveSummary: Collect 5 Matted Pelts from Briar Wolves near Oathfire.
   objectives:
   - objectiveId: pelts
     objectiveType: 1
-    summary: Matted Pelts
+    summary: Matted Pelts from Briar Wolves
     requiredCount: 5
     requiredItem: {fileID: 11400000, guid: e2bc1e4ebc2b53b4b8c2f88b53ac3ddf, type: 2}
     usableItem: {fileID: 0}
-    requiredCreature: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 773c66a658830684e997faeb51c21d0e, type: 2}
     requiredCreatureId: 
     requiredWorldObjectId: 
     requiredNpcId: 

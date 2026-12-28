@@ -1,0 +1,15 @@
+warriorLevel,population,enemyLevel,upgrades,burst,p48_HP,p48_regen,p48_first,p48_cost,p48_win,p48_kills,p48_clears,p48_hpLeft,p48_recovered,p48_hits,p49_HP,p49_regen,p49_first,p49_cost,p49_win,p49_kills,p49_clears,p49_hpLeft,p49_recovered,p49_hits
+2,Briar Wolf,2,starter,False,130,3.15,10.3,18.9,128,6.00,128,76.5,61.5,22.9,110,3.15,10.1,18.9,128,5.99,127,54.8,61.8,23.0
+3,Briar Wolf,3,cleavers_stone_maul,False,160,3.50,8.9,21.0,128,6.00,128,94.8,68.8,21.6,120,3.50,10.1,24.1,128,5.91,120,36.1,69.4,24.8
+3,Thistle Boar,3,cleavers_stone_maul,False,160,3.50,10.0,24.3,128,6.00,128,69.0,69.2,25.7,120,3.50,11.3,26.9,128,5.63,97,18.4,67.9,27.1
+3,Bristleback,3,starter,False,160,3.50,11.1,22.0,128,6.00,128,85.0,69.6,24.4,120,3.50,12.8,25.3,128,5.91,118,33.3,69.6,26.2
+3,Bristleback,3,cleavers_stone_maul,False,160,3.50,9.2,17.4,128,6.00,128,114.8,66.6,18.0,120,3.50,10.9,21.8,128,5.98,127,58.1,68.8,21.1
+3,Bristleback,3,cleavers_stone_maul,True,160,3.50,6.5,13.6,128,6.00,128,119.0,65.0,17.1,120,3.50,8.1,17.2,128,6.00,128,64.0,68.2,20.0
+3,Bristleback,3,cleavers_stone_maul tollgate_gauntlets cloak_boarhide_cape,False,190,3.50,9.2,16.3,128,6.00,128,150.7,65.8,18.0,150,3.50,10.6,19.4,128,6.00,128,96.6,68.6,21.0
+4,Bristleback,3,cleavers_stone_maul,False,190,3.85,8.1,14.7,128,6.00,128,155.8,69.0,16.9,140,3.85,9.7,18.7,128,6.00,128,91.5,73.7,19.8
+4,Orjin,4,cleavers_stone_maul,False,190,3.85,10.8,36.1,128,5.77,103,29.9,75.4,26.1,140,3.85,13.3,44.7,128,3.64,7,0.6,54.6,21.7
+5,Orjin,5,tusknotch_saber cartside_shield ashguard_vest_mail,False,230,4.20,9.5,29.1,128,6.00,128,149.4,82.6,16.0,170,4.20,11.6,39.6,128,5.55,87,18.3,80.8,22.9
+5,Orchard Ogre,5,cleavers_stone_maul,False,220,4.20,14.2,62.9,128,4.09,10,2.0,66.8,17.4,160,4.20,16.8,79.3,128,1.88,0,0.0,30.9,12.0
+8,Ironhide Boar,8,quarry_sledge scaleguard_hauberk,False,330,5.25,8.6,44.8,128,6.00,128,202.6,104.1,16.4,230,5.25,10.3,56.1,128,5.58,87,26.4,102.9,22.0
+10,Furnace Stalker,10,bellfoundry_maul last_stand_hauberk,False,420,5.95,10.0,59.8,128,6.00,128,219.2,117.8,15.5,300,5.95,11.4,76.8,128,4.76,28,6.2,107.3,19.8
+10,Furnace Stalker,10,bristleback_officers_saber gatekeepers_aegis last_stand_hauberk,False,420,5.95,10.6,59.3,128,6.00,128,189.2,118.0,18.4,300,5.95,13.1,82.6,128,4.25,9,1.2,99.0,21.7

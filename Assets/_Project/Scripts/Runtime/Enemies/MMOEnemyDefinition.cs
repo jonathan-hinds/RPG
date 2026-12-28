@@ -43,6 +43,16 @@ namespace RPGClone.Enemies
         [SerializeField, Min(0f)] private float emptyCorpseDespawnSeconds = 6f;
         [SerializeField, Min(0f)] private float unlootedCorpseDespawnSeconds = 120f;
         [SerializeField, Min(0f)] private float respawnSeconds = MMOClassicRespawnDefaults.StandardOutdoorSeconds;
+        [SerializeField, Tooltip("Stable quest identity shared by the level variants of one local population.")]
+        private string populationId;
+
+        public string PopulationId => populationId;
+
+        public bool SharesPopulation(MMOEnemyDefinition other)
+        {
+            return other != null && (this == other ||
+                (!string.IsNullOrWhiteSpace(populationId) && populationId == other.populationId));
+        }
 
         public MMOCharacterProfile CharacterProfile => characterProfile;
         public MMOEnemyDisposition Disposition => disposition;
