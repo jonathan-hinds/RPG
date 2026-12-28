@@ -25,7 +25,7 @@ namespace RPGClone.UI
             }
 
             theme ??= MMOTooltipTheme.LoadDefault();
-            MMOTooltipContent content = new(item.DisplayName, GetQualityColor(item.Quality));
+            MMOTooltipContent content = new(item.DisplayName, MMOItemIconView.GetItemColor(item));
 
             if (item.IsEquipment)
             {
@@ -574,18 +574,6 @@ namespace RPGClone.UI
             }
 
             return $"{seconds:0.#} sec";
-        }
-
-        private static Color GetQualityColor(MMOItemQuality quality)
-        {
-            return quality switch
-            {
-                MMOItemQuality.Common => Color.white,
-                MMOItemQuality.Uncommon => new Color(0.12f, 1f, 0f, 1f),
-                MMOItemQuality.Rare => new Color(0f, 0.44f, 0.87f, 1f),
-                MMOItemQuality.Epic => new Color(0.64f, 0.21f, 0.93f, 1f),
-                _ => new Color(0.62f, 0.62f, 0.62f, 1f)
-            };
         }
     }
 }

@@ -143,8 +143,12 @@ namespace RPGClone.UI
                 icon.sprite = recipe.Icon;
                 Place(icon.rectTransform, 2, 1, 20, 20);
                 if (MMOWindowStyle.Active) Place(icon.rectTransform, 5, 3, 21, 21);
-                Label(button.transform, recipe.Targeted && !recipe.Disenchant ? recipe.effectText : recipe.Title, 30, 0, 278, 22, color);
-                if (!recipe.Disenchant) Label(button.transform, $"[{count}]", 308, 0, 80, 22, count > 0 ? Color.white : Color.gray, TextAnchor.MiddleRight);
+                bool gear = recipe.output && recipe.output.IsEquipment;
+                Color titleColor = gear ? MMOItemIconView.GetItemColor(recipe.output) : color;
+                if (gear) MMOHudStyle.Draw(icon.transform, MMOHudGraphic.Shape.Outline).color = titleColor;
+                Label(button.transform, recipe.Targeted && !recipe.Disenchant ? recipe.effectText : recipe.Title, 30, 0, 278, 22, titleColor);
+                if (!recipe.Disenchant) Label(button.transform, $"[{count}]", 308, 0, 80, 22,
+                    count == 0 ? Color.gray : gear ? color : Color.white, TextAnchor.MiddleRight);
                 if (recipe.output) MMOItemTooltipTrigger.Bind(button.gameObject, recipe.output);
             }
 
@@ -161,7 +165,8 @@ namespace RPGClone.UI
             }
             var item = selection.output;
             Icon(item, 6, 268, 42);
-            Label(content, $"{item.DisplayName}   •   {selection.seconds:0.#} sec", 56, 266, 344, 22, MMONpcWindowFrame.TitleColor);
+            Label(content, $"{item.DisplayName}   •   {selection.seconds:0.#} sec", 56, 266, 344, 22,
+                item.IsEquipment ? MMOItemIconView.GetItemColor(item) : MMONpcWindowFrame.TitleColor);
             string summary = MMOEnchanting.IsImprint(item) ? "Rebuild an imprint from residue. No skill gain." :
                 item.IsEquipment ? $"Level {item.RequiredLevel}   •   {item.ArmorWeight}   •   {selection.category}" :
                 item.ItemType == MMOItemType.Material ? item.Description :

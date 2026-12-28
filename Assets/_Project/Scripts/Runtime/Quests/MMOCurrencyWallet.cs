@@ -8,6 +8,7 @@ namespace RPGClone.Quests
         [SerializeField, Min(0)] private int copper;
 
         public event Action<MMOCurrencyWallet> Changed;
+        public event Action<int> CopperReceived;
         public int Copper => Mathf.Max(0, copper);
 
         public void AddCopper(int amount)
@@ -19,6 +20,7 @@ namespace RPGClone.Quests
             }
 
             copper += amount;
+            CopperReceived?.Invoke(amount);
             Changed?.Invoke(this);
         }
 
@@ -53,12 +55,12 @@ namespace RPGClone.Quests
             return true;
         }
 
-        public static string FormatCopper(int copperAmount)
+        public static string FormatCopper(long copperAmount)
         {
-            int safeCopper = Mathf.Max(0, copperAmount);
-            int gold = safeCopper / 10000;
-            int silver = safeCopper % 10000 / 100;
-            int copperOnly = safeCopper % 100;
+            long safeCopper = Math.Max(0, copperAmount);
+            long gold = safeCopper / 10000;
+            long silver = safeCopper % 10000 / 100;
+            long copperOnly = safeCopper % 100;
             if (gold > 0)
             {
                 return $"{gold}g {silver}s {copperOnly}c";

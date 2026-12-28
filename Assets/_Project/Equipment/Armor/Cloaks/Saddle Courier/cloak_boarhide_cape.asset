@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Boarhide Cape
   description: 
   itemType: 3
-  quality: 1
+  quality: 2
   icon: {fileID: 21300000, guid: 7ec325135ed5e91408529cd87e765b1e, type: 3}
   maxStackSize: 1
   vendorValueCopper: 18

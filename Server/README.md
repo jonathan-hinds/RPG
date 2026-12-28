@@ -1,6 +1,16 @@
 # Dedicated realm operations and acceptance
 
-**Active release** is Razorcrag Highlands, `dedicated-20261228-guard51`, game protocol 51. Use the revised [Windows client](../Builds/Guard51Together/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Guard51Together/RPG-Clone-Windows-2026-12-28-Guard51Together.zip). [Protective Stance and Guardian abilities](../Docs/Warrior-guard.md) covers training, PvP damage, threat and connected tests. Player snapshots now carry the stance switch lock and the Shield Reprisal window.
+**Active release** is Razorcrag Highlands, `dedicated-20261228-portraits51`, game protocol 51. Use the corrected [Windows client](../Builds/Portraits51Fix/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Portraits51Fix/RPG-Clone-Windows-2026-12-28-Portraits51Fix.zip). This build includes live unit portraits, [character statistics](../Docs/Character-statistics.md), and the local item quality, slot and tooltip changes. The portraits draw the visible models on the client using the world pixelation effect. They add no network messages.
+
+Portraits51Fix follows the animated head bone even when equipped armor includes its own skeleton. The revised client passed 67 focused tests, including a regression with Wolfpelt Treads. The packed assets are unchanged and 2,000 methods across 67 classes matched the deployed server. The fix required no realm restart.
+
+Both strict builds passed. The client and server matched across 2,020 methods in 68 classes and both content exports. All 66 focused Unity checks and 20 backend tests passed. The separate legacy Valley scene test failed on a missing lodge prefab. Only Highlands is packaged for gameplay. The live checks verified both services, login enforcement, mail authorization, SQLite integrity and 732 of 732 navigation agents. Authenticated multiplayer play was not tested.
+
+The empty-realm switch verified `/var/backups/rpg-clone/portraits51-switch-20261228T163829Z/20261228T163829Z.sqlite`. The previous release is Guard 51. Before rolling back, preserve character statistics added since deployment. The older server can discard those fields when it saves a character. With an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261228-portraits51/Api/switch_portraits51.sh rollback` reactivates Guard 51 with the live database.
+
+### Previous Guard 51 deployment
+
+The previous release was `dedicated-20261228-guard51`, game protocol 51. Use its [Windows client](../Builds/Guard51Together/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Guard51Together/RPG-Clone-Windows-2026-12-28-Guard51Together.zip). [Protective Stance and Guardian abilities](../Docs/Warrior-guard.md) covers training, PvP damage, threat and connected tests. Player snapshots now carry the stance switch lock and the Shield Reprisal window.
 
 The Guard51Together client starts [Challenge](../Docs/SpellVFX.md#guardian-abilities) on the Warrior and target together. Both show red light and steam for three seconds. Four half-sized red exclamation marks appear 140 ms apart around the Warrior's head. The ring rotates at 450 degrees per second and disappears 1.064 seconds after the cast. The change preserves Shield Reprisal and all combat timing. The dedicated server is unchanged. The revised Windows build matched 1,841 methods across 59 classes and both content exports against Guard 51. The comparison covers gameplay and networking. Separate client checks verified the mark count, rotation speed, stagger, lifetime and simultaneous start. The packaged Unity assets match the audited Guard51Orbit client.
 

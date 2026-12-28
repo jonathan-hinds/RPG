@@ -58,6 +58,7 @@ namespace RPGClone.UI
         private Text centerText;
         private Text cooldownText;
         private MMOHudGraphic hudOutline;
+        private MMOHudGraphic innerOutline;
         private static Sprite sweepSprite;
 
         private MMOSlotPresentation presentation;
@@ -281,12 +282,12 @@ namespace RPGClone.UI
             emptyBackground = EnsureImage("Empty Background", MMOSlotSkin.SlotBackground, out bool createdEmptyBackground);
             categorySilhouette = EnsureImage("Category Silhouette", MMOSlotSkin.DefaultCategorySilhouette, out bool createdCategorySilhouette);
             icon = EnsureImage("Primary Icon", null, out bool createdIcon);
-            borderTint = EnsureImage("Border Tint", MMOSlotSkin.BorderTintMask, out _);
             cooldown = EnsureImage("Cooldown Sweep", null, out bool createdCooldown);
             disabledOverlay = EnsureImage("Disabled Overlay", MMOSlotSkin.DisabledOverlay, out bool createdDisabledOverlay);
             unavailableOverlay = EnsureImage("Unavailable Overlay", MMOSlotSkin.UnavailableOverlay, out bool createdUnavailableOverlay);
             attentionOverlay = EnsureImage("Attention Overlay", MMOSlotSkin.AttentionOverlay, out bool createdAttentionOverlay);
             normalFrame = EnsureImage("Normal Frame", MMOSlotSkin.NormalFrame, out bool createdNormalFrame);
+            borderTint = EnsureImage("Border Tint", MMOSlotSkin.BorderTintMask, out _);
             hoverFrame = EnsureImage("Hover Frame", MMOSlotSkin.HoverFrame, out bool createdHoverFrame);
             pressedFrame = EnsureImage("Pressed Frame", MMOSlotSkin.PressedFrame, out bool createdPressedFrame);
             selectedFrame = EnsureImage("Selected Frame", MMOSlotSkin.SelectedFrame, out bool createdSelectedFrame);
@@ -486,9 +487,7 @@ namespace RPGClone.UI
             cooldownText.text = presentation.CooldownText ?? string.Empty;
             cooldownText.gameObject.SetActive(coolingDown && !string.IsNullOrWhiteSpace(cooldownText.text));
 
-            Color qualityTint = presentation.BorderTint;
-            qualityTint.a *= 0.72f;
-            borderTint.color = qualityTint;
+            borderTint.color = presentation.BorderTint;
             disabledOverlay.gameObject.SetActive(presentation.Disabled);
             unavailableOverlay.gameObject.SetActive(!presentation.Disabled && (!presentation.Usable || !presentation.InRange));
             attentionOverlay.gameObject.SetActive(presentation.Attention && !presentation.ProcGlow);
@@ -557,7 +556,20 @@ namespace RPGClone.UI
             activeFrame.gameObject.SetActive(showActive);
             validDropFrame.gameObject.SetActive(showValidDrop);
             invalidDropFrame.gameObject.SetActive(showInvalidDrop);
-            borderTint.gameObject.SetActive(presentation.BorderTint.a > 0.001f && !hasSemanticState);
+            // Keep the item rim inside the interaction frame while hovering, selecting or dragging.
+            bool hasBorder = presentation.BorderTint.a > 0.001f;
+            borderTint.gameObject.SetActive(hasBorder);
+            bool showInner = hasBorder && hasSemanticState;
+            if (showInner && innerOutline == null)
+            {
+                innerOutline = MMOHudStyle.Draw(borderTint.transform, MMOHudGraphic.Shape.Outline);
+                SetInset(innerOutline.rectTransform, 3f);
+            }
+            if (innerOutline != null)
+            {
+                innerOutline.color = borderTint.color;
+                innerOutline.enabled = showInner;
+            }
             if (hudOutline != null)
             {
                 Color rim = showInvalidDrop ? invalidDropFrame.color

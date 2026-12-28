@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Wolfpelt Treads
   description: Quiet leather boots for stalking dangerous ground.
   itemType: 3
-  quality: 1
+  quality: 2
   icon: {fileID: 21300000, guid: 82adab4709f4d2744bdf36dad94ef402, type: 3}
   maxStackSize: 1
   vendorValueCopper: 21

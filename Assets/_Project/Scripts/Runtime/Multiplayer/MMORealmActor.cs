@@ -118,6 +118,7 @@ namespace RPGClone.Multiplayer
 
         public MMORealmMail Mail { get; } = new();
         public Inventory.MMOBank Bank { get; private set; }
+        public MMOStatisticsTracker Statistics { get; private set; }
 
         public void Initialize(ulong clientId, MMORealmAdmission admission, Vector3 spawn)
         {
@@ -134,6 +135,8 @@ namespace RPGClone.Multiplayer
             // Public participant snapshots must never contain the contents of the vault.
             admission.characterData.bank = null;
             persistence.ApplyRealmState(admission.characterData, true);
+            Statistics = new MMOStatisticsTracker(admission.characterData.statistics, combatant,
+                GetComponent<Quests.MMOCurrencyWallet>(), Time.unscaledTimeAsDouble);
             identity.Rage.Reset();
             if (buffs && admission.characterData.brews != null)
             {
@@ -155,11 +158,16 @@ namespace RPGClone.Multiplayer
             if (!TryGetComponent(out MMOSharedSessionReplicator _)) gameObject.AddComponent<MMOSharedSessionReplicator>();
         }
 
+        // Final checkpoints may wait for an earlier save to finish after disconnect.
+        private void OnDisable() => Statistics?.Stop(Time.unscaledTimeAsDouble);
+
         // Only realm checkpoints use wall time. Clients receive durations with the activity sequence.
-        public MMOCharacterSaveData Capture()
+        public MMORealmCharacterData Capture()
         {
-            var data = persistence.CaptureCurrentCharacterData();
+            var data = new MMORealmCharacterData();
+            persistence.Capture(data);
             data.bank = Bank.Capture();
+            data.statistics = Statistics.Capture(Time.unscaledTimeAsDouble);
             data.brews = buffs ? buffs.CaptureBrews() : null;
             data.brewSavedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             return data;
@@ -223,6 +231,8 @@ namespace RPGClone.Multiplayer
                 if (combatant.IsAlive && TryGetComponent(out RPGClone.Quests.MMOQuestLog quests))
                     quests.CheckDiscoveries(transform.position);
                 PublishCharacter();
+                if (Statistics.TryPublish(Time.unscaledTimeAsDouble, out var totals))
+                    MMORealmMessages.SendStatistics(ClientId, totals);
             }
             if (Time.unscaledTime >= nextRuntime)
             {

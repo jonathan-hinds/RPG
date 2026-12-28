@@ -16,7 +16,7 @@ namespace RPGClone.CharacterSelection
     }
 
     [Serializable]
-    public sealed class MMOCharacterSaveData
+    public class MMOCharacterSaveData
     {
         public string characterId;
         public string accountId;

@@ -25,7 +25,7 @@ namespace RPGClone.UI
                 secondaryText: secondaryText,
                 centerText: item.Icon == null ? MMOItemIconView.GetFallbackLabel(item) : null,
                 iconTint: MMOItemIconView.GetIconTint(item),
-                borderTint: MMOItemIconView.GetQualityTextColor(item.Quality),
+                borderTint: MMOItemIconView.GetItemColor(item),
                 selected: selected,
                 disabled: disabled,
                 usable: !restricted);

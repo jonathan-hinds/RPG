@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Bonebreaker Hauberk
   description: A compact mail hauberk reinforced for close fighting.
   itemType: 3
-  quality: 1
+  quality: 2
   icon: {fileID: 21300000, guid: 62f33d6b8346cad4c933c63f7546c0d1, type: 3}
   maxStackSize: 1
   vendorValueCopper: 42

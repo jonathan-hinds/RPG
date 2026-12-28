@@ -224,6 +224,7 @@ namespace RPGClone.UI
                     {
                         var art = MMOUiFactory.CreateImage("Parcel", row, Color.white, false);
                         art.sprite = item.Icon;
+                        MMOHudStyle.Draw(art.transform, MMOHudGraphic.Shape.Outline).color = MMOItemIconView.GetItemColor(item);
                         MMOHudStyle.Place(art.transform, Vector2.up, 9, -8, 37, 37);
                     }
                 }

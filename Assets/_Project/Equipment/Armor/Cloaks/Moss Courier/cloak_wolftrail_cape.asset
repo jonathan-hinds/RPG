@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Wolftrail Cape
   description: 
   itemType: 3
-  quality: 1
+  quality: 2
   icon: {fileID: 21300000, guid: 17d53f10606a0144186cf1000a9ede1e, type: 3}
   maxStackSize: 1
   vendorValueCopper: 18

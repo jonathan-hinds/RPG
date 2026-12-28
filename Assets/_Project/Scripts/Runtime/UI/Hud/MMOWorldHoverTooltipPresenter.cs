@@ -257,11 +257,11 @@ namespace RPGClone.UI
                     }
                     else if (objective.ObjectiveType == MMOQuestObjectiveType.CollectQuestItem && objective.RequiredItem == worldObject.LootItem)
                     {
-                        AppendQuestLine(builder, quest, $"Loot {objective.RequiredItem.DisplayName}: {remaining} remaining");
+                        AppendQuestLine(builder, quest, $"Loot {MMOItemIconView.RichItemName(objective.RequiredItem)}: {remaining} remaining");
                     }
                     else if (objective.ObjectiveType == MMOQuestObjectiveType.UseItemOnWorldObject)
                     {
-                        string itemName = objective.UsableItem != null ? objective.UsableItem.DisplayName : "quest item";
+                        string itemName = objective.UsableItem != null ? MMOItemIconView.RichItemName(objective.UsableItem) : "quest item";
                         AppendQuestLine(builder, quest, $"Use {itemName} here: {remaining} remaining");
                     }
                 }
@@ -328,7 +328,7 @@ namespace RPGClone.UI
                     if (IsCollectObjective(objective) && objective.MatchesLootSource(enemy, quest))
                     {
                         int remaining = objective.RequiredCount - state.GetProgress(i);
-                        AppendQuestLine(builder, quest, $"Drops {objective.RequiredItem.DisplayName}: {remaining} remaining");
+                        AppendQuestLine(builder, quest, $"Drops {MMOItemIconView.RichItemName(objective.RequiredItem)}: {remaining} remaining");
                     }
                 }
             }
@@ -373,6 +373,7 @@ namespace RPGClone.UI
                 healthText.text = $"{tooltipData.HealthCurrent}/{tooltipData.HealthMax}";
             }
 
+            questText.supportRichText = true;
             questText.text = tooltipData.QuestContext;
             questText.enabled = !string.IsNullOrWhiteSpace(tooltipData.QuestContext);
 

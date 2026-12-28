@@ -64,6 +64,64 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
+        public void Portrait_FollowsAnimatedHeadWhenBootsContainAnotherHeadBone()
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Project/Prefabs/Player/PlayerCapsule.prefab");
+            var boots = UnityEditor.AssetDatabase.LoadAssetAtPath<MMOEquipmentVisualDefinition>(
+                "Assets/_Project/Equipment/Armor/Leather/Wolfpelt Treads/EV_Wolfpelt_Treads.asset");
+            var player = Object.Instantiate(prefab);
+            objects.Add(player);
+            var animator = player.GetComponentInChildren<Animator>();
+            var expected = animator.transform.Find("root/root.x/spine_01.x/spine_02.x/neck.x/head.x");
+            Assert.That(expected, Is.Not.Null);
+            player.GetComponent<RPGClone.Player.MMOPlayerEquipmentVisuals>()
+                .SetDirectVisualDefinitions(new[] { boots });
+            Assert.That(animator.GetComponentsInChildren<Transform>().Count(t => t.name == "head.x"),
+                Is.GreaterThan(1), "The outfit must include a duplicate head bone.");
+            var type = typeof(MMOUnitFramePresenter).Assembly.GetType("RPGClone.UI.MMOUnitPortraits", true);
+            var find = type.GetMethod("FindHead", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.That(find.Invoke(null, new object[] { animator }), Is.SameAs(expected));
+        }
+
+        [Test]
+        public void SelectedPartyMember_SharesPortraitCameraAndKeepsAnimatingUntilBothFramesRelease()
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/_Project/Prefabs/Player/PlayerCapsule.prefab");
+            var model = Object.Instantiate(prefab.GetComponentInChildren<Animator>(), friend.transform);
+            var skin = model.GetComponentInChildren<SkinnedMeshRenderer>();
+            skin.updateWhenOffscreen = false;
+            var hud = Hud();
+            var presenter = hud.GetComponent<MMOUnitFramePresenter>();
+            var target = hud.GetComponentsInChildren<MMOUnitFrameView>(true)
+                .Single(view => view.FrameStyle == MMOUnitFrameStyle.Target);
+            ApplyGroup("local", "friend");
+            target.Bind(friend);
+            Lifecycle(presenter, "LateUpdate");
+
+            var selected = target.GetComponentInChildren<RawImage>();
+            var party = Frames(hud).Single().GetComponentInChildren<RawImage>();
+            Assert.That(selected.texture, Is.InstanceOf<RenderTexture>());
+            Assert.That(selected.texture, Is.SameAs(party.texture));
+            Assert.That(selected.uvRect.Overlaps(party.uvRect), Is.False);
+            Assert.That(selected.raycastTarget, Is.False);
+            Assert.That(skin.updateWhenOffscreen, Is.True);
+            Assert.That(friend.GetComponentsInChildren<Animator>().Length, Is.EqualTo(1));
+
+            friend.Health.SetCurrent(42);
+            target.Bind(friend);
+            Assert.That(target.transform.Find("Portrait Mask/Portrait Initial").GetComponent<Text>().enabled, Is.False);
+            target.Clear();
+            Lifecycle(presenter, "LateUpdate");
+            Assert.That(selected.texture, Is.Null);
+            Assert.That(skin.updateWhenOffscreen, Is.True);
+            ApplyGroup();
+            Lifecycle(presenter, "LateUpdate");
+            Assert.That(skin.updateWhenOffscreen, Is.False);
+        }
+
+        [Test]
         public void MapMarkers_TrackOnlyCurrentParty_AndDisappearOnLeave()
         {
             Assert.That(Markers(), Is.Empty);

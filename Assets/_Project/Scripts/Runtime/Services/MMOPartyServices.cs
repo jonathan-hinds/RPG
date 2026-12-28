@@ -254,6 +254,8 @@ namespace RPGClone.Services
             foreach (MMOPlayerParticipant recipient in recipients)
             {
                 bool isPartyCredit = recipient.CharacterId != sourceParticipant.CharacterId;
+                if (recipient.GameObject.TryGetComponent(out Multiplayer.MMORealmActor actor))
+                    actor.Statistics.RecordKill(!isPartyCredit);
                 var questLog = recipient.GameObject.GetComponent<MMOQuestLog>();
                 if (!questLog || !questLog.RecordCreatureKilled(enemyDefinition, creatureId, isPartyCredit, enemySpawnId))
                     continue;

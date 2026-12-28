@@ -112,7 +112,17 @@ namespace RPGClone.Inventory
         public string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
         public string Description => description;
         public MMOItemType ItemType => itemType;
-        public MMOItemQuality Quality => quality;
+
+        // Base armor, shield block and listed weapon damage are standard equipment values.
+        // Enchants can add bonuses even to otherwise plain gear.
+        public MMOItemQuality Quality => IsEquipment && (Enchantment?.magnitude > 0 || HasBonusStats(statBonuses))
+            ? MMOItemQuality.Uncommon
+            : quality;
+
+        private static bool HasBonusStats(MMOCharacterStats stats) => stats != null &&
+            (stats.Stamina > 0 || stats.Strength > 0 || stats.Agility > 0 || stats.Intellect > 0 ||
+             stats.Spirit > 0 || stats.BaseAttackPower > 0 || stats.SpellDamage > 0 || stats.HealingPower > 0);
+
         public Sprite Icon => icon;
         public int MaxStackSize => Mathf.Max(1, maxStackSize);
         public int VendorValueCopper => vendorValueCopper;
@@ -274,6 +284,8 @@ namespace RPGClone.Inventory
                 statBonuses.Configure(0, 0, 0, 0, 0, 0, 0, 0, 0f, 0f, 2f, 3f);
             }
 
+            // Keep the serialized value in sync for installers and catalog readers.
+            if (HasBonusStats(statBonuses)) quality = MMOItemQuality.Uncommon;
             weaponType = MMOWeaponType.None;
             weaponMinDamage = 0f;
             weaponMaxDamage = 0f;

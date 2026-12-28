@@ -58,6 +58,36 @@ namespace RPGClone.Tests
         }
 
         [Test]
+        public void HoverAndSelectionKeepItemBorderUntilSlotIsCleared()
+        {
+            GameObject slot = new("Item Slot", typeof(RectTransform), typeof(Image));
+            try
+            {
+                var view = MMOSlotView.Attach(slot);
+                var layers = slot.transform.Find("Slot Visual Layers");
+                var border = layers.Find("Border Tint").GetComponent<Image>();
+                view.Present(new MMOSlotPresentation(borderTint: Color.yellow));
+                view.OnPointerEnter(null);
+                Assert.IsTrue(layers.Find("Hover Frame").gameObject.activeSelf);
+                Assert.IsTrue(border.gameObject.activeSelf);
+                var inner = border.transform.Find("HUD Outline").GetComponent<Graphic>();
+                Assert.IsTrue(inner.isActiveAndEnabled);
+                Assert.AreEqual(Color.yellow, inner.color);
+
+                view.Present(new MMOSlotPresentation(borderTint: Color.green, selected: true));
+                Assert.IsTrue(layers.Find("Selected Frame").gameObject.activeSelf);
+                Assert.IsTrue(border.gameObject.activeSelf);
+                Assert.AreEqual(Color.green, inner.color);
+                view.Present(MMOSlotPresentation.Empty());
+                Assert.IsFalse(border.gameObject.activeSelf);
+            }
+            finally
+            {
+                Object.DestroyImmediate(slot);
+            }
+        }
+
+        [Test]
         public void CancelledDragDoesNotMutateInventorySource()
         {
             GameObject inventoryObject = new("Inventory");

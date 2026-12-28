@@ -18,6 +18,42 @@ namespace RPGClone.EditorTests
             "Assets/Resources/RPGClone/UI/Tooltip/TooltipPanel.png";
 
         [Test]
+        public void ItemNamesAndBordersFollowBonusStatsAndQuestType()
+        {
+            var item = ScriptableObject.CreateInstance<MMOItemDefinition>();
+            try
+            {
+                void Check(MMOItemQuality quality, Color expected)
+                {
+                    Assert.AreEqual(quality, item.Quality);
+                    Assert.AreEqual(expected, MMOTooltipContentBuilder.BuildItem(item).TitleColor);
+                    Assert.AreEqual(expected, MMOItemSlotAdapter.Present(item).BorderTint);
+                }
+
+                item.ConfigureShield("shield", "Shield", "", MMOItemQuality.Common, 30, 4, null, 1);
+                Check(MMOItemQuality.Common, Color.white);
+
+                // An existing common item can gain a bonus after initial configuration.
+                item.StatBonuses.AddValues(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, healingPowerBonus: 1);
+                Color green = MMOItemIconView.GetQualityTextColor(MMOItemQuality.Uncommon);
+                Check(MMOItemQuality.Uncommon, green);
+
+                var stats = new MMOCharacterStats();
+                stats.Configure(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, newSpellDamage: 1);
+                item.ConfigureWeapon("staff", "Staff", "", MMOItemQuality.Common, MMOWeaponType.Staff, 3, 6, 2, stats, 1);
+                Check(MMOItemQuality.Uncommon, green);
+
+                item.Configure("quest", "Quest Token", "", MMOItemType.Quest, MMOItemQuality.Common, 5, 0);
+                Check(MMOItemQuality.Common, Color.yellow);
+                Assert.That(MMOItemIconView.RichItemName(item), Does.Contain(ColorUtility.ToHtmlStringRGB(Color.yellow)));
+            }
+            finally
+            {
+                Object.DestroyImmediate(item);
+            }
+        }
+
+        [Test]
         public void AbilityTooltip_RecalculatesSpellDamageForEachCasterBuild()
         {
             GameObject firstCasterObject = new("First Mage");

@@ -40,6 +40,7 @@ namespace RPGClone.UI
             MMOHudStyle.Place(icon.transform, Vector2.up, 9, -10, 42, 42);
             current.prompt = MMOUiFactory.CreateText("Instructions", banner.transform, 14, FontStyle.Bold, TextAnchor.MiddleCenter);
             current.prompt.raycastTarget = false;
+            current.prompt.supportRichText = true;
             current.prompt.color = MMOHudStyle.Gold;
             MMOWindowStyle.Insets(current.prompt.rectTransform, 55, 3, 6, 3);
             current.prompt.text = recipe.Disenchant
@@ -101,7 +102,7 @@ namespace RPGClone.UI
             {
                 replacementIndex = index;
                 replacementId = item.ItemId;
-                prompt.text = $"Replace {item.Enchantment.effectText} with {recipe.effectText}?\nRight-click {item.DisplayName} again to confirm.";
+                prompt.text = $"Replace {item.Enchantment.effectText} with {recipe.effectText}?\nRight-click {MMOItemIconView.RichItemName(item)} again to confirm.";
                 return;
             }
             if (MMORealmCommands.Send("craft.start", MMOProfession.Enchanting.id, 1, index, item.ItemId, recipe.Id, true))

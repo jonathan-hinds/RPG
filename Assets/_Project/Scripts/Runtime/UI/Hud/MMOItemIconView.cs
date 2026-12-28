@@ -66,6 +66,12 @@ namespace RPGClone.UI
                 || identity != null && identity.Level < item.RequiredLevel;
         }
 
+        public static Color GetItemColor(MMOItemDefinition item) =>
+            item.ItemType == MMOItemType.Quest ? Color.yellow : GetQualityTextColor(item.Quality);
+
+        public static string RichItemName(MMOItemDefinition item) =>
+            $"<color=#{ColorUtility.ToHtmlStringRGB(GetItemColor(item))}>{item.DisplayName}</color>";
+
         public static Color GetQualityTextColor(MMOItemQuality quality)
         {
             return quality switch

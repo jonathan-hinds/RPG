@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Mender's Shawl
   description: 
   itemType: 3
-  quality: 1
+  quality: 2
   icon: {fileID: 21300000, guid: 7ef66e4bb35a89642b838e19ffdb61ac, type: 3}
   maxStackSize: 1
   vendorValueCopper: 27

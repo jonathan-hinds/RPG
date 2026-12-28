@@ -119,7 +119,7 @@ namespace RPGClone.UI
             string fallback = icon == null ? Shorten(fallbackLabel, 8) : quantity;
             Color iconTint = payload.Item != null ? MMOItemIconView.GetIconTint(payload.Item) : Color.white;
             Color borderTint = payload.Item != null
-                ? MMOItemIconView.GetQualityTextColor(payload.Item.Quality)
+                ? MMOItemIconView.GetItemColor(payload.Item)
                 : Color.clear;
             slotView.Present(new MMOSlotPresentation(
                 icon: icon,

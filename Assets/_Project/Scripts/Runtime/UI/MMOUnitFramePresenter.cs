@@ -25,6 +25,14 @@ namespace RPGClone.UI
         private RectTransform partyFrameRoot;
         private MMOUnitFrameCastBarPresenter targetCastBar;
         private MMOUnitFrameTheme unitFrameTheme;
+        private MMOUnitPortraits portraits;
+
+        private void LateUpdate()
+        {
+            if (RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess) return;
+            portraits ??= new MMOUnitPortraits();
+            portraits.Update(playerFrame, targetFrame, partyFrames);
+        }
 
         private void Start()
         {
@@ -55,6 +63,8 @@ namespace RPGClone.UI
 
         private void OnDisable()
         {
+            portraits?.Dispose();
+            portraits = null;
             if (targetSelectionController != null)
             {
                 targetSelectionController.TargetChanged -= OnTargetChanged;

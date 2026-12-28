@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Wayfarer's Staff
   description: A steady companion for the long road north.
   itemType: 3
-  quality: 1
+  quality: 2
   icon: {fileID: 21300000, guid: b4f04a6d814681e4087c4b5d164e60a7, type: 3}
   maxStackSize: 1
   vendorValueCopper: 15

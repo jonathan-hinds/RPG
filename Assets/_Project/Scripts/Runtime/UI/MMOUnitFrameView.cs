@@ -30,6 +30,7 @@ namespace RPGClone.UI
         private Image frameArtwork;
         private Image portraitImage;
         private Text portraitInitialText;
+        private RawImage livePortrait;
         private Text nameText;
         private Text levelText;
         private Image healthFill;
@@ -118,6 +119,7 @@ namespace RPGClone.UI
             UnsubscribeFromBoundCharacter();
             boundCharacter = character;
             boundBuffController = null;
+            SetLivePortrait(null, default);
 
             // Party frames are instantiated inactive. Bind after Refresh activates
             // the view so both resource meters can follow the first update.
@@ -128,6 +130,27 @@ namespace RPGClone.UI
         public void Clear()
         {
             Bind(null);
+        }
+
+        internal void SetLivePortrait(Texture texture, Rect region)
+        {
+            if (!portraitImage || !portraitInitialText) return;
+            if (texture && !livePortrait)
+            {
+                var surface = new GameObject("Live Portrait", typeof(RectTransform), typeof(RawImage));
+                surface.transform.SetParent(portraitImage.transform, false);
+                livePortrait = surface.GetComponent<RawImage>();
+                livePortrait.raycastTarget = false;
+                MMOUiFactory.Stretch(livePortrait.rectTransform);
+            }
+
+            if (livePortrait)
+            {
+                livePortrait.texture = texture;
+                livePortrait.uvRect = region;
+                livePortrait.enabled = texture != null;
+            }
+            portraitInitialText.enabled = !texture && boundCharacter && !boundCharacter.Portrait;
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -168,6 +191,8 @@ namespace RPGClone.UI
             boundBuffController = controller;
             boundBuffController.BuffsChanged += OnBuffsChanged;
             boundBuffController.BuffsUpdated += OnBuffsUpdated;
+            // An already-visible target frame refreshes before binding the new controller.
+            if (controller.ActiveBuffs.Count > 0) RefreshBuffs();
         }
 
         private void OnBuffsUpdated(MMOCharacterBuffController controller)
@@ -438,7 +463,7 @@ namespace RPGClone.UI
                 ? Color.white
                 : boundCharacter.PortraitTint;
             portraitInitialText.text = GetInitial(boundCharacter.DisplayName);
-            portraitInitialText.enabled = boundCharacter.Portrait == null;
+            portraitInitialText.enabled = boundCharacter.Portrait == null && (!livePortrait || !livePortrait.enabled);
             portraitInitialText.color = resolvedTheme != null ? resolvedTheme.TextColor : Color.white;
 
             RefreshResource(boundCharacter.Health, healthFill, healthText, healthBar, true);

@@ -160,7 +160,8 @@ namespace RPGClone.Vendors
             bool added = inventory.TryAddItem(purchase, entry.Quantity, out int remaining) && remaining <= 0;
             if (!added)
             {
-                wallet.AddCopper(entry.PriceCopper);
+                // A failed purchase restores the balance without earning money.
+                wallet.SetCopper(wallet.Copper + entry.PriceCopper);
             }
 
             return added;

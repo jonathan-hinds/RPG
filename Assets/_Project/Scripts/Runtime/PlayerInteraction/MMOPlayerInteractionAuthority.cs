@@ -84,6 +84,10 @@ namespace RPGClone.PlayerInteraction
                     else
                     {
                         duel.status = MMODuelSessionStatus.Active;
+                        if (challenger.GameObject.TryGetComponent(out MMORealmActor firstActor))
+                            firstActor.Statistics.StartDuel();
+                        if (challenged.GameObject.TryGetComponent(out MMORealmActor secondActor))
+                            secondActor.Statistics.StartDuel();
                         TouchAndPublish(duel);
                     }
                 }
@@ -379,9 +383,15 @@ namespace RPGClone.PlayerInteraction
                 foreach (MMORealmActor actor in MMORealmServer.Actors.Values)
                 {
                     if (actor.CharacterId == trade.initiatorCharacterId)
+                    {
                         actor.GetComponent<MMOCharacterPersistenceAgent>().ApplyRealmInventory(initiatorInventory, initiatorCopper);
+                        actor.Statistics.RecordCopper(trade.recipientCopper);
+                    }
                     else if (actor.CharacterId == trade.recipientCharacterId)
+                    {
                         actor.GetComponent<MMOCharacterPersistenceAgent>().ApplyRealmInventory(recipientInventory, recipientCopper);
+                        actor.Statistics.RecordCopper(trade.initiatorCopper);
+                    }
                     actor.PublishCharacter();
                 }
                 MMORealmServer.RequestCheckpoint();
@@ -519,6 +529,10 @@ namespace RPGClone.PlayerInteraction
                 return;
             }
 
+            if (duel.status == MMODuelSessionStatus.Active && status == MMODuelSessionStatus.Won
+                && MMOGameplaySessionService.Players.TryGetParticipantByCharacterId(winnerId, out var winner)
+                && winner.IsValid && winner.GameObject.TryGetComponent(out MMORealmActor actor))
+                actor.Statistics.WinDuel();
             duel.status = status;
             duel.winnerCharacterId = winnerId ?? string.Empty;
             duel.loserCharacterId = loserId ?? string.Empty;

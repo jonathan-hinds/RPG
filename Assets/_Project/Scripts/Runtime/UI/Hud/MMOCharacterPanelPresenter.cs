@@ -26,6 +26,9 @@ namespace RPGClone.UI
         private Image portraitIcon;
         private MMOHudGraphic crest;
         private MMOCharacterModelView model;
+        private MMOStatisticsPage statistics;
+        private Text pageButtonLabel;
+        private MMOStandardWindow characterWindow;
 
         private static readonly Vector2 EquipmentSlotSize = new(42f, 42f);
         private static readonly Vector2 WeaponSlotSize = new(42f, 42f);
@@ -82,6 +85,7 @@ namespace RPGClone.UI
 
         private void OnDisable()
         {
+            if (statistics?.Visible == true) ToggleStatistics();
             Unsubscribe();
         }
 
@@ -158,7 +162,18 @@ namespace RPGClone.UI
 
         private void LateUpdate()
         {
-            if (refreshPending) Refresh();
+            if (statistics?.Visible == true) statistics.Tick(character);
+            else if (refreshPending) Refresh();
+        }
+
+        private void ToggleStatistics()
+        {
+            statistics ??= new MMOStatisticsPage(characterWindow.transform);
+            bool open = !statistics.Visible;
+            characterWindow.ContentRoot.gameObject.SetActive(!open);
+            characterWindow.SetTitle(open ? "Statistics" : "Character");
+            pageButtonLabel.text = open ? "Character" : "Statistics";
+            statistics.SetVisible(open, character);
         }
 
         private void BuildIfNeeded()
@@ -257,7 +272,15 @@ namespace RPGClone.UI
                 bottomSlots.sizeDelta = new Vector2(142f, 42f);
             }
             if (MMOWindowStyle.Active)
+            {
                 StyleCharacter(content, paperDoll);
+                characterWindow = window;
+                var button = MMOUiFactory.CreateTextButton("Statistics Button", transform, "Statistics", new(112, 30), Color.clear);
+                MMOHudStyle.Place(button.transform, Vector2.one, -56, -13, 112, 30);
+                MMOWindowStyle.ButtonSkin(button);
+                pageButtonLabel = MMOUiFactory.FindButtonLabel(button);
+                button.onClick.AddListener(ToggleStatistics);
+            }
         }
 
         private void StyleCharacter(RectTransform content, RectTransform paperDoll)

@@ -275,7 +275,7 @@ namespace RPGClone.UI
 
             Text label = MMOUiFactory.CreateText("Item", rowRect, 12, FontStyle.Bold, TextAnchor.MiddleLeft);
             label.text = stack.Item.ItemType == MMOItemType.Currency ? $"{stack.Quantity} Copper" : stack.Item.DisplayName;
-            label.color = MMOItemIconView.GetQualityTextColor(stack.Item.Quality);
+            label.color = MMOItemIconView.GetItemColor(stack.Item);
             label.rectTransform.anchorMin = Vector2.zero;
             label.rectTransform.anchorMax = Vector2.one;
             label.rectTransform.offsetMin = new Vector2(36f, 0f);

@@ -185,8 +185,11 @@ namespace RPGClone.UI
         private void BuildItemContent(MMOItemDefinition item)
         {
             ClearContent();
-            AddLine(item.DisplayName, 15, FontStyle.Bold, GetQualityColor(item.Quality));
-            AddLine($"{FormatQuality(item.Quality)} {MMOUiFactory.FormatEnumLabel(item.ItemType)}", 11, FontStyle.Normal, new Color(0.82f, 0.78f, 0.68f, 1f));
+            AddLine(item.DisplayName, 15, FontStyle.Bold, MMOItemIconView.GetItemColor(item));
+            string category = item.ItemType == MMOItemType.Quest
+                ? "Quest Item"
+                : $"{FormatQuality(item.Quality)} {MMOUiFactory.FormatEnumLabel(item.ItemType)}";
+            AddLine(category, 11, FontStyle.Normal, new Color(0.82f, 0.78f, 0.68f, 1f));
             if (item.IsContainer)
             {
                 AddLine($"{item.ContainerSlotCount} Slot Bag", 11, FontStyle.Normal, Color.white);
@@ -437,18 +440,6 @@ namespace RPGClone.UI
             position.x = Mathf.Clamp(position.x, rect.xMin + Padding, rect.xMax - size.x - Padding);
             position.y = Mathf.Clamp(position.y, rect.yMin + size.y + Padding, rect.yMax - Padding);
             return position;
-        }
-
-        private static Color GetQualityColor(MMOItemQuality quality)
-        {
-            return quality switch
-            {
-                MMOItemQuality.Common => Color.white,
-                MMOItemQuality.Uncommon => new Color(0.12f, 1f, 0f, 1f),
-                MMOItemQuality.Rare => new Color(0f, 0.44f, 0.87f, 1f),
-                MMOItemQuality.Epic => new Color(0.64f, 0.21f, 0.93f, 1f),
-                _ => new Color(0.62f, 0.62f, 0.62f, 1f)
-            };
         }
 
         private static string FormatQuality(MMOItemQuality quality)

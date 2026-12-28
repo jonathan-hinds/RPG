@@ -106,7 +106,7 @@ namespace RPGClone.UI
             StringBuilder builder = new();
             if (questLog.PendingUsableItem != null)
             {
-                builder.AppendLine($"Using: {questLog.PendingUsableItem.DisplayName}");
+                builder.AppendLine($"Using: {MMOItemIconView.RichItemName(questLog.PendingUsableItem)}");
                 builder.AppendLine();
             }
 

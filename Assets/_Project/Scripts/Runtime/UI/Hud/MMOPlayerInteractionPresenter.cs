@@ -671,7 +671,7 @@ namespace RPGClone.UI
                 labels[i].text = item != null
                     ? item.DisplayName + (offer.quantity > 1 ? $" x{offer.quantity}" : string.Empty)
                     : "Empty";
-                labels[i].color = item != null ? MMOItemIconView.GetQualityTextColor(item.Quality) : new Color(0.48f, 0.44f, 0.38f, 1f);
+                labels[i].color = item != null ? MMOItemIconView.GetItemColor(item) : new Color(0.48f, 0.44f, 0.38f, 1f);
             }
         }
 

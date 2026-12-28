@@ -54,6 +54,7 @@ namespace RPGClone.Multiplayer
     {
         private const string CommandMessage = "realm_command_v1";
         private const string BreathMessage = "realm_breath_v1";
+        private const string StatisticsMessage = "realm_statistics_v1";
         public static float BreathSeconds { get; private set; } = Water.MMOBreath.Capacity;
         private const string InputMessage = "realm_input_v1";
         private const string ResultMessage = "realm_result_v1";
@@ -69,6 +70,7 @@ namespace RPGClone.Multiplayer
         private static readonly Dictionary<string, TaskCompletionSource<bool>> PendingResults = new();
         public static event Action<string, string, MMOMailResult> MailResult;
         public static bool HasUnreadMail { get; private set; }
+        internal static event Action<MMOCharacterStatistics> StatisticsReceived;
         public static event Action<string> CommandFailed;
         public static event Action<string, string, Inventory.MMOBankData> BankResult;
 
@@ -84,6 +86,7 @@ namespace RPGClone.Multiplayer
             manager.CustomMessagingManager.RegisterNamedMessageHandler(PatrolMessage, OnPatrol);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(ResourceMessage, OnResources);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(BreathMessage, OnBreath);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(StatisticsMessage, OnStatistics);
             manager.OnClientDisconnectCallback += OnDisconnected;
         }
 
@@ -98,6 +101,7 @@ namespace RPGClone.Multiplayer
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(PatrolMessage);
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(ResourceMessage);
                 registered.CustomMessagingManager.UnregisterNamedMessageHandler(BreathMessage);
+                registered.CustomMessagingManager.UnregisterNamedMessageHandler(StatisticsMessage);
                 registered.OnClientDisconnectCallback -= OnDisconnected;
             }
             registered = null;
@@ -238,6 +242,41 @@ namespace RPGClone.Multiplayer
             {
                 // A client disconnect during notification must never abort a durable checkpoint.
                 Debug.LogWarning("Could not deliver mail update: " + e.Message);
+            }
+        }
+
+        // The client can only toggle its own subscription. The actor coalesces
+        // changes at the existing 0.5 s cadence, without triggering a save.
+        internal static void WatchStatistics(bool open)
+        {
+            if (!MMONetcodeSessionService.IsConnected || !MMONetcodeSessionService.IsClientOnly) return;
+            using FastBufferWriter writer = new(1, Allocator.Temp);
+            writer.WriteValueSafe((byte)(open ? 1 : 0));
+            NetworkManager.Singleton.CustomMessagingManager.SendNamedMessage(
+                StatisticsMessage, NetworkManager.ServerClientId, writer, NetworkDelivery.ReliableSequenced);
+        }
+
+        internal static void SendStatistics(ulong owner, MMOCharacterStatistics totals)
+        {
+            using FastBufferWriter writer = new(FastBufferWriter.GetWriteSize<MMOCharacterStatistics>(), Allocator.Temp);
+            writer.WriteValueSafe(totals);
+            NetworkManager.Singleton.CustomMessagingManager.SendNamedMessage(
+                StatisticsMessage, owner, writer, NetworkDelivery.ReliableSequenced);
+        }
+
+        private static void OnStatistics(ulong sender, FastBufferReader reader)
+        {
+            int size = reader.Length - reader.Position;
+            if (NetworkManager.Singleton.IsServer)
+            {
+                if (size != 1 || !MMORealmServer.TryGetActor(sender, out var actor)) return;
+                reader.ReadValueSafe(out byte open);
+                if (open <= 1) actor.Statistics.SetVisible(open == 1);
+            }
+            else if (sender == NetworkManager.ServerClientId && size == FastBufferWriter.GetWriteSize<MMOCharacterStatistics>())
+            {
+                reader.ReadValueSafe(out MMOCharacterStatistics totals);
+                StatisticsReceived?.Invoke(totals);
             }
         }
 

@@ -378,7 +378,7 @@ namespace RPGClone.CharacterSelection
             realmCharacterIdentity.actionBarSlots = slots;
         }
 
-        private void Capture(MMOCharacterSaveData saveData)
+        internal void Capture(MMOCharacterSaveData saveData)
         {
             if (realmCharacterIdentity != null)
             {

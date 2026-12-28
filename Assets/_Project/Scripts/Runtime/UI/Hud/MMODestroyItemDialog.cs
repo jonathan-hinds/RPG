@@ -25,7 +25,8 @@ namespace RPGClone.UI
             message.rectTransform.sizeDelta = new Vector2(356, 94);
             message.rectTransform.anchoredPosition = new Vector2(0, 26);
             string count = payload.Quantity > 1 ? $" × {payload.Quantity}" : "";
-            message.text = $"Destroy {payload.Item.DisplayName}{count}?\nThis cannot be undone.";
+            message.supportRichText = true;
+            message.text = $"Destroy {MMOItemIconView.RichItemName(payload.Item)}{count}?\nThis cannot be undone.";
             Button cancel = MMOStandardWindow.CreateQuestActionButton("Cancel", panel.transform, "Cancel");
             Button destroy = MMOStandardWindow.CreateQuestActionButton("Destroy", panel.transform, "Destroy");
             Place(cancel, 80);

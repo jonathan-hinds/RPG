@@ -174,6 +174,7 @@ namespace RPGClone.UI
                 statusText = MMOUiFactory.CreateText("Status", content, 11, FontStyle.Normal, TextAnchor.MiddleLeft);
             }
 
+            statusText.supportRichText = true;
             statusText.color = new Color(0.86f, 0.78f, 0.64f, 1f);
             if (createdStatusText)
             {
@@ -337,7 +338,7 @@ namespace RPGClone.UI
 
             Text itemName = MMOUiFactory.CreateText("Name", rect, 11, FontStyle.Bold, TextAnchor.MiddleLeft);
             itemName.text = entry.Item.DisplayName;
-            itemName.color = MMOItemIconView.GetQualityTextColor(entry.Item.Quality);
+            itemName.color = MMOItemIconView.GetItemColor(entry.Item);
             itemName.horizontalOverflow = HorizontalWrapMode.Wrap;
             itemName.verticalOverflow = VerticalWrapMode.Truncate;
             itemName.rectTransform.anchorMin = new Vector2(0f, 1f);
@@ -383,7 +384,7 @@ namespace RPGClone.UI
             }
 
             bool bought = vendor.TryBuy(entry, inventory, wallet);
-            statusText.text = bought ? $"Bought {entry.Item.DisplayName}." : "Cannot buy that.";
+            statusText.text = bought ? $"Bought {MMOItemIconView.RichItemName(entry.Item)}." : "Cannot buy that.";
             Refresh();
         }
 
@@ -412,9 +413,10 @@ namespace RPGClone.UI
                 return false;
             }
 
+            var item = sourceInventory.GetSlot(slotIndex)?.Item;
             bool sold = vendor.TrySellInventorySlot(sourceInventory, wallet, slotIndex, out int earnedCopper, out string itemName);
             statusText.text = sold
-                ? $"Sold {itemName} for {MMOCurrencyWallet.FormatCopper(earnedCopper)}."
+                ? $"Sold {(item ? MMOItemIconView.RichItemName(item) : itemName)} for {MMOCurrencyWallet.FormatCopper(earnedCopper)}."
                 : "That item cannot be sold.";
             Refresh();
             return sold;

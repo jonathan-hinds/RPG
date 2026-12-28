@@ -22,7 +22,7 @@ namespace RPGClone.Multiplayer
     {
         public string lease;
         public long revision;
-        public MMOCharacterSaveData characterData;
+        public MMORealmCharacterData characterData;
     }
 
     /// <summary>Owns actor lifetimes and durable checkpoints independently of any human player.</summary>
@@ -257,7 +257,7 @@ namespace RPGClone.Multiplayer
         [Serializable] private sealed class ReleaseRequest { public string lease; }
         [Serializable] private sealed class OkResponse { public bool ok; public string[] unread; }
         [Serializable] private sealed class Checkpoint { public string checkpointId; public List<ActorCheckpoint> actors = new(); }
-        [Serializable] private sealed class ActorCheckpoint { public MMOMailTransfer mail; public string lease; public long revision; public MMOCharacterSaveData characterData; }
+        [Serializable] private sealed class ActorCheckpoint { public MMOMailTransfer mail; public string lease; public long revision; public MMORealmCharacterData characterData; }
         [Serializable] private sealed class HealthReport { public bool ready; public int connectedPlayers; public int enemies; public int worldObjects; public int gameProtocol; public int patrols; public int navigationAgents; public int agentsOnNavMesh; public string updatedUtc; }
     }
 

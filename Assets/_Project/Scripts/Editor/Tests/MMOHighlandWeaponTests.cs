@@ -48,7 +48,8 @@ namespace RPGClone.EditorTests
                 if (sale != null)
                 {
                     Assert.IsEmpty(sources);
-                    Assert.AreEqual(MMOItemQuality.Common, item.Quality);
+                    Assert.AreEqual(item.WeaponType == MMOWeaponType.Staff ? MMOItemQuality.Uncommon : MMOItemQuality.Common,
+                        item.Quality, item.name);
                     Assert.Greater(sale.PriceCopper, item.VendorValueCopper);
                     Assert.AreSame(item.AsVendorPurchase(), catalog.FindById(item.ItemId + "~v~"));
                 }
@@ -65,7 +66,7 @@ namespace RPGClone.EditorTests
             foreach (var group in types)
             {
                 Assert.AreEqual(group.Key == MMOWeaponType.Staff ? 2 : 4, group.Select(i => i.EquipmentVisual).Distinct().Count());
-                var drops = group.Where(i => i.Quality == MMOItemQuality.Uncommon).OrderBy(i => i.RequiredLevel).ToArray();
+                var drops = group.Where(i => !shop.Any(e => e.Item == i)).OrderBy(i => i.RequiredLevel).ToArray();
                 CollectionAssert.AreEqual(new[]{5,7,8,9,10}, drops.Select(i => i.RequiredLevel));
                 var values = drops.Select(i => i.IsShield ? i.StatBonuses.Armor : i.WeaponDps).ToArray();
                 Assert.That(values, Is.Ordered.Ascending);
