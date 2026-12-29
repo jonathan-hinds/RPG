@@ -255,7 +255,7 @@ namespace RPGClone.Player
                 if (!crafting) TryGetComponent(out crafting);
                 interaction.Request(MMOGroundInteraction.Resolve(realmSeated,
                     interactionCaster && interactionCaster.IsCasting || crafting && crafting.Activity?.crafts > 0,
-                    UI.MMOLootWindowPresenter.IsLooting || crafting && crafting.ShowGatherLoot));
+                    UI.MMOLootWindowPresenter.IsLooting));
             }
             interaction.Tick(animator, planarSpeed > movingSpeedThreshold, !locomotionSource.IsGrounded || swimming, Time.deltaTime);
             UpdateVisualYaw(planarSpeed);

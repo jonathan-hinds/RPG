@@ -1069,6 +1069,11 @@ namespace RPGClone.Multiplayer
                         sharedEvent.castDurationSeconds);
                     return true;
 
+                case MMOSharedAbilityEventTypes.ChargeCancelled:
+                    if (!casterAbilitySystem || !ability) return false;
+                    casterAbilitySystem.PlayReplicatedChargeCancelled(ability);
+                    return true;
+
                 case MMOSharedAbilityEventTypes.ChargeCompleted:
                     if (casterAbilitySystem == null || ability == null)
                     {
@@ -1207,7 +1212,9 @@ namespace RPGClone.Multiplayer
             abilitySystem.ChargeStarted += OnLocalChargeStarted;
             abilitySystem.ChargeImpactStarted -= OnLocalChargeImpactStarted;
             abilitySystem.ChargeImpactStarted += OnLocalChargeImpactStarted;
+            abilitySystem.ChargeCancelled -= OnLocalChargeCancelled;
             abilitySystem.ChargeCompleted -= OnLocalChargeCompleted;
+            abilitySystem.ChargeCancelled += OnLocalChargeCancelled;
             abilitySystem.ChargeCompleted += OnLocalChargeCompleted;
         }
 
@@ -1241,6 +1248,7 @@ namespace RPGClone.Multiplayer
             abilitySystem.AbilityReleased -= OnLocalAbilityReleased;
             abilitySystem.ChargeStarted -= OnLocalChargeStarted;
             abilitySystem.ChargeImpactStarted -= OnLocalChargeImpactStarted;
+            abilitySystem.ChargeCancelled -= OnLocalChargeCancelled;
             abilitySystem.ChargeCompleted -= OnLocalChargeCompleted;
         }
 
@@ -1416,6 +1424,13 @@ namespace RPGClone.Multiplayer
                 impactDelaySeconds,
                 string.Empty,
                 targetEnemySpawnId);
+        }
+
+        private void OnLocalChargeCancelled(MMOAbilitySystem source, MMOAbilityDefinition ability)
+        {
+            if (TryResolveSharedPlayerAbility(source, ability, null, out var participant, out _, out _))
+                MMOSharedSessionState.PublishChargeCancelledEvent(MMOGameplaySessionService.SessionId,
+                    participant.CharacterId, ability.AbilityId);
         }
 
         private void OnLocalChargeCompleted(

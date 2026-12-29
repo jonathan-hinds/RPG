@@ -199,6 +199,11 @@ namespace RPGClone.Multiplayer
                     _ = actor.Mail.Execute(actor, command);
                     return;
                 }
+                if (command.kind == "gather.release")
+                {
+                    actor.GetComponent<Crafting.MMOCrafting>().ReleaseGather(command.id);
+                    return;
+                }
                 if (command.kind == "resources.sync")
                 {
                     var limit = Limits[clientId];
@@ -280,9 +285,22 @@ namespace RPGClone.Multiplayer
             }
         }
 
+        internal static void GatheringFailed(MMORealmActor actor, string reason) =>
+            Send(ResultMessage, actor.ClientId, new CommandResult { error = reason },
+                NetworkDelivery.ReliableFragmentedSequenced);
+
+        internal static void OfferLoot(MMORealmActor actor, Loot.MMOGatherOffer offer) =>
+            Send(ResultMessage, actor.ClientId, new CommandResult { gather = offer },
+                NetworkDelivery.ReliableFragmentedSequenced);
+
         private static void OnResult(ulong clientId, FastBufferReader reader)
         {
             if (NetworkManager.Singleton.IsServer || clientId != NetworkManager.ServerClientId || !TryRead(reader, out CommandResult result)) return;
+            if (!string.IsNullOrEmpty(result.gather?.id))
+            {
+                result.gather.Present();
+                return;
+            }
             if (result.isMail)
             {
                 if (string.IsNullOrEmpty(result.requestId)) HasUnreadMail = result.unread;
@@ -401,7 +419,7 @@ namespace RPGClone.Multiplayer
         }
         private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
         private sealed class RateLimit { public float window; public int inputs; public int commands; public float nextPatrolSync, nextResourceSync; }
-        [Serializable] private sealed class CommandResult { public bool isMail, unread; public MMOMailResult mail; public string bank; public string requestId; public string error; }
+        [Serializable] private sealed class CommandResult { public Loot.MMOGatherOffer gather; public bool isMail, unread; public MMOMailResult mail; public string bank; public string requestId; public string error; }
     }
 
     /// <summary>Routes intentions; projection restores never submit commands.</summary>

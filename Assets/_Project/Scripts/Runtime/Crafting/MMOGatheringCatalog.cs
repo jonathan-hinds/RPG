@@ -31,11 +31,11 @@ namespace RPGClone.Crafting
             1f => "ff982c", .65f => "ffde48", .25f => "54dc69", _ => "aaaaaa"
         };
 
-        public bool CanGather(int skill, MMOInventoryContainer bags, int quantity, out string failure)
+        public bool CanGather(int skill, MMOInventoryContainer bags, int quantity, out string failure, bool checkSpace = true)
         {
             if (skill < required) failure = $"Requires {profession.displayName} {required}.";
             else if (tool && bags.CountItem(tool) == 0) failure = $"Requires {tool.DisplayName}.";
-            else if (!bags.CanAddItem(item, quantity)) failure = "Your bags are full.";
+            else if (checkSpace && !bags.CanAddItem(item, quantity)) failure = "Your bags are full.";
             else { failure = null; return true; }
             return false;
         }

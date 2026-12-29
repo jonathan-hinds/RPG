@@ -50,7 +50,7 @@ namespace RPGClone.UI
             lastSize = root.rect.size;
             bool centered = root.pivot == new Vector2(.5f, .5f);
             float scale = Mathf.Clamp01(Mathf.Min((size.y - (centered ? 32 : 250)) / lastSize.y,
-                (size.x - 48) / (centered ? lastSize.x : SecondaryWindowPosition.x + WindowSize.x)));
+                (size.x - 48) / (centered ? lastSize.x : SecondaryWindowPosition.x + WindowSize.x + 44)));
             root.localScale = Vector3.one * scale;
             if (!centered)
             {

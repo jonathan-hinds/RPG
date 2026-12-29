@@ -63,7 +63,6 @@ namespace RPGClone.UI
         private void OnEnable()
         {
             MMORealmMessages.CommandFailed += ShowRealmNotice;
-            Crafting.MMOCrafting.GatheringNotice += ShowRealmNotice;
             ResolveCanvas();
             ResolveTargetFrame();
         }
@@ -71,7 +70,6 @@ namespace RPGClone.UI
         private void OnDisable()
         {
             MMORealmMessages.CommandFailed -= ShowRealmNotice;
-            Crafting.MMOCrafting.GatheringNotice -= ShowRealmNotice;
             UnsubscribeTargetFrame();
         }
 

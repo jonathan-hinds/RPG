@@ -99,6 +99,7 @@ namespace RPGClone.Vfx
                 {
                     ctx.SourceSystem.ChargeImpactStarted += OnCollision;
                     ctx.SourceSystem.ChargeCompleted += OnArrival;
+                    ctx.SourceSystem.ChargeCancelled += OnChargeCancelled;
                 }
                 return;
             }
@@ -176,6 +177,11 @@ namespace RPGClone.Vfx
             else pulse = Age;
         }
 
+        void OnChargeCancelled(MMOAbilitySystem source, MMOAbilityDefinition ability)
+        {
+            if (source == ctx.SourceSystem && ability == ctx.Ability) Destroy(gameObject);
+        }
+
         void OnCollision(MMOAbilitySystem source, MMOAbilityDefinition ability, MMOCharacterIdentity target, float delay)
             => OnArrival(source,ability,target);
 
@@ -195,6 +201,7 @@ namespace RPGClone.Vfx
             {
                 ctx.SourceSystem.ChargeImpactStarted -= OnCollision;
                 ctx.SourceSystem.ChargeCompleted -= OnArrival;
+                ctx.SourceSystem.ChargeCancelled -= OnChargeCancelled;
             }
             if (phase == Phase.Press)
             {

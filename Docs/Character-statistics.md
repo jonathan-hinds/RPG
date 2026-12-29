@@ -1,6 +1,6 @@
 # Character statistics
 
-Press **C** and choose **Statistics**. Choose **Character** to return to equipment. The existing character window closes and reopens on the equipment page.
+Press **C** and use the right-side tabs. The shield opens Character, the scroll opens Statistics and the hammer opens Skills. Press **K** to toggle Skills directly. The existing character window closes and reopens on the equipment page.
 
 | Section | What counts |
 |---|---|
@@ -23,3 +23,21 @@ The client sends a one-byte open or close flag. On open the authenticated actor 
 2. Group two accounts. Kill an enemy near both players and repeat outside credit range. Compare total kills and killing blows. Check that the highest hit agrees with the combat log.
 3. Decline a duel, then fight one to completion and forfeit a rematch. Check both characters' totals, wins and deaths.
 4. Inspect the named message `realm_statistics_v1` on each client. Leave one page closed, open the other and idle, then deal several hits within one update. Verify only the viewer receives updates. Close the page, log out and reconnect after a delay. Verify counters persist and offline time is excluded.
+
+## Skills and gathering
+
+The Skills page shows learned weapon skills, primary professions and secondary skills. Click a section heading to collapse or expand it. Weapon ranks come from the character's weapon entries and the cap follows level. Profession caps come from the profession assets. The two-slot count excludes secondary professions.
+
+The red button next to a profession opens a confirmation. Unlearning deletes its progress, purchased recipes, tracking and related action-bar bindings. Items stay in the inventory. The trainer charges the usual price to relearn a profession. First-time training starts at 1. Relearning starts at 0 and restores free starter recipes. A trained character at 0 can still use rank-one resources and recipes. Only the forgotten IDs persist between unlearning and retraining.
+
+The [Classic skills screenshot](https://dotesports.com/wow/news/how-to-unlearn-profession-world-of-warcraft-classic) informed the collapsible sections, blue bars and removal control. The [Forever character panel](https://www.method.gg/wow-forever/understanding-wow-forevers-ui) informed the right-hand icon tabs. The game draws its own HUD symbols. Add pages through `AddTab` on the character presenter. Only the visible page ticks and the Statistics subscription ends on tab change or window close.
+
+The [Classic manual](https://us.media.blizzard.com/manuals/wow/wow-classic-manual-enUS.pdf#page=123) and [skinning guide](https://www.gamebanshee.com/news/78462-world-of-warcraft-official-strategy-guide-excerpt-7.html) describe opening loot after gathering. Protocol 52 reuses the standard loot presenter. Click the stack, wait for the existing auto-loot timer or close with Escape, the close button or movement. The realm grants the material and rolls skill only on a successful claim. This keeps closing and retrying from farming skill. A full bag leaves the roll available. A reservation ends on release, source expiry, moving away or after 60 seconds. Ordinary personal corpse loot remains independent.
+
+New node professions use the gathering catalog and the same cast and claim logic. Supply a profession, item, yield, skill bands, tool if needed, timing and sites. A new source that is not a resource node must validate its own identity and eligibility at cast and claim and send its result through the same gather offer. Only the realm holds the item roll, source reservation and skill decision. The client submits the one-use offer ID.
+
+### Verification
+
+Check a single connected player and two eligible party members. Race the same herb and the same skin. Close before auto-loot, retry with full bags, then free space and claim. Verify one grant, at most one skill point, no success message, shared depletion and preservation of other players' personal loot. Reconnect after unlearning, after retraining at zero and after the first gain. Check the trainer, spellbook, map, action bar, recipes and other skills at each step.
+
+This change leaves item values, yields, XP, equipment, timers for casting and respawn, and training costs unchanged. At any gear level and group size, waiting for the default two-second auto-loot on ten successful gathers adds up to 20 seconds per trip versus the previous immediate grant. Clicking can reduce that delay. This is a timing projection, pending connected playtests.

@@ -6,9 +6,9 @@ The trainer and spellbook show how many of the character’s two primary profess
 
 ## Gathering
 
-Loot a boar, wolf, Orjin, Sunscale Orjin or Embercrest. Once your personal loot is empty, hover for **Skinnable** and right-click within five metres. The realm starts a three-second cast. Stand still on land, out of combat. Escape, movement or entering combat interrupts it. The resulting material goes straight to your bags. The knife stays in your inventory.
+Loot a boar, wolf, Orjin, Sunscale Orjin or Embercrest. Once your personal loot is empty, hover for **Skinnable** and right-click within five metres. The realm starts a three-second cast. Stand still on land, out of combat. Escape, movement or entering combat interrupts it. The resulting material appears in the [normal loot window](Character-statistics.md#skills-and-gathering). The knife stays in your inventory.
 
-Only characters eligible for that kill’s personal loot can skin it. The first eligible skinner to complete the cast gets the shared reward. Party members can still collect their own ordinary loot. Empty eligible corpses last 20 seconds, then despawn. Skinning an otherwise empty corpse returns it to the normal short despawn timer.
+Only characters eligible for that kill’s personal loot can skin it. The first eligible skinner to finish the cast reserves the shared reward. Claiming it consumes the skin. Closing without taking it leaves the skin available until the corpse disappears. Party members can still collect their own ordinary loot. Empty eligible corpses last 20 seconds, then despawn. Skinning an otherwise empty corpse returns it to the normal short despawn timer.
 
 ## Levels and materials
 

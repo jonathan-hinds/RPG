@@ -131,6 +131,8 @@ namespace RPGClone.Crafting
     {
         public string id;
         public int skill;
+        // A retrained apprentice starts at zero but can still use rank-one training.
+        public int WorkingRank => Mathf.Max(1, skill);
         public List<string> recipes = new();
 
         public static List<MMOProfessionProgress> Copy(List<MMOProfessionProgress> source)

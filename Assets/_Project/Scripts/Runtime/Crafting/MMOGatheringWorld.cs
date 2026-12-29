@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RPGClone.Inventory;
+using RPGClone.Loot;
 using RPGClone.Multiplayer;
 using RPGClone.Services;
 using RPGClone.World;
@@ -24,6 +25,7 @@ namespace RPGClone.Crafting
         public bool Available => (Version & 1) == 0;
         private float returnAt = float.PositiveInfinity;
         private int amount;
+        internal readonly MMOGatherReservation Reservation = new();
         internal MMOGatheringView View;
 
         public MMOResourceNode(int index, MMOResourceSite site, MMOResourceType type)
@@ -57,6 +59,7 @@ namespace RPGClone.Crafting
         public bool Check(MMOCrafting owner, int revision, out string failure)
         {
             if (!Available || Version != revision) failure = "That resource is no longer available.";
+            else if (Reservation.HeldByOther(owner)) failure = "That resource is in use.";
             else if ((owner.transform.position - Site.position).sqrMagnitude > 25f) failure = "Move closer to gather.";
             else if (Physics.Linecast(owner.transform.position + Vector3.up * 1.3f,
                 Site.position + Vector3.up * .55f, out var hit, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
@@ -64,8 +67,8 @@ namespace RPGClone.Crafting
             else
             {
                 if (amount == 0) amount = UnityEngine.Random.Range(Type.minYield, Type.maxYield + 1);
-                return Type.CanGather(owner.Get(Type.profession)?.skill ?? 0, owner.GetComponent<MMOInventoryContainer>(),
-                    amount, out failure);
+                return Type.CanGather(owner.Get(Type.profession)?.WorkingRank ?? 0, owner.GetComponent<MMOInventoryContainer>(),
+                    amount, out failure, checkSpace: false);
             }
             return false;
         }
@@ -81,25 +84,34 @@ namespace RPGClone.Crafting
             return true;
         }
 
-        internal bool Finish(MMOCrafting owner, int revision, out string message)
+        internal bool Prepare(MMOCrafting owner, int revision, out int quantity, out string message)
         {
+            quantity = 0;
             message = "Gathering interrupted.";
             if (!MMOGameplaySessionService.IsHostAuthority || !Check(owner, revision, out message)) return false;
-            if (UnityEngine.Random.value < Type.FailureChance(owner.Get(Type.profession).skill))
+            if (UnityEngine.Random.value < Type.FailureChance(owner.Get(Type.profession).WorkingRank))
             {
                 message = "Gathering failed. Try again.";
                 return false;
             }
+            quantity = amount;
+            return true;
+        }
+
+        internal bool Claim(MMOCrafting owner, int revision, out string message)
+        {
+            message = "That resource is no longer available.";
+            if (!MMOGameplaySessionService.IsHostAuthority || !Reservation.HeldBy(owner) || !Check(owner, revision, out message)) return false;
             var bags = owner.GetComponent<MMOInventoryContainer>();
             using (bags.BeginUpdate())
             {
-                if (!bags.TryAddItem(Type.item, amount, out _)) { message = "Your bags are full."; return false; }
+                if (!bags.CanAddItem(Type.item, amount) || !bags.TryAddItem(Type.item, amount, out _)) { message = "Your bags are full."; return false; }
                 ++Version;
                 // Roll once on the realm, only after a successful harvest.
                 returnAt = Time.time + (Type.profession == MMOProfession.Herbalism
                     ? UnityEngine.Random.Range(600f, 900f) : Type.respawnSeconds);
             }
-            message = $"Received {Type.item.DisplayName} ×{amount}.";
+            message = null;
             return true;
         }
     }

@@ -1,6 +1,22 @@
 # Dedicated realm operations and acceptance
 
-**Active release** is Razorcrag Highlands, `dedicated-20261228-portraits51`, game protocol 51. Use the corrected [Windows client](../Builds/Portraits51Fix/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Portraits51Fix/RPG-Clone-Windows-2026-12-28-Portraits51Fix.zip). This build includes live unit portraits, [character statistics](../Docs/Character-statistics.md), and the local item quality, slot and tooltip changes. The portraits draw the visible models on the client using the world pixelation effect. They add no network messages.
+**Active release** is Razorcrag Highlands, `dedicated-20261228-charge52`, game protocol 52. Use the [Windows client](../Builds/Charge52/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Charge52/RPG-Clone-Windows-2026-12-28-Charge52.zip). See [Warrior Charge](../Docs/Warrior-charge.md) for jumping, path validation, impact and connected test cases. Older clients lack the new cancellation event handler.
+
+Both strict builds passed. The client and realm matched on 2,526 methods across 90 selected classes and both content exports. All 89 focused Unity checks and 20 backend tests passed. The terrain checks reached 170 of 170 accepted destinations. Windows startup and ZIP checks passed. Live checks verified both services, login enforcement, mail authorization, database integrity and 732 of 732 navigation agents. Authenticated gameplay remains untested.
+
+The empty-realm switch verified `/var/backups/rpg-clone/charge52-switch-20261228T235858Z/20261228T235858Z.sqlite`. With the realm empty, `sudo /opt/rpg-clone/releases/dedicated-20261228-charge52/Api/switch_charge52.sh rollback` returns to Skills 52 with the live database.
+
+### Previous Skills 52 deployment
+
+The previous release was Razorcrag Highlands, `dedicated-20261228-skills52`, game protocol 52. Use the [Windows client](../Builds/Skills52/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Skills52/RPG-Clone-Windows-2026-12-28-Skills52.zip). See [character tabs, profession unlearning and gathering loot](../Docs/Character-statistics.md#skills-and-gathering). The existing loot animation follows the standard loot window for herbs and skins.
+
+Both strict builds passed with matching exports and 2,405 matching methods across 85 selected classes. The packages contain 284 gathering sites and all seven professions. The focused 152 Unity tests, four motion tests, UI capture, 20 backend tests, Windows startup and ZIP verification passed. An earlier wider run failed on the legacy Valley lodge prefab. The active Highlands scene reopened with 22 roots. Live checks passed for both services, login enforcement, mail authorization, database integrity and all 732 navigation agents. Authenticated gameplay remains untested.
+
+The empty-realm switch verified `/var/backups/rpg-clone/skills52-switch-20261228T221139Z/20261228T221139Z.sqlite`. The previous release is Portraits 51. With an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261228-skills52/Api/switch_skills52.sh rollback` switches back using the live database. Keep players offline during rollback. Earlier builds cannot preserve forgotten profession IDs or use retrained rank-zero professions correctly.
+
+### Previous Portraits 51 deployment
+
+The previous release was Razorcrag Highlands, `dedicated-20261228-portraits51`, game protocol 51. Use the corrected [Windows client](../Builds/Portraits51Fix/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Portraits51Fix/RPG-Clone-Windows-2026-12-28-Portraits51Fix.zip). This build includes live unit portraits, [character statistics](../Docs/Character-statistics.md), and the local item quality, slot and tooltip changes. The portraits draw the visible models on the client using the world pixelation effect. They add no network messages.
 
 Portraits51Fix follows the animated head bone even when equipped armor includes its own skeleton. The revised client passed 67 focused tests, including a regression with Wolfpelt Treads. The packed assets are unchanged and 2,000 methods across 67 classes matched the deployed server. The fix required no realm restart.
 

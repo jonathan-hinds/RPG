@@ -27,6 +27,7 @@ namespace RPGClone.Loot
         private ParticleSystem sparkle;
         private MMOCorpseLootState corpseLootState;
         private MMOItemDefinition skinYield;
+        internal readonly MMOGatherReservation SkinReservation = new();
         public string KillId => corpseLootState?.corpseId;
         public bool HasSkin => corpseLootState?.HasSkin == true;
         public int SkinningLevel => corpseLootState?.skinningLevel ?? 0;
@@ -70,13 +71,13 @@ namespace RPGClone.Loot
             skills = null;
             return HasSkin && corpseLootState.CanSkin(ResolveLocalCharacterId(), corpseLootState.corpseId)
                 && MMOGameplaySessionService.LocalPlayer.TryGetComponent(out skills)
-                && skills.Get(MMOProfession.Skinning)?.skill > 0;
+                && skills.Get(MMOProfession.Skinning) != null;
         }
 
         public string SkinningHint()
         {
             if (!CanSkinLocally(out var skills)) return null;
-            int skill = skills.Get(MMOProfession.Skinning).skill;
+            int skill = skills.Get(MMOProfession.Skinning).WorkingRank;
             string color = MMOSkinningTable.DifficultyColor(SkinningLevel, skill, MMOProfession.Skinning.cap);
             int required = MMOSkinningTable.Required(SkinningLevel);
             string hint = $"<color=#{color}>Skinnable</color>";
@@ -85,7 +86,7 @@ namespace RPGClone.Loot
                 ? hint + "  (Right-click)" : hint + "\n<color=#ff5050>Requires Skinning Knife</color>";
         }
 
-        public bool TrySkin(MMORealmActor actor, string killId, bool complete, out MMOItemDefinition result, out string failure)
+        internal bool TrySkin(MMORealmActor actor, string killId, bool complete, out MMOItemDefinition result, out string failure)
         {
             result = null;
             failure = "This corpse is no longer available for skinning.";
@@ -99,18 +100,20 @@ namespace RPGClone.Loot
             }
             var table = MMOSkinningTable.Current;
             var bags = actor.GetComponent<MMOInventoryContainer>();
-            int skill = actor.GetComponent<MMOCrafting>().Get(MMOProfession.Skinning)?.skill ?? 0;
+            var owner = actor.GetComponent<MMOCrafting>();
+            if (SkinReservation.HeldByOther(owner) || complete && !SkinReservation.HeldBy(owner)) return false;
+            int skill = owner.Get(MMOProfession.Skinning)?.WorkingRank ?? 0;
             if (!table) return false;
             // Keep the same roll across cancellations and full-bag retries for this kill.
             if (!skinYield) skinYield = table.Yield(SkinningLevel, UnityEngine.Random.Range(0, 100));
-            if (!table.CanGather(SkinningLevel, skill, bags, skinYield, out failure)) return false;
+            if (!table.CanGather(SkinningLevel, skill, bags, skinYield, out failure, checkSpace: complete)) return false;
+            result = skinYield;
             if (complete)
             {
                 using (bags.BeginUpdate())
                 {
                     if (!bags.TryAddItem(skinYield, 1, out _)) { failure = "Your bags are full."; return false; }
                     corpseLootState.skinned = true;
-                    result = skinYield;
                 }
                 MMOPersonalLootService.PublishCorpseLoot(corpseLootState);
                 if (!HasAnyPersonalLoot()) AllPersonalLootEmptied?.Invoke(this);

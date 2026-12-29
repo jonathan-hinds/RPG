@@ -70,6 +70,51 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
+        public void UnlearningReleasesSlotAndRestoresOnlyStarterRankAfterSave()
+        {
+            var agent = player.AddComponent<MMOCharacterPersistenceAgent>();
+            agent.ApplyRealmState(new MMOCharacterSaveData { copper = 100 }, false);
+            Assert.IsTrue(skills.Learn(job, null, out _));
+            Assert.IsTrue(skills.Learn(MMOProfession.Skinning, null, out _));
+            skills.Get(job).skill = 63;
+            skills.Get(MMOProfession.Skinning).skill = 31;
+            Assert.IsTrue(skills.ToggleTracking(job, out _));
+            Assert.IsTrue(skills.Unlearn(job, out _));
+            Assert.IsFalse(skills.Unlearn(job, out _));
+            Assert.IsNull(skills.Tracked);
+            Assert.IsFalse(spells.KnowsAbility(job.trackingAbility));
+            Assert.AreEqual(1, skills.PrimaryCount);
+            Assert.IsTrue(skills.CanLearn(MMOProfession.Alchemy, null, out _));
+            var data = JsonUtility.FromJson<MMOCharacterSaveData>(JsonUtility.ToJson(agent.CaptureCurrentCharacterData()));
+            skills.Restore(data.professions, data.forgottenProfessions);
+            Assert.IsNull(skills.Get(job));
+            Assert.IsTrue(skills.Learn(job, null, out _));
+            Assert.AreEqual(0, skills.Get(job).skill);
+            Assert.AreEqual(31, skills.Get(MMOProfession.Skinning).skill);
+            Assert.AreEqual(2, skills.PrimaryCount);
+            Assert.IsTrue(skills.ToggleTracking(job, out _));
+            Assert.IsFalse(skills.Learn(job, null, out _));
+            Assert.IsFalse(skills.CanLearn(MMOProfession.Alchemy, null, out _));
+            var type = catalog.types.First(t => t.required == 1);
+            Assert.IsTrue(type.CanGather(skills.Get(job).WorkingRank, bags, 1, out _));
+        }
+
+        [Test]
+        public void RelearningClearsPurchasedRecipesButKeepsStarterRecipesUsable()
+        {
+            var craft = MMOProfession.Alchemy;
+            skills.Restore(new() { new() { id = craft.id, skill = 75,
+                recipes = craft.recipes.Select(r => r.Id).ToList() } });
+            Assert.IsTrue(skills.Unlearn(craft, out _));
+            Assert.IsTrue(skills.Learn(craft, null, out _));
+            var progress = skills.Get(craft);
+            Assert.AreEqual(0, progress.skill);
+            CollectionAssert.AreEquivalent(craft.recipes.Where(r => r.trainingCopper == 0 && r.required == 1)
+                .Select(r => r.Id), progress.recipes);
+            Assert.Greater(craft.recipes.First(r => progress.recipes.Contains(r.Id)).Chance(progress.WorkingRank, craft.cap), 0);
+        }
+
+        [Test]
         public void TrackingIsDerivedFromSavedProfessionAndShowsInSpellbook()
         {
             var agent = player.AddComponent<MMOCharacterPersistenceAgent>();

@@ -34,11 +34,11 @@ namespace RPGClone.Crafting
             return roll < tier.medium ? medium : null;
         }
 
-        public bool CanGather(int level, int skill, MMOInventoryContainer bags, MMOItemDefinition reward, out string failure)
+        public bool CanGather(int level, int skill, MMOInventoryContainer bags, MMOItemDefinition reward, out string failure, bool checkSpace = true)
         {
             if (skill < Required(level)) failure = $"Requires Skinning {Required(level)}.";
             else if (!knife || bags.CountItem(knife) < 1) failure = "Requires a Skinning Knife in your bags.";
-            else if (!reward || !bags.CanAddItem(reward, 1)) failure = "Your bags are full.";
+            else if (!reward || checkSpace && !bags.CanAddItem(reward, 1)) failure = "Your bags are full.";
             else
             {
                 failure = null;

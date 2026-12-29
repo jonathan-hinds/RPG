@@ -127,7 +127,7 @@ namespace RPGClone.UI
                     Label(recipes, group, 6, height * row++, 385, height - 2, MMOWindowStyle.Accent);
                 }
                 int count = recipe.Available(bags);
-                float chance = recipe.Chance(skill, job.cap);
+                float chance = recipe.Chance(Mathf.Max(1, skill), job.cap);
                 Color color = chance == 1 ? new Color(1, .53f, .12f) : chance > .5f ? Color.yellow :
                     chance > 0 ? new Color(.26f, .94f, .32f) : Color.gray;
                 var button = MMOUiFactory.CreateTextButton(recipe.Id, recipes, "", Vector2.zero,
@@ -174,7 +174,7 @@ namespace RPGClone.UI
                 item.BrewEffect == MMOBrewEffect.None ? item.BrewDescription : $"{item.BrewSummary} ({item.BrewDuration})";
             Label(content, summary, 56, 288, 348, 21, MMONpcWindowFrame.BodyColor);
             Label(content, "Reagents", 5, 315, 130, 18, MMONpcWindowFrame.TitleColor);
-            Label(content, $"Skill gain  {selection.Chance(skill, job.cap) * 100:0}%", 140, 315, 258, 18,
+            Label(content, $"Skill gain  {selection.Chance(Mathf.Max(1, skill), job.cap) * 100:0}%", 140, 315, 258, 18,
                 MMONpcWindowFrame.BodyColor, TextAnchor.MiddleRight);
             DrawIngredients();
             DrawBatch();
@@ -220,7 +220,7 @@ namespace RPGClone.UI
         private void DrawEnchanting()
         {
             Label(content, selection.Title, 5, 266, 255, 25, MMONpcWindowFrame.TitleColor);
-            Label(content, $"Skill gain  {selection.Chance(skill, job.cap) * 100:0}%", 263, 266, 135, 25,
+            Label(content, $"Skill gain  {selection.Chance(Mathf.Max(1, skill), job.cap) * 100:0}%", 263, 266, 135, 25,
                 MMOWindowStyle.Body, TextAnchor.MiddleRight);
             Label(content, "Right-click matching gear in your bags or character window.", 5, 293, 395, 42, Color.white);
             DrawIngredients();

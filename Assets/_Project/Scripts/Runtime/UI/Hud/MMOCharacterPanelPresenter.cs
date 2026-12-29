@@ -26,8 +26,17 @@ namespace RPGClone.UI
         private Image portraitIcon;
         private MMOHudGraphic crest;
         private MMOCharacterModelView model;
-        private MMOStatisticsPage statistics;
-        private Text pageButtonLabel;
+        private sealed class Tab
+        {
+            internal string Title;
+            internal MMOHudGraphic.Shape Icon;
+            internal MMOHudGraphic Plate;
+            internal System.Action<bool> Show;
+            internal System.Action Tick;
+        }
+
+        private readonly List<Tab> tabs = new();
+        private Tab selected, skillsTab;
         private MMOStandardWindow characterWindow;
 
         private static readonly Vector2 EquipmentSlotSize = new(42f, 42f);
@@ -85,7 +94,7 @@ namespace RPGClone.UI
 
         private void OnDisable()
         {
-            if (statistics?.Visible == true) ToggleStatistics();
+            if (tabs.Count > 0) Select(tabs[0]);
             Unsubscribe();
         }
 
@@ -105,6 +114,17 @@ namespace RPGClone.UI
             if (gameObject.activeSelf)
             {
                 Refresh();
+            }
+        }
+
+        internal void ToggleSkills()
+        {
+            if (gameObject.activeSelf && selected != null && selected == skillsTab)
+                gameObject.SetActive(false);
+            else
+            {
+                gameObject.SetActive(true);
+                if (skillsTab != null) Select(skillsTab);
             }
         }
 
@@ -162,18 +182,32 @@ namespace RPGClone.UI
 
         private void LateUpdate()
         {
-            if (statistics?.Visible == true) statistics.Tick(character);
-            else if (refreshPending) Refresh();
+            selected?.Tick?.Invoke();
+            if (refreshPending && (tabs.Count == 0 || selected == tabs[0])) Refresh();
         }
 
-        private void ToggleStatistics()
+        private Tab AddTab(string title, MMOHudGraphic.Shape icon, System.Action<bool> show, System.Action tick = null)
         {
-            statistics ??= new MMOStatisticsPage(characterWindow.transform);
-            bool open = !statistics.Visible;
-            characterWindow.ContentRoot.gameObject.SetActive(!open);
-            characterWindow.SetTitle(open ? "Statistics" : "Character");
-            pageButtonLabel.text = open ? "Character" : "Statistics";
-            statistics.SetVisible(open, character);
+            var button = MMOUiFactory.CreateTextButton(title + " Tab", transform, "", new(46, 46), Color.clear);
+            MMOHudStyle.Place(button.transform, new(1, 1), 44, -62 - tabs.Count * 50, 46, 46);
+            MMOHudStyle.ButtonIcon(button, icon, title, 26);
+            var tab = new Tab { Title = title, Icon = icon, Show = show, Tick = tick,
+                Plate = MMOHudStyle.Draw(button.transform, MMOHudGraphic.Shape.Button) };
+            tabs.Add(tab);
+            button.onClick.AddListener(() => Select(tab));
+            return tab;
+        }
+
+        private void Select(Tab tab)
+        {
+            if (selected == tab) return;
+            selected?.Show(false);
+            selected?.Plate.SetShape(MMOHudGraphic.Shape.Card);
+            selected = tab;
+            tab.Plate.SetShape(MMOHudGraphic.Shape.SelectedCard);
+            characterWindow.SetTitle(tab.Title);
+            MMOHudStyle.Draw(transform, MMOHudGraphic.Shape.Shield).SetShape(tab.Icon);
+            tab.Show(true);
         }
 
         private void BuildIfNeeded()
@@ -275,11 +309,16 @@ namespace RPGClone.UI
             {
                 StyleCharacter(content, paperDoll);
                 characterWindow = window;
-                var button = MMOUiFactory.CreateTextButton("Statistics Button", transform, "Statistics", new(112, 30), Color.clear);
-                MMOHudStyle.Place(button.transform, Vector2.one, -56, -13, 112, 30);
-                MMOWindowStyle.ButtonSkin(button);
-                pageButtonLabel = MMOUiFactory.FindButtonLabel(button);
-                button.onClick.AddListener(ToggleStatistics);
+                MMOStatisticsPage statistics = null;
+                MMOSkillsPage skills = null;
+                AddTab("Character", MMOHudGraphic.Shape.Shield, content.gameObject.SetActive);
+                AddTab("Statistics", MMOHudGraphic.Shape.Scroll,
+                    open => (statistics ??= new MMOStatisticsPage(transform)).SetVisible(open, character),
+                    () => statistics.Tick(character));
+                skillsTab = AddTab("Skills", MMOHudGraphic.Shape.Hammer,
+                    open => (skills ??= new MMOSkillsPage(transform)).SetVisible(open, character),
+                    () => skills.Tick(character));
+                Select(tabs[0]);
             }
         }
 

@@ -46,7 +46,7 @@ namespace RPGClone.Crafting
         public string Requirement()
         {
             int skill = MMOGameplaySessionService.LocalPlayer.TryGetComponent(out MMOCrafting owner)
-                ? owner.Get(Resource.profession)?.skill ?? 0 : 0;
+                ? owner.Get(Resource.profession)?.WorkingRank ?? 0 : 0;
             string verb = skill < Resource.required ? "Requires" : "Right-click to gather •";
             return $"<color=#{Resource.ColorHex(skill)}>{verb} {Resource.profession.displayName} {Resource.required}</color>";
         }

@@ -56,6 +56,10 @@ namespace RPGClone.Multiplayer
                         PlayerInteraction.MMOPlayerInteractionState.FindCurrentTrade(actor.CharacterId) != null)
                     { failure = "Finish combat, trading or crafting before banking."; return false; }
                     return command.kind == "bank.open" || actor.Bank.TryApply(command, inventory, wallet, out failure);
+                case "profession.unlearn":
+                    return crafting && crafting.Unlearn(Crafting.MMOProfession.FindProfession(command.id), out failure);
+                case "gather.loot":
+                    return crafting && crafting.ClaimGather(actor, command.id, out failure);
                 case "resource.gather":
                     var resources = Crafting.MMOGatheringWorld.Instance;
                     return resources && crafting.StartGathering(resources.At(command.index), command.otherIndex, out failure);

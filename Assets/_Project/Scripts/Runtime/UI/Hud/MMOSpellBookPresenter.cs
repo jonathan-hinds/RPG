@@ -209,7 +209,7 @@ namespace RPGClone.UI
                     bool disenchant = entry.recipes.Contains("disenchant");
                     shown.Add((entry.id, entry.skill, disenchant));
                     var job = Crafting.MMOProfession.FindProfession(entry.id);
-                    if (job && entry.skill > 0)
+                    if (job)
                     {
                         CreateAbilityButton(null, next++, job, entry.skill);
                         if (job == Crafting.MMOProfession.Enchanting && disenchant)

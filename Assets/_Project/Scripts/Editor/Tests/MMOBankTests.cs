@@ -114,8 +114,8 @@ namespace RPGClone.EditorTests
             var system = player.AddComponent<MMOAbilitySystem>();
             system.PlayReplicatedChargeStarted(ability, null);
             Assert.Greater(system.GetCooldownRemaining(ability), 14);
-            Assert.AreEqual(5, ability.Effects[0].FlatAmount);
-            Assert.AreEqual(.175f, ability.Effects[0].Coefficient);
+            Assert.AreEqual(1, ability.Effects[0].FlatAmount);
+            Assert.AreEqual(.05f, ability.Effects[0].Coefficient);
         }
 
         [Test]

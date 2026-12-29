@@ -51,6 +51,16 @@ namespace RPGClone.UI
 
         private MMOInventoryContainer subscribed;
         private bool inventoryDirty;
+        internal void ForgetProfession(Crafting.MMOProfession job)
+        {
+            if (!job) return;
+            foreach (var slot in slots)
+                if (slot != null && (slot.profession == job || job.trackingAbility && slot.ability == job.trackingAbility))
+                    slot.ClearBinding();
+            inventoryDirty = true;
+            if (job == Crafting.MMOProfession.Enchanting) MMOEnchantTarget.Cancel();
+        }
+
         private void InventoryChanged() => inventoryDirty = true;
         private void OnDisable()
         {

@@ -207,7 +207,7 @@ namespace RPGClone.Multiplayer
             bool opening = fresh && controls.interactionCasting && interactionWorldId != null
                 && Time.unscaledTime <= interactionExpiresAt;
             return MMOGroundInteraction.Resolve(buffs && buffs.IsEatingOrDrinking,
-                opening || crafting.Busy, crafting.ShowGatherLoot || fresh && controls.lootWindowOpen);
+                opening || crafting.Busy, fresh && controls.lootWindowOpen);
         }
 
         private void Update()

@@ -11,7 +11,7 @@ namespace RPGClone.UI
         {
             Tray, Window, Socket, Outline, Experience, Compass, Plaque, Button,
             Shield, Book, Scroll, Friends, Exit, Pack, Close, Plus, Minus, Map,
-            Panel, Sheet, Card, SelectedCard, Action, Coins, Blade, Hammer, Crest, Letter
+            Panel, Sheet, Card, SelectedCard, Action, Coins, Blade, Hammer, Crest, Letter, Unlearn
         }
 
         [SerializeField] private Shape shape;
@@ -157,6 +157,10 @@ namespace RPGClone.UI
             }
             switch (shape)
             {
+                case Shape.Unlearn:
+                    Ring(p, 11 * s, 3 * s, color);
+                    Line(At(-7,-7), At(7,7), 3 * s, color);
+                    break;
                 case Shape.Letter:
                     var parchment = new Rect(At(-11,-7.5f), new Vector2(22,15)*s);
                     Plate(parchment, 1.6f*s, Ink, Ink);

@@ -58,6 +58,7 @@ namespace RPGClone.Multiplayer
         public const string AbilityReleased = "ability_released";
         public const string ChargeStarted = "charge_started";
         public const string ChargeImpactStarted = "charge_impact_started";
+        public const string ChargeCancelled = "charge_cancelled";
         public const string ChargeCompleted = "charge_completed";
         public const string AutoAttackWindup = "auto_attack_windup";
         public const string HealResolved = "heal_resolved";
@@ -526,6 +527,13 @@ namespace RPGClone.Multiplayer
                 abilityId,
                 impactDelaySeconds,
                 initiallyAppliedCharacterId);
+        }
+
+        public static void PublishChargeCancelledEvent(string sessionId, string casterCharacterId, string abilityId)
+        {
+            // Cancellation must arrive even when the original target has despawned.
+            PublishAbilityLifecycleEvent(sessionId, MMOSharedAbilityEventTypes.ChargeCancelled,
+                casterCharacterId, string.Empty, string.Empty, abilityId, 0f, string.Empty);
         }
 
         public static void PublishChargeCompletedEvent(
@@ -2616,6 +2624,7 @@ namespace RPGClone.Multiplayer
                 equipment = CloneEquipmentSlots(source.equipment),
                 weaponSkills = CloneWeaponSkills(source.weaponSkills),
                 professions = Crafting.MMOProfessionProgress.Copy(source.professions),
+                forgottenProfessions = new(source.forgottenProfessions ?? new()),
                 learnedAbilityIds = source.learnedAbilityIds != null ? new List<string>(source.learnedAbilityIds) : new List<string>(),
                 actionBarSlots = CloneActionBarSlots(source.actionBarSlots),
                 activeQuests = CloneQuestStates(source.activeQuests),

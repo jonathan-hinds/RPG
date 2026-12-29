@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System;
-using System.Collections;
 using RPGClone.Buffs;
 using RPGClone.CharacterSelection;
 using RPGClone.Characters;
@@ -10,7 +9,6 @@ using RPGClone.Player;
 using RPGClone.Services;
 using RPGClone.Vfx;
 using UnityEngine;
-using UnityEngine.AI;
 
 namespace RPGClone.Abilities
 {
@@ -41,6 +39,7 @@ namespace RPGClone.Abilities
         public event Action<MMOAbilitySystem, MMOAbilityDefinition, MMOCharacterIdentity> ChargeStarted;
         public event Action<MMOAbilitySystem, MMOAbilityDefinition, MMOCharacterIdentity, float> ChargeImpactStarted;
         public event Action<MMOAbilitySystem, MMOAbilityDefinition, MMOCharacterIdentity> ChargeCompleted;
+        public event Action<MMOAbilitySystem, MMOAbilityDefinition> ChargeCancelled;
         public event Action<MMOAbilitySystem, MMOAbilityDefinition> AbilityLearned;
 
         public IReadOnlyList<MMOAbilityDefinition> KnownAbilities => startingAbilities;
@@ -97,6 +96,7 @@ namespace RPGClone.Abilities
 
         private void OnDisable()
         {
+            CancelCharge();
             if (combatant != null)
             {
                 combatant.DirectHit -= OnDamaged;
@@ -106,6 +106,7 @@ namespace RPGClone.Abilities
 
         private void Update()
         {
+            if (activeCharge != null) UpdateCharge(activeCharge);
             UpdateCast();
             UpdateReplicatedCastPresentation();
         }
@@ -114,6 +115,8 @@ namespace RPGClone.Abilities
         {
             return ability != null && startingAbilities.Contains(ability);
         }
+
+        internal void ForgetAbility(MMOAbilityDefinition ability) => startingAbilities.Remove(ability);
 
         public void LearnAbility(MMOAbilityDefinition ability)
         {
@@ -130,7 +133,7 @@ namespace RPGClone.Abilities
             // Keep cooldowns for abilities that remain owned when a server
             // snapshot refreshes the presentation's known-ability list.
             activeCast = null;
-            activeCharge = null;
+            CancelCharge();
 
             if (abilities == null)
             {
@@ -329,17 +332,25 @@ namespace RPGClone.Abilities
 
         private bool TryStartChargeAbility(MMOAbilityDefinition ability, MMOCharacterIdentity resolvedTarget, MMOCombatant targetCombatant, MMOAbilityEffectDefinition chargeEffect, out string failureReason)
         {
-            if (!TryBuildChargePath(resolvedTarget, out Vector3[] pathCorners))
-            {
+            if (!MMOGameplaySessionService.IsHostAuthority)
+                return Fail(ability, resolvedTarget, "Charge requires the realm.", out failureReason);
+
+            var path = new MMOChargePath(GetComponent<CharacterController>(), chargeEffect.ChargeStopDistance, ability.Range);
+            if (!path.TryPlan(resolvedTarget.transform.position))
                 return Fail(ability, resolvedTarget, "No valid path found.", out failureReason);
-            }
 
             SpendResourceCost(ability);
             StartCooldown(ability);
             combatant.EngageCombatWith(targetCombatant);
 
-            activeCharge = new ActiveCharge(ability, resolvedTarget, targetCombatant, chargeEffect, pathCorners);
-            StartCoroutine(RunCharge(activeCharge));
+            var motor = GetComponent<MMOPlayerMotor>();
+            activeCharge = new ActiveCharge(ability, resolvedTarget, targetCombatant, chargeEffect, path,
+                motor && motor.enabled ? motor : null);
+            if (activeCharge.Motor)
+            {
+                motor.ResetForCharge();
+                motor.enabled = false;
+            }
             ChargeStarted?.Invoke(this, ability, resolvedTarget);
             AbilityUsed?.Invoke(this, ability, resolvedTarget);
             failureReason = string.Empty;
@@ -751,6 +762,13 @@ namespace RPGClone.Abilities
             }
         }
 
+        public void PlayReplicatedChargeCancelled(MMOAbilityDefinition ability)
+        {
+            if (!ability) return;
+            if (TryGetComponent(out MMOPlayerLocomotionAnimator motion)) motion.SetRemoteCharge(false);
+            ChargeCancelled?.Invoke(this, ability);
+        }
+
         public MMOAbilityDefinition FindKnownAbilityById(string abilityId)
         {
             return FindKnownAbility(abilityId);
@@ -758,7 +776,7 @@ namespace RPGClone.Abilities
 
         internal void InterruptForPetrify()
         {
-            activeCharge = null; // RunCharge restores the motor and skips its pending impact.
+            CancelCharge();
             CancelActiveCast("Petrified.");
         }
 
@@ -790,6 +808,13 @@ namespace RPGClone.Abilities
             if (ability == null)
             {
                 failureReason = $"{identity.DisplayName} does not know the requested ability.";
+                return false;
+            }
+
+            // Only the realm's movement can establish contact. A client cannot declare a hit.
+            if (request.requestKind == CombatActionRequestKind.ChargeImpact || TryGetChargeEffect(ability, out _))
+            {
+                failureReason = "Charge must start through the realm ability command.";
                 return false;
             }
 
@@ -858,27 +883,7 @@ namespace RPGClone.Abilities
                 return StartOrExecuteAbility(ability, resolvedTarget, targetCombatant, out failureReason);
             }
 
-            if (request.requestKind == CombatActionRequestKind.ChargeImpact)
-            {
-                if (!TryGetChargeEffect(ability, out MMOAbilityEffectDefinition chargeEffect))
-                {
-                    failureReason = $"{ability.DisplayName} has no charge impact effect.";
-                    return false;
-                }
-
-                if (!IsInRange(resolvedTarget, chargeEffect.ChargeStopDistance + 0.75f))
-                {
-                    failureReason = "Charge impact target is out of range.";
-                    return false;
-                }
-
-                SpendResourceCost(ability);
-                StartCooldown(ability);
-                MMOCombatResolver.ApplyAbilityDamage(combatant, targetCombatant, ability, chargeEffect, chargeEffect.CalculateAmount(identity));
-                return true;
-            }
-
-            if (ability.IsChanneled || TryGetChargeEffect(ability, out _))
+            if (ability.IsChanneled)
             {
                 failureReason = $"{ability.DisplayName} requires a specialized authority request.";
                 return false;
@@ -1127,150 +1132,64 @@ namespace RPGClone.Abilities
             return false;
         }
 
-        private bool TryBuildChargePath(MMOCharacterIdentity target, out Vector3[] pathCorners)
+        private void UpdateCharge(ActiveCharge charge)
         {
-            pathCorners = Array.Empty<Vector3>();
-            if (target == null)
+            if (!MMOGameplaySessionService.IsHostAuthority || !combatant.IsAlive || combatant.IsPetrified ||
+                !charge.Target || !charge.TargetCombatant || !charge.TargetCombatant.IsAlive ||
+                !IsTargetAllowed(charge.Ability, charge.Target))
             {
-                return false;
-            }
-
-            if (!NavMesh.SamplePosition(transform.position, out NavMeshHit startHit, 4f, NavMesh.AllAreas)
-                || !NavMesh.SamplePosition(target.transform.position, out NavMeshHit targetHit, 4f, NavMesh.AllAreas))
-            {
-                return false;
-            }
-
-            NavMeshPath path = new();
-            if (!NavMesh.CalculatePath(startHit.position, targetHit.position, NavMesh.AllAreas, path)
-                || path.status != NavMeshPathStatus.PathComplete
-                || path.corners == null
-                || path.corners.Length == 0)
-            {
-                return false;
-            }
-
-            pathCorners = path.corners;
-            return true;
-        }
-
-        private IEnumerator RunCharge(ActiveCharge charge)
-        {
-            MMOPlayerMotor playerMotor = GetComponent<MMOPlayerMotor>();
-            bool restorePlayerMotor = playerMotor != null && playerMotor.enabled;
-            if (restorePlayerMotor)
-            {
-                playerMotor.ResetForCharge();
-                playerMotor.enabled = false;
-            }
-
-            CharacterController characterController = GetComponent<CharacterController>();
-            int cornerIndex = charge.Corners.Length > 1 ? 1 : 0;
-
-            // A blocked path or a fleeing target cannot take the motor away indefinitely.
-            while (activeCharge == charge && ChargeElapsed < 4f && charge.Target != null
-                && charge.TargetCombatant != null && charge.TargetCombatant.IsAlive)
-            {
-                float stopDistance = charge.Effect.ChargeStopDistance;
-                Vector3 toTarget = charge.Target.transform.position - transform.position;
-                toTarget.y = 0f;
-                if (toTarget.sqrMagnitude <= stopDistance * stopDistance)
-                {
-                    break;
-                }
-
-                Vector3 destination = cornerIndex < charge.Corners.Length ? charge.Corners[cornerIndex] : charge.Target.transform.position;
-                Vector3 toDestination = destination - transform.position;
-                toDestination.y = 0f;
-                if (toDestination.sqrMagnitude <= 0.04f)
-                {
-                    cornerIndex++;
-                    continue;
-                }
-
-                Vector3 planarDirection = toDestination.normalized;
-                float step = charge.Effect.ChargeSpeed * Time.deltaTime;
-                // Corners describe the route. Their elevation can be an entire hillside away.
-                float travel = Mathf.Min(step, toDestination.magnitude, toTarget.magnitude - stopDistance);
-                int groundMask = Physics.DefaultRaycastLayers & ~LayerMask.GetMask(MMOCharacterCollisionPolicy.CharacterLayerName);
-                bool blocked = false;
-                while (travel > .001f)
-                {
-                    float stride = Mathf.Min(.35f, travel);
-                    Vector3 delta = planarDirection * stride;
-                    Vector3 probe = transform.position + delta + Vector3.up * .75f;
-                    if (!Physics.Raycast(probe, Vector3.down, out var ground, 1.6f, groundMask,
-                            QueryTriggerInteraction.Ignore) || ground.normal.y < .5f)
-                    {
-                        blocked = true;
-                        break;
-                    }
-                    delta.y = ground.point.y - transform.position.y - .05f;
-                    MoveChargeStep(characterController, delta);
-                    travel -= stride;
-                }
-                if (blocked) break;
-                FaceChargeDirection(planarDirection);
-                yield return null;
-            }
-
-            if (activeCharge == charge && charge.TargetCombatant != null && charge.TargetCombatant.IsAlive && IsInRange(charge.Target, charge.Effect.ChargeStopDistance + 0.25f))
-            {
-                float impactDelaySeconds = charge.Effect.ChargeImpactDelaySeconds;
-                ChargeImpactStarted?.Invoke(this, charge.Ability, charge.Target, impactDelaySeconds);
-                if (impactDelaySeconds > 0f)
-                {
-                    yield return new WaitForSeconds(impactDelaySeconds);
-                }
-
-                if (activeCharge == charge && charge.TargetCombatant != null && charge.TargetCombatant.IsAlive)
-                {
-                    int amount = charge.Effect.CalculateAmount(identity);
-                    if (!TrySubmitHostAuthorityRequest(
-                            charge.Ability,
-                            charge.Target,
-                            charge.Target.transform.position,
-                            false,
-                            out _,
-                            CombatActionRequestKind.ChargeImpact))
-                    {
-                        MMOCombatResolver.ApplyAbilityDamage(combatant, charge.TargetCombatant, charge.Ability, charge.Effect, amount);
-                    }
-
-                    ChargeCompleted?.Invoke(this, charge.Ability, charge.Target);
-                }
-            }
-
-            if (restorePlayerMotor && playerMotor != null)
-            {
-                playerMotor.enabled = true;
-            }
-
-            if (activeCharge == charge)
-            {
-                activeCharge = null;
-            }
-        }
-
-        private void MoveChargeStep(CharacterController characterController, Vector3 delta)
-        {
-            if (characterController != null && characterController.enabled)
-            {
-                characterController.Move(delta);
+                CancelCharge();
                 return;
             }
 
-            transform.position += delta;
-        }
-
-        private void FaceChargeDirection(Vector3 planarDirection)
-        {
-            if (planarDirection.sqrMagnitude <= 0.0001f)
+            Vector3 target = charge.Target.transform.position;
+            if (!charge.ImpactAt.HasValue)
             {
+                if (ChargeElapsed >= 4f)
+                {
+                    CancelCharge();
+                    return;
+                }
+                var result = charge.Path.Advance(target, charge.Effect.ChargeSpeed, Time.deltaTime);
+                if (result == MMOChargePath.Result.Moving) return;
+                if (result == MMOChargePath.Result.Blocked)
+                {
+                    CancelCharge();
+                    return;
+                }
+
+                float delay = charge.Effect.ChargeImpactDelaySeconds;
+                charge.ImpactAt = Time.time + delay;
+                ChargeImpactStarted?.Invoke(this, charge.Ability, charge.Target, delay);
+            }
+
+            if (activeCharge != charge || Time.time < charge.ImpactAt.Value) return;
+            // Allow a small amount of movement during the strike animation, never a hit through scenery.
+            if (!IsInRange(charge.Target, charge.Effect.ChargeStopDistance + .75f) ||
+                !MMOChargePath.Visible(transform.position, target))
+            {
+                CancelCharge();
                 return;
             }
 
-            transform.rotation = Quaternion.LookRotation(planarDirection, Vector3.up);
+            ReleaseCharge(charge);
+            MMOCombatResolver.ApplyAbilityDamage(combatant, charge.TargetCombatant, charge.Ability,
+                charge.Effect, charge.Effect.CalculateAmount(identity));
+            ChargeCompleted?.Invoke(this, charge.Ability, charge.Target);
+        }
+
+        private void ReleaseCharge(ActiveCharge charge)
+        {
+            activeCharge = null;
+            if (charge.Motor) charge.Motor.enabled = true;
+        }
+
+        private void CancelCharge()
+        {
+            var charge = activeCharge;
+            if (charge == null) return;
+            ReleaseCharge(charge);
+            ChargeCancelled?.Invoke(this, charge.Ability);
         }
 
         private void UpdateCast()
@@ -1771,15 +1690,18 @@ namespace RPGClone.Abilities
             public readonly MMOCharacterIdentity Target;
             public readonly MMOCombatant TargetCombatant;
             public readonly MMOAbilityEffectDefinition Effect;
-            public readonly Vector3[] Corners;
+            public readonly MMOChargePath Path;
+            public readonly MMOPlayerMotor Motor;
+            public float? ImpactAt;
 
-            public ActiveCharge(MMOAbilityDefinition ability, MMOCharacterIdentity target, MMOCombatant targetCombatant, MMOAbilityEffectDefinition effect, Vector3[] corners)
+            public ActiveCharge(MMOAbilityDefinition ability, MMOCharacterIdentity target, MMOCombatant targetCombatant, MMOAbilityEffectDefinition effect, MMOChargePath path, MMOPlayerMotor motor)
             {
                 Ability = ability;
                 Target = target;
                 TargetCombatant = targetCombatant;
                 Effect = effect;
-                Corners = corners ?? Array.Empty<Vector3>();
+                Path = path;
+                Motor = motor;
             }
         }
 

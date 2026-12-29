@@ -16,8 +16,10 @@ namespace RPGClone.Crafting
     {
         public List<MMOProfessionProgress> Progress { get; private set; } = new();
         public MMOProfessionProgress Get(MMOProfession profession) => Progress.Find(p => p.id == profession.id);
-        public void Restore(List<MMOProfessionProgress> state)
+        internal List<string> Forgotten { get; private set; } = new();
+        public void Restore(List<MMOProfessionProgress> state, List<string> forgotten = null)
         {
+            Forgotten = forgotten == null ? new() : new(forgotten);
             Progress = MMOProfessionProgress.Copy(state);
             if (Tracked && Get(Tracked) == null) Tracked = null;
             // Preserve the two purchased cooking slots in existing characters.
@@ -40,7 +42,7 @@ namespace RPGClone.Crafting
             {
                 int used = 0;
                 foreach (var entry in Progress)
-                    if (entry.skill > 0 && MMOProfession.FindProfession(entry.id)?.secondary != true) used++;
+                    if (MMOProfession.FindProfession(entry.id)?.secondary != true) used++;
                 return used;
             }
         }
@@ -52,10 +54,9 @@ namespace RPGClone.Crafting
         private bool confirmed;
         private Vector3 origin;
         private float finish;
-        // Gathering grants directly to bags. Only a committed yield plays the short kneel.
-        private const float GatherLootDuration = .68f;
-        private float gatherLootUntil;
-        internal bool ShowGatherLoot => Time.time < gatherLootUntil;
+        internal MMOGatherReservation PendingGather { get; private set; }
+        private string gatherId;
+        private float gatherExpires;
         private int remaining;
         private MMOLootableCorpse skinTarget;
         private string skinKillId;
@@ -66,19 +67,18 @@ namespace RPGClone.Crafting
         public bool ToggleTracking(MMOProfession job, out string failure)
         {
             failure = "Learn this profession first.";
-            if (!job || !job.trackingAbility || (Get(job)?.skill ?? 0) < 1) return false;
+            if (!job || !job.trackingAbility || Get(job) == null) return false;
             Tracked = Tracked == job ? null : job;
             failure = null;
             return true;
         }
         public bool Busy => remaining > 0;
-        public static event System.Action<string> GatheringNotice;
         public string Status { get; private set; }
 
         public bool CanLearn(MMOProfession job, MMORecipe recipe, out string result)
         {
             var progress = Get(job);
-            int skill = progress?.skill ?? 0;
+            int skill = progress?.WorkingRank ?? 0;
             if (recipe == null ? skill > 0 : progress != null && progress.recipes.Contains(recipe.Id))
                 result = "Already learned.";
             else if (recipe == null && !job.secondary && PrimaryCount >= PrimaryLimit)
@@ -101,7 +101,7 @@ namespace RPGClone.Crafting
             if (!GetComponent<MMOCurrencyWallet>().TrySpendCopper(recipe?.trainingCopper ?? job.trainingCopper)) return false;
             if (recipe == null)
             {
-                var progress = new MMOProfessionProgress { id = job.id, skill = 1 };
+                var progress = new MMOProfessionProgress { id = job.id, skill = Forgotten.Remove(job.id) ? 0 : 1 };
                 foreach (var starter in job.recipes)
                     if (starter.required == 1 && starter.trainingCopper == 0) progress.recipes.Add(starter.Id);
                 Progress.Add(progress);
@@ -112,13 +112,31 @@ namespace RPGClone.Crafting
             return true;
         }
 
+        public bool Unlearn(MMOProfession job, out string failure)
+        {
+            failure = "You have not learned that profession.";
+            if (!job || Get(job) == null) return false;
+            if (Busy || PendingGather != null)
+            {
+                failure = "Finish crafting or close the loot window first.";
+                return false;
+            }
+            Progress.RemoveAll(p => p.id == job.id);
+            if (!Forgotten.Contains(job.id)) Forgotten.Add(job.id);
+            if (Tracked == job) Tracked = null;
+            if (job.trackingAbility) GetComponent<MMOAbilitySystem>()?.ForgetAbility(job.trackingAbility);
+            GetComponent<CharacterSelection.MMOCharacterPersistenceAgent>()?.ForgetProfessionBindings(job);
+            failure = null;
+            return true;
+        }
+
         public bool StartBatch(MMOProfession job, string id, int count, out string failure,
             int index = 0, string expected = null, bool confirm = false)
         {
             failure = "That recipe is unavailable.";
             var recipe = job.Find(id);
             var progress = Get(job);
-            if (Busy || recipe == null || progress == null || progress.skill < recipe.required ||
+            if (Busy || recipe == null || progress == null || progress.WorkingRank < recipe.required ||
                 !progress.recipes.Contains(id) || count < 1) return false;
             var bags = GetComponent<MMOInventoryContainer>();
             if (!Ready(out failure)) return false;
@@ -131,6 +149,7 @@ namespace RPGClone.Crafting
                 confirmed = confirm;
             }
             else if (!recipe.TryMake(bags, false, out failure)) return false;
+            ClosePreviousGather();
             profession = job;
             current = recipe;
             GetComponent<MMOAutoAttackController>()?.StopAutoAttack();
@@ -147,6 +166,7 @@ namespace RPGClone.Crafting
             var actor = GetComponent<MMORealmActor>();
             if (Busy || !actor || !corpse || actor.IsInteracting || !Ready(out failure) ||
                 !corpse.TrySkin(actor, killId, false, out _, out failure)) return false;
+            ClosePreviousGather();
             profession = MMOProfession.Skinning;
             skinTarget = corpse;
             skinKillId = killId;
@@ -164,6 +184,7 @@ namespace RPGClone.Crafting
             var actor = GetComponent<MMORealmActor>();
             if (!actor || Busy || actor.IsInteracting || node == null || !Ready(out failure) ||
                 !node.Check(this, revision, out failure)) return false;
+            ClosePreviousGather();
             resource = node;
             resourceVersion = revision;
             profession = node.Type.profession;
@@ -177,12 +198,57 @@ namespace RPGClone.Crafting
 
         private void AwardSkill(float chance)
         {
-            if (chance >= 1 || Random.value < chance)
-            {
-                var progress = Get(profession);
-                progress.skill++;
-                Status += $"  {profession.displayName} increased to {progress.skill}.";
-            }
+            var progress = Get(profession);
+            if (progress.skill < profession.cap && (chance >= 1 || Random.value < chance)) progress.skill++;
+        }
+
+        // Preserve the cast target and its revision until the normal loot window claims or releases it.
+        private void OfferGather(MMORealmActor actor, MMOGatherReservation source, MMOItemDefinition item, int quantity)
+        {
+            remaining = 0;
+            PendingGather = source;
+            source.Reserve(this);
+            gatherId = System.Guid.NewGuid().ToString("N");
+            gatherExpires = Time.unscaledTime + 60;
+            MMORealmMessages.OfferLoot(actor, new MMOGatherOffer {
+                id = gatherId, profession = profession.id, item = item.ItemId, quantity = quantity
+            });
+        }
+
+        private void ClosePreviousGather()
+        {
+            if (PendingGather == null) return;
+            string id = gatherId;
+            ReleaseGather(id);
+            MMORealmMessages.OfferLoot(GetComponent<MMORealmActor>(), new MMOGatherOffer { id = id });
+        }
+
+        internal void ReleaseGather(string id)
+        {
+            if (PendingGather == null || id != gatherId) return;
+            PendingGather = null;
+            gatherId = null;
+            StopBatch(null);
+        }
+
+        private bool GatherValid => Time.unscaledTime < gatherExpires &&
+            (transform.position - origin).sqrMagnitude <= .25f &&
+            (resource != null ? resource.Version == resourceVersion : skinTarget && skinTarget.KillId == skinKillId);
+
+        internal bool ClaimGather(MMORealmActor actor, string id, out string failure)
+        {
+            failure = "That loot is no longer available.";
+            if (PendingGather == null || id != gatherId || !GatherValid || !Ready(out failure)) return false;
+            int rank = Get(profession).WorkingRank;
+            bool node = resource != null;
+            float chance = node ? resource.Type.Chance(rank) :
+                MMOSkinningTable.Chance(skinTarget.SkinningLevel, rank, profession.cap);
+            if (node ? !resource.Claim(this, resourceVersion, out failure)
+                : !skinTarget.TrySkin(actor, skinKillId, true, out _, out failure)) return false;
+            AwardSkill(chance);
+            ReleaseGather(id);
+            if (node) MMORealmMessages.BroadcastResources();
+            return true;
         }
 
         private bool Ready(out string failure)
@@ -217,23 +283,17 @@ namespace RPGClone.Crafting
 
         public void Tick(MMORealmActor actor)
         {
+            if (PendingGather != null && !GatherValid) ClosePreviousGather();
             if (!Busy) return;
+            bool gathering = resource != null || skinKillId != null;
             if (!Ready(out string reason)) StopBatch(reason);
             else if (resource != null && resource.Version != resourceVersion)
                 StopBatch("Someone has already gathered that resource.");
             else if (Time.time < finish) return;
             else if (resource != null)
             {
-                if (!resource.Finish(this, resourceVersion, out reason)) StopBatch(reason);
-                else
-                {
-                    Status = reason;
-                    AwardSkill(resource.Type.Chance(Get(profession).skill));
-                    gatherLootUntil = Time.time + GatherLootDuration;
-                    StopBatch(Status);
-                    MMORealmServer.RequestCheckpoint();
-                    MMORealmMessages.BroadcastResources();
-                }
+                if (!resource.Prepare(this, resourceVersion, out int quantity, out reason)) StopBatch(reason);
+                else OfferGather(actor, resource.Reservation, resource.Type.item, quantity);
             }
             else if (current?.Targeted == true)
             {
@@ -244,7 +304,7 @@ namespace RPGClone.Crafting
                 else
                 {
                     Status = reason;
-                    if (skillRoll) AwardSkill(current.Chance(Get(profession).skill, profession.cap));
+                    if (skillRoll) AwardSkill(current.Chance(Get(profession).WorkingRank, profession.cap));
                     StopBatch(Status);
                     MMORealmServer.RequestCheckpoint();
                 }
@@ -252,15 +312,8 @@ namespace RPGClone.Crafting
             else if (skinKillId != null)
             {
                 if (!skinTarget) StopBatch("The corpse is gone.");
-                else if (!skinTarget.TrySkin(actor, skinKillId, true, out var item, out reason)) StopBatch(reason);
-                else
-                {
-                    Status = $"Received {item.DisplayName}.";
-                    AwardSkill(MMOSkinningTable.Chance(skinTarget.SkinningLevel, Get(profession).skill, profession.cap));
-                    gatherLootUntil = Time.time + GatherLootDuration;
-                    StopBatch(Status);
-                    MMORealmServer.RequestCheckpoint();
-                }
+                else if (!skinTarget.TrySkin(actor, skinKillId, false, out var item, out reason)) StopBatch(reason);
+                else OfferGather(actor, skinTarget.SkinReservation, item, 1);
             }
             else
             {
@@ -269,7 +322,7 @@ namespace RPGClone.Crafting
                 else
                 {
                     var progress = Get(profession);
-                    float chance = current.Chance(progress.skill, profession.cap);
+                    float chance = current.Chance(progress.WorkingRank, profession.cap);
                     Status = $"Created {current.output.DisplayName}.";
                     if (!MMOEnchanting.IsImprint(current.output)) AwardSkill(chance);
                     if (--remaining == 0) StopBatch(Status);
@@ -278,6 +331,7 @@ namespace RPGClone.Crafting
                     MMORealmServer.RequestCheckpoint();
                 }
             }
+            if (gathering && !string.IsNullOrEmpty(Status)) MMORealmMessages.GatheringFailed(actor, Status);
             actor.PublishCharacter();
         }
 
@@ -286,12 +340,11 @@ namespace RPGClone.Crafting
             state.profession = profession ? profession.id : null;
             state.recipe = current?.Id;
             state.tracking = Tracked ? Tracked.id : null;
-            state.gathering = resource?.Type.item.DisplayName;
+            state.gathering = !Busy ? null : resource?.Type.item.DisplayName;
             state.duration = resource?.Type.seconds ?? current?.seconds ?? MMOSkinningTable.Seconds;
             state.serverTime = Unity.Netcode.NetworkManager.Singleton.ServerTime.Time;
             state.crafts = remaining;
             state.craftSeconds = Busy ? Mathf.Max(0, finish - Time.time) : 0;
-            state.gatherLootSeconds = Mathf.Max(0, gatherLootUntil - Time.time);
             state.status = Status;
         }
 
@@ -303,12 +356,8 @@ namespace RPGClone.Crafting
             if (state == null || Activity != null && state.sequence <= Activity.sequence) return;
             float age = (float)System.Math.Max(0, Unity.Netcode.NetworkManager.Singleton.ServerTime.Time - state.serverTime);
             received = Time.time - age;
-            gatherLootUntil = received + state.gatherLootSeconds;
-            bool finishedGathering = Activity?.crafts > 0 && state.crafts == 0 &&
-                state.profession == Activity.profession && MMOProfession.FindProfession(state.profession)?.gathering == true;
             Activity = state;
             Tracked = string.IsNullOrEmpty(state.tracking) ? null : MMOProfession.FindProfession(state.tracking);
-            if (finishedGathering && !string.IsNullOrEmpty(state.status)) GatheringNotice?.Invoke(state.status);
             if (!TryGetComponent(out MMOCharacterBuffController buffs) && !string.IsNullOrEmpty(state.stance))
                 buffs = gameObject.AddComponent<MMOCharacterBuffController>();
             if (buffs)
@@ -330,7 +379,7 @@ namespace RPGClone.Crafting
         public double stanceStarted, stanceReady, reprisalUntil;
         public float duration;
         public int crafts;
-        public float craftSeconds, eatingSeconds, wellFedSeconds, gatherLootSeconds;
+        public float craftSeconds, eatingSeconds, wellFedSeconds;
         public MMOBrewTimers brews;
     }
 }

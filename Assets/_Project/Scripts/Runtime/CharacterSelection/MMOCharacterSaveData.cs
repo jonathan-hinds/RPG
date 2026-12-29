@@ -45,6 +45,7 @@ namespace RPGClone.CharacterSelection
         public Buffs.MMOBrewTimers brews;
         public long brewSavedAt;
         public List<Crafting.MMOProfessionProgress> professions = new();
+        public List<string> forgottenProfessions = new();
         public List<string> learnedAbilityIds = new();
         public List<MMOActionBarSlotSaveData> actionBarSlots = new();
         public List<MMOQuestStateSaveData> activeQuests = new();

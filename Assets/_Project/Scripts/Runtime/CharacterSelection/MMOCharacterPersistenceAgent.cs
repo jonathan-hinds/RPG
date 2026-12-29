@@ -347,7 +347,11 @@ namespace RPGClone.CharacterSelection
             {
                 realmCharacterIdentity = JsonUtility.FromJson<MMOCharacterSaveData>(JsonUtility.ToJson(saveData));
                 var crafting = GetComponent<Crafting.MMOCrafting>() ?? gameObject.AddComponent<Crafting.MMOCrafting>();
-                crafting.Restore(saveData.professions);
+                if (notifyProgress)
+                    foreach (var old in crafting.Progress)
+                        if (saveData.professions?.Exists(p => p != null && p.id == old.id) != true)
+                            ResolveActionBar()?.ForgetProfession(Crafting.MMOProfession.FindProfession(old.id));
+                crafting.Restore(saveData.professions, saveData.forgottenProfessions);
                 ApplySessionReplica(saveData, true);
                 ApplyWallet(saveData);
                 ApplyQuests(saveData, notifyProgress);
@@ -370,6 +374,19 @@ namespace RPGClone.CharacterSelection
             current.copper = copper;
             ApplyInventory(current);
             ApplyWallet(current);
+        }
+
+        internal void ForgetProfessionBindings(Crafting.MMOProfession job)
+        {
+            var slots = realmCharacterIdentity?.actionBarSlots;
+            if (slots == null) return;
+            foreach (var slot in slots)
+                if (slot != null && (slot.professionId == job.id ||
+                    job.trackingAbility && slot.abilityId == job.trackingAbility.AbilityId))
+                {
+                    slot.bindingType = MMOActionBarSlotBindingType.Empty;
+                    slot.professionId = slot.abilityId = null;
+                }
         }
 
         public void SetRealmActionBarPreferences(List<MMOActionBarSlotSaveData> slots)
@@ -428,7 +445,10 @@ namespace RPGClone.CharacterSelection
             CaptureEquipment(saveData);
             CaptureWeaponSkills(saveData);
             if (TryGetComponent(out Crafting.MMOCrafting crafting))
+            {
                 saveData.professions = Crafting.MMOProfessionProgress.Copy(crafting.Progress);
+                saveData.forgottenProfessions = new(crafting.Forgotten);
+            }
             CaptureLearnedAbilities(saveData);
             if (MMORealmConfiguration.IsServerProcess && realmCharacterIdentity != null)
                 saveData.actionBarSlots = realmCharacterIdentity.actionBarSlots;
@@ -474,6 +494,7 @@ namespace RPGClone.CharacterSelection
             destination.equipment = new System.Collections.Generic.List<MMOEquipmentSlotSaveData>(source.equipment ?? new System.Collections.Generic.List<MMOEquipmentSlotSaveData>());
             destination.weaponSkills = new System.Collections.Generic.List<MMOWeaponSkillSaveEntry>(source.weaponSkills ?? new System.Collections.Generic.List<MMOWeaponSkillSaveEntry>());
             destination.professions = Crafting.MMOProfessionProgress.Copy(source.professions);
+            destination.forgottenProfessions = new(source.forgottenProfessions ?? new());
             destination.learnedAbilityIds = new System.Collections.Generic.List<string>(source.learnedAbilityIds ?? new System.Collections.Generic.List<string>());
             destination.actionBarSlots = new System.Collections.Generic.List<MMOActionBarSlotSaveData>(source.actionBarSlots ?? new System.Collections.Generic.List<MMOActionBarSlotSaveData>());
             destination.activeQuests = new System.Collections.Generic.List<MMOQuestStateSaveData>(source.activeQuests ?? new System.Collections.Generic.List<MMOQuestStateSaveData>());
@@ -815,7 +836,7 @@ namespace RPGClone.CharacterSelection
 
             if (saveData.professions != null)
                 foreach (var entry in saveData.professions)
-                    if (entry != null && entry.skill > 0)
+                    if (entry != null)
                         AddOwnedAbility(ownedAbilities, Crafting.MMOProfession.FindProfession(entry.id)?.trackingAbility);
 
             abilitySystem.ReplaceKnownAbilities(ownedAbilities);
@@ -926,7 +947,7 @@ namespace RPGClone.CharacterSelection
                 {
                     var job = Crafting.MMOProfession.FindProfession(savedSlot.professionId);
                     bool disenchant = savedSlot.bindingType == MMOActionBarSlotBindingType.Disenchant;
-                    slot.SetProfession(job && (!disenchant || job.Find("disenchant") != null) ? job : null, disenchant);
+                    slot.SetProfession(job && saveData.professions?.Exists(p => p?.id == job.id) == true && (!disenchant || job.Find("disenchant") != null) ? job : null, disenchant);
                 }
                 else if (savedSlot.bindingType == MMOActionBarSlotBindingType.Item)
                 {

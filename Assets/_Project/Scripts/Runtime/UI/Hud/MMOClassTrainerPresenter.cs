@@ -208,7 +208,7 @@ namespace RPGClone.UI
             var crafting = player.GetComponent<Crafting.MMOCrafting>();
             var progress = crafting?.Get(trainer.Profession);
             int primary = crafting?.PrimaryCount ?? 0;
-            int skill = progress?.skill ?? 0;
+            int skill = progress?.skill ?? -1;
             int recipes = progress?.recipes.Count ?? 0;
             int copper = player.GetComponent<MMOCurrencyWallet>().Copper;
             if (skill == lastSkill && recipes == lastRecipes && copper == lastCopper && primary == lastPrimary) return;

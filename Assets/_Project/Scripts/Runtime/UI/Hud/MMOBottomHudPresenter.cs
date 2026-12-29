@@ -70,6 +70,10 @@ namespace RPGClone.UI
             {
                 characterPanel?.Toggle();
             }
+            else if (keyboard.kKey.wasPressedThisFrame)
+            {
+                characterPanel?.ToggleSkills();
+            }
 
             if (keyboard.bKey.wasPressedThisFrame || keyboard.iKey.wasPressedThisFrame)
             {

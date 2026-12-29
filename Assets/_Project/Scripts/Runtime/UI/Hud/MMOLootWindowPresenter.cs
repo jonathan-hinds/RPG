@@ -29,6 +29,11 @@ namespace RPGClone.UI
         private void Update()
         {
             if (lootSource == null) return;
+            if (UnityEngine.InputSystem.Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+            {
+                Close();
+                return;
+            }
             if (MMOGameplaySessionService.LocalPlayer.TryGetComponent(out Player.MMOPlayerMotor motor)
                 && (motor.CurrentPlanarSpeed > .05f || motor.IsAirborne || (motor.IsSwimming && Mathf.Abs(motor.VerticalVelocity) > .05f)))
                 Close();
@@ -74,6 +79,7 @@ namespace RPGClone.UI
             }
 
             BuildIfNeeded();
+            if (lootSource != newLootSource) (lootSource as System.IDisposable)?.Dispose();
             lootSource = newLootSource;
             windowVersion++;
             lootRequestPending = false;
@@ -91,6 +97,11 @@ namespace RPGClone.UI
             transform.SetAsLastSibling();
         }
 
+        internal void CloseGather(string id)
+        {
+            if (lootSource is MMOGatherOffer offer && offer.id == id) Close();
+        }
+
         public void Close()
         {
             windowVersion++;
@@ -101,6 +112,7 @@ namespace RPGClone.UI
                 autoLootRoutine = null;
             }
 
+            (lootSource as System.IDisposable)?.Dispose();
             lootSource = null;
             MMOGameTooltipPresenter.HideTooltip();
             gameObject.SetActive(false);
