@@ -26,7 +26,7 @@ namespace RPGClone.Multiplayer
         private const int MaximumAbilityIdentifierLength = 128;
         private const int MaximumRememberedConsumableRequests = 4096;
         private const int MaximumJsonPayloadBytes = 2 * 1024 * 1024;
-        private const int RuntimeSnapshotWriterCapacity = (MaximumRuntimeIdentifierLength * 2) + 89;
+        private const int RuntimeSnapshotWriterCapacity = (MaximumRuntimeIdentifierLength * 2) + 93;
         private const NetworkDelivery SharedSessionDelivery = NetworkDelivery.ReliableFragmentedSequenced;
         private const NetworkDelivery RuntimeSnapshotDelivery = NetworkDelivery.UnreliableSequenced;
         private static NetworkManager registeredManager;
@@ -408,6 +408,7 @@ namespace RPGClone.Multiplayer
                 return;
             }
 
+            if (!MMOSharedSessionState.MatchesLife(snapshot)) return;
             ApplyParticipantRuntimeSnapshot(snapshot);
             if (MMOGameplaySessionService.Players.TryGetParticipantByCharacterId(snapshot.characterId, out var player) && player.IsValid)
             {
@@ -878,6 +879,7 @@ namespace RPGClone.Multiplayer
             writer.WriteValueSafe(snapshot.acknowledgedInput);
             writer.WriteValueSafe(snapshot.inputOrigin);
             writer.WriteValueSafe(snapshot.poseSequence);
+            writer.WriteValueSafe(snapshot.lifeRevision);
             writer.WriteValueSafe(snapshot.currentRage);
             writer.WriteValueSafe(snapshot.chargeElapsed);
             writer.WriteValueSafe(snapshot.petrifySeconds);
@@ -903,6 +905,7 @@ namespace RPGClone.Multiplayer
                 reader.ReadValueSafe(out uint acknowledgedInput);
                 reader.ReadValueSafe(out Vector3 inputOrigin);
                 reader.ReadValueSafe(out uint poseSequence);
+                reader.ReadValueSafe(out int lifeRevision);
                 reader.ReadValueSafe(out byte currentRage);
                 if (currentRage > Characters.MMOWarriorRage.Maximum) return false;
                 reader.ReadValueSafe(out float chargeElapsed);
@@ -923,6 +926,7 @@ namespace RPGClone.Multiplayer
                     acknowledgedInput = acknowledgedInput,
                     inputOrigin = inputOrigin,
                     poseSequence = poseSequence,
+                    lifeRevision = lifeRevision,
                     currentRage = currentRage,
                     chargeElapsed = chargeElapsed,
                     petrifySeconds = petrifySeconds,

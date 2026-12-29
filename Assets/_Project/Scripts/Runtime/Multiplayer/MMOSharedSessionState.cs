@@ -93,6 +93,7 @@ namespace RPGClone.Multiplayer
         [NonSerialized] public uint acknowledgedInput;
         [NonSerialized] public Vector3 inputOrigin;
         [NonSerialized] public uint poseSequence;
+        [NonSerialized] public int lifeRevision;
         [NonSerialized] public byte currentRage;
         [NonSerialized] public float petrifySeconds;
         [NonSerialized] public float chargeElapsed = -1f;
@@ -126,6 +127,7 @@ namespace RPGClone.Multiplayer
         private static readonly TimeSpan EnemySnapshotTimeout = TimeSpan.FromSeconds(10);
         private static readonly TimeSpan CorpseLootSnapshotTimeout = TimeSpan.FromMinutes(5);
         private static readonly object Gate = new();
+        internal static int LifeChanges { get; private set; }
         private static MMOSharedSessionStore sharedState = new();
         private static MMOSharedSessionRuntimeStore participantRuntimeState = new();
         private static MMOSharedEnemyRuntimeStore worldRuntimeState = new();
@@ -236,6 +238,7 @@ namespace RPGClone.Multiplayer
 
                 if (snapshot.activity != null && existing.activity != null &&
                     snapshot.activity.sequence < existing.activity.sequence) return;
+                if (snapshot.activity?.death.revision != existing.activity?.death.revision) LifeChanges++;
                 CopyParticipant(snapshot, existing);
                 if (MMONetcodeSessionService.IsClientOnly && snapshot.activity != null &&
                     snapshot.characterId == MMOGameplaySessionService.LocalPlayer.CharacterId &&
@@ -254,6 +257,13 @@ namespace RPGClone.Multiplayer
             }
         }
 
+        // Reliable character changes delimit the unordered movement stream.
+        internal static bool MatchesLife(MMOSessionParticipantRuntimeSnapshot pose)
+        {
+            var player = LoadStore().participants.Find(p => p.characterId == pose.characterId && p.sessionId == pose.sessionId);
+            return player?.activity?.death.revision == pose.lifeRevision;
+        }
+
         public static void UpsertParticipantRuntime(
             string sessionId,
             string characterId,
@@ -263,7 +273,7 @@ namespace RPGClone.Multiplayer
             int currentMana,
             Player.MMOGroundPose groundPose = Player.MMOGroundPose.Standing,
             uint acknowledgedInput = 0, Vector3 inputOrigin = default,
-            uint poseSequence = 0, float chargeElapsed = -1f, float petrifySeconds = 0, byte currentRage = 0)
+            uint poseSequence = 0, float chargeElapsed = -1f, float petrifySeconds = 0, byte currentRage = 0, int lifeRevision = 0)
         {
             if (string.IsNullOrWhiteSpace(sessionId) || string.IsNullOrWhiteSpace(characterId))
             {
@@ -275,6 +285,7 @@ namespace RPGClone.Multiplayer
                 acknowledgedInput = acknowledgedInput,
                 inputOrigin = inputOrigin,
                 poseSequence = poseSequence,
+                lifeRevision = lifeRevision,
                 currentRage = currentRage,
                 petrifySeconds = petrifySeconds,
                 chargeElapsed = chargeElapsed,
@@ -1695,8 +1706,10 @@ namespace RPGClone.Multiplayer
                     : JsonUtility.FromJson<MMOSharedEnemyRuntimeStore>(snapshot.enemyRuntimeStoreJson) ?? new MMOSharedEnemyRuntimeStore();
                 NormalizeSnapshotRetentionTimestamps(sharedStore, runtimeStore, worldRuntimeStore);
                 string authoritativeSessionId = ResolveAuthoritativeSessionId(sharedStore, runtimeStore);
-                PreserveLocalParticipant(sharedStore, runtimeStore, localParticipant, localRuntime, authoritativeSessionId);
+                if (!MMONetcodeSessionService.IsClientOnly)
+                    PreserveLocalParticipant(sharedStore, runtimeStore, localParticipant, localRuntime, authoritativeSessionId);
 
+                LifeChanges++;
                 sharedState = sharedStore;
                 participantRuntimeState = runtimeStore;
                 worldRuntimeState = worldRuntimeStore;

@@ -44,6 +44,7 @@ namespace RPGClone.Multiplayer
         private float nextRuntimePublishTime;
         private float nextPollTime;
         private float nextParticipantRosterPollTime;
+        private int lifeChanges;
         private float nextEnemySnapshotPublishTime;
         private float nextEnemySnapshotPollTime;
         private float nextWorldObjectSnapshotPublishTime;
@@ -216,8 +217,10 @@ namespace RPGClone.Multiplayer
         private void PollSession()
         {
             ApplyParticipantRuntimeSnapshots();
-            if (Time.unscaledTime >= nextParticipantRosterPollTime || !hasSessionPeers || remoteAvatarsByCharacterId.Count == 0)
+            if (lifeChanges != MMOSharedSessionState.LifeChanges || Time.unscaledTime >= nextParticipantRosterPollTime ||
+                !hasSessionPeers || remoteAvatarsByCharacterId.Count == 0)
             {
+                lifeChanges = MMOSharedSessionState.LifeChanges;
                 nextParticipantRosterPollTime = Time.unscaledTime + participantRosterPollSeconds;
                 PollParticipantRoster();
             }
@@ -263,6 +266,7 @@ namespace RPGClone.Multiplayer
                         ownerStateSignature = signature;
                     }
                     if (identity.TryGetComponent(out Crafting.MMOCrafting crafting)) crafting.Project(participant.activity);
+                    MMODeathPresentation.Project(gameObject, participant, true);
                     if (MMONetcodeSessionService.IsClientOnly && autoAttackController)
                         autoAttackController.ProjectWand(participant.shootingWand, participant.activity?.sequence ?? 0, participant.attacking);
                     identity.Health.SetCurrent(participant.characterData.currentHealth);

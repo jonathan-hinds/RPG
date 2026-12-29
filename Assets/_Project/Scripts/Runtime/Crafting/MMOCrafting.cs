@@ -373,6 +373,7 @@ namespace RPGClone.Crafting
     public sealed class MMOActivitySnapshot
     {
         public long sequence;
+        public Multiplayer.MMODeathWalk death;
         public double serverTime;
         public string profession, recipe, status, food, wellFed, tracking, gathering;
         public string stance;

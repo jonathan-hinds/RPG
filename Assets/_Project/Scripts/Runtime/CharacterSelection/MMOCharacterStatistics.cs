@@ -11,6 +11,8 @@ namespace RPGClone.CharacterSelection
     public sealed class MMORealmCharacterData : MMOCharacterSaveData
     {
         public MMOCharacterStatistics statistics;
+        public Multiplayer.MMODeathWalk death;
+        public long deathSavedAt;
     }
 
     [Serializable]

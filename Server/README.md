@@ -1,6 +1,16 @@
 # Dedicated realm operations and acceptance
 
-**Active release** is Razorcrag Highlands, `dedicated-20261228-charge52`, game protocol 52. Use the [Windows client](../Builds/Charge52/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Charge52/RPG-Clone-Windows-2026-12-28-Charge52.zip). See [Warrior Charge](../Docs/Warrior-charge.md) for jumping, path validation, impact and connected test cases. Older clients lack the new cancellation event handler.
+**Active release** is Razorcrag Highlands, `dedicated-20261229-deathwalk53`, game protocol 53. Use the [Windows client](../Builds/DeathWalk53Live/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/DeathWalk53Live/RPG-Clone-Windows-2026-12-29-DeathWalk53Live.zip). The [death walk guide](../Docs/DeathWalk.md) covers release, the graveyards, map indicators and resurrection. Older clients need this update.
+
+The Windows death animation fix is also available as [DeathPose53](../Builds/DeathPose53/Client/RPG%20Clone.exe) and a [ZIP](../Builds/DeathPose53/RPG-Clone-Windows-2026-12-29-DeathPose53.zip). Both links above now serve the same corrected client. The live server stayed on protocol 53. Of 2,715 methods checked, only the visual rig creation method differs between this client and the deployed realm. See [standalone playback verification](../Docs/DeathWalk.md#standalone-death-animation).
+
+The original strict builds passed with 2,715 matching methods across 101 selected classes and matching content exports. All 99 focused Unity tests passed. All 21 backend tests passed locally and on the host. Windows startup, ZIP integrity, texture and corpse navigation checks passed. The database rehearsal preserved characters, accounts and mail. The switch verified `/var/backups/rpg-clone/deathwalk53-switch-20261229T052148Z/20261229T052148Z.sqlite` with no connected players. Live checks verified both services, login enforcement, mail authorization, database integrity and all 732 navigation agents. Authenticated gameplay remains untested.
+
+For rollback, keep players offline and review active death states first. Protocol 52 cannot preserve a death walk when saving. With an empty realm and compatible saves, `sudo /opt/rpg-clone/releases/dedicated-20261229-deathwalk53/Api/switch_deathwalk53.sh rollback` returns to Charge 52 using the live database. Use the matching older client.
+
+### Previous Charge 52 deployment
+
+The previous release was Razorcrag Highlands, `dedicated-20261228-charge52`, game protocol 52. Use the [Windows client](../Builds/Charge52/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Charge52/RPG-Clone-Windows-2026-12-28-Charge52.zip). See [Warrior Charge](../Docs/Warrior-charge.md) for jumping, path validation, impact and connected test cases. Older clients lack the new cancellation event handler.
 
 Both strict builds passed. The client and realm matched on 2,526 methods across 90 selected classes and both content exports. All 89 focused Unity checks and 20 backend tests passed. The terrain checks reached 170 of 170 accepted destinations. Windows startup and ZIP checks passed. Live checks verified both services, login enforcement, mail authorization, database integrity and 732 of 732 navigation agents. Authenticated gameplay remains untested.
 
@@ -202,7 +212,7 @@ Release `dedicated-20261223-grounding32`, game protocol 32. [Windows client](D:/
 
 Check all [nine trade NPCs](../Docs/Highlands29.md#at-oathfire) after entering the zone. Durgan and Velara had the largest drop from their original positions. Select each vendor, turn them by talking from different sides and check that the boots and targeting ring remain on the ground. All four vendors and five profession trainers now use the same placement routine. Their models align with the terrain independently of the interaction capsules.
 
-Both strict builds passed. The release check matched 2,064 compiled methods. All 235 focused Unity tests and 20 backend tests passed. Across 16 sampled idle poses per site the soles cleared the terrain by 0.5–9 mm. Windows startup, ZIP integrity, live database and login checks, mail authorization and 732/732 navigation agents passed. No authenticated gameplay session was run.
+Both strict builds passed. The release check matched 2,064 compiled methods. All 235 focused Unity tests and 20 backend tests passed. Across 16 sampled idle poses per site the soles cleared the terrain by 0.5â€“9 mm. Windows startup, ZIP integrity, live database and login checks, mail authorization and 732/732 navigation agents passed. No authenticated gameplay session was run.
 
 The empty-realm switch verified `/var/backups/rpg-clone/grounding32-switch-20261224T024301Z/20261224T024301Z.sqlite`. On an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261223-grounding32/Api/switch_grounding.sh rollback` restores Oathfire 31 with the live database. Use the matching clients. The forward command takes `highlands`.
 
@@ -300,7 +310,7 @@ The switch verified the database backup in `/var/backups/rpg-clone/party21-switc
 
 Release `dedicated-20261222-armor20` used protocol 20. Its matching client remains in `D:/Unity/RPGCloneBuilds/Armor20/Client/`.
 
-[Armor balance for levels 1–10](../Docs/Armor.md) covers the 95 body items, five shields, combat rules and estimated damage changes. The release preserves all 193 item IDs, 25 abilities, 44 quests and the existing creation templates. Verification covered all 100 armor and block values in both builds, 252 matching compiled methods, a Windows startup without login, and realm health with all 732 enemies on the navigation mesh. No authenticated combat session was run during deployment.
+[Armor balance for levels 1â€“10](../Docs/Armor.md) covers the 95 body items, five shields, combat rules and estimated damage changes. The release preserves all 193 item IDs, 25 abilities, 44 quests and the existing creation templates. Verification covered all 100 armor and block values in both builds, 252 matching compiled methods, a Windows startup without login, and realm health with all 732 enemies on the navigation mesh. No authenticated combat session was run during deployment.
 
 The switch verified the database backup under `/var/backups/rpg-clone/armor20-switch-20261222T200517Z`. With the realm empty, run `sudo /opt/rpg-clone/releases/dedicated-20261222-armor20/Api/switch_armor.sh rollback` to return to Wands 19. Use `armor` to switch forward. Both directions verify a backup and keep the live character database in place. Use the client matching the active protocol.
 
@@ -348,7 +358,7 @@ Previous Valley release: `dedicated-20261215-08`, with game protocol 3. Use the 
 - At the first roster request for each account, the API reads that account's legacy Cloud Save roster directly using its verified Unity token. The original JSON is retained in SQLite. Thereafter the dedicated realm is canonical. Existing cloud rosters are never written by the new client/API. New characters are created from server-exported archetype templates, rather than accepting client-supplied progression or gear.
 - SQLite uses WAL and full synchronization. Checkpoints update the captured actors in one transaction with revision checks and replay protection. Normal checkpoints occur every two seconds and are requested after commands. Disconnect and managed service shutdown perform a final checkpoint. A process/power failure can roll back progress since the last durable checkpoint; the SQLite transaction commits or rolls back a captured trade's participants together.
 
-Player-like autonomous bots are not implemented in this migration. Existing world enemies remain server-simulated. Capacity for five humans plus 10–15 additional player bots has not been established.
+Player-like autonomous bots are not implemented in this migration. Existing world enemies remain server-simulated. Capacity for five humans plus 10â€“15 additional player bots has not been established.
 
 ## Installed paths and services
 

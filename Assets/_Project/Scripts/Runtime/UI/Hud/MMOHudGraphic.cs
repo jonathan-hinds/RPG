@@ -11,7 +11,8 @@ namespace RPGClone.UI
         {
             Tray, Window, Socket, Outline, Experience, Compass, Plaque, Button,
             Shield, Book, Scroll, Friends, Exit, Pack, Close, Plus, Minus, Map,
-            Panel, Sheet, Card, SelectedCard, Action, Coins, Blade, Hammer, Crest, Letter, Unlearn
+            Panel, Sheet, Card, SelectedCard, Action, Coins, Blade, Hammer, Crest, Letter, Unlearn,
+            Tombstone, CorpseArrow
         }
 
         [SerializeField] private Shape shape;
@@ -157,6 +158,28 @@ namespace RPGClone.UI
             }
             switch (shape)
             {
+                case Shape.CorpseArrow:
+                    // The point faces north at zero rotation. A dark rim keeps the
+                    // red split fletching legible over both grass and rock.
+                    void Arrow(float tip, float wing, float tail, float notch, Color left, Color right)
+                    {
+                        Quad(At(0,notch), At(-wing,tail), At(0,tip), At(0,notch), left, left);
+                        Quad(At(0,notch), At(0,tip), At(wing,tail), At(0,notch), right, right);
+                    }
+                    Arrow(12, 11, -11, -6, Ink, Ink);
+                    Arrow(9, 8, -8, -4, Light, Brass);
+                    Arrow(6.8f, 6.3f, -6.2f, -2.8f, new Color32(255,60,38,255), new Color32(187,15,19,255));
+                    break;
+                case Shape.Tombstone:
+                    var slab = new Rect(At(-8.5f,-9), new Vector2(17,20)*s);
+                    Plate(slab, 5*s, Ink, Ink);
+                    Plate(Inset(slab, 1.7f*s), 4*s, new Color32(122,137,160,255), Color.white);
+                    Diamond(At(0,3), 4.5f*s, Slate);
+                    Diamond(At(0,3), 2.6f*s, new Color32(65,233,255,255));
+                    Line(At(-3,-3), At(3,-3), 1.5f*s, Slate);
+                    Line(At(-9,-8), At(9,-8), 5*s, Ink);
+                    Line(At(-8,-8), At(8,-8), 2*s, Light);
+                    break;
                 case Shape.Unlearn:
                     Ring(p, 11 * s, 3 * s, color);
                     Line(At(-7,-7), At(7,7), 3 * s, color);

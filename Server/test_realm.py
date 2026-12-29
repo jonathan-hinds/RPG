@@ -28,6 +28,24 @@ class StoreTests(unittest.TestCase):
     def admission(self, account, character):
         return self.store.consume(self.store.ticket(account, character)["ticket"])
 
+    def test_dead_character_keeps_body_across_release_and_reconnect(self):
+        point = dict(x=1420, y=46, z=918)
+        for phase, position in [(1, point), (2, dict(x=1050, y=33, z=1080))]:
+            actor = self.admission("account1", self.first["characterId"])
+            state = actor["characterData"]
+            death = dict(phase=phase, revision=phase, corpse=point, yaw=55,
+                         secondsLeft=83 if phase == 1 else 0)
+            state.update(currentHealth=0, position=position, death=death, deathSavedAt=1735040000000)
+            self.store.checkpoint(dict(checkpointId=f"death-{phase}", actors=[actor]))
+            self.store.release(actor["lease"])
+            next_actor = self.admission("account1", self.first["characterId"])
+            restored = next_actor["characterData"]
+            self.assertEqual(0, restored["currentHealth"])
+            self.assertEqual(position, restored["position"])
+            self.assertEqual(death, restored["death"])
+            self.assertEqual(state["deathSavedAt"], restored["deathSavedAt"])
+            self.store.release(next_actor["lease"])
+
     def test_foreign_character_and_ticket_replay_are_rejected(self):
         with self.assertRaises(RealmError):
             self.store.ticket("account1", self.second["characterId"])

@@ -46,6 +46,13 @@ namespace RPGClone.Multiplayer
             }
         }
 
+        internal void ResetInterpolation()
+        {
+            hasSnapshot = false;
+            snapshotCount = 0;
+            planarVelocity = Vector3.zero;
+        }
+
         public void ApplySnapshot(Vector3 position, Quaternion rotation, long utcTicks)
         {
             EnsureReferences();

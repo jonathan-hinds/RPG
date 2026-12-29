@@ -20,6 +20,9 @@ namespace RPGClone.Multiplayer
         private MMOPlayerMotor motor;
         private Abilities.MMOAbilitySystem abilities;
         private uint poseSequence;
+        private static int nextLifeRevision;
+        private MMODeathWalk death;
+        private double releaseAt;
         private Buffs.MMOCharacterBuffController buffs;
         private Crafting.MMOCrafting crafting;
         private static long activitySequence;
@@ -64,7 +67,8 @@ namespace RPGClone.Multiplayer
         {
             if (input.sequence <= inputSequence) return;
             inputSequence = input.sequence;
-            if (buffs && buffs.IsPetrified || abilities && abilities.ChargeElapsed >= 0f)
+            if (input.lifeRevision != death.revision || death.phase == MMOLifePhase.Fallen ||
+                buffs && buffs.IsPetrified || abilities && abilities.ChargeElapsed >= 0f)
             {
                 controls = null;
                 newFacing = false;
@@ -147,15 +151,85 @@ namespace RPGClone.Multiplayer
             persistence.enabled = false;
             bool sameWorld = admission.characterData.sceneName == MMORealmConfiguration.WorldScene;
             Vector3 position = sameWorld ? admission.characterData.position.ToVector3() : spawn;
-            if (position == Vector3.zero || admission.characterData.currentHealth <= 0)
+            if (MMORealmConfiguration.UseHighlands && sameWorld && position != Vector3.zero && admission.characterData.currentHealth <= 0)
+            {
+                death = admission.characterData.death;
+                // Older checkpoints have a position and zero HP but no graveyard data.
+                if (death.phase == MMOLifePhase.Living)
+                    death = MMODeathWalk.Fallen(position, admission.characterData.rotationEuler.ToVector3().y);
+                else
+                    death.Resume(admission.characterData.deathSavedAt, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+                releaseAt = Time.unscaledTimeAsDouble + death.secondsLeft;
+                if (death.phase == MMOLifePhase.Fallen) position = death.corpse;
+            }
+            else if (position == Vector3.zero || admission.characterData.currentHealth <= 0)
             {
                 position = spawn;
                 identity.Health.SetCurrent(identity.Health.MaxValue);
                 identity.Mana.SetCurrent(identity.Mana.MaxValue);
             }
             transform.SetPositionAndRotation(position, sameWorld ? Quaternion.Euler(admission.characterData.rotationEuler.ToVector3()) : transform.rotation);
+            if (MMORealmConfiguration.UseHighlands)
+            {
+                combatant.Died += OnDeath;
+                StartLifePhase(position);
+            }
             MMOGameplaySessionService.RegisterPlayerCharacter(identity, admission.characterData.accountId, CharacterId, false, true);
             if (!TryGetComponent(out MMOSharedSessionReplicator _)) gameObject.AddComponent<MMOSharedSessionReplicator>();
+        }
+
+        private void OnDeath(Combat.MMOCombatant target)
+        {
+            if (death.phase != MMOLifePhase.Living) return;
+            var point = transform.position;
+            // Keep the body on a surface even if the lethal hit landed during a jump.
+            bool grounded = false;
+            foreach (var hit in Physics.RaycastAll(point + Vector3.up * .15f, Vector3.down, 200,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.collider.GetComponentInParent<Combat.MMOCombatant>() || hit.point.y > transform.position.y + .15f) continue;
+                if (!grounded || hit.point.y > point.y) point = hit.point;
+                grounded = true;
+            }
+            death = MMODeathWalk.Fallen(point, transform.eulerAngles.y);
+            releaseAt = Time.unscaledTimeAsDouble + MMODeathWalk.ReleaseDelay;
+            abilities.CancelActiveCast("You died.");
+            GetComponent<Combat.MMOAutoAttackController>().StopAutoAttack();
+            CompleteWorldInteraction();
+            StartLifePhase(point);
+            nextPublish = 0;
+            MMORealmServer.RequestCheckpoint();
+        }
+
+        private void StartLifePhase(Vector3 destination)
+        {
+            death.revision = ++nextLifeRevision;
+            controls = null;
+            newFacing = false;
+            inputOrigin = destination;
+            motor.SetLife(death, destination, transform.rotation);
+        }
+
+        public bool TryDeathAction(string action, int revision)
+        {
+            if (combatant.IsAlive || !death.TryChange(action, revision, transform.position, out var destination)) return false;
+            if (death.phase == MMOLifePhase.Living)
+            {
+                identity.Health.SetCurrent((identity.Health.MaxValue + 1) / 2);
+                identity.Mana.SetCurrent((identity.Mana.MaxValue + 1) / 2);
+                identity.Rage.Reset();
+            }
+            if (death.phase == MMOLifePhase.Spirit)
+                transform.rotation = death.Graveyard.Facing * Quaternion.Euler(0, 180, 0);
+            StartLifePhase(destination);
+            return true;
+        }
+
+        private MMODeathWalk CurrentLife()
+        {
+            if (death.phase == MMOLifePhase.Fallen)
+                death.secondsLeft = Mathf.Max(0, (float)(releaseAt - Time.unscaledTimeAsDouble));
+            return death;
         }
 
         // Final checkpoints may wait for an earlier save to finish after disconnect.
@@ -166,6 +240,8 @@ namespace RPGClone.Multiplayer
         {
             var data = new MMORealmCharacterData();
             persistence.Capture(data);
+            data.death = CurrentLife();
+            data.deathSavedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             data.bank = Bank.Capture();
             data.statistics = Statistics.Capture(Time.unscaledTimeAsDouble);
             data.brews = buffs ? buffs.CaptureBrews() : null;
@@ -177,7 +253,7 @@ namespace RPGClone.Multiplayer
         {
             MMOCharacterSaveData state = persistence.CaptureCurrentCharacterData();
             state.bank = null;
-            var activity = new Crafting.MMOActivitySnapshot { sequence = ++activitySequence };
+            var activity = new Crafting.MMOActivitySnapshot { sequence = ++activitySequence, death = CurrentLife() };
             crafting.Capture(activity);
             if (buffs)
             {
@@ -212,6 +288,14 @@ namespace RPGClone.Multiplayer
 
         private void Update()
         {
+            if (MMORealmConfiguration.UseHighlands && death.phase == MMOLifePhase.Living && !combatant.IsAlive)
+                OnDeath(combatant);
+            if (death.phase == MMOLifePhase.Fallen && Time.unscaledTimeAsDouble >= releaseAt &&
+                TryDeathAction("death.release", death.revision))
+            {
+                nextPublish = 0;
+                MMORealmServer.RequestCheckpoint();
+            }
             crafting.Tick(this);
             if (interactionWorldId != null && (!combatant.IsAlive || (transform.position - interactionOrigin).sqrMagnitude > .25f))
                 CompleteWorldInteraction();
@@ -240,7 +324,7 @@ namespace RPGClone.Multiplayer
                 MMOSharedSessionState.UpsertParticipantRuntime(MMORealmConfiguration.RealmId, CharacterId,
                     transform.position, transform.eulerAngles, identity.Health.CurrentValue, identity.Mana.CurrentValue, ResolveGroundPose(),
                     inputSequence, inputOrigin, ++poseSequence, abilities.ChargeElapsed, buffs ? buffs.PetrifySeconds : 0,
-                    (byte)identity.Rage.Meter.CurrentValue);
+                    (byte)identity.Rage.Meter.CurrentValue, death.revision);
             }
         }
     }

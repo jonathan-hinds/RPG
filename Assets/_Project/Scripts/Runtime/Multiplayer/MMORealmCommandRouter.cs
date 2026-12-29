@@ -23,6 +23,12 @@ namespace RPGClone.Multiplayer
             if (command.kind != null && command.kind.StartsWith("group.")) return MMORealmGroups.Execute(actor, command, out failure);
             if (command.kind == "preferences.actionbar") return actor.SetActionBarPreferences(command.actionBarSlots);
             MMOCharacterIdentity identity = actor.GetComponent<MMOCharacterIdentity>();
+            if (command.kind is "death.release" or "death.healer" or "death.recover")
+            {
+                if (actor.TryDeathAction(command.kind, command.index)) return true;
+                failure = "You cannot do that here.";
+                return false;
+            }
             if (identity.Health.CurrentValue <= 0) { failure = "You cannot do that while dead."; return false; }
             if (actor.TryGetComponent(out Buffs.MMOCharacterBuffController buffs) && buffs.IsPetrified)
             {

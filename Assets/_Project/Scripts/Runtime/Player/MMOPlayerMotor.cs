@@ -72,7 +72,25 @@ namespace RPGClone.Player
 
         private readonly MMOMovementReconciliation reconciliation = new();
 
-        private readonly MMOChargePlayback charge = new();
+        private MMOChargePlayback charge = new();
+        private Multiplayer.MMODeathWalk life;
+        public Multiplayer.MMODeathWalk Life => life;
+
+        internal void SetLife(Multiplayer.MMODeathWalk state, Vector3 position, Quaternion facing)
+        {
+            if (state.revision == life.revision) return;
+            life = state;
+            charge = new MMOChargePlayback();
+            ResetForCharge();
+            IsSwimming = false;
+            ignoreGroundingUntil = lastGroundedTime = float.NegativeInfinity;
+            bool active = characterController && characterController.enabled;
+            if (active) characterController.enabled = false;
+            transform.SetPositionAndRotation(position, facing);
+            if (active) characterController.enabled = true;
+            if (cameraController && !Multiplayer.MMORealmConfiguration.IsServerProcess)
+                cameraController.SnapOnNextFrame();
+        }
         private uint lastPose;
 
         internal bool PlayingCharge => charge.Active;
@@ -87,7 +105,7 @@ namespace RPGClone.Player
 
         internal void ReceivePose(Multiplayer.MMOSessionParticipantRuntimeSnapshot pose)
         {
-            if (pose.poseSequence <= lastPose) return;
+            if (pose.lifeRevision != life.revision || pose.poseSequence <= lastPose) return;
             lastPose = pose.poseSequence;
             if (pose.chargeElapsed >= 0f || charge.Active)
             {
@@ -113,6 +131,7 @@ namespace RPGClone.Player
         {
             RPGClone.Multiplayer.MMORealmActor realmActor = GetComponent<RPGClone.Multiplayer.MMORealmActor>();
             if (!RPGClone.Multiplayer.MMORealmConfiguration.IsServerProcess && !RPGClone.Multiplayer.MMONetcodeSessionService.IsConnected) return;
+            if (life.phase == Multiplayer.MMOLifePhase.Fallen) return;
             MMOInputState input = realmActor != null ? realmActor.MovementInput : inputReader.Current;
             if (realmActor == null)
             {
@@ -126,7 +145,7 @@ namespace RPGClone.Player
 
                 uint sent = RPGClone.Multiplayer.MMORealmMessages.SendInput(input,
                     input.RightMouseHeld && cameraController != null ? cameraController.PlanarYaw : transform.eulerAngles.y,
-                    cameraController != null ? cameraController.Pitch : 0);
+                    cameraController != null ? cameraController.Pitch : 0, life.revision);
                 reconciliation.Record(sent, transform.position);
             }
             MMOPlayerMovementConfig config = movementConfig;
@@ -395,6 +414,7 @@ namespace RPGClone.Player
 
         private float GetMovementSpeedMultiplier()
         {
+            if (life.phase == Multiplayer.MMOLifePhase.Spirit) return Multiplayer.MMODeathWalk.SpiritSpeed;
             return identity != null && identity.Stats != null ? identity.Stats.MovementSpeedMultiplier : 1f;
         }
 
@@ -405,7 +425,7 @@ namespace RPGClone.Player
                 buffController = GetComponent<MMOCharacterBuffController>();
             }
 
-            return buffController != null && buffController.IsMovementPrevented;
+            return life.phase != Multiplayer.MMOLifePhase.Spirit && buffController != null && buffController.IsMovementPrevented;
         }
     }
 }

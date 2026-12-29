@@ -406,7 +406,7 @@ namespace RPGClone.Buffs
                 int healthAmount = buff.ConsumeHealthTick();
                 int manaAmount = buff.ConsumeManaTick();
                 int damageAmount = buff.ConsumeDamageTick();
-                if (healthAmount > 0)
+                if (healthAmount > 0 && identity.Health.CurrentValue > 0)
                 {
                     identity.Health.SetCurrent(identity.Health.CurrentValue + healthAmount);
                 }

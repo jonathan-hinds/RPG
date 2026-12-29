@@ -18,6 +18,7 @@ namespace RPGClone.UI
         private const int MinimapTextureSize = 512;
         private const int LargeMapTextureSize = 1024;
         private const float MinimapDiameter = 190f;
+        private const float MinimapCorpseSize = 25f;
         private const float MinimapDefaultZoom = 72f;
         private const float MinimapMinZoom = 36f;
         private const float MinimapMaxZoom = 180f;
@@ -38,6 +39,7 @@ namespace RPGClone.UI
         private Transform unread;
         private RectTransform minimapRoot;
         private RectTransform minimapMask;
+        private RectTransform[] minimapButtons;
         private RectTransform minimapMarkerLayer;
         private RectTransform minimapPlayerArrow;
         private Text minimapZoneText;
@@ -404,6 +406,7 @@ namespace RPGClone.UI
             mapButton.onClick.AddListener(ToggleLargeMap);
             SetButtonTransform(mapButton, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-2f, -76f));
 
+            minimapButtons = new[] { (RectTransform)zoomIn.transform, (RectTransform)zoomOut.transform, (RectTransform)mapButton.transform };
             minimapZoneText = MMOUiFactory.CreateText("Zone Name", minimapRoot, 12, FontStyle.Bold, TextAnchor.MiddleCenter);
             minimapZoneText.rectTransform.anchorMin = new Vector2(0.5f, 1f);
             minimapZoneText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
@@ -790,6 +793,10 @@ namespace RPGClone.UI
             markerScratch.Clear();
             markerScratch.AddRange(MMOQuestMapMarkerProvider.BuildTrackedQuestMarkers(questLog));
             MMOPlayerMapMarkerProvider.AddRemotePlayerMarkers(markerScratch);
+            if (player && player.TryGetComponent(out RPGClone.Player.MMOPlayerMotor motor) &&
+                motor.Life.phase == Multiplayer.MMOLifePhase.Spirit)
+                markerScratch.Add(new MMOMapMarkerData("corpse", "Your body", "Return here to resurrect",
+                    motor.Life.corpse, 0, MMOMapMarkerType.Corpse, new Color(.26f,.86f,1f), false));
             // Minimap-only entries stay at the end so large-map view indices still match.
             var resources = Crafting.MMOGatheringWorld.Instance;
             if (resources) resources.AddMarkers(markerScratch, player, minimapZoom);
@@ -867,6 +874,8 @@ namespace RPGClone.UI
                 }
             }
 
+            RectTransform corpse = null;
+            var views = minimap ? minimapMarkerViews : largeMapMarkerViews;
             foreach (MMOMapMarkerData marker in markers)
             {
                 if (minimap)
@@ -877,9 +886,12 @@ namespace RPGClone.UI
                 {
                     AddLargeMapMarker(marker);
                 }
+                if (marker.MarkerType == MMOMapMarkerType.Corpse && views.Count > 0)
+                    corpse = views[views.Count - 1].Icon;
             }
 
             playerArrow?.SetAsLastSibling();
+            corpse?.SetAsLastSibling();
         }
 
         private void AddMinimapMarker(MMOMapMarkerData marker)
@@ -890,7 +902,7 @@ namespace RPGClone.UI
             }
 
             float half = MinimapDiameter * 0.5f;
-            Vector2 local = WorldToMinimapPosition(marker.WorldPosition, half, out bool clamped);
+            Vector2 local = WorldToMinimapPosition(marker, half, out bool clamped);
             RectTransform area = null;
             if (marker.IsArea && !clamped)
             {
@@ -905,6 +917,7 @@ namespace RPGClone.UI
             MapMarkerView markerView = new(marker, icon, area);
             AttachMarkerTooltip(icon, markerView);
             minimapMarkerViews.Add(markerView);
+            if (markerView.CorpseSymbol) markerView.PointToBody(local, clamped);
         }
 
         private void AddLargeMapMarker(MMOMapMarkerData marker)
@@ -955,13 +968,32 @@ namespace RPGClone.UI
             markerView.TooltipTrigger = trigger;
         }
 
-        private Vector2 WorldToMinimapPosition(Vector3 worldPosition, float halfSize, out bool clamped)
+        private Vector2 WorldToMinimapPosition(in MMOMapMarkerData marker, float halfSize, out bool clamped)
         {
-            Vector2 delta = new(worldPosition.x - player.position.x, worldPosition.z - player.position.z);
-            Vector2 local = delta / Mathf.Max(1f, minimapZoom) * halfSize;
+            Vector3 delta = marker.WorldPosition - player.position;
+            Vector2 local = new Vector2(delta.x, delta.z) / Mathf.Max(1f, minimapZoom) * halfSize;
             float max = halfSize - 10f;
+            if (marker.MarkerType == MMOMapMarkerType.Corpse && minimapButtons != null)
+            {
+                // The zoom, map and mail buttons overlap the rim. Stop at the first
+                // intersection with a button along the bearing to the body.
+                Vector2 direction = local.normalized;
+                foreach (var button in minimapButtons) max = ClearButton(button, direction, max);
+                if (unread && unread.gameObject.activeSelf) max = ClearButton((RectTransform)unread, direction, max);
+            }
             clamped = local.magnitude > max;
             return clamped ? local.normalized * max : local;
+        }
+
+        private float ClearButton(RectTransform button, Vector2 direction, float radius)
+        {
+            Vector2 center = minimapMarkerLayer.InverseTransformPoint(button.TransformPoint(button.rect.center));
+            center -= minimapMarkerLayer.rect.center;
+            float along = Vector2.Dot(direction, center);
+            if (along <= 0) return radius;
+            float clearance = (button.rect.size.magnitude + MinimapCorpseSize) * .5f;
+            float chordSquared = clearance * clearance - (center - direction * along).sqrMagnitude;
+            return chordSquared <= 0 ? radius : Mathf.Clamp(along - Mathf.Sqrt(chordSquared), 0, radius);
         }
 
         private static Vector2 WorldToLargeMapPosition(MMOZoneDefinition zone, Vector3 worldPosition)
@@ -1020,7 +1052,7 @@ namespace RPGClone.UI
                 return;
             }
 
-            Vector2 local = WorldToMinimapPosition(markerView.Marker.WorldPosition, halfSize, out bool clamped);
+            Vector2 local = WorldToMinimapPosition(markerView.Marker, halfSize, out bool clamped);
             var marker = markerView.Marker;
             bool visible = marker.MarkerType == MMOMapMarkerType.Resource ? !clamped :
                 !clamped || marker.MarkerType != MMOMapMarkerType.QuestCreatureArea ||
@@ -1032,6 +1064,11 @@ namespace RPGClone.UI
                 return;
             }
             markerView.Icon.anchoredPosition = local;
+            if (markerView.CorpseSymbol)
+            {
+                markerView.PointToBody(local, clamped);
+                return;
+            }
             markerView.Icon.localRotation = ResolveMarkerRotation(markerView.Marker);
             Image iconImage = markerView.Icon.GetComponent<Image>();
             if (iconImage != null)
@@ -1123,6 +1160,11 @@ namespace RPGClone.UI
 
         private RectTransform CreateMarkerIcon(string objectName, Transform parent, MMOMapMarkerData marker, Color color, bool minimap)
         {
+            if (marker.MarkerType == MMOMapMarkerType.Corpse)
+            {
+                return CreateIcon(objectName, parent, null, Color.clear, Vector2.one * (minimap ? MinimapCorpseSize : 30f));
+            }
+
             if (marker.MarkerType == MMOMapMarkerType.PlayerCharacter)
             {
                 return CreateIcon(objectName, parent, triangleSprite, color, minimap ? new Vector2(16f, 20f) : new Vector2(20f, 25f));
@@ -1281,6 +1323,23 @@ namespace RPGClone.UI
                 Marker = marker;
                 Icon = icon;
                 Area = area;
+                if (marker.MarkerType == MMOMapMarkerType.Corpse)
+                    CorpseSymbol = MMOHudStyle.Draw(icon, MMOHudGraphic.Shape.Tombstone);
+            }
+
+            public MMOHudGraphic CorpseSymbol { get; }
+            private bool pointing;
+
+            public void PointToBody(Vector2 local, bool clamped)
+            {
+                // Both map cameras are north-up. The clamped offset preserves the
+                // bearing, independent of player facing, camera yaw and altitude.
+                Icon.localRotation = clamped
+                    ? Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.up, local))
+                    : Quaternion.identity;
+                if (pointing == clamped) return;
+                pointing = clamped;
+                CorpseSymbol.SetShape(clamped ? MMOHudGraphic.Shape.CorpseArrow : MMOHudGraphic.Shape.Tombstone);
             }
 
             public MMOMapMarkerData Marker { get; set; }
@@ -1401,7 +1460,7 @@ namespace RPGClone.UI
             MMOTooltipContent content = new(title, marker.Color);
             if (!string.IsNullOrWhiteSpace(marker.Detail))
             {
-                string detailPrefix = marker.MarkerType is MMOMapMarkerType.PlayerCharacter or MMOMapMarkerType.Resource ? string.Empty : "Quest: ";
+                string detailPrefix = marker.MarkerType is MMOMapMarkerType.PlayerCharacter or MMOMapMarkerType.Resource or MMOMapMarkerType.Corpse ? string.Empty : "Quest: ";
                 content.Add($"{detailPrefix}{marker.Detail}", 11, FontStyle.Bold, new Color(1f, 0.86f, 0.35f, 1f));
             }
 
@@ -1418,6 +1477,7 @@ namespace RPGClone.UI
         {
             return markerType switch
             {
+                MMOMapMarkerType.Corpse => "Your body",
                 MMOMapMarkerType.Resource => "Gathering node",
                 MMOMapMarkerType.PlayerCharacter => "Player",
                 MMOMapMarkerType.QuestTurnIn => "Turn in objective",

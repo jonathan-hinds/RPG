@@ -18,6 +18,12 @@ namespace RPGClone.Player
         private float currentCollisionDistance;
         private Vector3 smoothedPosition;
         private bool initialized;
+        private bool snap;
+        internal void SnapOnNextFrame()
+        {
+            snap = true;
+            yaw = target ? target.eulerAngles.y : yaw;
+        }
 
         public float Pitch => pitch;
         public float PlanarYaw => yaw;
@@ -110,11 +116,12 @@ namespace RPGClone.Player
             Vector3 correctedPosition = ResolveCollision(pivot, desiredPosition, input.IsMouseLooking);
 
             float sharpness = input.IsMouseLooking ? 1000f : cameraConfig.positionSharpness;
-            smoothedPosition = Vector3.Lerp(
+            smoothedPosition = snap ? correctedPosition : Vector3.Lerp(
                 smoothedPosition,
                 correctedPosition,
                 1f - Mathf.Exp(-sharpness * Time.deltaTime));
 
+            snap = false;
             transform.SetPositionAndRotation(smoothedPosition, rotation);
         }
 

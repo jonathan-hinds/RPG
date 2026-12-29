@@ -76,6 +76,7 @@ namespace RPGClone.Multiplayer
                 ProjectBuffs(snapshot.activity);
             if (MMONetcodeSessionService.IsClientOnly && TryGetComponent(out Combat.MMOAutoAttackController attacks))
                 attacks.ProjectWand(snapshot.shootingWand, snapshot.activity?.sequence ?? 0);
+            MMODeathPresentation.Project(gameObject, snapshot, false);
             ApplyDynamicState(snapshot, !preserveAuthoritativeResources);
             if (TryGetComponent(out Combat.MMOCombatant combatant))
                 combatant.ProjectPlayerCombat(snapshot.inCombat);

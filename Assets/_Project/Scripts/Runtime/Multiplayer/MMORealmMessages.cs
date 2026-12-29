@@ -35,6 +35,7 @@ namespace RPGClone.Multiplayer
     public sealed class MMORealmInput
     {
         public uint sequence;
+        public int lifeRevision;
         public float forward;
         public float strafe;
         public float turn;
@@ -157,7 +158,7 @@ namespace RPGClone.Multiplayer
                 TryRead(reader, out BreathUpdate update)) BreathSeconds = update.seconds;
         }
 
-        public static uint SendInput(MMOInputState input, float yaw, float pitch = 0)
+        public static uint SendInput(MMOInputState input, float yaw, float pitch = 0, int lifeRevision = 0)
         {
             Initialize();
             jumpQueued |= input.JumpPressed;
@@ -166,7 +167,7 @@ namespace RPGClone.Multiplayer
             nextInputTime = Time.unscaledTime + 0.05f;
             Send(InputMessage, NetworkManager.ServerClientId, new MMORealmInput
             {
-                sequence = ++sequence, forward = input.Forward, strafe = input.Strafe, turn = input.Turn,
+                lifeRevision = lifeRevision, sequence = ++sequence, forward = input.Forward, strafe = input.Strafe, turn = input.Turn,
                 lootWindowOpen = UI.MMOLootWindowPresenter.IsLooting,
                 interactionCasting = MMOGameplaySessionService.LocalPlayer.TryGetComponent(
                     out Quests.MMOInteractionCastController caster) && caster.IsCasting,
