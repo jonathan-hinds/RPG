@@ -1,6 +1,14 @@
 # Dedicated realm operations and acceptance
 
-**Active release** is Razorcrag Highlands, `dedicated-20261229-cinderhook54`, game protocol 54. Use the [Windows client](../Builds/Cinderhook54/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Cinderhook54/RPG-Clone-Windows-2026-12-29-Cinderhook54.zip). Both builds require the revised terrain, collision and guard positions. Older clients cannot join. See the [field gallery](../Docs/Cinderhook/Gallery.html), [guard positions](../Docs/Cinderhook/GuardPosts.html) and [test routes](../Docs/Cinderhook/Routes.txt).
+**Active release** is Razorcrag Highlands, `dedicated-20261230-furnace55`, game protocol 55. Use the [Windows client](../Builds/Furnace55/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Furnace55/RPG-Clone-Windows-2026-12-30-Furnace55.zip). Older clients cannot join. See [The Furnace](../Docs/Furnace/Review.html) and [route checks](../Docs/Furnace/Routes.txt).
+
+Both strict builds passed. The content exports and 2,756 methods across 104 classes matched. Both packed scenes contained the two timber bridges at their new positions and angles, the cave inlet and all 22 Furnace Stalker IDs. The Windows startup and ZIP checks passed. All 21 backend tests passed locally and on the VPS. The live realm reported 772 of 772 agents on the NavMesh, 50 world objects and 15 patrols. Database integrity, mail authorization and login enforcement passed. Authenticated gameplay remains untested.
+
+The empty-realm switch verified `/var/backups/rpg-clone/furnace55-switch-20261230T081639Z/20261230T081639Z.sqlite`. For rollback, keep the realm empty and check for characters saved near the changed Furnace terrain first. Run `sudo /opt/rpg-clone/releases/dedicated-20261230-furnace55/Api/switch_furnace55.sh rollback` to return to Cinderhook 54 with the live database. Use the matching protocol 54 client.
+
+### Previous Cinderhook 54 deployment
+
+The previous release was Razorcrag Highlands, `dedicated-20261229-cinderhook54`, game protocol 54. Use the [Windows client](../Builds/Cinderhook54/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Cinderhook54/RPG-Clone-Windows-2026-12-29-Cinderhook54.zip). Both builds require the revised terrain, collision and guard positions. Older clients cannot join. See the [field gallery](../Docs/Cinderhook/Gallery.html), [guard positions](../Docs/Cinderhook/GuardPosts.html) and [test routes](../Docs/Cinderhook/Routes.txt).
 
 Both strict builds succeeded. The two content exports and 2,756 methods matched across 104 classes. Both packed worlds contained all 42 guard IDs and home coordinates and all 11 adjusted quest coordinates. The Windows startup and ZIP checks passed. All 21 backend tests passed locally and on the VPS. Both services passed live checks with 756 of 756 agents on the NavMesh, 50 world objects and 15 patrols. Database integrity, mail authorization and login enforcement passed. Authenticated gameplay has not been tested.
 

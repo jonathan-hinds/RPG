@@ -14,8 +14,8 @@ namespace RPGClone.Multiplayer
         public const string WorldScene = UseHighlands ? "Experimental_ClassicInspiredWorld" : "OrcishStarterValley";
         public const string WorldScenePath = (UseHighlands ? "Assets/Experimental_ClassicInspiredWorld/" : "Assets/Scenes/") + WorldScene + ".unity";
         public const int MaximumPlayers = 5;
-        // Reject clients with the old Hollow terrain, collision and spawn layout.
-        public const ushort GameProtocolVersion = UseHighlands ? (ushort)54 : (ushort)11;
+        // Reject clients with the old Furnace crossings, collision and spawn layout.
+        public const ushort GameProtocolVersion = UseHighlands ? (ushort)55 : (ushort)11;
         public const string CertificateFingerprint = "0957c78876f7ad0e79aa845543de77c2533fafb0aa14030eedc855f1820b6ccf";
         public static bool IsServerProcess { get; } = Array.Exists(Environment.GetCommandLineArgs(), argument => argument == "-realmServer");
         public static string ApiUrl => IsServerProcess ? "https://127.0.0.1:8443" : $"https://{Address}:8443";
