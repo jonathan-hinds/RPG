@@ -10,6 +10,8 @@ Those examples informed the names, short level ranges, local quest directions an
 
 ## Field guide
 
+The [Furnace redevelopment](Furnace/README.md) added 16 Stalkers after Cinderhook added 24 guards. The Highlands now has 766 living creatures plus six practice dummies. Protocol 48 test and shipment counts below describe the earlier release.
+
 | Family | Population, levels and placement count | Location |
 | --- | --- | --- |
 | Wolves | Briar Wolf 2–3 (38), Crag Wolf 4–5 (62), Flint Wolf 7–9 (47) | Oathfire, outlying ranges, Redwater and its northern trail |
@@ -20,9 +22,9 @@ Those examples informed the names, short level ranges, local quest directions an
 | Ogres | Orchard Ogre 5 (8), Falls Ogre 5 (7) | Bone Orchard and Dry Falls |
 | Bristlebacks | Bristleback 3 (22), Bristleback Forager 3 (4), Bristleback Scout 3 (9) | Local attackers, docile scavengers, northern scouts |
 | Bristleback troops | Bristleback Invader 4 (24), Bristleback Guard 4 (17), Bristleback Lancer 9–10 (5) | Opening camps, northern redoubt, Redwater spear line |
-| Canyon | Ash Stalker 5 (11), Furnace Stalker 9–10 (6), Ash General 7 (1) | Ash cut, Furnace and chamber, last picket |
+| Canyon | Ash Stalker 5 (11), Furnace Stalker 9–10 (22), Ash General 7 (1) | Ash cut, Furnace and chamber, last picket |
 | Other wildlife and casters | Embercrest 7–8 (20), Trog Caster 5 (11) | Redwater and the Breach |
-| Cinderhooks | Cinderhook Outrunner 8 (8), Cinderhook Mystic 9 (6), Cinderhook Roadman 10 (4) | The three roles keep their separate rewards along the toll road. |
+| Cinderhooks | Cinderhook Outrunner 8 (26), Cinderhook Mystic 9 (10), Cinderhook Roadman 10 (6) | The three roles keep their separate rewards along the toll road. |
 
 The same name can cover several fixed spawn levels. Respawning preserves each placement's level. No player scaling or random rerolls were introduced. Ten of the opening wolves and eight boars now spawn at level 3. The 62 outlying former level 2 wolves split into 32 level 4 and 30 level 5 Crag Wolves. New levels use their own health, armor, attack, core attributes and XP. The other 646 creatures keep their levels. The positions and stable IDs stay intact.
 

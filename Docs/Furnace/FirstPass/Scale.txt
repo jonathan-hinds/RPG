@@ -1,0 +1,31 @@
+Placed meshes 129. Area-weighted pixels/m from imported mip 0, including instance scale.
+Material          p10   p50   p90   stretch99   area (m2)   area outside 240-330 px/m or >1.15 stretch
+Ash               133   202   326       5.027     1208.24     1174.982
+Bone              226   301   439      16.226      924.13      840.924
+Ember             133   202   326       5.027      107.10       98.364
+Fireclay          182   265   404       6.314     5783.63     4562.847
+Footing           194   284   369       5.027    10695.34     6378.255
+HideShadow        241   281   355       9.381     1045.02      738.021
+Rawhide           228   285   353       9.381     1942.45     1596.824
+Rootbone          206   286   425       3.240      199.07      166.936
+Timber            284   314   362       2.414    11265.65     4009.126
+MotherKiln        6 instances 0.48 to 1.32, 2466 triangles each
+RibGate           2 instances 0.80 to 1.10, 4256 triangles each
+Stavewall        10 instances 0.87 to 1.00, 3016 triangles each
+Breach           14 instances 0.72 to 1.00, 1092 triangles each
+Roundhouse        6 instances 0.91 to 1.06, 5600 triangles each
+DryingCourt       3 instances 0.89 to 1.00, 5096 triangles each
+QuenchSpan        2 instances 1.00 to 1.00, 8072 triangles each
+RibLash          13 instances 0.72 to 1.32, 1138 triangles each
+SleepingHide     12 instances 0.91 to 1.06, 74 triangles each
+KilnFuel         11 instances 0.66 to 1.32, 600 triangles each
+SlipJars         22 instances 0.67 to 1.32, 1368 triangles each
+MoldRack          7 instances 0.89 to 1.00, 1064 triangles each
+Heelstones       21 instances 0.86 to 1.25, 364 triangles each
+PlayerCapsule visual, root|Animation, scale (1.93, 1.93, 1.93), camera FOV 60, 8.5 m orbit, 1.45 m target. Pitch in degrees.
+Hollow (526.00, 55.08, 950.00) yaw -90 pitch 18
+Gate (531.00, 61.00, 1275.00) yaw -45 pitch 18
+Court (505.00, 59.99, 1277.00) yaw 170 pitch 18
+Kiln (522.00, 64.01, 1311.00) yaw -25 pitch 6
+Bridge (485.00, 64.14, 1310.00) yaw -90 pitch 18
+Hut (441.00, 63.99, 1290.00) yaw 197 pitch 10

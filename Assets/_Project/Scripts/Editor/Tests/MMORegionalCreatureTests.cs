@@ -63,6 +63,7 @@ namespace RPGClone.EditorTests
         [TestCase("Cores_in_the_Ash", "ash_stalker", 11)]
         [TestCase("Redwater/redwater_b2", "flint_wolf", 21)]
         [TestCase("Redwater/redwater_c4", "flint_wolf", 16)]
+        [TestCase("Redwater/redwater_f1", "furnace_stalker", 22)]
         public void HuntMarkersAndCreditRespectTheLocalPack(string path, string population, int count)
         {
             var quest = AssetDatabase.LoadAssetAtPath<MMOQuestDefinition>("Assets/_Project/Configs/Quests/" + path + ".asset");
@@ -82,6 +83,16 @@ namespace RPGClone.EditorTests
                 CollectionAssert.AreEquivalent(targets.Select(e => e.transform.position),
                     markers.Where(m => m.MarkerType == MMOMapMarkerType.QuestCreatureArea
                         && m.Label == objective.Summary).Select(m => m.WorldPosition));
+                if (population == "furnace_stalker")
+                {
+                    Assert.AreEqual(4, objective.RequiredCount);
+                    CollectionAssert.AreEquivalent(targets.Select(e => e.SpawnId), objective.EligibleSpawnIds);
+                    var outsider = enemies.First(e => e.Definition.PopulationId == "ash_stalker");
+                    Assert.IsFalse(log.RecordCreatureKilled(outsider.Definition, outsider.name, false, outsider.SpawnId));
+                    foreach (var e in targets.GroupBy(e => e.Definition.Level).SelectMany(g => g.Take(2)))
+                        Assert.IsTrue(log.RecordCreatureKilled(e.Definition, e.name, false, e.SpawnId));
+                    Assert.AreEqual(4, state.GetProgress(0));
+                }
                 if (objective.RequiredItem != null)
                     CollectionAssert.AreEquivalent(targets, enemies.Where(e => objective.MatchesLootSource(e, quest)));
                 if (path == "Wolves_at_the_Palisade")

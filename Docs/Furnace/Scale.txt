@@ -1,0 +1,51 @@
+Placed meshes 129. Area-weighted pixels/m from imported mip 0, including instance scale.
+Material          p10   p50   p90   stretch99   area (m2)   area outside 240-330 px/m or >1.15 stretch
+Detailed triangles 353612, 108 distance replacements, including small props 146757 triangles.
+Ash               301   301   301       1.006      207.60        0.000
+Bone              306   306   306       1.000      857.83        0.000
+Cutstone          301   301   301       1.007     2962.93        0.000
+Ember             306   306   306       1.000      101.16        0.000
+Far/Ash           301   301   301       1.000      179.43        0.000
+Far/Bone          306   306   306       1.000      848.76        0.000
+Far/Cutstone      301   301   301       1.000     2318.83        0.000
+Far/Ember         306   306   306       1.000       90.56        0.000
+Far/Fireclay      297   297   297       1.000     5090.27        0.000
+Far/Fleece        284   284   284       1.000       49.99        0.000
+Far/Footing       288   288   288       1.000     7372.47        0.000
+Far/HideShadow    284   284   284       1.009      838.55        0.000
+Far/Rawhide       284   284   284       1.000     1623.03        0.000
+Far/Rootbone      306   306   306       1.000      231.06        0.000
+Far/Slip          297   297   297       1.008      352.84        0.000
+Far/Timber        284   284   284       1.011    10559.11        0.000
+Fireclay          297   297   297       1.000     5131.74        0.000
+Fleece            284   284   284       1.000       50.02        0.000
+Footing           288   288   288       1.001     7484.74        0.000
+HideShadow        284   284   284       1.000      976.65        0.000
+Rawhide           284   284   284       1.000     1661.32        0.000
+Rootbone          306   306   306       1.000      261.37        0.000
+Slip              297   297   297       1.020      358.85        0.000
+Timber            284   284   284       1.000    11249.09        0.000
+MotherKiln        2 instances 1.12 to 1.32, 4596 triangles each, distance 1699
+RibGate           2 instances 0.80 to 1.10, 7476 triangles each, distance 3050
+Stavewall        10 instances 0.87 to 1.00, 5084 triangles each, distance 1649
+Breach           14 instances 0.72 to 1.00, 1960 triangles each, distance 739
+Roundhouse        6 instances 0.91 to 1.06, 9600 triangles each, distance 3349
+DryingCourt       3 instances 0.89 to 1.00, 8748 triangles each, distance 2999
+QuenchSpan        2 instances 1.00 to 1.00, 16436 triangles each, distance 5999
+RibLash          13 instances 0.72 to 1.32, 1590 triangles each, distance 776
+SleepingHide     12 instances 0.91 to 1.06, 1288 triangles each, distance 618
+KilnFuel         11 instances 0.66 to 1.32, 1144 triangles each, distance 548
+SlipJars         22 instances 0.67 to 1.32, 2012 triangles each, distance 964
+MoldRack          7 instances 0.89 to 1.00, 1740 triangles each, distance 834
+Heelstones       21 instances 0.86 to 1.25, 598 triangles each, distance 0
+BellKiln          2 instances 0.78 to 0.87, 4382 triangles each, distance 1621
+PitKiln           2 instances 0.48 to 0.67, 3998 triangles each, distance 1478
+Orc Warrior in starting gear, controller height 2
+PlayerCapsule visual, root|Animation, scale (1.93, 1.93, 1.93), camera FOV 60, 8.5 m orbit, 1.45 m target. Pitch in degrees.
+Hollow (526.00, 55.07, 952.00) yaw -95 pitch 18
+Gate (532.00, 61.00, 1273.00) yaw -45 pitch 18
+Court (505.00, 59.99, 1277.00) yaw 170 pitch 18
+Kiln (522.00, 64.01, 1311.00) yaw -25 pitch 6
+Bridge (485.00, 64.14, 1310.00) yaw -90 pitch 18
+Stores (515.00, 63.98, 1310.00) yaw 14 pitch 18
+Hut (441.00, 63.99, 1290.00) yaw 197 pitch 10

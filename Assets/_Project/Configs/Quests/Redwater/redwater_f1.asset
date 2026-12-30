@@ -50,9 +50,27 @@ MonoBehaviour:
     - 1f049d48af3b444aa8be7d44afef9882
     - 1a06d2e750074a2f89971c9529657215
     - 3de32e987e1346f5bac8d37160188812
+    - ba5dbf04c6d5440e9dd0173c05e04683
+    - a99c405f4b1a471184cbe4ed6b88db4d
+    - d706d0ad58bc49b0b5ebe91cb2a99cd4
+    - aae058f051cf4e2ab7e98e5deb550d01
+    - 9d2efcb6dd8d42dca2d8bc52acbdd6ee
+    - 9b2d0eeacb88431282613d1027c7c831
+    - 072a133a43f04f5bbbec206a69260b4f
+    - da53d2b6ea3d45c2bf53917c01fdebed
+    - 64c8512608bf46d18a0436283ce0673d
+    - fee847e3b2ca4d97bd0172b34cfe2c17
+    - 45018a782d2841b59e492552ef3cd18e
+    - beb7fc5cd3954eeb83f46ba051222ae8
+    - e8243fce4fd34149976619cf70d52919
+    - 3298e8be7fef4f2890c69eaf4fb8572c
+    - bb5ba818c74d43b4842a4ffb30543201
+    - ef62580f40b34c349e62fd3c5b1e2137
   startItems: []
   rewards:
     experience: 550
     moneyCopper: 110
     guaranteedItems: []
     choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

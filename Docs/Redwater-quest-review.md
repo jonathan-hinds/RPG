@@ -135,13 +135,13 @@ The useful precedent in [Joana’s Classic Durotar route](https://www.joanasworl
 
 ### F · Furnace and inner chamber
 
-**Level 9 · 655–743 m** — Open alongside E. Follow ash from the signal lamps into the canyon. The lamp lenses carry the same maker’s mark as the forged seal.
+**Level 9 · 568–750 m** — Open alongside E. Follow ash from the signal lamps into the canyon. The lamp lenses carry the same maker’s mark as the forged seal.
 
 | Quest | Source | Objective | XP |
 |---|---|---|---:|
-| **Glass in the Ash** | Hall | Defeat 4 Ash Canyon creatures in the Furnace or chamber. Six qualify. At least one fight is against a level 10. | 550 |
-| **Douse the Signal** | Watch | Use a cooling flask on the one beacon inside the chamber. The outer lamps cannot complete this job. A party can put it out together. | 625 |
-| Optional · **A Better Lens** | Hall | Defeat 2 level 9 Sunscale Orjins in the Furnace scrub. Compare the two specific lens molds at the outer furnace and quarry path. Seven of these Sunscales live in the scrub. | 950 |
+| **Glass in the Ash** | Hall | Defeat 4 of the 22 Furnace Stalkers. The gate and lower works have level 9 guards. Level 10 guards hold the west terrace and chamber. | 550 |
+| **Douse the Signal** | Watch | Use a cooling flask on the one beacon inside the chamber. The outer lamps cannot complete this job. A party can put it out together. | 925 |
+| Optional · **A Better Lens** | Hall | Defeat 2 level 9 Sunscale Orjins in the Furnace scrub. Compare the lens molds inside the southern drying shelter and the quarry shelter beyond the north bank. Seven of these Sunscales live in the scrub. | 950 |
 
 ### G · Cinderhook Hollow • the lodge
 

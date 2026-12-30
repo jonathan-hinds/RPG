@@ -9,6 +9,8 @@ Shader "Classic Study/Highland strata"
         _StudyMap ("Paint weights", 2D) = "white" {}
         [NoScaleOffset] _WearMap ("Local soil wear", 2D) = "white" {}
         _WearArea ("Wear origin XZ, inverse size and strength", Vector) = (0,0,0,0)
+        [NoScaleOffset] _KilnWear ("Furnace soil", 2D) = "white" {}
+        _KilnArea ("Furnace origin XZ, inverse size and strength", Vector) = (0,0,0,0)
         [HideInInspector] _Control ("Terrain Control Map", 2D) = "black" {}
         [HideInInspector] _TerrainHolesTexture ("Holes Map (RGB)", 2D) = "white" {}
         _FlatTint ("Flat Texture Tint", Color) = (1, 1, 1, 1)
@@ -114,6 +116,7 @@ Shader "Classic Study/Highland strata"
             SAMPLER(sampler_PathTex);
             TEXTURE2D(_StudyMap); SAMPLER(sampler_StudyMap);
             TEXTURE2D(_WearMap); SAMPLER(sampler_WearMap);
+            TEXTURE2D(_KilnWear);
             TEXTURE2D(_Control);
             SAMPLER(sampler_Control);
 
@@ -134,6 +137,7 @@ Shader "Classic Study/Highland strata"
                 half4 _SteepTint;
                 half4 _PathTint;
                 float4 _WearArea;
+                float4 _KilnArea;
                 float _FlatTilingSize;
                 float _FlatVariationTilingSize;
                 float _FlatVariationBlendStrength;
@@ -356,6 +360,14 @@ Shader "Classic Study/Highland strata"
                 {
                     half wear = SAMPLE_TEXTURE2D_GRAD(_WearMap, sampler_WearMap, wearUV, wearDx, wearDy).r;
                     albedo *= lerp(1.0h, wear, saturate(_WearArea.w));
+                }
+                float2 kilnUV = (input.positionWS.xz - _KilnArea.xy) * _KilnArea.z;
+                float2 kilnDx = ddx(kilnUV), kilnDy = ddy(kilnUV);
+                UNITY_BRANCH
+                if (_KilnArea.w > 0 && all(abs(kilnUV - 0.5) < 0.5))
+                {
+                    half ash = 1 - SAMPLE_TEXTURE2D_GRAD(_KilnWear, sampler_WearMap, kilnUV, kilnDx, kilnDy).r;
+                    albedo *= 1 - half3(0.94h, 0.96h, 0.75h) * ash * saturate(_KilnArea.w);
                 }
 
                 InputData inputData = (InputData)0;

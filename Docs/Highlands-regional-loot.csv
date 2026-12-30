@@ -200,19 +200,19 @@ Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass co
 Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Houndmaster's Edge,houndmasters_edge,Equipment,1.5%,1,1,,No,32
 Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Whisperwind Staff,whisperwind_staff,Equipment,1.5%,1,1,,No,28
 Flint Wolf,7 / 8 / 9,47,"Dry falls ridge, Furnace scrub, Orchard steppe, Pass country, Redwater range, Supply trail, Tusk plains",Flint_Wolf_Loot,Rushbank Targe,rushbank_targe,Equipment,1.5%,1,1,,No,34
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Crumbled Ashstone,crumbled_ashstone,Trash,18%,1,1,,No,0
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Scalehunter Treads,scalehunter_treads,Equipment,4%,1,1,,No,0
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Stormglass Tunic,stormglass_tunic,Equipment,0.95%,1,1,,No,0
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Wayfarer's Hauberk,wayfarers_hauberk,Equipment,1%,1,1,,No,0
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Frostvein Shard,frostvein_shard,Material,24%,1,1,,No,0
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Canyon Peppers,canyon_peppers,Material,28%,1,1,,No,0
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Blotted Orders,blotted_orders,Trash,30%,1,1,,No,0
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Copper,copper,Currency,55%,1,2,,No,0
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Canyonfire Cloak,cloak_canyonfire_cloak,Equipment,3.5%,1,1,,No,3
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Highland Linen,highland_linen,Material,28%,1,2,,No,0
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Ashguard Crusher,ashguard_crusher,Equipment,2%,1,1,,No,3
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Canyon Reckoner,canyon_reckoner,Equipment,2%,1,1,,No,3
-Furnace Stalker,9 / 10,6,"Chamber sentries, Furnace",Furnace_Stalker_Loot,Ashreader's Staff,ashreaders_staff,Equipment,2%,1,1,,No,3
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Crumbled Ashstone,crumbled_ashstone,Trash,18%,1,1,,No,0
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Scalehunter Treads,scalehunter_treads,Equipment,4%,1,1,,No,0
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Stormglass Tunic,stormglass_tunic,Equipment,0.95%,1,1,,No,0
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Wayfarer's Hauberk,wayfarers_hauberk,Equipment,1%,1,1,,No,0
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Frostvein Shard,frostvein_shard,Material,24%,1,1,,No,0
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Canyon Peppers,canyon_peppers,Material,28%,1,1,,No,0
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Blotted Orders,blotted_orders,Trash,30%,1,1,,No,0
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Copper,copper,Currency,55%,1,2,,No,0
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Canyonfire Cloak,cloak_canyonfire_cloak,Equipment,3.5%,1,1,,No,3
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Highland Linen,highland_linen,Material,28%,1,2,,No,0
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Ashguard Crusher,ashguard_crusher,Equipment,2%,1,1,,No,3
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Canyon Reckoner,canyon_reckoner,Equipment,2%,1,1,,No,3
+Furnace Stalker,9 / 10,22,"Chamber sentries, Furnace, 07 Stalker posts",Furnace_Stalker_Loot,Ashreader's Staff,ashreaders_staff,Equipment,2%,1,1,,No,3
 Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Boar Meat,boar_meat,Material,75%,1,2,,No,0
 Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Marshlight Jerkin,marshlight_jerkin,Equipment,1.2%,1,1,,No,0
 Ironhide Boar,7 / 8 / 9,56,"Dry falls ridge, Dry wash, Furnace scrub, Orchard steppe, Pass country, Redwater range, Tusk flats, Tusk plains",Ironhide_Boar_Loot,Ridgewatch Legguards,ridgewatch_legguards,Equipment,1.4%,1,1,,No,0

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Furnace • Razorcrag Highlands</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(94%,1480px);background:#161311;color:#ece3d3;font:16px/1.45 system-ui,sans-serif}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}header,footer{padding:1.15rem 0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06;margin:0}h1{font-size:clamp(2rem,4vw,3.6rem)}h2{font-size:1.65rem}p{color:#d6c5af;margin:.45rem 0}a,small{color:#f4b67d}small{text-transform:uppercase;letter-spacing:.17em;font-weight:bold}button,select{border:1px solid #705645;background:#2a211e;padding:.62rem 1rem;border-radius:4px;font:inherit;color:inherit;cursor:pointer}button:hover,button:focus,select:hover{background:#553421}img{display:block;width:100%;height:min(68vh,57vw);object-fit:contain;background:#100e0c}#position{font-variant-numeric:tabular-nums;color:#e3b581}article{max-width:820px}nav{gap:.5rem}footer{border-bottom:1px solid #584135}aside{font-size:.9rem;color:#bda894;padding:1rem 0}
+</style>
+<header><div><small>Razorcrag Highlands &nbsp; / &nbsp; Field study</small><h1>The Furnace</h1></div>
+<nav><button id="walk">Settlement</button><button id="form">Form studies</button><button id="scale">Player scale</button><button id="kit">Blender kit</button><button id="details">Close-ups</button><select aria-label="Choose a view" id="pick"></select></nav></header>
+<a id="original"><img id="photo" alt=""></a>
+<footer><article aria-live="polite"><h2 id="title"></h2><p id="caption"></p></article>
+<nav><button id="compare" hidden>Show original</button><button id="back" aria-label="Previous image">←</button><span id="position"></span><button id="next" aria-label="Next image">→</button></nav></footer>
+<aside>Unity camera captures in Edit Mode &nbsp; · &nbsp; Use the arrow keys to browse. Select the image for full resolution. &nbsp; · &nbsp; <a href="Scale.txt">Material measurements</a> &nbsp; · &nbsp; <a href="Routes.txt">Route checks</a> &nbsp; · &nbsp; <a href="README.md">Production notes</a></aside>
+<script>
+const shots=[
+ [
+  "Crossings",
+  "The quenching pool",
+  "Two timber crossings connect the workshops to the cave side. The lower road drops out of sight behind the kiln."
+ ],
+ [
+  "Gate",
+  "Road from Redwater",
+  "The paired ribs narrow the view into the outer yard. Teeth hang below the beam and split logs brace the clay wall."
+ ],
+ [
+  "Palisade",
+  "Room for a pull",
+  "The gate guard has open ground to roam between two wings of the palisade."
+ ],
+ [
+  "Workshop",
+  "Southern drying court",
+  "Molds cool on the rack. A missing section of roof exposes the timber frame."
+ ],
+ [
+  "Threshold",
+  "Outer mold",
+  "The first marked mold sits inside the shelter. Sight lines run through both doors."
+ ],
+ [
+  "FirstFire",
+  "Firing yard",
+  "Fuel and slip jars flank the largest firebox. A pair of ribs follows the slope of the clay shell."
+ ],
+ [
+  "LowBridge",
+  "Lower crossing",
+  "The deck meets stone aprons on both banks. The chamber gate appears at the far end."
+ ],
+ [
+  "Water",
+  "Below the deck",
+  "The trestles frame a central swimming lane. Both ends of the cut have shallow exits."
+ ],
+ [
+  "SouthBank",
+  "Southern exit",
+  "The low bank leads back toward the drying yard."
+ ],
+ [
+  "NorthBank",
+  "Northern exit",
+  "This bank comes out on the quarry road below the upper kilns."
+ ],
+ [
+  "Bankwork",
+  "Repaired abutments",
+  "Rough ochre fill shoulders the timber bridge where the bank has fallen away."
+ ],
+ [
+  "Yard",
+  "The upper road",
+  "An exposed yard between the homes separates the climb from the workshop doors."
+ ],
+ [
+  "Ribs",
+  "Old bones",
+  "The original fossil meshes share the same ground as the new rib lashings."
+ ],
+ [
+  "HighBridge",
+  "Upper crossing",
+  "The second deck stands seven metres above the lower one."
+ ],
+ [
+  "Crown",
+  "The west kiln",
+  "A split firebox, stacked fuel and drying vessels face the upper approach."
+ ],
+ [
+  "Hearths",
+  "West homes",
+  "Homes and working kilns share the shelf above the cave."
+ ],
+ [
+  "Lodge",
+  "Under the hide roof",
+  "A sleeping place against the clay leaves the center clear."
+ ],
+ [
+  "Quarry",
+  "Quarry mold",
+  "The second named mold sits on the quarry path outside the north end of the pool."
+ ],
+ [
+  "Cave",
+  "The ash altar",
+  "The original skull and forge flank a smaller rib gate at the cave."
+ ],
+ [
+  "Chamber",
+  "Inner chamber",
+  "The light from the final fire draws the eye past the sentries."
+ ],
+ [
+  "Beacon",
+  "Douse the Signal",
+  "The existing beacon is still the only valid flask target."
+ ],
+ [
+  "Terraces",
+  "Looking southeast",
+  "The two crossings, bank paths and upper terrace form a loop."
+ ],
+ [
+  "Plan",
+  "District overview",
+  "North is up. Redwater is east, the cave is west and the quarry shelter lies north."
+ ],
+ [
+  "RibGate",
+  "Rib gate",
+  "Ash-stained roots, scratched ivory, rawhide bindings and a loose string of teeth."
+ ],
+ [
+  "Stavewall",
+  "Stave wall",
+  "Logs of uneven height are set in clay and braced with splayed timbers."
+ ],
+ [
+  "Breach",
+  "Collapsed wall",
+  "A fractured clay wall exposes the rough stakes and packing beneath a displaced cap."
+ ],
+ [
+  "MotherKiln",
+  "Mother kiln",
+  "A three-throat clay furnace with a luminous mouth, buttresses and reclaimed ribs."
+ ],
+ [
+  "Roundhouse",
+  "Roundhouse",
+  "Clay walls and a smoke opening under a lashed hide roof."
+ ],
+ [
+  "DryingCourt",
+  "Drying court",
+  "An open frame and missing hide panels let the racks breathe."
+ ],
+ [
+  "QuenchSpan",
+  "Trestle crossing",
+  "Separate split planks, bracing and angled shores. Long posts extend into the bed."
+ ],
+ [
+  "RibLash",
+  "Bound ribs",
+  "Three broken ribs tied to a low stone footing at bridgeheads and boundaries."
+ ],
+ [
+  "SleepingHide",
+  "Sleeping hide",
+  "A stitched fleece lining rests between the folded foot and the bound headrest."
+ ],
+ [
+  "KilnFuel",
+  "Kiln fuel",
+  "A strapped stack of split timber for the firing yards."
+ ],
+ [
+  "SlipJars",
+  "Slip jars",
+  "A two-handled storage jar, a narrow jug and a small open pot share the same fired clay."
+ ],
+ [
+  "MoldRack",
+  "Mold rack",
+  "A two-tier drying rack for shallow lens forms."
+ ],
+ [
+  "Heelstones",
+  "Footstones",
+  "Short staggered paving courses pressed into worn thresholds."
+ ]
+];
+shots.push(...[
+ [
+  "ScaleHollow",
+  "Cinderhook reference",
+  "The existing tollgate sets the scale for timber posts, stone courses and worn paving. All seven comparisons use the same equipped Orc Warrior and an 8.5 m camera distance."
+ ],
+ [
+  "ScaleGate",
+  "Furnace gate",
+  "Compare the stone course height with Cinderhook. Hide ties sit below the swept ribs, and the gate posts have their own grain direction."
+ ],
+ [
+  "ScaleCourt",
+  "Drying court",
+  "The dark stitched hem runs above the head of the character. The clay molds and shelves give the entrance a human scale."
+ ],
+ [
+  "ScaleKiln",
+  "Firebox",
+  "The largest kiln stands at 1.32 times the base size. The cracked finish and the masonry retain the world scale of the smaller kilns."
+ ],
+ [
+  "ScaleStores",
+  "Fuel and molds",
+  "The fuel, pot rims and rack sit beside the large firing arch. Individual wedges, bevels and the scorched lip are visible in profile."
+ ],
+ [
+  "ScaleBridge",
+  "Crossing on foot",
+  "The 44 m crossing has 74 transverse deck boards. The grain follows each plank across the span."
+ ],
+ [
+  "ScaleHut",
+  "Roundhouse door",
+  "Raised seams divide the sun-worn roof hides. Short bindings and hems retain their shape beneath the eaves."
+ ]
+]);
+shots.push(...[
+ [
+  "BrokenBank",
+  "Break on the lower bank",
+  "A broken core, exposed stakes and displaced coping mark the weakest section. Compare the earlier run of square piers."
+ ],
+ [
+  "BreachProfile",
+  "Breach elevation",
+  "The facing is continuous through the low saddle. The gap between surviving caps follows two different fracture lines."
+ ],
+ [
+  "MotherKilnProfile",
+  "Firing arch and shoulder",
+  "The largest shell leans into a hand-built throat with a raised keystone, a lower cheek vent and a broken ring of clinker."
+ ],
+ [
+  "BellKiln",
+  "Bell kiln",
+  "One offset side vent and a broad collar distinguish the middle-sized furnaces."
+ ],
+ [
+  "PitKiln",
+  "Pit kiln",
+  "The cave and the southern yard have shorter firing stacks with a broad opening and a lower draft."
+ ],
+ [
+  "RibLashProfile",
+  "Bound fossils",
+  "The original three hand-modeled ribs retain their slim sweep and stained roots. Crossing ties secure the shorter pieces."
+ ],
+ [
+  "RibGateProfile",
+  "Gate elevation",
+  "The hand-modeled arch retains its high sweep. Small crown tusks twist and flatten toward their tips."
+ ]
+]);
+const earlier=new Set(["BrokenBank","BreachProfile","MotherKilnProfile","RibGateProfile","RibLashProfile","Gate","FirstFire","LowBridge","Water","Workshop","Crown","Crossings","Lodge","Roundhouse","MotherKiln","RibGate","QuenchSpan","SleepingHide","MoldRack","KilnFuel","Heelstones","SlipJars","Stavewall","DryingCourt","Breach","RibLash"]);
+const detailStart=shots.length;
+shots.push(
+ ["DetailTrestle","Trestle lashings","Two lengths of rawhide cross the lower winding and turn back around the trestle. Look at the cut grain on the ends of the deck planks."],
+ ["DetailPost","Rail cap","The middle wrap pulls across the other turns. A small tie pins the overlapping end."],
+ ["DetailRib","Rib footings","The middle rib shares a lower loop with the large rib and an upper loop with the small one. Follow each turn around the outside edge."],
+ ["DetailRibTurn","Small rib return","The high strap bends around the smallest rib. Two narrow turns bind the free span."],
+ ["DetailRibBack","Rear of the rib stand","The two return runs come back behind the ribs."],
+ ["DetailRibFar","Rib stand at distance","Magnified view of the distance mesh. Each winding retains the same outline with a simpler edge."],
+ ["DetailWestSeat","Gate footing A","The heel sits in a stone extension of the pier. Three upper windings go around both the leaning post and the rib."],
+ ["DetailWestSeatInside","Gate footing A from inside","The inside turn passes around the bone and back to the upright."],
+ ["DetailWestSeatFar","Gate footing A at distance","Magnified view of the distance mesh with the contact areas preserved."],
+ ["DetailEastSeat","Gate footing B","On the opposite pier the wraps follow the shallower curve of the other rib."],
+ ["DetailEastSeatInside","Gate footing B from inside","The stone shoulder continues under the rib toward the passage."],
+ ["DetailEastSeatFar","Gate footing B at distance","Magnified view of the return on the second pier at reduced detail."],
+ ["DetailPots","Slip vessels","A tall storage jar, a narrower jug and a squat open pot. The light catches the turned rims above deep interiors."],
+ ["DetailTeeth","Tooth garland","Hooked and worn crowns hang at different angles from a bowed length of hide. Each loop returns to the root."],
+ ["DetailLashing","Crossbeam joint","Paired diagonal straps pull the lintel against the tooth-capped post."],
+ ["DetailSpikes","Palisade tips","Uneven bone tips and compressed turns of leather break the rhythm of the stockade."],
+ ["DetailFracture","Broken coping","The exposed uprights are bound just under the surviving stone cap."],
+ ["DetailEaves","Shelter eaves","Stitches turn from the outer hem into the sagging roof panels."],
+ ["DetailJoint","Awning joint","The folded eave dips between the ends of the rafters. Short cuffs hold the joints."],
+ ["DetailMolds","Drying rack","The upper shelf carries deeper bowls. The lower molds have a shallower cavity and a dark fired bed."],
+ ["DetailLogs","Split ends","Radial growth rings at the cut, dark bark along the length and two narrow ties across the stack."],
+ ["DetailSeams","Bedroll and ties","A compressed head roll, turned seam and uneven line of stitches hold the fleece to the sleeping hide."],
+ ["DetailCoping","Worn paving","Chipped shoulders drop away from the lighter walking surfaces."],
+ ["DetailHearth","Firing arch","Heat-bent bars span the opening between dark seats in the jambs."],
+ ["DetailCollar","Chimney collar","Stone wedges and a narrow raised lip interrupt the soot around the bell kiln vent."],
+ ["DetailSill","Kiln sill","Overlapping sill stones and charred wood break up the straight edge of the opening."]
+);
+const el=id=>document.getElementById(id);
+const kitStart=shots.findIndex(v=>v[0]==="RibGate");
+shots.forEach(([id,title],i)=>el('pick').add(new Option(title,i)));
+let current=0;
+function show(i,before=false){
+ current=(i+shots.length)%shots.length;
+ const [id,title,caption]=shots[current];
+ const repair=/^Detail(Rib|(West|East)Seat(Far)?)$/.test(id);
+ const study=current>=detailStart&&!/^(DetailRib(Turn|Back|Far)|Detail(West|East)SeatInside)$/.test(id);
+ const baseline=repair?'BeforeTies/':study?'BeforeDetails/':'FirstPass/';
+ el('compare').hidden=!study&&!earlier.has(id);
+ el('compare').textContent=before?'Show refined':'Show original';
+ el('photo').src=el('original').href=(before?baseline:'')+id+'.jpg';
+ el('photo').alt=title;
+ el('title').textContent=title+(before?' · Original':'');
+ el('caption').textContent=before?'Earlier Unity capture. Select Show refined to compare from this angle.':caption;
+ el('position').textContent=(current+1)+' / '+shots.length;
+ el('pick').value=current;
+ history.replaceState(null,'','#'+id);
+}
+el('pick').onchange=e=>show(+e.target.value);
+el('form').onclick=()=>show(shots.findIndex(v=>v[0]==='BrokenBank'));
+el('scale').onclick=()=>show(shots.findIndex(v=>v[0]==='ScaleHollow'));
+el('compare').onclick=()=>show(current,el('compare').textContent==='Show original');
+el('walk').onclick=()=>show(0);
+el('details').onclick=()=>show(detailStart);
+el('kit').onclick=()=>show(kitStart);
+el('next').onclick=()=>show(current+1);
+el('back').onclick=()=>show(current-1);
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return;
+ if(e.key==='ArrowLeft')show(current-1);
+ if(e.key==='ArrowRight')show(current+1);
+};
+show(Math.max(0,shots.findIndex(v=>'#'+v[0]===location.hash)));
+</script></html>

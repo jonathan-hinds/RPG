@@ -72,13 +72,13 @@ MonoBehaviour:
     - key: lenses_0
       label: Outer mold
       instanceId: e13cdb481d0341fd9b32e5fede1b08d2
-      position: {x: 486, y: 59.447803, z: 1318}
+      position: {x: 506, y: 60.03122, z: 1267}
       radius: 6
       heightTolerance: 3
     - key: lenses_1
       label: Quarry mold
       instanceId: f113841e64024fdfa6b54fee1fb847e9
-      position: {x: 491, y: 57.734642, z: 1457}
+      position: {x: 486, y: 59.32317, z: 1439}
       radius: 6
       heightTolerance: 3
     eligibleSpawnIds: []
@@ -88,3 +88,5 @@ MonoBehaviour:
     moneyCopper: 190
     guaranteedItems: []
     choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

@@ -22,7 +22,7 @@ Distances are one-way Unity navigation paths from X 1060, Z 1120 to spawn positi
 | 7–8 | Tusk flats and Dry wash | 7–8 | 222–537 m | Start with boars, then scout the west road. |
 | 8–9 | Cinderhook Hollow | 8–10 | 558–856 m | Pair the toll cut and freight. Save the ledger and lodge for a second trip. |
 | 9 | Western probes and Spear line | 9–10 | 547–706 m | Track the scouts to the Bristleback line. |
-| 9 | Furnace and chamber | 9–10 | 655–743 m | Work through the canyon guards before entering the chamber. |
+| 9 | Furnace and chamber | 9–10 | 568–750 m | Work through the canyon guards before entering the chamber. |
 
 **Spiralhorn grazing areas**
 
