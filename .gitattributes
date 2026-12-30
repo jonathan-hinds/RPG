@@ -18,3 +18,4 @@
 *.mask text
 *.spriteatlas text
 *.terrainlayer text
+Assets/Experimental_ClassicInspiredWorld/Experimental_ClassicInspiredWorld.unity filter=lfs diff=lfs merge=lfs -text

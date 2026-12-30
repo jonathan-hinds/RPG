@@ -1,5 +1,36 @@
 # Cinderhook Hollow
 
+[Compare the terrain pass from eight fixed cameras](Road.html) · [Current route checks](Road/Routes.txt) · [East approach](Road/NewApproach.jpg)
+
+![Looking east from the counting house after the terrain pass](Road/NewDown.jpg)
+
+## Fitting the fort to the Highlands
+
+The old fort passed its structural footing checks, but the ground gave little sense of where its builders had cut into the bank or where the gang still worked. At the east gate the wall ended on a flat clay apron. On the hill the counting house sat on a bare mound. Below it, the last course of the freight bridge stopped squarely at the dirt. From the south, repeated house fronts were more legible than the route between them.
+
+The [visual review](Road.html) relates those views to the six composition references and explains the changes. The view from the water shows the intended order of importance. The open arches establish the two levels, the counting house marks the climb and the stair and gate sit off to its right. The bright dirt runs through the middle of the traffic lanes. Darker ground, grass and broken masonry gather at their margins. The repeated gates have different amounts of surviving paving. Fuel under four smokery eaves ties the loading spaces to their use.
+
+### Editing the current scene
+
+- Find **11 Cinderhook Hollow → 08 Roadworks and banks** in the Highlands scene. The existing structures, spawns and quest objects keep their transforms. The group holds eight local scenic trees, buried ochre ledges and 41 individually placed mesh sections in [Roadworks.asset](../../Assets/Experimental_ClassicInspiredWorld/Cinderhook/Roadworks.asset). Those sections total 24,434 triangles before distance culling, excluding reused vegetation and ledges. The thin paving and loose facing stones follow the ground visually. The terrain still provides the walking surface there.
+- The sculpt, four-layer paint and detail cells live in the existing Highland terrain. Local banks rise by up to 2.3 m at the perimeter. Rebuild navigation after changing the sculpt or solid geometry. Hiding the group alone leaves the painted terrain and navigation in place.
+- **Tools → Classic Study → Cinderhook → Bake local soil wear** regenerates the linear [wear mask](../../Assets/Experimental_ClassicInspiredWorld/Cinderhook/SoilWear.png) from the scene and the freight bends in [HollowWear.cs](../../Assets/Experimental_ClassicInspiredWorld/Editor/HollowWear.cs). The Highlands material samples it over a 320 m square starting at world X 240, Z 736. The 2048-pixel mask resolves wheel wear, hearth soot and contact at roughly 16 cm intervals. The existing layer map still controls the main roads and verges. The wear strength defaults to zero for other materials using the shader.
+
+### Checks after the terrain pass
+
+The [saved route report](Road/Routes.txt) supersedes the earlier fort measurements below. All 137 lane segments, 42 guard homes and 11 objectives connected. Both bridge probes measured 48 m, both bank exits connected and all three tower climbs completed. Both original doorways kept 61 of 61 samples free. The spawn capsule survey found no obstructions. A full-density terrain detail check found no plants inside either bridge footprint or above the 30° slope limit in the inspected district.
+
+| Walking distance | Earlier fort | Terrain pass |
+| --- | ---: | ---: |
+| East gate to toll roll | 59.1 m | 59.1 m |
+| Toll roll to manifest | 169.0 m | 167.0 m |
+| Departure list to counterseal | 151.4 m | 153.0 m |
+| Shortest three-crate sequence | 86.2 m | 86.2 m |
+
+These are editor observations and baked navigation distances. Performance, camera clearance in combat and multiplayer traversal still need a connected player-build pass.
+
+## Earlier fort study
+
 [Compare guard posts](GuardPosts.html) · [Open the field gallery](Gallery.html) · [Blender source](../../ArtSource/Cinderhook/Hollow.blend) · [Surface references and prompts](../../ArtSource/Cinderhook/Prompts.md)
 
 ![The rebuilt east gate in Highlands](Gate.jpg)

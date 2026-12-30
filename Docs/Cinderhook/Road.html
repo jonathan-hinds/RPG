@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinderhook Hollow · The toll road</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1a1613;color:#f3e6d0;font:17px/1.6 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:3.6vw 4vw 6vw}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+small,header{color:#e9b47b;font-size:.75rem;letter-spacing:.17em;text-transform:uppercase}
+a{color:#f2c48e;text-underline-offset:.28em}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.06;margin:.55em 0 .3em}
+h1{font-size:clamp(2.9rem,6.6vw,6rem);letter-spacing:-.035em}
+h2{font-size:clamp(2rem,4vw,3.5rem)}
+h3{font-size:1.7rem}
+p{color:#d2c1ac;max-width:75ch;margin:.7rem 0}
+nav{display:flex;flex-wrap:wrap;gap:.2rem .75rem;margin:1.7rem 0 1rem}
+button{background:none;border:0;color:#dbc7ab;font:inherit;font-size:.91rem;cursor:pointer;padding:.42rem .35rem;border-bottom:2px solid transparent}
+button[aria-pressed=true],button:hover{color:#ffc17a;border-color:#d3864a}
+#view{position:relative;isolation:isolate;background:#251e18;aspect-ratio:16/9;--cut:30%;touch-action:pan-y}
+img{width:100%;height:auto;display:block}
+#view img{position:absolute;inset:0}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#rule{position:absolute;left:var(--cut);width:2px;height:100%;background:#ffdfb4;pointer-events:none}
+#rule:after{content:'‹  ›';position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);text-align:center;background:#261c15dc;border:1px solid #ffdfb4;width:2.4rem;height:2.4rem;border-radius:50%;line-height:2.15rem;font-size:1.42rem}
+input{position:absolute;inset:0;opacity:0;cursor:ew-resize;width:100%;height:100%;margin:0}
+#view:focus-within{outline:2px solid #efae66;outline-offset:3px}
+#controls{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between;margin:.5rem 0}
+#controls a{font-size:.85rem}
+section,footer{border-top:1px solid #604833;margin-top:2.2rem;padding-top:1.8rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+figure{margin:1.5rem 0 0}
+figcaption,footer{font-size:.9rem;color:#cdb79c;margin-top:.7rem}
+@media(max-width:720px){.split{grid-template-columns:1fr;gap:.5rem}main{padding:1.5rem 4vw}body{font-size:16px}nav{gap:.1rem .5rem}#controls{gap:.35rem}}
+</style>
+<main>
+<header><span>Razorcrag Highlands &nbsp; / &nbsp; Environment review</span><a href="Gallery.html">Earlier field study</a></header>
+<h1>Cinderhook Hollow</h1>
+<p>The fort once collected tolls on two bridges. Now the gang sorts stolen loads below the counting house. The road should tell you which way the carts went and where the records are kept.</p>
+<nav aria-label="Camera positions"></nav>
+<div id="view">
+<img id="now" src="Road/NewShelf.jpg" alt="Revised counting house and upper crossing">
+<img id="old" src="Road/OldShelf.jpg" alt="Previous counting house and upper crossing">
+<div id="rule"></div>
+<input type="range" min="0" max="100" value="30" aria-label="Percentage of previous scene visible on the left">
+</div>
+<div id="controls"><div><button data-cut="100">Before</button> <button data-cut="50">Split</button> <button data-cut="0">After</button></div><a id="full" href="Road/NewShelf.jpg">Open current image</a></div>
+<div aria-live="polite"><h2 id="title"></h2><p id="note"></p></div>
+<p><small>Drag across the image to compare</small></p>
+<section>
+<small>Reading the references</small>
+<h2>What makes the kit disappear?</h2>
+<div class="split">
+<div><h3>The waterfront</h3><p>In images 1–3, the tower is legible across the water. At street height the continuous boardwalk takes over. It meets shop steps, work tables and the shore at different depths. Those changing connections disguise the repeated planks. At Cinderhook the two stone spans play the same role. They lead into worn landings with different widths and different amounts of surviving stone.</p>
+<h3>The hill town</h3><p>In image 5 the bank swallows part of the building. The low wall stops where the stairs take over. Short masonry runs now hold the outside of the counting house shelf and end in ochre rock. The road can still turn and climb without a continuous rail.</p></div>
+<div><h3>The dry enclosure</h3><p>In image 4 the fence rises and dips with the land. The gap lines up with the worn route, while a distant lookout breaks the skyline. The Hollow keeps the watch stairs visible across the fork. Soil banks interrupt the repeated wall bases and the open ground between them carries the eye uphill.</p>
+<h3>The fortified entry</h3><p>Image 6 holds the gateway together with symmetry above the road and unequal ground shapes below. Both red hangings remain visible here. A tree and a buried ledge take one side of the road. A lower stone return runs into existing rock on the other.</p></div>
+</div>
+<p>The six supplied images are the visual evidence. <a href="https://blizzardwatch.com/2016/11/06/wows-level-designers-telling-stories-landscapes/">Coverage of Blizzard’s 2016 level design panel</a> provides later context on using surface paint and elevation to guide movement. The reference buildings and artwork are absent from the scene.</p>
+</section>
+<section><small>Along the road</small><h2>From the water to the toll roll</h2>
+<figure><a href="Road/NewQuay.jpg"><img loading="lazy" src="Road/NewQuay.jpg" alt="Two bridges spanning the cut, with the counting house above"></a><figcaption>The two arches stay open. The high roof and the watch remain visible above the lower crossing.</figcaption></figure>
+<div class="split">
+<figure><a href="Road/NewFreight.jpg"><img loading="lazy" src="Road/NewFreight.jpg" alt="Fuel stacked beneath the smokery window"></a><figcaption>Split fuel stays under the eaves beside the work area, with a clear passage through the smokery.</figcaption></figure>
+<figure><a href="Road/NewDown.jpg"><img loading="lazy" src="Road/NewDown.jpg" alt="The route down to the gate from the counting house"></a><figcaption>Looking back from the counting house, the watch stairs and broken customs roof frame the gate.</figcaption></figure>
+</div>
+</section>
+<section>
+<small>Saved Highlands scene</small><h2>What stayed playable</h2>
+<p>Unity reopened the level with 22 roots and zero missing prefabs. Both crossings measured 48 m including landings. All 137 tested lane segments, 42 guard homes, 11 objectives and both bank exits connected. Neither house entrance had a blocked sample. These are editor camera views and checks of the baked navigation mesh. Character appearance and combat in a connected session remain untested in this pass.</p>
+<footer><a href="Road/Routes.txt">Read the route report</a><a href="README.md">Read the field notes</a></footer>
+</section>
+</main>
+<script>
+const stops = [
+ ['Shelf','Counting house','A shelf above the road','The counting house and bunkhouse shared an exposed, smooth mound. The short retaining courses now run back into the slope. A shoulder of ochre rock carries the bank up from the bridge and a tree marks its far edge. The worn climb stays open between them.'],
+ ['Gate','East gate','A road through the wall','The two equal piers used to meet an almost level patch of clay. Unequal banks lap over the lower courses. The old threshold breaks into individual stones on the approach, and faint wheel tracks lead through the arch.'],
+ ['Fork','Fork','Two ways into the fort','The customs hall and watch stair formerly sat on either side of a broad orange slope. The brighter high road now holds a line across it. The darker shoulder at the stair separates that climb from the turn down to the freight yard.'],
+ ['Bridge','Low bridge','Where the paving gives out','The bridge deck used to end in a straight seam. The stone now continues onto land in broken courses, giving way to wheel wear. One wing runs into the rock shelf. The cargo remains close to the landing and the centre stays open.'],
+ ['Market','Customs','The sorting lane','The smokery and roofless hall once stood apart on even ground. A worn route now passes between them. Scrub collects along the sheltered side and a tree closes the view behind the wagon yard. The space in front of the hall stays clear.'],
+ ['South','South yard','A quieter back entrance','The south gate repeats the east gate model. Here a shorter patch of paving, a rougher bank, an off-centre canopy and two smaller dirt tracks give it a different role. The open lane bends past the smokery toward the bunkhouses.'],
+ ['Lodge','Lodge','The last rise','The lodge already had a strong silhouette. A narrower worn approach, dark exposed rock and a broken terrace give its defensive shelf an edge. The apron is still open enough to read the barricades and supplies.'],
+ ['Fort','Overview','The old toll road','The old surface blurred the uphill road into the freight yards. Follow the lighter worn strip from the gate past the watch, then compare it with the descending turn around the ruined hall. Islands of undisturbed ground separate the two.']
+]
+const el = id => document.getElementById(id)
+const slider = document.querySelector('input')
+function compare(n){
+  slider.value = n
+  el('view').style.setProperty('--cut', n+'%')
+  el('rule').hidden = n == 0 || n == 100
+  document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.cut == n))
+}
+slider.oninput = () => compare(slider.value)
+document.querySelectorAll('[data-cut]').forEach(b => b.onclick = () => compare(b.dataset.cut))
+const tabs = stops.map(([id, label, heading, note]) => {
+  const tab = document.createElement('button')
+  tab.textContent = label
+  tab.onclick = () => {
+    tabs.forEach(t => t.setAttribute('aria-pressed', t === tab))
+    el('title').textContent = heading
+    el('note').textContent = note
+    el('now').src = el('full').href = 'Road/New'+id+'.jpg'
+    el('old').src = 'Road/Old'+id+'.jpg'
+    el('now').alt = label+' after the terrain pass'
+    el('old').alt = label+' before the terrain pass'
+  }
+  document.querySelector('nav').append(tab)
+  return tab
+})
+tabs[0].click()
+compare(30)
+</script>
+</html>

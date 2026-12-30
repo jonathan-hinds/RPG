@@ -7,6 +7,8 @@ Shader "Classic Study/Highland strata"
         _SteepTex ("Steep Texture", 2D) = "gray" {}
         _PathTex ("Painted Path Texture", 2D) = "white" {}
         _StudyMap ("Paint weights", 2D) = "white" {}
+        [NoScaleOffset] _WearMap ("Local soil wear", 2D) = "white" {}
+        _WearArea ("Wear origin XZ, inverse size and strength", Vector) = (0,0,0,0)
         [HideInInspector] _Control ("Terrain Control Map", 2D) = "black" {}
         [HideInInspector] _TerrainHolesTexture ("Holes Map (RGB)", 2D) = "white" {}
         _FlatTint ("Flat Texture Tint", Color) = (1, 1, 1, 1)
@@ -111,6 +113,7 @@ Shader "Classic Study/Highland strata"
             TEXTURE2D(_PathTex);
             SAMPLER(sampler_PathTex);
             TEXTURE2D(_StudyMap); SAMPLER(sampler_StudyMap);
+            TEXTURE2D(_WearMap); SAMPLER(sampler_WearMap);
             TEXTURE2D(_Control);
             SAMPLER(sampler_Control);
 
@@ -130,6 +133,7 @@ Shader "Classic Study/Highland strata"
                 half4 _FlatVariationTint;
                 half4 _SteepTint;
                 half4 _PathTint;
+                float4 _WearArea;
                 float _FlatTilingSize;
                 float _FlatVariationTilingSize;
                 float _FlatVariationBlendStrength;
@@ -343,6 +347,16 @@ Shader "Classic Study/Highland strata"
                 float macroNoise = GetTriplanarValueNoise(input.positionWS, normalWS, _MacroVariationSize);
                 half macroVariation = lerp(1.0h, (half)lerp(0.82, 1.18, macroNoise), (half)_MacroVariationStrength);
                 albedo *= macroVariation;
+
+                // Fine ground marks sit over the existing terrain blend. White leaves it unchanged.
+                float2 wearUV = (input.positionWS.xz - _WearArea.xy) * _WearArea.z;
+                float2 wearDx = ddx(wearUV), wearDy = ddy(wearUV);
+                UNITY_BRANCH
+                if (_WearArea.w > 0 && all(abs(wearUV - 0.5) < 0.5))
+                {
+                    half wear = SAMPLE_TEXTURE2D_GRAD(_WearMap, sampler_WearMap, wearUV, wearDx, wearDy).r;
+                    albedo *= lerp(1.0h, wear, saturate(_WearArea.w));
+                }
 
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
