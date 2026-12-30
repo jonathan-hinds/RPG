@@ -114,13 +114,13 @@ The useful precedent in [Joana’s Classic Durotar route](https://www.joanasworl
 
 ### D · Cinderhook Hollow • the toll cut
 
-**Level 8 · 584–629 m** — Open after C. Approach from the east. Keep the marked cargo and papers in the toll cut and seized freight yard. Leave the counting house and lodge for the return trip.
+**Level 8 · 558–848 m** — Open after C. Approach from the east. Follow the toll roll up the north watch, then look for the manifest in the southern camp. Leave the counting house and lodge for the return trip.
 
 | Quest | Source | Objective | XP |
 |---|---|---|---:|
-| **An Unlawful Toll** | Watch | Defeat 3 Outrunners and 1 Mystic in Cinderhook. The entrance and freight yard have exactly that group. Other camp members of those roles count too. | 550 |
+| **An Unlawful Toll** | Watch | Defeat 3 Outrunners and 1 Mystic in Cinderhook. The east approach still covers this objective. All 26 Outrunners and 10 Mystics count. | 550 |
 | **Paid Twice** | Hall | Copy both the toll receipt roll and the freight manifest. The same document twice proves nothing. The cargo is being signaled north. | 575 |
-| **Leave the Cargo** | Hall | Mark any 3 different crates out of 6 in the seized freight yard. Leave the boxes for the recovery team. | 600 |
+| **Leave the Cargo** | Hall | Mark any 3 different crates out of 6 around the fort. Leave the boxes for the recovery team. | 600 |
 | Optional · **The Cook’s Share** | Lodge | Optional push to the cook tents. Recover the missing caravan ration book. Take the one marked book. | 700 |
 
 ### E · Western probes and Spear line
@@ -145,16 +145,16 @@ The useful precedent in [Joana’s Classic Durotar route](https://www.joanasworl
 
 ### G · Cinderhook Hollow • the lodge
 
-**Level 9 · 624–682 m** — After E and F, go back for the people who sold the route. Put the final turn-in at the Trading Hall. Offer a class-appropriate weapon or armor choice at the level 10 milestone.
+**Level 9 · 660–790 m** — After E and F, go back for the people who sold the route. Put the final turn-in at the Trading Hall. Offer a class-appropriate weapon or armor choice at the level 10 milestone.
 
 | Quest | Source | Objective | XP |
 |---|---|---|---:|
-| **The Men Behind the Toll** | Watch | Defeat 2 Mystics and 1 Roadman in Cinderhook. Six Mystics and four Roadmen qualify. The lodge itself has enough, so no named boss or respawn wait is required. | 600 |
+| **The Men Behind the Toll** | Watch | Defeat 2 Mystics and 1 Roadman in Cinderhook. Ten Mystics and six Roadmen qualify. The watches, yards and lodge offer multiple approaches. | 600 |
 | **The Next Three Wagons** | Hall | Copy the departure list at the counting house and recover the counterseal from the lodge strongbox. Require both named pieces in either order. Hand them in together to reroute the next caravan. | 750 |
 
 **Unlocks.** Set the minimum for the arrival quests to 7. Use the listed levels as quest difficulty and the story prerequisites for later bundles. Avoid a hard level 8 or 9 gate while tuning. A group just short of a level should still see what comes next. Surface the side jobs at their respective sources, including a reminder about unfinished work before the two longest trips. Keep them available after the finale.
 
-**Where to watch for congestion.** The first four Cinderhook guards cover the entire entrance objective with no spare. Give the other camp Outrunners and Mystics credit as well. The lodge has three Roadmen close together. Test pulling one in typical level 9 gear before making the strongbox mandatory. Do not require a specific rare kill, every guard, a perfect drop roll or waiting around for respawns. The two field document locations and the strongbox need personal access.
+**Where to watch for congestion.** Check the original east freight group and the new positions on the bridge approaches. See the [guard map](Cinderhook/GuardPosts.html). Test pulling one in typical level 9 gear before making the strongbox mandatory. Do not require a specific rare kill, every guard, a perfect drop roll or waiting around for respawns. The two field document locations and the strongbox need personal access.
 
 ## 3. How many quests does it take?
 

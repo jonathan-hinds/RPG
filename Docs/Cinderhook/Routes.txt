@@ -1,0 +1,140 @@
+Roots 22, enemies 42, unique 42, missing prefabs 0
+Cinderhook Outrunner 01 (530.00, 55.98, 950.00) ok via (530.00, 56.19, 950.00), 558.4 m
+Cinderhook Outrunner 02 (505.00, 55.06, 947.00) ok via (505.00, 55.02, 947.00), 589.4 m
+Cinderhook Outrunner 03 (480.00, 54.19, 939.00) ok via (480.00, 54.64, 939.00), 615.7 m
+Cinderhook Mystic 04 (464.00, 52.07, 928.00) ok via (464.00, 52.14, 928.00), 645.5 m
+Cinderhook Mystic 05 (445.00, 69.06, 964.00) ok via (445.00, 69.06, 964.00), 646.6 m
+Cinderhook Outrunner 06 (465.00, 57.81, 949.00) ok via (465.00, 58.20, 949.00), 628.8 m
+Cinderhook Mystic 07 (344.00, 55.06, 856.00) ok via (344.00, 55.14, 856.00), 798.7 m
+Cinderhook Outrunner 08 (293.00, 58.69, 834.00) ok via (293.00, 58.76, 834.00), 855.7 m
+Cinderhook Outrunner 09 (417.00, 57.57, 847.00) ok via (417.00, 57.84, 847.00), 742.1 m
+Cinderhook Mystic 10 (435.00, 75.51, 817.00) ok via (435.00, 75.54, 817.00), 758.3 m
+Cinderhook Outrunner 11 (451.00, 51.39, 881.00) ok via (451.00, 51.14, 881.00), 684.6 m
+Cinderhook Roadman 12 (270.00, 72.51, 862.00) ok via (270.00, 72.48, 862.00), 861.6 m
+Cinderhook Mystic 13 (492.00, 68.51, 982.00) ok via (492.00, 68.52, 982.00), 631.6 m
+Cinderhook Roadman 14 (354.00, 68.06, 964.00) ok via (354.00, 68.25, 964.00), 758.4 m
+Cinderhook Roadman 15 (331.00, 79.06, 955.00) ok via (331.00, 79.38, 955.00), 776.6 m
+Cinderhook Mystic 16 (377.00, 60.06, 942.00) ok via (377.00, 60.13, 942.00), 722.9 m
+Cinderhook Roadman 17 (312.00, 68.75, 802.00) ok via (312.00, 69.10, 802.00), 850.3 m
+Cinderhook Outrunner 18 (367.00, 51.33, 904.00) ok via (367.00, 51.60, 904.00), 742.5 m
+Cinderhook Outrunner 19 (495.00, 53.05, 919.00) ok via (495.00, 53.04, 919.00), 630.7 m
+Cinderhook Outrunner 20 (480.00, 51.06, 895.00) ok via (480.00, 51.06, 895.00), 657.2 m
+Cinderhook Outrunner 21 (461.00, 58.06, 854.00) ok via (461.00, 58.22, 854.00), 708.9 m
+Cinderhook Outrunner 22 (434.00, 50.31, 911.00) ok via (434.00, 50.57, 911.00), 684.3 m
+Cinderhook Outrunner 23 (428.00, 60.07, 942.00) ok via (428.00, 60.47, 942.00), 666.2 m
+Cinderhook Outrunner 24 (468.00, 69.05, 972.00) ok via (468.00, 69.06, 972.00), 624.5 m
+Cinderhook Mystic 25 (505.00, 55.06, 888.00) ok via (505.00, 55.02, 888.00), 653.6 m
+Cinderhook Outrunner 26 (392.00, 53.43, 854.00) ok via (392.00, 53.81, 854.00), 750.9 m
+Cinderhook Roadman 27 (405.00, 67.06, 811.00) ok via (405.00, 67.39, 811.00), 771.0 m
+Cinderhook Mystic 28 (361.00, 67.06, 808.00) ok via (361.00, 67.08, 808.00), 813.2 m
+Cinderhook Outrunner 29 (361.00, 56.35, 839.00) ok via (361.00, 56.54, 839.00), 784.3 m
+Cinderhook Outrunner 30 (336.00, 62.04, 817.00) ok via (336.00, 62.31, 817.00), 821.5 m
+Cinderhook Outrunner 31 (287.00, 65.05, 808.00) ok via (287.00, 65.10, 808.00), 877.1 m
+Cinderhook Outrunner 32 (307.00, 54.94, 856.00) ok via (307.00, 55.28, 856.00), 834.3 m
+Cinderhook Mystic 41 (276.00, 72.06, 783.00) ok via (276.00, 72.12, 783.00), 905.3 m
+Cinderhook Outrunner 33 (321.00, 51.99, 880.00) ok via (321.00, 52.14, 880.00), 804.5 m
+Cinderhook Outrunner 34 (339.00, 54.63, 907.00) ok via (339.00, 54.86, 907.00), 770.5 m
+Cinderhook Mystic 35 (305.00, 66.06, 924.00) ok via (305.00, 66.00, 924.00), 799.8 m
+Cinderhook Outrunner 36 (280.00, 64.07, 908.00) ok via (280.00, 64.02, 908.00), 830.2 m
+Cinderhook Outrunner 37 (297.00, 59.76, 883.00) ok via (297.00, 59.88, 883.00), 820.7 m
+Cinderhook Roadman 38 (298.00, 78.06, 978.00) ok via (298.00, 78.06, 978.00), 821.4 m
+Cinderhook Outrunner 39 (278.00, 75.81, 947.00) ok via (278.00, 76.27, 947.00), 824.2 m
+Cinderhook Outrunner 40 (307.00, 79.06, 955.00) ok via (307.00, 79.29, 955.00), 799.8 m
+Cinderhook Outrunner 42 (358.00, 50.56, 878.00) ok via (358.00, 50.70, 878.00), 772.2 m
+Cinderhook_Outrunner_Aggressive x26
+Cinderhook_Mystic_Aggressive x10
+Cinderhook_Roadman_Aggressive x6
+Orjin_Level5_Aggressive 335 (537.00, 53.05, 916.00) ok via (537.00, 53.33, 916.00), 563.2 m
+Orjin_Level5_Aggressive 336 (538.00, 51.03, 891.00) ok via (538.00, 51.33, 891.00), 584.7 m
+SunscaleOrjin_Level8_Aggressive 337 (297.00, 79.19, 762.00) ok via (297.00, 79.38, 762.00), 883.2 m
+Orjin_Level5_Aggressive 338 (285.00, 81.42, 757.00) ok via (285.00, 81.63, 757.00), 894.7 m
+Boar_Level4_Aggressive 654 (321.00, 77.67, 773.00) ok via (321.00, 77.95, 773.00), 879.0 m
+Road segments 137, largest path to chord ratio 1.54
+Toll roll (491.30, 68.49, 984.20) ok via (491.30, 68.52, 984.20), 633.7 m
+Manifest (404.00, 53.02, 855.00) ok via (404.00, 53.10, 855.00), 738.7 m
+Crate I (502.00, 54.22, 936.00) ok via (502.00, 54.56, 936.00), 607.9 m
+Crate II (469.00, 52.04, 932.00) ok via (469.00, 52.14, 932.00), 639.9 m
+Crate III (374.00, 63.03, 961.00) ok via (374.00, 63.12, 961.00), 743.9 m
+Crate IV (427.00, 50.03, 912.00) ok via (427.00, 50.34, 912.00), 691.3 m
+Crate V (399.00, 67.03, 810.00) ok via (399.00, 67.08, 810.00), 765.7 m
+Crate VI (296.00, 56.03, 850.00) ok via (295.56, 56.10, 850.00), 847.9 m
+Ration book (335.41, 55.03, 846.90) ok via (335.41, 55.02, 846.90), 810.1 m
+Departure list (437.00, 69.84, 976.00) ok via (437.00, 69.96, 976.00), 659.8 m
+Counterseal (321.00, 79.82, 962.00) ok via (321.00, 79.86, 962.00), 790.3 m
+Shortest three-crate centre route 86.2 m
+Bridge (401.00, 50.00, 910.00) ok via (401.00, 50.28, 910.00), 717.3 m
+Crossing 910 48.0 m
+Bridge (401.00, 60.00, 942.00) ok via (401.00, 60.07, 942.00), 699.0 m
+Crossing 942 48.0 m
+Stairs (492.00, 57.00, 982.00) 31.2 m
+Stairs (435.00, 64.00, 817.00) 31.2 m
+Stairs (270.00, 61.00, 862.00) 30.9 m
+Route (508.00, 55.01, 882.00) ok via (508.00, 55.21, 882.00), 650.2 m
+Route (350.00, 75.46, 989.00) ok via (350.00, 75.82, 989.00), 784.6 m
+Route (465.00, 52.01, 928.00) ok via (465.00, 52.14, 928.00), 644.9 m
+Route (354.00, 68.00, 964.00) ok via (354.00, 68.25, 964.00), 758.4 m
+Route (276.00, 64.01, 911.00) ok via (276.00, 64.08, 911.00), 834.3 m
+Route (312.00, 71.00, 790.00) ok via (312.00, 71.04, 790.00), 859.8 m
+Route (519.00, 55.00, 950.00) ok via (519.00, 55.11, 950.00), 568.6 m
+Route (438.00, 69.00, 975.00) ok via (438.00, 69.96, 975.00), 658.3 m
+Route (321.00, 79.00, 962.00) ok via (321.00, 79.86, 962.00), 790.3 m
+Route (312.00, 55.41, 848.00) ok via (312.00, 55.69, 848.00), 826.8 m
+Route (338.00, 55.00, 852.00) ok via (338.00, 55.02, 852.00), 805.2 m
+Route (293.00, 56.00, 845.00) ok via (293.00, 56.10, 845.00), 851.9 m
+Route (454.00, 69.10, 1012.00) ok via (454.00, 69.39, 1012.00), 619.2 m
+Route (427.00, 73.31, 1032.00) ok via (427.00, 73.53, 1032.00), 642.5 m
+Bunkhouse (460.00, 69.00, 982.00) ok via (460.00, 69.06, 982.00), 622.2 m
+Through (460.00, 69.00, 982.00) 15.0 m
+Bunkhouse (437.00, 51.00, 888.00) ok via (437.00, 51.06, 888.00), 691.1 m
+Through (437.00, 51.00, 888.00) 15.0 m
+Bunkhouse (298.00, 78.00, 980.00) ok via (298.00, 78.06, 980.00), 825.3 m
+Through (298.00, 78.00, 980.00) 15.0 m
+Bunkhouse (287.00, 65.00, 808.00) ok via (287.00, 65.10, 808.00), 877.1 m
+Through (287.00, 65.00, 808.00) 15.0 m
+Bunkhouse (360.00, 67.00, 805.00) ok via (360.00, 67.08, 805.00), 823.3 m
+Through (360.00, 67.00, 805.00) 15.0 m
+Smokery (495.00, 53.00, 919.00) ok via (495.00, 53.04, 919.00), 630.7 m
+Through (495.00, 53.00, 919.00) 13.0 m
+Smokery (460.00, 58.00, 853.00) ok via (460.00, 58.17, 853.00), 709.3 m
+Through (460.00, 58.00, 853.00) 13.0 m
+Smokery (305.00, 66.00, 924.00) ok via (305.00, 66.00, 924.00), 799.8 m
+Through (305.00, 66.00, 924.00) 13.0 m
+Smokery (360.00, 53.00, 916.00) ok via (360.00, 53.04, 916.00), 746.9 m
+Through (360.00, 53.00, 916.00) 13.0 m
+Smokery (320.00, 60.00, 827.00) ok via (320.00, 60.06, 827.00), 836.8 m
+Through (320.00, 60.00, 827.00) 13.0 m
+Smokery (276.00, 72.00, 783.00) ok via (276.00, 72.12, 783.00), 905.3 m
+Through (276.00, 72.00, 783.00) 12.4 m
+DryingShed (509.00, 57.00, 971.00) ok via (509.00, 57.00, 971.00), 619.2 m
+Through (509.00, 57.00, 971.00) 11.0 m
+DryingShed (375.00, 63.00, 960.00) ok via (375.00, 63.12, 960.00), 743.1 m
+Through (375.00, 63.00, 960.00) 13.5 m
+DryingShed (294.00, 56.00, 849.00) ok via (294.00, 56.10, 849.00), 849.4 m
+Through (294.00, 56.00, 849.00) 11.0 m
+DryingShed (381.00, 54.00, 850.00) ok via (381.00, 54.15, 850.00), 764.1 m
+Through (381.00, 54.00, 850.00) 11.0 m
+DryingShed (323.00, 52.00, 887.00) ok via (323.00, 52.15, 887.00), 800.0 m
+Through (323.00, 52.00, 887.00) 11.0 m
+DryingShed (505.00, 55.00, 888.00) ok via (505.00, 55.02, 888.00), 653.6 m
+Through (505.00, 55.00, 888.00) 11.0 m
+(Toll roll, Manifest) 169.0 m
+(Manifest, Crate I) 129.7 m
+(Crate III, Crate VI) 147.9 m
+(Departure list, Counterseal) 151.4 m
+(Manifest, Ration book) 70.3 m
+Gate to roll 59.1 m
+Bank exit (401.00, 47.50, 873.00) ok via (401.00, 47.85, 873.00), 730.5 m
+Bank -1 max slope 42.1
+Bank exit (401.00, 45.60, 982.00) ok via (399.81, 46.67, 982.65), 695.4 m
+Bank 1 max slope 37.9
+Curtain x35 1864 tris/4 mats / 792 tris/3 mats
+Breach x12 916 tris/4 mats / 420 tris/3 mats
+Tollgate x2 5620 tris/6 mats / 2236 tris/6 mats
+SignalWatch x3 8600 tris/6 mats / 2142 tris/6 mats
+CustomsRuin x3 2752 tris/6 mats / 1430 tris/5 mats
+Bunkhouse x5 3552 tris/6 mats / 2284 tris/6 mats
+Smokery x6 2872 tris/6 mats / 1780 tris/6 mats
+DryingShed x6 1820 tris/5 mats / 1356 tris/5 mats
+Spillway x2 2584 tris/4 mats / 1608 tris/3 mats
+FallenPier x19 824 tris/2 mats / 192 tris/2 mats
+PitchJar x36 540 tris/1 mats

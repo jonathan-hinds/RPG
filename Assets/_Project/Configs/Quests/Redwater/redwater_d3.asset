@@ -47,37 +47,37 @@ MonoBehaviour:
     - key: freight_0
       label: Crate I
       instanceId: 81da4a1dc97f4666864791e0f800786b
-      position: {x: 480, y: 50.3408, z: 941}
+      position: {x: 502, y: 54.220318, z: 936}
       radius: 6
       heightTolerance: 3
     - key: freight_1
       label: Crate II
       instanceId: f7970ff6aab844e19736e4741df1630d
-      position: {x: 477, y: 50.405907, z: 939}
+      position: {x: 469, y: 52.035126, z: 932}
       radius: 6
       heightTolerance: 3
     - key: freight_2
       label: Crate III
       instanceId: 570e8b0e2fb241ce88a978c92f99abf4
-      position: {x: 474, y: 50.8576, z: 937}
+      position: {x: 374, y: 63.034332, z: 961}
       radius: 6
       heightTolerance: 3
     - key: freight_3
       label: Crate IV
       instanceId: 11a680804cd743058c31a0e2de386d91
-      position: {x: 470.0303, y: 51.216393, z: 934.6549}
+      position: {x: 427, y: 50.03305, z: 912}
       radius: 6
       heightTolerance: 3
     - key: freight_4
       label: Crate V
       instanceId: e74cab2346af4a249b6c9ba61b0b0e1f
-      position: {x: 467, y: 52.03768, z: 939}
+      position: {x: 399, y: 67.026276, z: 810}
       radius: 6
       heightTolerance: 3
     - key: freight_5
       label: Crate VI
       instanceId: b8234a6a154b4102816df135e6d142f8
-      position: {x: 464, y: 52.17603, z: 937}
+      position: {x: 296, y: 56.02707, z: 850}
       radius: 6
       heightTolerance: 3
     eligibleSpawnIds: []

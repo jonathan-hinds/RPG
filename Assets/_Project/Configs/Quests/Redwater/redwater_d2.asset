@@ -48,13 +48,13 @@ MonoBehaviour:
     - key: records_0
       label: Toll roll
       instanceId: 0188c488c8fa4ac69c463944912ea5c5
-      position: {x: 498, y: 53.933956, z: 952}
+      position: {x: 491.3, y: 68.49, z: 984.2}
       radius: 6
       heightTolerance: 3
     - key: records_1
       label: Manifest
       instanceId: 791c691cc3f54c9783216676149197bb
-      position: {x: 471, y: 51.891193, z: 940}
+      position: {x: 404, y: 53.023956, z: 855}
       radius: 6
       heightTolerance: 3
     eligibleSpawnIds: []

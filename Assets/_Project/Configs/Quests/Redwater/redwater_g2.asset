@@ -51,13 +51,13 @@ MonoBehaviour:
     - key: proof_0
       label: Departure list
       instanceId: fe36f1841da0498e9993988e2a429ec8
-      position: {x: 472.67767, y: 54.72071, z: 974.7487}
+      position: {x: 436.9977, y: 69.84, z: 976.0045}
       radius: 6
       heightTolerance: 3
     - key: proof_1
       label: Counterseal
       instanceId: 7a4b2f2358f34c86b4db5724582bd69c
-      position: {x: 426.0086, y: 60.309536, z: 957.7782}
+      position: {x: 320.9986, y: 79.8177, z: 961.99817}
       radius: 6
       heightTolerance: 3
     eligibleSpawnIds: []

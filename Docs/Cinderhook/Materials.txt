@@ -1,0 +1,65 @@
+layer AshGrass (11.00, 11.00) 8 Assets/_Project/Generated/Textures/AshGrass.png
+layer DryClay (16.00, 16.00) 8 Assets/_Project/Generated/Textures/DryClay.png
+layer DarkRock (18.00, 18.00) 8 Assets/_Project/Generated/Textures/DarkRock.png
+layer RockGroundPath (8.00, 8.00) 1024 Assets/RockGroundPathTexture.png
+tex HouseTest Clay area 772.0 p10 252 median 252 p90 253 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_32_28 PM.png
+tex HouseTest Wood area 1360.3 p10 252 median 252 p90 254 stretch90 1.7 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png
+tex HouseTest Window area 265.7 p10 235 median 282 p90 341 stretch90 1.5 2048x2048 Assets/House/Meshy_AI_Arched_Wooden_Window_0723233255_texture.png
+tex HouseTest Window.001 area 88.1 p10 227 median 235 p90 235 stretch90 1.0 2048x2048 Assets/House/Meshy_AI_Arched_Timber_Window_0723234803_texture.png
+tex HouseTest Roof area 509.9 p10 101 median 101 p90 152 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 06_18_17 PM.png
+tex HouseTest Stone area 1102.5 p10 39 median 252 p90 379 stretch90 1.2 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_09_45 PM.png
+tex HouseTwoStory Wood area 2086.3 p10 128 median 284 p90 320 stretch90 1.4 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png
+tex HouseTwoStory Stone area 986.1 p10 320 median 320 p90 320 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_09_45 PM.png
+tex HouseTwoStory Roof area 297.6 p10 114 median 114 p90 114 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 06_18_17 PM.png
+tex HouseTwoStory Clay area 1229.0 p10 320 median 320 p90 320 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_32_28 PM.png
+tex HouseTwoStory Window area 502.7 p10 270 median 335 p90 538 stretch90 2.8 2048x2048 Assets/House/Meshy_AI_Arched_Wooden_Window_0723233255_texture.png
+tex HouseTwoStory Window.001 area 38.9 p10 319 median 328 p90 385 stretch90 1.4 2048x2048 Assets/House/Meshy_AI_Arched_Timber_Window_0723234803_texture.png
+tex Curtain Stone area 2583.2 p10 284 median 284 p90 288 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_09_45 PM.png
+tex Curtain Quarry area 391.6 p10 301 median 301 p90 306 stretch90 1.0 1024x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Quarry.png
+tex Curtain Wood area 682.3 p10 280 median 280 p90 284 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png
+tex Curtain Iron area 42.7 p10 280 median 280 p90 284 stretch90 1.0 512x256 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Iron.png
+tex Breach Stone area 1505.4 p10 287 median 287 p90 288 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_09_45 PM.png
+tex Breach Wood area 236.6 p10 283 median 283 p90 284 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png
+tex Breach Iron area 21.0 p10 283 median 283 p90 284 stretch90 1.0 512x256 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Iron.png
+tex Breach Quarry area 133.5 p10 304 median 304 p90 305 stretch90 1.0 1024x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Quarry.png
+tex Tollgate Stone area 2152.4 p10 288 median 288 p90 288 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_09_45 PM.png
+tex Tollgate Quarry area 2484.2 p10 306 median 306 p90 306 stretch90 1.0 1024x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Quarry.png
+tex Tollgate Wood area 1337.0 p10 284 median 284 p90 284 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png
+tex Tollgate Iron area 128.9 p10 284 median 284 p90 284 stretch90 1.0 512x256 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Iron.png
+tex Tollgate Cloth area 30.5 p10 172 median 175 p90 195 stretch90 1.8 512x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Cloth.png
+tex Tollgate Roof area 137.4 p10 107 median 111 p90 112 stretch90 1.3 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 06_18_17 PM.png
+tex SignalWatch Stone area 2526.8 p10 288 median 288 p90 288 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_09_45 PM.png
+tex SignalWatch Quarry area 3465.4 p10 306 median 306 p90 306 stretch90 1.0 1024x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Quarry.png
+tex SignalWatch Wood area 1509.6 p10 284 median 284 p90 284 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png
+tex SignalWatch Iron area 102.4 p10 284 median 284 p90 284 stretch90 1.0 512x256 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Iron.png
+tex SignalWatch Cloth area 44.2 p10 131 median 138 p90 236 stretch90 1.8 512x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Cloth.png
+tex SignalWatch Roof area 135.9 p10 107 median 112 p90 112 stretch90 1.2 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 06_18_17 PM.png
+tex CustomsRuin Stone area 2806.7 p10 288 median 288 p90 288 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_09_45 PM.png
+tex CustomsRuin Quarry area 339.3 p10 306 median 306 p90 306 stretch90 1.0 1024x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Quarry.png
+tex CustomsRuin Wood area 453.7 p10 284 median 284 p90 284 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png
+tex CustomsRuin Iron area 25.8 p10 284 median 284 p90 284 stretch90 1.0 512x256 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Iron.png
+tex CustomsRuin Roof area 107.7 p10 112 median 112 p90 112 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 06_18_17 PM.png
+tex CustomsRuin Cloth area 11.0 p10 202 median 207 p90 230 stretch90 1.8 512x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Cloth.png
+tex Bunkhouse Stone area 782.7 p10 288 median 288 p90 288 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_09_45 PM.png
+tex Bunkhouse Clay area 1157.4 p10 297 median 297 p90 297 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_32_28 PM.png
+tex Bunkhouse Quarry area 241.0 p10 306 median 306 p90 306 stretch90 1.0 1024x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Quarry.png
+tex Bunkhouse Wood area 1444.2 p10 283 median 284 p90 284 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png
+tex Bunkhouse Iron area 130.6 p10 284 median 284 p90 284 stretch90 1.0 512x256 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Iron.png
+tex Bunkhouse Roof area 462.9 p10 110 median 112 p90 112 stretch90 1.1 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 06_18_17 PM.png
+tex Smokery Stone area 577.4 p10 288 median 288 p90 288 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_09_45 PM.png
+tex Smokery Clay area 569.1 p10 297 median 297 p90 297 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_32_28 PM.png
+tex Smokery Quarry area 154.5 p10 306 median 306 p90 306 stretch90 1.0 1024x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Quarry.png
+tex Smokery Wood area 1017.4 p10 283 median 284 p90 284 stretch90 1.1 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png
+tex Smokery Iron area 84.3 p10 284 median 284 p90 284 stretch90 1.0 512x256 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Iron.png
+tex Smokery Roof area 333.8 p10 109 median 112 p90 112 stretch90 1.2 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 06_18_17 PM.png
+tex DryingShed Wood area 698.5 p10 282 median 284 p90 284 stretch90 1.1 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png
+tex DryingShed Iron area 27.7 p10 284 median 284 p90 284 stretch90 1.0 512x256 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Iron.png
+tex DryingShed Stone area 210.1 p10 288 median 288 p90 288 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_09_45 PM.png
+tex DryingShed Quarry area 43.7 p10 306 median 306 p90 306 stretch90 1.0 1024x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Quarry.png
+tex DryingShed Roof area 194.8 p10 108 median 112 p90 112 stretch90 1.2 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 06_18_17 PM.png
+tex Spillway Quarry area 3757.6 p10 306 median 306 p90 306 stretch90 1.0 1024x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Quarry.png
+tex Spillway Stone area 3766.7 p10 288 median 288 p90 288 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_09_45 PM.png
+tex Spillway Wood area 209.4 p10 284 median 284 p90 284 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png
+tex Spillway Iron area 16.9 p10 284 median 284 p90 284 stretch90 1.0 512x256 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Iron.png
+tex FallenPier Quarry area 208.8 p10 392 median 392 p90 392 stretch90 1.0 1024x1024 Assets/Experimental_ClassicInspiredWorld/Cinderhook/Quarry.png
+tex FallenPier Wood area 11.0 p10 365 median 365 p90 365 stretch90 1.0 1024x1024 Assets/House/ChatGPT Image Jul 23, 2026, 10_07_47 PM.png

@@ -47,7 +47,7 @@ MonoBehaviour:
     - key: book_0
       label: Ration book
       instanceId: 936b0e64cf4a4355b2ab7590f903c5cb
-      position: {x: 451, y: 57.449795, z: 978}
+      position: {x: 335.41, y: 55.02603, z: 846.9}
       radius: 6
       heightTolerance: 3
     eligibleSpawnIds: []

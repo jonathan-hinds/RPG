@@ -20,7 +20,7 @@ Distances are one-way Unity navigation paths from X 1060, Z 1120 to spawn positi
 | 7 | Reedmere approach | 7–8 | 115–189 m to Embercrests | Pair a shoreline survey with the first hunt. |
 | 7–8 | Redwater range and Supply Trail | 7–9 | 217–649 m | Hunt wolves on the near trail, then follow the supply route north. |
 | 7–8 | Tusk flats and Dry wash | 7–8 | 222–537 m | Start with boars, then scout the west road. |
-| 8–9 | Cinderhook Hollow | 8–10 | 584–682 m | Pair the toll cut and freight. Save the ledger and lodge for a second trip. |
+| 8–9 | Cinderhook Hollow | 8–10 | 558–856 m | Pair the toll cut and freight. Save the ledger and lodge for a second trip. |
 | 9 | Western probes and Spear line | 9–10 | 547–706 m | Track the scouts to the Bristleback line. |
 | 9 | Furnace and chamber | 9–10 | 655–743 m | Work through the canyon guards before entering the chamber. |
 
@@ -42,7 +42,7 @@ For future kill objectives, use the enemy definition in the encounter report. So
 
 ## Difficulty and XP
 
-Cinderhook retains eight Outrunners, six Mystics and four Roadmen. The camp keeps its weapons, loot and layout. The equipped weapon and attack power drive physical swings. The figures below come from the loaded identities before combat modifiers.
+Cinderhook now has 26 Outrunners, 10 Mystics and 6 Roadmen. See the [guard map](Cinderhook/GuardPosts.html) and [route checks](Cinderhook/Routes.txt). Weapons and loot are unchanged. The equipped weapon and attack power drive physical swings. The figures below come from the loaded identities before combat modifiers.
 
 | Enemy | Level | Health | Attack power | Armor |
 |---|---|---|---|---|
@@ -64,4 +64,4 @@ Level 10 normals award 95 at equal level. Keep the same reward for an equivalent
 
 With the world open in Edit Mode, run **Tools → Classic Study → Redwater → Validate encounters**. The check validates profiles and paths and writes `Library/ClassicStudy/RedwaterEncounters.tsv`. The scene contains 67 level 7, 83 level 8, 81 level 9 and 10 level 10 enemies. The encounter image predates the Spiralhorns. It stops at the near edges of Dry Falls ridge and Orchard steppe.
 
-Before fixing rewards, test a fresh level 7 character in typical Oathfire gear, then a level 9 return to the lodge. Measure kills per trip, time spent recovering, and how often a pull brings a second enemy. Repeat with a party to check shared XP and respawn availability. The lodge is the tightest cluster. If players cannot pull its guards separately, adjust local spacing or aggro before weakening the entire region.
+Before fixing rewards, test a fresh level 7 character in typical Oathfire gear, then a level 9 return to the lodge. Measure kills per trip, time spent recovering, and how often a pull brings a second enemy. Repeat with a party to check shared XP and respawn availability. The east freight yard has the closest pair of guards. If players cannot pull its guards separately, adjust local spacing or aggro before weakening the entire region.
