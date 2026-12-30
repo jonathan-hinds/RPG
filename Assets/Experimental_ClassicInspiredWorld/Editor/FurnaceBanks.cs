@@ -45,6 +45,15 @@ public static partial class Atlas {
                 t.position=new Vector3(p.x,Max(min,p.y-.38f),p.z);Record(t.gameObject);
             }
         }
+        var mesh=new Mesh{name="Ochre spalls",indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+        RebedStones(parts,mesh);
+        AssetDatabase.CreateAsset(mesh,Kilns+"Bankwork.asset");
+        group.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;var mr=group.gameObject.AddComponent<MeshRenderer>();
+        mr.sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>(Folder+"Ochre shelf.mat");
+        var lg=group.gameObject.AddComponent<LODGroup>();lg.SetLODs(new[]{new LOD(.35f,new Renderer[]{mr})});lg.RecalculateBounds();
+        EditorSceneManager.MarkSceneDirty(s);if(!EditorSceneManager.SaveScene(s))throw new IOException("Save failed");Bake();
+    }
+    static void RebedStones(Transform[] parts,Mesh mesh){
         // A slumped revetment catches each end of the two bridges. The bridge
         // abutment colliders and original bank remain the solid walking surfaces.
         var wall=new List<CombineInstance>();
@@ -59,7 +68,8 @@ public static partial class Atlas {
             if(t.name=="QuenchSpan"){
                 foreach(int side in new[]{1,-1})foreach(int dir in new[]{1,-1}){
                     for(int i=0;i<7;i++){
-                        float x=471+side*(16.5f+R()*2.3f),z=p.z+dir*(3.5f+i*1.76f);
+                        var q=t.TransformPoint(side*(16.5f+R()*2.3f),0,dir*(3.5f+i*1.76f));
+                        float x=q.x,z=q.z;
                         float y=Ground(x,z).y;
                         Rock(x,z,y-1.27f,1.9f+R(),1.51f+R()*.35f,1.55f+R(),R()*80);
                     }
@@ -76,12 +86,7 @@ public static partial class Atlas {
                 Rock(q.x,q.z,Ground(q.x,q.z).y-.06f,scale,scale*.48f,scale*.78f,R()*360);
             }
         }
-        var mesh=new Mesh{name="Ochre spalls",indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};mesh.CombineMeshes(wall.ToArray());
-        AssetDatabase.CreateAsset(mesh,Kilns+"Bankwork.asset");
-        group.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;var mr=group.gameObject.AddComponent<MeshRenderer>();
-        mr.sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>(Folder+"Ochre shelf.mat");
-        var lg=group.gameObject.AddComponent<LODGroup>();lg.SetLODs(new[]{new LOD(.35f,new Renderer[]{mr})});lg.RecalculateBounds();
-        EditorSceneManager.MarkSceneDirty(s);if(!EditorSceneManager.SaveScene(s))throw new IOException("Save failed");Bake();
+        mesh.Clear();mesh.CombineMeshes(wall.ToArray());
+        if(AssetDatabase.Contains(mesh)){EditorUtility.SetDirty(mesh);AssetDatabase.SaveAssetIfDirty(mesh);}
     }
 }}
-

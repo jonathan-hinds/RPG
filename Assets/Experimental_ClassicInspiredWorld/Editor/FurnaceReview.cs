@@ -41,19 +41,24 @@ public static partial class Atlas {
             View("Plan",new Vector3(466,245,1340),new Vector3(466,60,1340.01f));
             Walk("Gate",540,1266,2.3f,524,64.7f,1281);
             Walk("FirstFire",525,1304,2.3f,517,71,1321);
+            Walk("Shards",510.8f,1308.3f,1.18f,512.1f,64.52f,1311.6f);
             Walk("Workshop",504,1280,2.1f,506,62,1266);
             Walk("Threshold",506,1273,1.85f,508,61.6f,1266);
-            Walk("LowBridge",498,1310,2.3f,440,65,1310);
+            Walk("LowBridge",462.55f,1274.65f,2.3f,441,65,1325);
             View("Water",new Vector3(472,55,1299),new Vector3(465,61,1330));
-            View("HighBridge",new Vector3(472,73.25f,1362),new Vector3(443,70,1367));
+            View("Inlet",new Vector3(463,56,1299),new Vector3(438,61,1297));
+            View("Spring",new Vector3(462,59,1320),new Vector3(484,59,1336));
+            View("Reach",new Vector3(497,109,1286),new Vector3(455,59,1313));
+            View("Cut",new Vector3(435,89,1347),new Vector3(472,58,1336));
+            View("HighBridge",new Vector3(477,73.25f,1362),new Vector3(443,70,1349));
             Walk("Crown",435,1361,2.2f,437,75,1378);
-            Walk("Cave",443,1317,2.25f,414,66.6f,1321);
+            Walk("Cave",435,1321,2.25f,414,66.6f,1321);
             Walk("Hearths",406,1380,2.4f,426,72,1375);
             Walk("Quarry",491,1424,2.2f,485,62,1437);
             Walk("Yard",506,1347,2.4f,520,73,1362);
             Walk("Chamber",387,1321,2.1f,360,65.6f,1325);
             Walk("Beacon",368,1321,2.1f,358,65.6f,1326);
-            View("Bankwork",new Vector3(470,63,1299),new Vector3(454,62,1310));
+            View("Bankwork",new Vector3(470,61,1304),new Vector3(444,61,1306));
             Walk("NorthBank",471,1401,2.2f,471,59,1362);
             Walk("SouthBank",469,1275,2.3f,475,57,1312);
             Walk("Palisade",545,1264,3.6f,523,64,1286);
@@ -112,6 +117,11 @@ public static partial class Atlas {
         int failures=0;
         void Test(bool ok,string what){if(!ok){w.WriteLine("FAIL "+what);failures++;}}
         var town=KilnTown();var homes=All<MMOEnemyController>().ToArray();
+        var decks=town.GetComponentsInChildren<LODGroup>().Where(o=>o.name=="QuenchSpan")
+            .OrderBy(o=>o.transform.position.y).ToArray();
+        Test(decks.Length==2&&decks.All(o=>PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(o.gameObject)==Kilns+"QuenchSpan.prefab"
+            &&o.transform.lossyScale==Vector3.one),"Original timber bridges");
+        foreach(var deck in decks)w.WriteLine($"Timber trestle {deck.transform.position}, yaw {Mathf.DeltaAngle(0,deck.transform.eulerAngles.y):F0} degrees");
         var stalkers=homes.Where(e=>e.Definition&&e.Definition.PopulationId=="furnace_stalker").ToArray();
         var pool=FurnaceQuest(1).Objectives.Single();
         int missing=All<Transform>().Count(t=>PrefabUtility.IsPrefabAssetMissing(t.gameObject));
@@ -182,7 +192,19 @@ public static partial class Atlas {
             Test(d>0&&ratio<1.85f,$"lane {a} to {b} {d:F1} m");
         }
         w.WriteLine($"{total} travel segments, longest ratio {longest:F2}");
-        var poolBody=town.GetComponentInChildren<MMOWaterBody>();
+        var poolBody=town.Find("Quenching pool").GetComponent<MMOWaterBody>();
+        var volumes=town.GetComponentsInChildren<MMOWaterBody>();
+        Test(volumes.Length==2&&volumes.All(b=>b.ripples&&b.spray&&b.underwater&&b.Level==53),"inlet volumes");
+        // OnEnable populates the live water registry in Play Mode. Inspect
+        // the serialized outlines directly in this Edit Mode survey.
+        int swim=0;
+        for(int i=0;i<=90;i++){
+            var p=Vector3.Lerp(new Vector3(434,52,1295.6f),new Vector3(471,52,1300.2f),i/90f);
+            if(volumes.Any(b=>b.Fraction(b.transform.InverseTransformPoint(p))<=1)&&Ground(p.x,p.z).y<51.55f&&Block(p,.36f,2)=="")swim++;
+            else w.WriteLine("  inlet "+p+" "+Ground(p.x,p.z).y+" "+Block(p,.36f,2));
+        }
+        w.WriteLine($"Cave reach swim line {swim}/91");
+        Test(swim==91,"cave reach swim");
         foreach(int direction in new[]{-1,1}){
             int paths=0;
             for(int x=467;x<=475;x++){

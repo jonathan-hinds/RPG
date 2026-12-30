@@ -15,7 +15,27 @@ const shots=[
  [
   "Crossings",
   "The quenching pool",
-  "Two timber crossings connect the workshops to the cave side. The lower road drops out of sight behind the kiln."
+  "The spring follows the cliff and bends toward the cave. Both crossings use the original timber trestle. Compare the directions of their decks with the previous layout."
+ ],
+ [
+  "Reach",
+  "The cave reach",
+  "Follow the path from the south bank over the inlet toward the cave. The high crossing leaves the firing terrace on the right."
+ ],
+ [
+  "Inlet",
+  "Under the timber deck",
+  "The arm below the lodge runs west toward the rock under the cave. Swim east under the trestle to regain the main pool."
+ ],
+ [
+  "Spring",
+  "The side spring",
+  "Water drops between two shelves on the east bank, opposite the working kiln."
+ ],
+ [
+  "Cut",
+  "The cliff edge",
+  "The main pool narrows below the high deck. A tongue of broken rock shelters the base of the falls."
  ],
  [
   "Gate",
@@ -38,14 +58,19 @@ const shots=[
   "The first marked mold sits inside the shelter. Sight lines run through both doors."
  ],
  [
+  "Shards",
+  "A failed firing",
+  "A cracked rim and loose pieces lie beside the waiting clay. The hand-painted stripe survives on the broken edges."
+ ],
+ [
   "FirstFire",
   "Firing yard",
-  "Fuel and slip jars flank the largest firebox. A pair of ribs follows the slope of the clay shell."
+  "Split fuel sits beside the fire. The slip jars have moved to the drying rack. A pair of ribs follows the slope of the clay shell."
  ],
  [
   "LowBridge",
   "Lower crossing",
-  "The deck meets stone aprons on both banks. The chamber gate appears at the far end."
+  "The lower trestle leads northwest over the new inlet. Turn left on the far bank for the cave."
  ],
  [
   "Water",
@@ -80,7 +105,7 @@ const shots=[
  [
   "HighBridge",
   "Upper crossing",
-  "The second deck stands seven metres above the lower one."
+  "The second deck stands seven metres above the lower one. Its western landing faces the climb to the hearths."
  ],
  [
   "Crown",
@@ -100,7 +125,7 @@ const shots=[
  [
   "Quarry",
   "Quarry mold",
-  "The second named mold sits on the quarry path outside the north end of the pool."
+  "The northern mold sits under a roof at the foot of the exposed seam. The path enters from the open side."
  ],
  [
   "Cave",
@@ -267,6 +292,7 @@ shots.push(...[
   "The hand-modeled arch retains its high sweep. Small crown tusks twist and flatten toward their tips."
  ]
 ]);
+const groundViews=new Set('Gate Crossings Yard Palisade FirstFire Quarry Crown LowBridge HighBridge Water ScaleCourt Plan Terraces ScaleHut ScaleBridge ScaleKiln Cave Workshop Hearths SouthBank'.split(' '));
 const earlier=new Set(["BrokenBank","BreachProfile","MotherKilnProfile","RibGateProfile","RibLashProfile","Gate","FirstFire","LowBridge","Water","Workshop","Crown","Crossings","Lodge","Roundhouse","MotherKiln","RibGate","QuenchSpan","SleepingHide","MoldRack","KilnFuel","Heelstones","SlipJars","Stavewall","DryingCourt","Breach","RibLash"]);
 const detailStart=shots.length;
 shots.push(
@@ -287,6 +313,10 @@ shots.push(
  ["DetailLashing","Crossbeam joint","Paired diagonal straps pull the lintel against the tooth-capped post."],
  ["DetailSpikes","Palisade tips","Uneven bone tips and compressed turns of leather break the rhythm of the stockade."],
  ["DetailFracture","Broken coping","The exposed uprights are bound just under the surviving stone cap."],
+ ["DetailBreachLeft","Breach · left end","The clay returns under the coping and meets the foundation. Compare the exposed interior before the repair."],
+ ["DetailBreachLeftFar","Breach · left end at distance","The reduced mesh closes the same end with fewer faces."],
+ ["DetailBreachRight","Breach · right end","The shorter end follows the broken shoulder, with a continuous clay surface down to the stone."],
+ ["DetailBreachRightFar","Breach · right end at distance","The reduced mesh seen from the shorter end of the wall."],
  ["DetailEaves","Shelter eaves","Stitches turn from the outer hem into the sagging roof panels."],
  ["DetailJoint","Awning joint","The folded eave dips between the ends of the rafters. Short cuffs hold the joints."],
  ["DetailMolds","Drying rack","The upper shelf carries deeper bowls. The lower molds have a shallower cavity and a dark fired bed."],
@@ -306,13 +336,13 @@ function show(i,before=false){
  const [id,title,caption]=shots[current];
  const repair=/^Detail(Rib|(West|East)Seat(Far)?)$/.test(id);
  const study=current>=detailStart&&!/^(DetailRib(Turn|Back|Far)|Detail(West|East)SeatInside)$/.test(id);
- const baseline=repair?'BeforeTies/':study?'BeforeDetails/':'FirstPass/';
- el('compare').hidden=!study&&!earlier.has(id);
+ const baseline=groundViews.has(id)?'BeforeGround/':repair?'BeforeTies/':study?'BeforeDetails/':'FirstPass/';
+ el('compare').hidden=!groundViews.has(id)&&!study&&!earlier.has(id);
  el('compare').textContent=before?'Show refined':'Show original';
  el('photo').src=el('original').href=(before?baseline:'')+id+'.jpg';
  el('photo').alt=title;
  el('title').textContent=title+(before?' · Original':'');
- el('caption').textContent=before?'Earlier Unity capture. Select Show refined to compare from this angle.':caption;
+ el('caption').textContent=before?(/^(LowBridge|HighBridge|ScaleBridge|Cave)$/.test(id)?'Earlier approach. The camera follows the route in each version.':'Earlier Unity capture. Select Show refined to compare from this angle.'):caption;
  el('position').textContent=(current+1)+' / '+shots.length;
  el('pick').value=current;
  history.replaceState(null,'','#'+id);

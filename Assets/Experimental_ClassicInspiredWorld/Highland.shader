@@ -366,7 +366,14 @@ Shader "Classic Study/Highland strata"
                 UNITY_BRANCH
                 if (_KilnArea.w > 0 && all(abs(kilnUV - 0.5) < 0.5))
                 {
-                    half ash = 1 - SAMPLE_TEXTURE2D_GRAD(_KilnWear, sampler_WearMap, kilnUV, kilnDx, kilnDy).r;
+                    half4 site = SAMPLE_TEXTURE2D_GRAD(_KilnWear, sampler_WearMap, kilnUV, kilnDx, kilnDy);
+                    // Local tread replaces the broad zone path, leaving the rock faces exposed.
+                    half cliff = max(steepBlend, site.b);
+                    half3 bench = lerp(soil * half3(0.92,0.83,0.80), steepColor, cliff);
+                    half3 trail = pathColor * half3(0.54,0.48,0.44);
+                    half3 floorColor = lerp(bench, trail, site.g * (1 - cliff) * 0.92);
+                    albedo = lerp(albedo, floorColor * macroVariation, site.a);
+                    half ash = site.r;
                     albedo *= 1 - half3(0.94h, 0.96h, 0.75h) * ash * saturate(_KilnArea.w);
                 }
 

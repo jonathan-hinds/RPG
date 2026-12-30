@@ -562,9 +562,17 @@ for j in range(5):
             up=V((0,0,1));u=up.cross(normal(pts)).normalized();v=normal(pts).cross(u)
             uv=[(aa[j].x*(1 if j==0 else -1)+(p-aa[j]).dot(u),aa[j].z+(p-aa[j]).dot(v)) for p in pts]
         face(pts,k,uv,[.89,.99,1.25,1.16,.97][j])
-for end in [profiles[0][::-1],profiles[-1]]:
+# Close the underside inside the stone footing. Traverse the two end
+# profiles in opposite directions so both caps face out of the wall.
+for aa,bb in zip(profiles,profiles[1:]):
+    bottom=[aa[-1],bb[-1],bb[0],aa[0]]
+    face(bottom,C,[(p.x,-p.y) for p in bottom])
+for side,end in [(-1,profiles[0]),(1,profiles[-1][::-1])]:
     mid=sum(end,V())/len(end)
-    for a,b in zip(end,end[1:]+end[:1]):face([a,b,mid],C)
+    for a,b in zip(end,end[1:]+end[:1]):
+        pts=[a,b,mid]
+        assert side*normal(pts).x>0, "Inward Breach end cap"
+        face(pts,C,[(side*p.y,p.z) for p in pts])
 block(0,0,-1.02,12,1.98,3.09,S,taper=.95)
 for x,z,w,tilt in [(-4.98,3.53,2.41,.03),(-3.34,3.48,1.47,.15),(4.87,3.09,2.26,.09)]:
     flake((x,.03,z),(w,2.07,.49),K,.073,tilt,-.082,8)

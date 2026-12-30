@@ -67,6 +67,13 @@ public static partial class Atlas {
             }
             Inspect("Stavewall","Spikes",new Vector3(-1.84f,3.25f,0.16f),new Vector3(0.46f,0.21f,1f),1.85f);
             Inspect("Breach","Fracture",new Vector3(3.77f,2.51f,0.56f),new Vector3(0.41f,0.25f,1f),1.79f);
+            foreach(int side in new[]{-1,1}){
+                string end=side<0?"BreachLeft":"BreachRight";
+                var focus=new Vector3(side*5.65f,1.78f,0);
+                var view=new Vector3(side,.12f,.23f);
+                Inspect("Breach",end,focus,view,2.21f);
+                Inspect("Breach",end+"Far",focus,view,2.21f,1);
+            }
             Inspect("Roundhouse","Eaves",new Vector3(1.5f,4.01f,7f),new Vector3(0.36f,0.32f,1f),1.48f);
             Inspect("DryingCourt","Joint",new Vector3(2.75f,4.23f,6.12f),new Vector3(0.75f,0.19f,1f),1.83f);
             Inspect("MoldRack","Molds",new Vector3(-0.87f,1.07f,0.42f),new Vector3(-0.38f,0.51f,1f),1.01f);

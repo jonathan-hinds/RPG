@@ -1,65 +1,63 @@
+Timber trestle (452.00, 64.14, 1299.50), yaw 67 degrees
+Timber trestle (472.00, 71.14, 1360.00), yaw -20 degrees
 Saved roots 23, missing prefabs 0, enemies 772, distinct IDs 772
-Ash_Canyon_Aggressive 008 L10 (356.00, 64.07, 1320.00), route 749.7 m, nearest 23.3 m, roaming 11/12
+Ash_Canyon_Aggressive 008 L10 (356.00, 64.07, 1320.00), route 758.6 m, nearest 23.3 m, roaming 11/12
 Ash_Canyon_Aggressive 094 L9 (500.00, 64.20, 1297.00), route 599.5 m, nearest 32.0 m, roaming 12/12
-Ash_Canyon_Aggressive 095 L9 (439.00, 64.39, 1307.00), route 665.3 m, nearest 27.7 m, roaming 12/12
-Ash_Canyon_Aggressive 096 L9 (433.00, 65.53, 1334.00), route 682.2 m, nearest 27.7 m, roaming 12/12
-Ash_Canyon_Aggressive 097 L10 (402.00, 64.07, 1323.00), route 703.6 m, nearest 24.0 m, roaming 9/12
-Ash_Canyon_Aggressive 098 L10 (379.00, 64.07, 1316.00), route 726.0 m, nearest 23.3 m, roaming 11/12
-Orjin_Level5_Aggressive 232 L9 (513.00, 57.54, 1447.00), route 715.4 m, nearest 40.4 m, roaming 12/12
+Ash_Canyon_Aggressive 095 L9 (439.00, 64.39, 1307.00), route 688.8 m, nearest 27.7 m, roaming 7/12
+Ash_Canyon_Aggressive 096 L9 (433.00, 65.53, 1334.00), route 693.3 m, nearest 27.7 m, roaming 12/12
+Ash_Canyon_Aggressive 097 L10 (402.00, 64.07, 1323.00), route 718.2 m, nearest 24.0 m, roaming 9/12
+Ash_Canyon_Aggressive 098 L10 (379.00, 64.07, 1316.00), route 734.9 m, nearest 23.3 m, roaming 11/12
+Orjin_Level5_Aggressive 232 L9 (513.00, 57.54, 1447.00), route 727.6 m, nearest 40.4 m, roaming 12/12
 Orjin_Level5_Aggressive 233 L9 (566.00, 58.01, 1319.00), route 567.0 m, nearest 35.6 m, roaming 12/12
 Boar_Level5_Aggressive 234 L9 (568.00, 55.99, 1273.00), route 530.5 m, nearest 41.9 m, roaming 12/12
 SunscaleOrjin_Level8_Aggressive 549 L9 (537.10, 61.04, 1240.39), route 542.9 m, nearest 40.9 m, roaming 12/12
-Boar_Level5_Aggressive 561 L9 (392.67, 58.33, 1447.48), route 788.7 m, nearest 30.2 m, roaming 12/12
-SunscaleOrjin_Aggressive 563 L9 (435.29, 60.93, 1437.26), route 752.3 m, nearest 40.6 m, roaming 12/12
+Boar_Level5_Aggressive 561 L9 (392.67, 58.33, 1447.48), route 792.3 m, nearest 30.2 m, roaming 12/12
+SunscaleOrjin_Aggressive 563 L9 (435.29, 60.93, 1437.26), route 750.7 m, nearest 40.6 m, roaming 12/12
 Furnace Stalker 07 L9 (527.00, 61.13, 1280.00), route 567.5 m, nearest 30.5 m, roaming 9/12
-Furnace Stalker 08 L9 (489.00, 64.85, 1265.00), route 598.2 m, nearest 33.8 m, roaming 12/12
-Furnace Stalker 09 L9 (532.00, 63.42, 1310.00), route 597.5 m, nearest 30.1 m, roaming 12/12
-Furnace Stalker 10 L9 (500.00, 64.06, 1329.00), route 623.5 m, nearest 31.7 m, roaming 12/12
-Furnace Stalker 11 L9 (533.00, 66.25, 1340.00), route 606.4 m, nearest 28.8 m, roaming 12/12
-Furnace Stalker 12 L9 (511.00, 70.82, 1358.00), route 635.3 m, nearest 28.8 m, roaming 12/12
-Furnace Stalker 13 L9 (533.00, 70.12, 1377.00), route 640.0 m, nearest 29.1 m, roaming 12/12
-Furnace Stalker 14 L9 (502.00, 70.05, 1399.00), route 675.8 m, nearest 38.0 m, roaming 12/12
-Furnace Stalker 15 L9 (478.00, 60.44, 1427.00), route 713.3 m, nearest 38.1 m, roaming 12/12
+Furnace Stalker 08 L9 (489.00, 64.85, 1265.00), route 598.0 m, nearest 33.8 m, roaming 12/12
+Furnace Stalker 09 L9 (532.00, 63.42, 1310.00), route 597.6 m, nearest 30.1 m, roaming 12/12
+Furnace Stalker 10 L9 (500.00, 64.06, 1329.00), route 623.6 m, nearest 31.7 m, roaming 12/12
+Furnace Stalker 11 L9 (533.00, 66.25, 1340.00), route 610.8 m, nearest 28.8 m, roaming 12/12
+Furnace Stalker 12 L9 (511.00, 70.82, 1358.00), route 638.0 m, nearest 28.8 m, roaming 11/12
+Furnace Stalker 13 L9 (533.00, 70.12, 1377.00), route 654.4 m, nearest 29.1 m, roaming 12/12
+Furnace Stalker 14 L9 (502.00, 70.05, 1399.00), route 681.1 m, nearest 38.0 m, roaming 12/12
+Furnace Stalker 15 L9 (478.00, 60.44, 1427.00), route 718.8 m, nearest 38.1 m, roaming 12/12
 Furnace Stalker 16 L9 (451.00, 63.52, 1274.00), route 636.3 m, nearest 34.2 m, roaming 12/12
-Furnace Stalker 17 L9 (417.00, 64.72, 1277.00), route 668.5 m, nearest 34.2 m, roaming 12/12
-Furnace Stalker 18 L10 (442.00, 71.14, 1364.00), route 703.0 m, nearest 30.4 m, roaming 12/12
-Furnace Stalker 19 L10 (412.00, 70.79, 1359.00), route 715.2 m, nearest 27.2 m, roaming 12/12
-Furnace Stalker 20 L10 (439.00, 70.46, 1398.00), route 727.4 m, nearest 32.3 m, roaming 12/12
-Furnace Stalker 21 L10 (409.00, 70.15, 1386.00), route 742.1 m, nearest 27.2 m, roaming 9/12
-Furnace Stalker 22 L10 (385.00, 64.07, 1369.00), route 740.8 m, nearest 29.6 m, roaming 12/12
-Inner beacon (361.00, 64.02, 1325.00) from Redwater 747.7 m
-Outer mold (506.00, 60.03, 1267.00) from Redwater 590.1 m
-Quarry mold (486.00, 59.32, 1439.00) from Redwater 721.5 m
-Inner beacon to Outer mold 161.9 m
-Inner beacon to Quarry mold 198.7 m
-Outer mold to Quarry mold 177.9 m
+Furnace Stalker 17 L9 (417.00, 64.72, 1277.00), route 669.3 m, nearest 34.2 m, roaming 11/12
+Furnace Stalker 18 L10 (442.00, 71.14, 1364.00), route 714.1 m, nearest 30.4 m, roaming 12/12
+Furnace Stalker 19 L10 (412.00, 70.79, 1359.00), route 736.3 m, nearest 27.2 m, roaming 12/12
+Furnace Stalker 20 L10 (439.00, 70.46, 1398.00), route 733.1 m, nearest 32.3 m, roaming 12/12
+Furnace Stalker 21 L10 (409.00, 70.15, 1386.00), route 755.0 m, nearest 27.2 m, roaming 8/12
+Furnace Stalker 22 L10 (385.00, 64.07, 1369.00), route 765.6 m, nearest 29.6 m, roaming 12/12
+Inner beacon (361.00, 64.02, 1325.00) from Redwater 756.6 m
+Outer mold (506.00, 60.03, 1267.00) from Redwater 590.2 m
+Quarry mold (486.00, 59.32, 1439.00) from Redwater 725.0 m
+Inner beacon to Outer mold 180.2 m
+Inner beacon to Quarry mold 199.6 m
+Outer mold to Quarry mold 175.7 m
 DryingCourt (506.00, 60.00, 1267.00) route 18.0 m, max rise per 0.5 0.00, clear 37/37
 Roundhouse (533.00, 62.00, 1296.00) route 16.4 m, max rise per 0.5 0.01, clear 37/37
 RibGate (526.00, 61.05, 1280.00) route 19.8 m, max rise per 0.5 0.03, clear 37/37
-QuenchSpan (471.00, 64.14, 1310.00) route 48.0 m, max rise per 0.5 0.14, clear 97/97
 Roundhouse (543.00, 63.00, 1322.00) route 17.1 m, max rise per 0.5 0.11, clear 37/37
-QuenchSpan (471.00, 71.14, 1362.00) route 48.0 m, max rise per 0.5 0.15, clear 97/97
+QuenchSpan (452.00, 64.14, 1299.50) route 48.0 m, max rise per 0.5 0.14, clear 97/97
 Roundhouse (526.00, 71.00, 1361.00) route 18.7 m, max rise per 0.5 0.00, clear 37/37
 DryingCourt (505.00, 70.00, 1382.00) route 16.9 m, max rise per 0.5 0.00, clear 37/37
+QuenchSpan (472.00, 71.14, 1360.00) route 48.0 m, max rise per 0.5 0.15, clear 97/97
 Roundhouse (421.00, 71.00, 1369.00) route 18.0 m, max rise per 0.5 0.00, clear 37/37
 Roundhouse (413.00, 70.00, 1397.00) route 19.1 m, max rise per 0.5 0.00, clear 37/37
 Roundhouse (438.00, 64.01, 1280.00) route 16.9 m, max rise per 0.5 0.00, clear 37/37
 RibGate (416.03, 63.87, 1319.96) route 14.4 m, max rise per 0.5 0.02, clear 37/37
 DryingCourt (486.00, 59.37, 1438.00) route 16.0 m, max rise per 0.5 0.03, clear 37/37
-51 travel segments, longest ratio 1.53
-Pool to bank (467.00, 64.37, 1260.00), max 0.5 m rise 0.19, return 629.6 m
-Pool to bank (468.00, 64.07, 1260.00), max 0.5 m rise 0.19, return 628.7 m
-Pool to bank (469.00, 63.70, 1260.00), max 0.5 m rise 0.19, return 627.7 m
-Pool to bank (470.00, 63.35, 1260.00), max 0.5 m rise 0.20, return 626.8 m
+53 travel segments, longest ratio 1.53
+Cave reach swim line 91/91
 Pool to bank (471.00, 63.02, 1260.00), max 0.5 m rise 0.20, return 625.9 m
 Pool to bank (472.00, 62.85, 1260.00), max 0.5 m rise 0.20, return 625.0 m
-Pool to bank (473.00, 62.80, 1260.00), max 0.5 m rise 0.20, return 624.1 m
-Pool to bank (474.00, 62.87, 1260.00), max 0.5 m rise 0.19, return 623.2 m
-Pool to bank (467.00, 64.89, 1412.00), max 0.5 m rise 0.18, return 717.0 m
-Pool to bank (468.00, 64.58, 1412.00), max 0.5 m rise 0.18, return 716.1 m
-Pool to bank (469.00, 64.36, 1412.00), max 0.5 m rise 0.20, return 715.3 m
-Pool to bank (470.00, 64.25, 1412.00), max 0.5 m rise 0.20, return 714.4 m
-Pool to bank (471.00, 64.24, 1412.00), max 0.5 m rise 0.20, return 713.6 m
-Pool to bank (472.00, 64.40, 1412.00), max 0.5 m rise 0.20, return 712.7 m
-Pool to bank (473.00, 64.56, 1412.00), max 0.5 m rise 0.19, return 711.8 m
+Pool to bank (473.00, 62.80, 1260.00), max 0.5 m rise 0.22, return 624.1 m
+Pool to bank (474.00, 62.87, 1260.00), max 0.5 m rise 0.22, return 623.2 m
+Pool to bank (467.00, 64.89, 1412.00), max 0.5 m rise 0.31, return 717.1 m
+Pool to bank (470.00, 64.25, 1412.00), max 0.5 m rise 0.20, return 714.6 m
+Pool to bank (471.00, 64.24, 1412.00), max 0.5 m rise 0.20, return 713.7 m
+Pool to bank (472.00, 64.40, 1412.00), max 0.5 m rise 0.22, return 712.9 m
+Pool to bank (473.00, 64.56, 1412.00), max 0.5 m rise 0.24, return 712.0 m
+Pool to bank (474.00, 64.74, 1412.00), max 0.5 m rise 0.24, return 711.2 m
 Failures 0

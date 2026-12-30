@@ -149,7 +149,7 @@ public static partial class Atlas {
             Frame("Gate",532,1273,-45);
             Frame("Court",505,1277,170);
             Frame("Kiln",522,1311,-25,6);
-            Frame("Bridge",485,1310,-90,18,64.14f);
+            Frame("Bridge",457.47f,1286.61f,-23,18,64.14f);
             Frame("Stores",515,1310,14,18);
             Frame("Hut",441,1290,197,10);
         }finally{ShaderUtil.allowAsyncCompilation=asyncShaders;Object.DestroyImmediate(marker);Object.DestroyImmediate(g);}
