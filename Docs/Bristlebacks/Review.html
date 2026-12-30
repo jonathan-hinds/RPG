@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bristleback territories · Razorcrag Highlands</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191710;color:#faedda;font:16px/1.5 system-ui}main{max-width:1470px;margin:auto;padding:2.5vw 4vw}h1{font:normal clamp(32px,4vw,60px)/1.1 Georgia,serif;margin:.16em 0 .35em}
+small{letter-spacing:.19em;color:#d8ac71;font-weight:600}nav,footer,header{display:flex;gap:.5em;align-items:center;flex-wrap:wrap}header{justify-content:space-between}nav{margin:1.2em 0}
+button,select,a{border:1px solid #625543;color:inherit;background:#29241c;border-radius:4px;padding:.55em .88em;text-decoration:none;font:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover,a:hover{background:#eed2a4;color:#271b11}
+button:disabled{opacity:.4;pointer-events:none}img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}figure{margin:0}figcaption{color:#e8d8bc;font-size:1.08em;max-width:80ch;margin:1em 0}footer{border-top:1px solid #584934;padding-top:1em;color:#d3ba94;font-size:14px}#count{margin-left:auto}select{max-width:100%}
+</style>
+<main><small>RAZORCRAG HIGHLANDS &nbsp; / &nbsp; CAMP PASS</small>
+<header><h1>Bristleback territories</h1><select aria-label="Location"></select></header>
+<nav><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button>
+<button id="after">After</button><button id="before">Before</button><button id="eye">Walking height</button><button id="plan">Overhead</button><span id="count"></span></nav>
+<figure><img alt=""><figcaption></figcaption></figure>
+<footer><a href="Trails/Review.html">Compare the roads</a> Unity Edit Mode captures · Use the arrow keys to travel and B to compare. <a href="README.md">Field audit</a> <a href="Routes.txt">Route checks</a></footer>
+</main>
+<script>
+const places=[
+['Hide Thieves','A stretched skin stands by the stores. The drying frame and sleeping shelter share the wooded side of the clearing.'],
+['Bone Market','Two drying frames and a broad rib shelter give the open space between the skull and the workbench a purpose.'],
+['Raider Gate','The two fence ends rise to unequal heights. The water is visible beyond the lower one.'],
+['Western Probe','A single bed lies under salvaged ribs. The quarter facing the valley stays open.'],
+['Spear Line','A short screen returns from the old barricade toward the scree. The cooking space sits below the lookout.'],
+['First Orders','A low fence shelters the platform. The sleeping shelter and stretching frame face the work area from the opposite side.'],
+['Banner Hill','The ridge is exposed. A short windbreak and a hide roof protect the bedding. The old map name remains.'],
+['Horn Sentries','The rib ends at the right answer the skull under the tower. The sleeping space sits well behind the front line.'],
+['Hidden Line','The second roof disappears behind the canopy on the approach. The pale ribs show up through the posts.'],
+['Ledger Guards','The stores and drying frame sit toward the existing boulders. The open route passes the fire.'],
+['Den · outer picket','The trees shelter the first hide workers. The plan stays on the road side.','east2345'],
+
+['Den · inner picket','The last covered post has a low sleeping shelter before the climb to the cave.','east2440'],
+['Den · entrance','The cave itself provides the last roof. The screen, tusks and worn trail leave a clear sightline to the opening.','east2485'],
+['Raider spur · skins','The poles of a loaded drag point down the trail from Hide Thieves toward Bone Market.','Downhill'],
+['Raider spur · return','An empty drag lies off the beaten track above the market.','Spur'],
+['Raider spur · ascent','Bone scraps at the edge of the climb. The next shelter belongs to Raider Gate.','GateClimb'],
+['Western track','A small group of bone points beside the bend anticipates Spear Line.','West'],
+['North ridge','A hide load rests between Banner Hill and Ledger Guards.','North'],
+['The three camps','From above, the long road has two open intervals. Each group of roofs still marks a separate arrival.','Link'],
+['Drying skins','An open rib shelter shares the tree side with a skin stretched on rawhide thongs.','Skins'],
+['The high ground','A bed under ribs and hides at Banner Hill.','Ridge'],
+['Gate detail','Reused ribs frame the approach to the sleeping area.','Ribs'],
+['Den · south shelf','A skin dries on the sloping woodland shelf across from the platform.','South'],
+['Den · woodland approach','The trees screen the picket until the opening in the barricade comes into view.','Outer'],
+['Den · trackside','The roadside screen sits beside the second set of plans.','east2389']];
+const $=s=>document.querySelector(s), pick=$('select');
+places.forEach(([name],i)=>pick.add(new Option(name,i)));
+let i=Math.max(0,places.findIndex((p,n)=>(p[2]||'camp'+n)==location.hash.slice(1)));
+function draw(mode='after'){
+ let [name,caption,id='camp'+i]=places[i];
+ pick.value=i;
+ $('#before').disabled=i>=13;
+ $('#eye').disabled=$('#plan').disabled=i>=10;
+ for(let b of ['before','eye','plan','after'])$('#'+b).setAttribute('aria-pressed',b===mode);
+ $('img').src=(mode==='before'?'Before/':'')+(mode==='plan'?'plan'+i:mode==='eye'?'walk'+i:id)+'.jpg';
+ $('img').alt=name+' · '+mode;
+ $('figcaption').textContent=mode==='before'?name+' before the environment pass.':caption;
+ $('#count').textContent=(i+1)+' / '+places.length;
+ try{history.replaceState(null,'','#'+id)}catch{}
+}
+pick.onchange=()=>{i=Number(pick.value);draw()};
+$('#next').onclick=()=>{i=(i+1)%places.length;draw()};
+$('#prev').onclick=()=>{i=(i+places.length-1)%places.length;draw()};
+for(let b of ['before','eye','plan','after'])$('#'+b).onclick=()=>draw(b);
+document.onkeydown=e=>{if(e.target===pick)return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click();if(e.key.toLowerCase()==='b'&&i<13)draw($('#before').getAttribute('aria-pressed')==='true'?'after':'before')};
+draw();
+</script></html>

@@ -1,0 +1,103 @@
+134 placements with distance meshes, area-weighted mip 0 texels per metre. Stretch is the ratio of principal scales.
+Surface           p10   p50   p90   stretch99   area (m2)   area outside 240-330 px/m or >1.15 stretch
+Bone              306   306   306       1.000     1163.48        0.000
+Far/Bone          306   306   306       1.000     1126.73        0.000
+Far/Fleece        284   284   284       1.000       52.06        0.000
+Far/HideShadow    284   284   284       1.000      297.55        0.000
+Far/Rawhide       284   284   284       1.000     1689.77        0.000
+Far/Rootbone      306   306   306       1.000      358.70        0.000
+Far/Timber        284   284   284       1.000     1741.15        0.000
+Fleece            284   284   284       1.000       54.13        0.000
+HideShadow        284   284   284       1.000      980.59        0.000
+Kit/BrokenReturn   284   284   306       1.000      256.54        0.000
+Kit/BrokenReturnFar   284   284   306       1.000      226.61        0.000
+Kit/Carcass       306   306   306       1.000      529.42        0.000
+Kit/CarcassFar    306   306   306       1.000      511.46        0.000
+Kit/Drag          284   284   284       1.000      214.91        0.000
+Kit/DragFar       284   284   284       1.000      159.51        0.000
+Kit/EmptyDrag     284   284   284       1.000      167.22        0.000
+Kit/EmptyDragFar   284   284   284       1.000      132.16        0.000
+Kit/Flank         284   284   284       1.000      158.57        0.000
+Kit/FlankFar      284   284   284       1.000      130.15        0.000
+Kit/Lair          284   284   306       1.000      986.78        0.000
+Kit/LairFar       284   284   306       1.000      817.59        0.000
+Kit/LeanTo        284   284   306       1.000     1457.89        0.000
+Kit/LeanToFar     284   284   306       1.000     1198.29        0.000
+Kit/Offcuts       306   306   306       1.000      141.22        0.000
+Kit/OffcutsFar    306   306   306       1.000      136.90        0.000
+Kit/Pelt          284   284   284       1.000      342.14        0.000
+Kit/PeltFar       284   284   284       1.000      294.38        0.000
+Kit/Quills        284   284   306       1.000      203.21        0.000
+Kit/QuillsFar     284   284   306       1.000      184.10        0.000
+Kit/SpearRest     284   284   306       1.000      278.84        0.000
+Kit/SpearRestFar   284   284   306       1.000      232.50        0.000
+Kit/StretchingFrame   284   284   306       1.000      398.81        0.000
+Kit/StretchingFrameFar   284   284   284       1.000      317.41        0.000
+Kit/Thornwork     284   284   284       1.000      784.14        0.000
+Kit/ThornworkFar   284   284   284       1.000      705.18        0.000
+Kit/Warhide       284   284   284       1.000      257.02        0.000
+Kit/WarhideFar    284   284   284       1.000      219.71        0.000
+Rawhide           284   284   284       1.000     1747.15        0.000
+Rootbone          306   306   306       1.000      454.82        0.000
+Timber            284   284   284       1.000     1776.55        0.000
+BrokenReturn        7 placed, scale 0.95 to 1.18, 1674 triangles
+BrokenReturnFar     7 placed, scale 0.95 to 1.18, 362 triangles
+Carcass             5 placed, scale 1.00 to 1.17, 4988 triangles
+CarcassFar          5 placed, scale 1.00 to 1.17, 1720 triangles
+Drag                5 placed, scale 0.84 to 1.04, 5972 triangles
+DragFar             5 placed, scale 0.84 to 1.04, 784 triangles
+EmptyDrag           7 placed, scale 0.82 to 1.00, 2572 triangles
+EmptyDragFar        7 placed, scale 0.82 to 1.00, 304 triangles
+Flank               7 placed, scale 0.94 to 1.00, 2626 triangles
+FlankFar            7 placed, scale 0.94 to 1.00, 510 triangles
+Lair                4 placed, scale 1.00 to 1.00, 14544 triangles
+LairFar             4 placed, scale 1.00 to 1.00, 2006 triangles
+LeanTo              7 placed, scale 1.00 to 1.00, 14544 triangles
+LeanToFar           7 placed, scale 1.00 to 1.00, 2006 triangles
+Offcuts            18 placed, scale 0.82 to 1.45, 686 triangles
+OffcutsFar         18 placed, scale 0.82 to 1.45, 212 triangles
+Pelt                9 placed, scale 0.94 to 1.12, 2626 triangles
+PeltFar             9 placed, scale 0.94 to 1.12, 510 triangles
+Quills             27 placed, scale 0.65 to 1.16, 1254 triangles
+QuillsFar          27 placed, scale 0.65 to 1.16, 204 triangles
+SpearRest           8 placed, scale 0.80 to 1.12, 3631 triangles
+SpearRestFar        8 placed, scale 0.80 to 1.12, 620 triangles
+StretchingFrame    11 placed, scale 0.84 to 1.13, 4324 triangles
+StretchingFrameFar   11 placed, scale 0.84 to 1.13, 748 triangles
+Thornwork          12 placed, scale 0.78 to 1.00, 3802 triangles
+ThornworkFar       12 placed, scale 0.78 to 1.00, 720 triangles
+Warhide             7 placed, scale 0.94 to 1.12, 2626 triangles
+WarhideFar          7 placed, scale 0.94 to 1.12, 510 triangles
+Orc Warrior in starting gear, controller height 2
+PlayerCapsule visual, root|Animation, scale (1.93, 1.93, 1.93), camera FOV 60, 8.5 m orbit, 1.45 m target. Pitch in degrees.
+Hide (1875.25, 50.50, 644.35) yaw 196.3408 pitch 11 orbit 8.5
+Court (1781.20, 51.35, 586.16) yaw 205.0002 pitch 11 orbit 8.5
+Ridge (1448.23, 90.56, 2553.30) yaw 322.6906 pitch 10 orbit 8.5
+Canopy (1789.06, 51.35, 587.95) yaw 168.13 pitch 9 orbit 8.5
+Flank (740.39, 54.54, 1553.74) yaw 109.9992 pitch 12 orbit 8.5
+Posts (743.77, 54.54, 1546.49) yaw 121.3103 pitch 15 orbit 8.5
+Stake (672.57, 54.91, 1674.11) yaw 329.9995 pitch 12 orbit 8.5
+Gate (1683.66, 71.34, 573.66) yaw 9.805276 pitch 10 orbit 8.5
+Spears (701.00, 54.65, 1576.00) yaw -137 pitch 13 orbit 8.5
+Ribs (692.00, 54.50, 1599.00) yaw 53 pitch 13 orbit 8.5
+Skins (1851.00, 51.58, 629.00) yaw 151 pitch 12 orbit 8.5
+Sled (1554.00, 84.61, 2437.00) yaw 84 pitch 19 orbit 8.5
+Break (1533.00, 87.03, 2450.00) yaw -81 pitch 14 orbit 8.5
+Unload (1760.00, 51.35, 591.00) yaw -28 pitch 18 orbit 8.5
+Furnace (532.00, 61.00, 1273.00) yaw -45 pitch 18 orbit 8.5
+Fork (700.00, 54.74, 1574.00) yaw -128 pitch 10 orbit 4.25
+Door (1446.67, 90.56, 2554.90) yaw 322.6914 pitch 9 orbit 4.25
+Pelt (1853.00, 51.67, 627.00) yaw 157 pitch 12 orbit 4.25
+Haul (1556.00, 84.43, 2437.00) yaw 84 pitch 22 orbit 4.25
+Eave (662.13, 54.90, 1673.80) yaw 334.3985 pitch 9 orbit 6
+Wall (746.43, 54.54, 1545.53) yaw 109.9996 pitch 11 orbit 5
+Shelter (1776.85, 51.35, 583.51) yaw 198.6602 pitch 7 orbit 6
+Wind (1676.83, 71.34, 575.49) yaw 345.9455 pitch 8 orbit 5
+Remains (694.00, 54.43, 1600.00) yaw 37 pitch 16 orbit 5
+Torn (1529.00, 86.36, 2446.00) yaw -8 pitch 16 orbit 5
+Cargo (1558.00, 84.89, 2441.00) yaw 198 pitch 23 orbit 5
+Bone (1826.00, 51.47, 617.00) yaw -15 pitch 14 orbit 6
+Road (711.00, 54.54, 1566.00) yaw -67 pitch 9 orbit 8.5
+Valley (1450.26, 90.56, 2534.62) yaw 356.751 pitch 9 orbit 8.5
+FarRack (701.00, 54.65, 1576.00) yaw -137 pitch 13 orbit 8.5
+FarCamp (1448.23, 90.56, 2553.30) yaw 322.6906 pitch 10 orbit 8.5

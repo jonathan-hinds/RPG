@@ -1,0 +1,103 @@
+Roots 23, dirty False, missing prefabs 0, homes 81, quest objects 6
+Bristleback_Aggressive 038 bb12e72b1e3242bf9b7c08050d7ff84f (1881.070, 50.504, 644.760) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 039 55bff963f61c499787f60e0b5acef12b (1871.720, 50.504, 665.080) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 040 d0741f3e7ee245da8c6cd47d75de4821 (1855.100, 50.672, 640.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 041 eebde45704894241b22fa1a3fb30b4a5 (1870.500, 53.619, 609.290) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 042 596aa933adab481d9ed4583c9e36e078 (1841.330, 49.305, 671.870) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 043 009744ead9914dfba5e1a0c2d738cb80 (1916.130, 49.985, 652.220) route True spoke ends 10/12 obstruction clear
+Bristleback_Aggressive 044 62307cd168b84d09875c94aa2458dd3e (1804.180, 51.346, 601.970) route True spoke ends 11/12 obstruction clear
+Bristleback_Aggressive 045 fa2a38219ffc48cbb5b4c6ca0f690303 (1786.410, 51.346, 592.310) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 046 3692c738a0f84134bf717e62f61ac977 (1802.140, 51.346, 572.490) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 047 629a90b4e43c4e28bc09680967c51e55 (1765.230, 51.346, 580.340) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 048 e0f5039a3e5d446eba2c62a9c9837e7c (1829.130, 51.346, 591.900) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 049 191312045c7f4dc6854147023efe01a5 (1756.760, 51.346, 612.380) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 050 9a58fb567fc54d8b9458d59bf6f605e6 (1788.790, 51.346, 632.550) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 051 cfd07c68339c4fa4bbb19fae40ce83aa (1779.930, 52.709, 551.640) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 052 76fbd41d55b848b9b5540e864fa3529a (1668.710, 71.342, 561.560) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 053 d8ccdb9bfa7941a0aa441f370f3e743a (1689.890, 71.342, 566.870) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 054 e029cc2abfbe423faa1c99783e92f5e4 (1647.580, 71.342, 570.150) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 055 355ed2a7e5d04f8fb09a02a3a7f80f7f (1669.700, 71.342, 589.850) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 056 3b94702df7a94fff972f05dccbe22469 (1703.440, 71.342, 587.390) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 057 1cf57d10872246d880939ad11f2b5bf0 (1653.560, 71.342, 537.800) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 058 03915b5d017f4d3cb0a4c60868f79ac8 (1705.990, 71.342, 544.980) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 059 d5e9eb6b66f946de9395aed01cde5ae3 (1682.550, 71.513, 517.590) route True spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 165 9f2d4662e2f8437999b535dd3d44f58e (1324.000, 101.496, 2236.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 166 ab29d8f010744117b84a58416a936241 (1305.000, 101.496, 2236.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 167 88ebadc52e9047d7b92a279c6639fe1d (1290.000, 101.496, 2243.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 168 a177ada00e4540009b9ed59880549f3b (1317.132, 101.496, 2210.280) route False spoke ends 10/12 obstruction clear
+Bristleback_Aggressive 169 b6f84de770324a47a204fa99bb3eba11 (1286.000, 101.496, 2216.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 170 fb3d2d22a0ea4d20a6ed89c198132dfa (1341.000, 101.496, 2218.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 171 4e72ed6d332242fca3567ea74aedbda9 (1320.000, 101.496, 2268.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 172 c9459f66a26d4898bb19130668ef167d (1181.000, 106.525, 2376.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Aggressive 173 31b1f1beacca462590d93cfbe77843ca (1427.000, 92.506, 2291.000) route False spoke ends 10/12 obstruction clear
+Bristleback_Docile 060 8b3f845fde1c4ec9a15ccf42ba1652b2 (1662.950, 81.374, 415.230) route True spoke ends 12/12 obstruction clear
+Bristleback_Docile 061 65a41b4e242e44f9a8ec6cef71df29cc (1740.320, 82.607, 414.940) route True spoke ends 12/12 obstruction clear
+Bristleback_Docile 062 c43a57130ba443f5bdf132d735f407f3 (1754.210, 82.476, 443.660) route True spoke ends 12/12 obstruction clear
+Bristleback_Docile 063 4533f4ec7f9f418fbd00bfa67dd58109 (1676.440, 85.521, 453.730) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 009 808cc826405749ce84f5a9f47304657e (1320.000, 91.522, 2690.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 120 7fa2eb1bc7414554b7baddf2ecfadee6 (2323.000, 59.265, 737.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 121 df27bfa8ed354998a0c63f2cfd303153 (2336.000, 60.079, 730.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 122 260cfdb58a934793b309b690d1ee4482 (754.590, 54.544, 1565.880) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 123 aa5a03f44dd64d9984104ded50315151 (2352.000, 59.537, 744.000) route True spoke ends 11/12 obstruction clear
+Bristleback_Invader_Aggressive 124 68b4154837654a5d98d9948f2495dd26 (719.200, 54.369, 1580.270) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 125 15b520562e874d1b83e11aa635afa02e (2341.000, 57.458, 759.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 126 75cdcc1abc28449d8fb644abf126dd4d (2358.000, 60.705, 721.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 127 0e5245b49f2e44e0b35e2525a703495a (2378.000, 60.469, 729.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 128 4861b6c699c846f9845aafcf3a81f6fc (682.630, 54.898, 1680.730) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 129 8d19bad691f645cc8f58faa6d6617a00 (650.330, 54.898, 1664.540) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 130 3b83d97121b740f1884669fbf09baaf7 (2396.000, 59.908, 735.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 131 ed531e8dbf3c42ba905e9e52e66bb652 (2398.000, 62.024, 711.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 132 eb06fe5f722b4749bcdc08686a06781d (2381.000, 57.307, 752.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 133 4c0c48ef1d6c46bd949aaf49fe6fae46 (710.430, 54.898, 1660.860) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 134 31ca762e79bc41e0adab5f50d9543fbf (1575.050, 83.697, 2412.020) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 135 634687507744459bb9383ea51710209a (1585.660, 83.697, 2395.760) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 136 66f5826bce57449b8c9555f5231a46cb (1596.970, 83.697, 2415.560) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 137 51aa89f68f404457846fa63b86848e19 (2378.000, 64.095, 679.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 138 d6764453af2e4098abee45c4bb74f97d (2390.000, 66.703, 655.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 139 23a5f34479db46d797a87c49a1090fc9 (2403.000, 67.155, 672.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 140 41fcee369ac34cf082d6323fa3530551 (2419.000, 66.598, 664.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 141 ec83614f46d5481ea56f2f395e5f2c61 (1443.770, 90.557, 2549.550) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 142 308408216102445f98fa05369adae11e (1461.050, 90.557, 2538.310) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 143 336f6cdcdca34efb84834ff6d219a71a (1462.250, 90.557, 2563.280) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 144 da0e2b942a624b1e8f52f6e9ef738b04 (2405.000, 66.386, 644.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 145 12e59c29283e4eddbb87ff970522901f (2423.000, 61.572, 715.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 146 761688ef37ae4d4f8fc3770519ca3208 (1127.000, 102.985, 2614.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 147 69d0953dfb0c418880c2f6fa80aa6c7d (1145.000, 102.985, 2616.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 148 a9baf66a68c44fb0a653c88a8aa5f5d8 (1161.000, 102.985, 2610.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 149 8868cac6ab57486aac929b7a3b7d6827 (1135.000, 102.985, 2637.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 150 9af62485b66746cb98bb215ebb8be31c (2432.000, 61.877, 694.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 151 93b8a31091a641f6ae59bf64b6967ee0 (2447.558, 62.360, 706.405) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 152 1d42747ecc2d40778727cc4c46f8c0d6 (2454.000, 59.912, 682.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 153 68a5bbcf37d7429894b5361fbdf0a000 (2469.000, 67.240, 720.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 154 ef8d520447e448a885e62b2aed056f0e (1327.590, 103.888, 2549.680) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 155 9101d3b870134557a1d07eea0579f92f (1310.530, 103.888, 2559.430) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 156 a1721adcc6d747bd872838b720d2d9a7 (1311.340, 103.888, 2535.400) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 157 070351f032ed4a64b74c047fba591675 (2488.000, 71.277, 713.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 158 52671e9b0fe447b3856c6e64c5d7a605 (2493.000, 71.330, 731.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 159 77e2d6e5f49343dca0c19fcf1deda282 (2511.000, 71.330, 719.000) route True spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 160 4be6b91a10c54299a4af0eeb247ed04b (1310.000, 92.922, 2641.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 161 3b2a536b5bf34188a05c391a54bc97a0 (1328.000, 91.522, 2647.000) route False spoke ends 12/12 obstruction clear
+Bristleback_Invader_Aggressive 162 faff2df9a9d343d0b063d21345adeb19 (2531.000, 71.330, 714.000) route True spoke ends 10/12 obstruction clear
+Bristleback_Invader_Aggressive 163 f1c8a623e7c64e42a82b16fa03bb5095 (1307.632, 91.522, 2700.825) route False spoke ends 7/12 obstruction clear
+Bristleback_Invader_Aggressive 164 597b6eec80ba413d8df4d18af80fd285 (2538.000, 71.330, 727.000) route True spoke ends 11/12 obstruction clear
+Bristleback Battle Plans 1 a94aa60484c44279b4aa74979f58e26a (2345.000, 59.676, 740.000) route True
+Bristleback Battle Plans 2 ac91ccb1e1d247bcbc94006180cb1e1d (2389.000, 60.750, 728.000) route True
+Bristleback Battle Plans 3 d9f407e7b5c84c6690feb650e9417eaa (2394.000, 67.936, 666.000) route True
+Bristleback Battle Plans 4 e0cd3274a39c44bc9861235542e62fba (2441.000, 61.841, 699.000) route True
+Bristleback Battle Plans 5 177a959acb50450db9947c95f8aaa295 (2496.000, 71.440, 708.000) route True
+Bristleback Command Cache 933de3c523e14174aa16b44c82914ac1 (2546.000, 71.570, 720.000) route True
+Hide thieves (1873.45, 50.50, 650.41) route True
+Bone market (1792.74, 51.35, 592.48) route True
+Raider gate (1676.00, 71.34, 566.93) route True
+Western probes (737.25, 54.54, 1553.38) route False
+Spear line (667.27, 54.90, 1662.07) route False
+First orders (1585.66, 83.70, 2405.66) route False
+Banner hill (1452.60, 90.56, 2547.56) route False
+Horn sentries (1140.00, 102.98, 2618.00) route False
+Hidden line (1310.00, 101.50, 2232.00) route False
+Ledger guards (1317.93, 103.89, 2552.27) route False
+Outer picket (2345.00, 59.57, 740.00) route True
+Trackside (2389.00, 60.64, 728.00) route True
+South shelf (2394.00, 67.83, 666.00) route True
+Inner picket (2441.00, 61.73, 699.00) route True
+Den mouth (2496.00, 71.33, 719.00) route True

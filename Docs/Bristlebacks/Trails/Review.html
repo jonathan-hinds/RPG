@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Between camps · Bristleback roads</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17150f;color:#feefda;font:16px/1.45 system-ui}main{max-width:1520px;margin:auto;padding:2vw 4vw}
+h1{font:normal clamp(28px,3.4vw,56px)/1.15 Georgia,serif;margin:.16em 0}
+small{letter-spacing:.18em;font-weight:600;color:#dab273}header,nav,footer{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}nav{margin:.8em 0}button,select,a{color:inherit;border:1px solid #69573c;background:#2c261c;border-radius:4px;padding:.46em .85em;max-width:100%;font:inherit;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],button:hover,a:hover{background:#f3d8a4;color:#302315}button:disabled{opacity:.35;pointer-events:none}
+figure{margin:0}img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#100d09;max-height:67vh}
+#count{margin-left:auto}figcaption{margin:.9rem 0;max-width:85ch}footer{color:#cfb89a;border-top:1px solid #584934;padding-top:1em;font-size:.9rem}
+</style>
+<main><small>RAZORCRAG HIGHLANDS &nbsp; / &nbsp; BRISTLEBACK ROADS</small>
+<header><h1>Between camps</h1><select aria-label="Road"></select></header>
+<nav><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button>
+<button id="after">After</button><button id="before">Before</button><span id="count" aria-live="polite"></span></nav>
+<figure><img alt=""><figcaption></figcaption></figure>
+<footer>Unity Edit Mode · Use ← and → to travel. Press B to compare matching angles.
+<a href="../Review.html">Camp views</a> <a href="Survey.txt">Road checks</a> <a href="../README.md">Field notes</a></footer>
+</main>
+<script>
+const routes=[
+["Hide Thieves → Bone Market",107,3,"Follow the skins out past the tree. A stripped kill on the outer bank gives way to a meat rack on the market side.",["0-16","0-48","Scrape","Market"]],
+["Bone Market → Raider Gate",117,3,"The empty drag sits beside unloaded spears. The broken rail halfway up the climb gives way to a taller rib barrier near the crest.",["1-15","1-59","Return"]],
+["Western Probe → Spear Line",128,4,"The old drag has a load waiting for it. Across the bend, a rib cage and a drying rack interrupt the open stretch before the first barricade.",["2-17","2-46","2-83","Probe","Saddle","Picket"]],
+["First Orders → Banner Hill",193,5,"A loaded drag leaves First Orders. At the bend, a crate lies beside an empty drag. Farther up, the hides are already stretched.",["3-20","3-70","3-126","Freight","Spill"]],
+["Banner Hill → Ledger Guards",132,4,"A frame and packed stores sit below the rise. The trail of hides ends here. Look for the spear points on the skyline.",["4-21","4-64","Skins"]],
+["Ledger Guards → Horn Sentries",188,5,"A kill and a half-loaded drag give way to a breach in the stakes. Pale ribs echo the horns at the watch.",["5-18","5-66","5-115","HalfLoad","Tusk"]],
+["First Orders → Hidden Line",331,8,"The hunters left their tools in the trees. Short lengths of broken cover and a stripped kill mark the uphill turn.",["6-24","6-94","6-161","6-232","6-275","Woodland","Ridge"]],
+["Hidden Line → Horn Sentries",457,10,"A lost load sits below the ridge. The long open stretches between the lookout, the kill and the outer watch keep the high ground exposed.",["7-25","7-94","7-163","7-225","7-304","7-361","7-405","Spine","Culling","Descent","Horn"]],
+["Ledger Guards → Vault turn",80,1,"A single thorn barricade and a few spear points guard the turn off the main road. The far side stays open.",["8-19"]]
+]
+const $=s=>document.querySelector(s), chooser=$('select')
+const frames=routes.flatMap(([name,length,count,caption,views],r)=>{
+  chooser.add(new Option(name+' · '+length+' m',r))
+  return views.map((key,i)=>({key,r,name,count,caption,n:i+1,total:views.length}))
+})
+let index=frames.findIndex(f=>f.key===(location.hash.slice(1)||'2-17'))
+if(index<0)index=0
+function draw(before=false){
+  const f=frames[index], d=f.key.split('-')[1]
+  const version=before&&d?'Before':'After'
+  chooser.value=f.r
+  $('#before').disabled=!d
+  $('#before').setAttribute('aria-pressed',String(version==='Before'))
+  $('#after').setAttribute('aria-pressed',String(version==='After'))
+  $('img').src=version+'/'+f.key+'.jpg'
+  $('img').alt=f.name+' · '+version+' · '+(d?d+' m':f.key)
+  $('#count').textContent=(d?d+' m along road':'Detail · after only')+'   /   View '+f.n+' of '+f.total
+  $('figcaption').textContent=f.count+(f.count===1?' group':' groups')+' · '+f.caption
+  history.replaceState(null,'','#'+f.key)
+}
+chooser.onchange=()=>{index=frames.findIndex(f=>f.r===Number(chooser.value));draw()}
+function step(delta){index=(index+delta+frames.length)%frames.length;draw()}
+$('#next').onclick=()=>step(1)
+$('#prev').onclick=()=>step(-1)
+$('#before').onclick=()=>draw(true)
+$('#after').onclick=()=>draw()
+document.onkeydown=e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey||e.target===chooser)return
+  if(e.key==='ArrowLeft')step(-1)
+  if(e.key==='ArrowRight')step(1)
+  if(e.key.toLowerCase()==='b'&&!e.repeat)draw($('#before').getAttribute('aria-pressed')!=='true')
+}
+draw()
+</script></html>

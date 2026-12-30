@@ -1,6 +1,14 @@
 # Dedicated realm operations and acceptance
 
-**Active release** is Razorcrag Highlands, `dedicated-20261230-furnace55`, game protocol 55. Use the [Windows client](../Builds/Furnace55/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Furnace55/RPG-Clone-Windows-2026-12-30-Furnace55.zip). Older clients cannot join. See [The Furnace](../Docs/Furnace/Review.html) and [route checks](../Docs/Furnace/Routes.txt).
+**Active release** is Razorcrag Highlands, `dedicated-20261230-bristlebacks56`, game protocol 56. Use the [Windows client](../Builds/Bristlebacks56/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Bristlebacks56/RPG-Clone-Windows-2026-12-30-Bristlebacks56.zip). The updated terrain, collision and navigation require the matching client. See the [Bristleback kit](../Docs/Bristlebacks/Kit/Review.html) and [roads](../Docs/Bristlebacks/Trails/Review.html).
+
+Both strict builds passed. Their content exports and 2,756 methods across 104 classes matched. Both packed worlds contained the ten camps and five Den groups, 43 road groups, 81 Bristleback homes and 134 kit placements. The client included all 14 detailed meshes and 14 distance meshes. Its headless startup and ZIP checks passed. All 21 backend tests passed locally and on the host. Both services started with zero restarts. The live realm reported 772 of 772 agents on the NavMesh, 50 world objects and 15 patrols. Database integrity, mail authorization and login enforcement passed. Authenticated gameplay remains untested.
+
+The empty-realm switch verified `/var/backups/rpg-clone/bristlebacks56-switch-20261230T165902Z/20261230T165902Z.sqlite`. For rollback, keep the realm empty and check characters saved near the changed camps and roads. Run `sudo /opt/rpg-clone/releases/dedicated-20261230-bristlebacks56/Api/switch_bristlebacks56.sh rollback` to return to Furnace 55 with the live database. Use its matching protocol 55 client.
+
+### Previous Furnace 55 deployment
+
+The previous release was Razorcrag Highlands, `dedicated-20261230-furnace55`, game protocol 55. Use the [Windows client](../Builds/Furnace55/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Furnace55/RPG-Clone-Windows-2026-12-30-Furnace55.zip). See [The Furnace](../Docs/Furnace/Review.html) and [route checks](../Docs/Furnace/Routes.txt).
 
 Both strict builds passed. The content exports and 2,756 methods across 104 classes matched. Both packed scenes contained the two timber bridges at their new positions and angles, the cave inlet and all 22 Furnace Stalker IDs. The Windows startup and ZIP checks passed. All 21 backend tests passed locally and on the VPS. The live realm reported 772 of 772 agents on the NavMesh, 50 world objects and 15 patrols. Database integrity, mail authorization and login enforcement passed. Authenticated gameplay remains untested.
 

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hide, timber & bone · Bristleback materials</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17150f;color:#feefda;font:16px/1.45 system-ui}main{max-width:1520px;margin:auto;padding:2vw 4vw}
+h1{font:normal clamp(28px,3.4vw,56px)/1.15 Georgia,serif;margin:.16em 0}
+small{letter-spacing:.18em;font-weight:600;color:#dab273}header,nav,footer{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}nav{margin:.8em 0}button,select,a{color:inherit;border:1px solid #69573c;background:#2c261c;border-radius:4px;padding:.46em .85em;max-width:100%;font:inherit;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],button:hover,a:hover{background:#f3d8a4;color:#302315}button:disabled{opacity:.35;pointer-events:none}
+figure{margin:0}img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#100d09;max-height:67vh}
+#count{margin-left:auto}figcaption{margin:.9rem 0;max-width:85ch}footer{color:#cfb89a;border-top:1px solid #584934;padding-top:1em;font-size:.9rem}
+</style>
+<main><small>RAZORCRAG HIGHLANDS &nbsp; / &nbsp; BRISTLEBACK MATERIALS</small>
+<header><h1>Hide, timber & bone</h1><select aria-label="Camera"></select></header>
+<nav><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button>
+<button id="after">After</button><button id="before">Before</button><button id="far">Distance mesh</button><span id="count" aria-live="polite"></span></nav>
+<figure><img alt=""><figcaption></figcaption></figure>
+<footer>Unity Edit Mode · Use ← and → to change views. Press B to compare. The distance mesh button switches models at the same camera position.
+<a href="Scale.txt">Measurements</a><a href="First.txt">First pass</a><a href="../README.md">Notes</a></footer></main>
+<script>
+const views=[
+["Ridge","Banner Hill · sleeping shelter","Follow the bone from the tied foot to the fork. The folded entrance sits behind it. Compare the strap widths with the barrel hoops and player’s forearm.",8.5,"FarCamp"],
+["Door","Banner Hill · front rib","The opening uses a rolled, stitched leather return. The joints sit low on the ribs where the lengthwise rails meet them.",4.25,null],
+["Gate","Raider Gate · camp edge","The original canopy, meat rack and large lashed ribs frame a lower shelter. The added skin across the canopy uses the same hide scale as the new roof.",8.5,null],
+["Shelter","Bone Market · double shelter","The taller shelter keeps the same grain scale and strip widths as the lower shelter. The paired beds are existing assets.",6,null],
+["Canopy","Bone Market · windbreaks","Alternate salvaged panels have different shades of wear. Seams and bindings turn around to the sheltered side.",8.5,null],
+["Wind","Raider Gate · inner face","The hanging skin sits inside the original structure. See the bound lower edge against the much heavier posts.",5,null],
+["Hide","Hide Thieves · work area","Compare the sleeping space and drying frame beside the same character and existing barrels.",8.5,null],
+["Pelt","Hide Thieves · stretch frame","The fleece narrows at the belly. Dark tension cords and pale pins pull the irregular edges toward the lashed frame.",4.25,null],
+["Spears","Western Probe · spear rack","The outer horns support a rack of shorter, individually gripped weapons. Look left for the old spear barrel and the empty drag.",8.5,"FarRack"],
+["Fork","Western Probe · joinery","The oak follows each shaft. Its cut ends show rings. The bindings follow the forks and the bone tips narrow without compressing the grain.",4.25,null],
+["Sled","First Orders · loaded drag","Look across the drag to the three points on the left and the spare weapons behind. The rolled skins have separate straps and spiral ends.",8.5,null],
+["Haul","First Orders · cargo","Exposed roll ends show the cut edge of the skin and straps cross the load to the runners.",4.25,null],
+["Wall","Western Probe · outer stakes","Light catches the shaved ends. Crossed thongs hold the two dark rails to the stakes.",5,null],
+["Torn","First Orders · broken rail","Split ends, unequal heights and a single bound tusk pick out the damaged side of the barricade.",5,null],
+["Remains","Western Probe · stripped kill","A stained spine supports the ribs. Broken tips have jagged ends. Loose offcuts in front use the same scale.",5,null],
+["Bone","Bone Market · verge","The shape of the ribs breaks toward the market side. The loose bones pick up the same root stains.",6,null],
+["Furnace","Reference · Furnace gate","Unchanged reference. The gate uses the same project materials and character scale as the Bristleback kit.",8.5,null]
+]
+const $=s=>document.querySelector(s), chooser=$('select')
+views.forEach((v,i)=>chooser.add(new Option(v[1],i)))
+let index=Math.max(0,views.findIndex(v=>v[0]===location.hash.slice(1)))
+function draw(mode='after'){
+ const [key,title,caption,orbit,far]=views[index]
+ if((!far&&mode==='far')||(key==='Furnace'&&mode==='before'))mode='after'
+ chooser.value=index
+ $('#before').disabled=key==='Furnace'
+ $('#far').disabled=!far
+ for(const id of ['before','after','far'])$('#'+id).setAttribute('aria-pressed',String(mode===id))
+ $('img').src=(mode==='before'?'Before/':'After/')+(mode==='far'?far:key)+'.jpg'
+ $('img').alt=title+' · '+mode
+ $('#count').textContent=orbit+' m orbit   /   '+(index+1)+' of '+views.length
+ $('figcaption').textContent=mode==='before'?title+' before the material and construction pass.':mode==='far'?'Simplified mesh at the same distance for inspection. '+caption:caption
+ try{history.replaceState(null,'','#'+key)}catch{}
+}
+chooser.onchange=()=>{index=Number(chooser.value);draw()}
+function step(delta){index=(index+delta+views.length)%views.length;draw()}
+$('#next').onclick=()=>step(1)
+$('#prev').onclick=()=>step(-1)
+for(const id of ['before','after','far'])$('#'+id).onclick=()=>draw(id)
+document.onkeydown=e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target===chooser)return
+ if(e.key==='ArrowLeft')step(-1)
+ if(e.key==='ArrowRight')step(1)
+ if(e.key.toLowerCase()==='b'&&!e.repeat)draw($('#before').getAttribute('aria-pressed')==='true'?'after':'before')
+}
+draw()
+</script></html>

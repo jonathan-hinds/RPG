@@ -11,6 +11,9 @@ Shader "Classic Study/Highland strata"
         _WearArea ("Wear origin XZ, inverse size and strength", Vector) = (0,0,0,0)
         [NoScaleOffset] _KilnWear ("Furnace soil", 2D) = "white" {}
         _KilnArea ("Furnace origin XZ, inverse size and strength", Vector) = (0,0,0,0)
+        [NoScaleOffset] _CampCells ("Camp tile lookup", 2D) = "black" {}
+        [NoScaleOffset] _CampSoil ("Picket soil atlas", 2D) = "black" {}
+        _CampStrength ("Picket soil strength", Range(0,1)) = 0
         [HideInInspector] _Control ("Terrain Control Map", 2D) = "black" {}
         [HideInInspector] _TerrainHolesTexture ("Holes Map (RGB)", 2D) = "white" {}
         _FlatTint ("Flat Texture Tint", Color) = (1, 1, 1, 1)
@@ -117,6 +120,8 @@ Shader "Classic Study/Highland strata"
             TEXTURE2D(_StudyMap); SAMPLER(sampler_StudyMap);
             TEXTURE2D(_WearMap); SAMPLER(sampler_WearMap);
             TEXTURE2D(_KilnWear);
+            TEXTURE2D(_CampCells);
+            TEXTURE2D(_CampSoil);
             TEXTURE2D(_Control);
             SAMPLER(sampler_Control);
 
@@ -138,6 +143,7 @@ Shader "Classic Study/Highland strata"
                 half4 _PathTint;
                 float4 _WearArea;
                 float4 _KilnArea;
+                float _CampStrength;
                 float _FlatTilingSize;
                 float _FlatVariationTilingSize;
                 float _FlatVariationBlendStrength;
@@ -375,6 +381,31 @@ Shader "Classic Study/Highland strata"
                     albedo = lerp(albedo, floorColor * macroVariation, site.a);
                     half ash = site.r;
                     albedo *= 1 - half3(0.94h, 0.96h, 0.75h) * ash * saturate(_KilnArea.w);
+                }
+
+                // Four metre cells address a 4 x 4 atlas of 80 m squares.
+                // Byte offsets are relative to the cell, so the UV is continuous
+                // across boundaries. Keep derivatives independent of the lookup.
+                float2 campPos = input.positionWS.xz;
+                float2 cdx = ddx(campPos) / 320.0, cdy = ddy(campPos) / 320.0;
+                UNITY_BRANCH
+                if (_CampStrength > 0)
+                {
+                    int2 cell = int2(floor(campPos / 4.0));
+                    float4 entry = round(LOAD_TEXTURE2D(_CampCells, cell) * 255.0);
+                    UNITY_BRANCH
+                    if (entry.a > 0)
+                    {
+                        float2 local = campPos - cell * 4.0 + entry.xy;
+                        float2 tile = float2(fmod(entry.z, 4.0), floor(entry.z * 0.25));
+                        float2 uv = (tile * 80.0 + local) / 320.0;
+                        half4 marks = SAMPLE_TEXTURE2D_GRAD(_CampSoil, sampler_WearMap, uv, cdx, cdy);
+                        half3 margin = lerp(soil * half3(.91,.80,.74), steepColor, max(steepBlend, marks.b));
+                        half3 tread = pathColor * half3(.57,.46,.38);
+                        half3 court = lerp(margin, tread, marks.g * (1 - steepBlend));
+                        court *= 1 - marks.r * half3(.94,.97,.90);
+                        albedo = lerp(albedo, court * macroVariation, marks.a * _CampStrength);
+                    }
                 }
 
                 InputData inputData = (InputData)0;

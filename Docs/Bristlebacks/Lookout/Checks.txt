@@ -1,0 +1,47 @@
+Lookout, local metres. 39 solid boxes. Bounds (10.27, 21.12, 14.67)
+Player radius 0.36 height 2 step 0.42 slope 50. Bristleback_Aggressive 038 radius 0.6 height 2.25.
+Highlands agent 0, radius 0.5, height 2, voxel 0.36, min region 15, climb 0.75.
+Trusses  1100 triangles
+Switchbacks  1056 triangles
+Gallery  688 triangles
+Mantle  2138 triangles
+Spars  340 triangles
+Trusses Far  432 triangles
+Switchbacks Far  872 triangles
+Gallery Far  332 triangles
+Mantle Far  754 triangles
+Spars Far  140 triangles
+Near 5322 triangles, 11292 vertices, 8 submeshes
+Distance 2530 triangles, 5350 vertices, 7 submeshes
+Yaw  0   legs 30/30   full route 38.2 m
+Yaw 17   legs 30/30   full route 38.9 m
+Yaw 33   legs 30/30   full route 39.0 m
+Yaw 45   legs 30/30   full route 38.8 m
+Yaw 72   legs 30/30   full route 38.1 m
+Yaw 90   legs 30/30   full route 38.3 m
+Player 635 capsule positions, 0 blocked
+Bristleback 635 capsule positions, 0 blocked
+Player ascent maximum waypoint error 0.134 m
+Player descent maximum waypoint error 0.161 m
+Surface           p10   p50   p90   stretch99   area (m2)   area outside 240-330 px/m or >1.15 stretch
+Bone              306   306   306       1.000       35.10        0.000
+Far/Bone          306   306   306       1.000       31.80        0.000
+Far/HideShadow    284   284   284       1.000       16.38        0.000
+Far/Rawhide       284   284   284       1.000      295.69        0.000
+Far/Timber        284   284   284       1.000     1226.72        0.000
+HideShadow        284   284   284       1.000       20.99        0.000
+Kit/Gallery       284   284   284       1.000      373.63        0.000
+Kit/Gallery Far   284   284   284       1.000      331.44        0.000
+Kit/Mantle        284   284   284       1.000      409.81        0.000
+Kit/Mantle Far    284   284   284       1.000      402.74        0.000
+Kit/Spars         306   306   306       1.000       35.10        0.000
+Kit/Spars Far     306   306   306       1.000       31.80        0.000
+Kit/Switchbacks   284   284   284       1.000      472.50        0.000
+Kit/Switchbacks Far   284   284   284       1.000      445.80        0.000
+Kit/Trusses       284   284   284       1.000      376.01        0.000
+Kit/Trusses Far   284   284   284       1.000      358.82        0.000
+Rawhide           284   284   284       1.000      296.09        0.000
+Timber            284   284   284       1.000     1314.88        0.000
+Backdrop origin (1677.00, 71.34, 554.00) yaw 335
+Failures 0
+Highlands roots 24, dirty False.
