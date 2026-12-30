@@ -96,6 +96,7 @@ namespace RPGClone.EditorTools
             EditorUtility.SetDirty(rain);
 
             UpdateAbilityCatalog(new[] { beam, rain });
+            InstallTotems();
             var realm = AssetDatabase.LoadAssetAtPath<Multiplayer.MMORealmContent>(TrainerOfferFolder + "/Realm/Content.asset");
             if (realm)
             {
@@ -112,8 +113,42 @@ namespace RPGClone.EditorTools
             EditorUtility.SetDirty(catalog);
         }
 
+        public static void InstallTotems()
+        {
+            var realm = AssetDatabase.LoadAssetAtPath<Multiplayer.MMORealmContent>(TrainerOfferFolder + "/Realm/Content.asset");
+            var catalog = AssetDatabase.LoadAssetAtPath<MMOTrainerOfferCatalog>(TrainerOfferCatalogPath);
+            var offers = new List<MMOTrainerOfferEntry>(catalog.Offers);
+            var spells = new List<MMOAbilityDefinition>();
+            foreach (var animal in Totem.All)
+            {
+                var spell = GetOrCreateAbility(animal.AssetName);
+                spell.Configure(animal.Id, animal.Title, animal.Description, MMOAbilityTargetType.Self,
+                    false, false, 0, 0, animal.Mana, System.Array.Empty<MMOAbilityEffectDefinition>());
+                spell.SetIcon(AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/Resources/Totems/{animal.Beast}Cast.png"));
+                spell.SetAnimationStyle(MMOAbilityAnimationStyle.SpellCast);
+                EditorUtility.SetDirty(spell);
+                spells.Add(spell);
+                if (realm) AddAbility(realm.abilities, spell);
+            }
+            UpdateAbilityCatalog(spells);
+            if (realm) EditorUtility.SetDirty(realm);
+            AddTotemOffers(offers);
+            catalog.Configure(offers);
+            EditorUtility.SetDirty(catalog);
+        }
+
+        private static void AddTotemOffers(List<MMOTrainerOfferEntry> offers)
+        {
+            foreach (var animal in Totem.All)
+            {
+                if (offers.Exists(o => o.Ability && o.Ability.AbilityId == animal.Id)) continue;
+                AddOffer(offers, animal.AssetName, MMOPlayableClass.Shaman, animal.Level, 0);
+            }
+        }
+
         private static void AddShamanOffers(List<MMOTrainerOfferEntry> offers)
         {
+            AddTotemOffers(offers);
             AddOffer(offers, "Shaman_Healing_Beam_Rank2", MMOPlayableClass.Shaman, 8, 250);
             AddOffer(offers, "Shaman_Cleansing_Rain", MMOPlayableClass.Shaman, 9, 275);
         }

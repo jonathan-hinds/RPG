@@ -21,18 +21,18 @@ MonoBehaviour:
   prerequisiteQuests: []
   offerText: The Sunscales keep their nests on the banks above Reedmere. I need to
     know which banks to keep the pack animals away from.
-  progressText: Survey both nesting banks and defeat 2 Sunscale Orjins near Reedmere.
+  progressText: Survey both nesting banks at Reedmere and defeat 5 Sunscale Orjins.
   completionText: "Both banks occupied already? We\u2019ll water the teams at the
     well."
-  objectiveSummary: Survey both nesting banks and defeat 2 Sunscale Orjins near Reedmere.
+  objectiveSummary: Survey both nesting banks at Reedmere and defeat 5 Sunscale Orjins.
   objectives:
   - objectiveId: sun
     objectiveType: 2
-    summary: Reedmere Sunscales
-    requiredCount: 2
+    summary: Sunscale Orjins
+    requiredCount: 5
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}
-    requiredCreature: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 0e1bf3a7bc8f2c540a61c22f49cfc094, type: 2}
     requiredCreatureId: 
     requiredWorldObjectId: 
     requiredNpcId: 
@@ -41,11 +41,6 @@ MonoBehaviour:
     mapHints: []
     targetRule: 0
     targets: []
-    eligibleSpawnIds:
-    - 5965c1aebd884c2ab514b99392d46952
-    - 0fb32c99d28247c6b6193b7affc7e4c5
-    - 872781fae0114511ac1fafd2f4ab628c
-    - 13f257dbeaee4670aabd7733a015c576
   - objectiveId: nests
     objectiveType: 6
     summary: Nesting banks
@@ -73,10 +68,9 @@ MonoBehaviour:
       position: {x: 984, y: 52.18825, z: 1384}
       radius: 8
       heightTolerance: 4
-    eligibleSpawnIds: []
   startItems: []
   rewards:
-    experience: 750
+    experience: 675
     moneyCopper: 150
     guaranteedItems: []
     choiceItems: []

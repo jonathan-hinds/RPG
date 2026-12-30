@@ -40,8 +40,8 @@ The same name can cover several fixed spawn levels. Respawning preserves each pl
 - **Scraps for the Stores** points to the 38 Briar Wolves near Oathfire. Each can drop a Matted Pelt at the original 45% rate. The quest takes five. The old offer erroneously suggested bristlebacks. **Wolves at the Palisade** accepts kills from both levels, including eligible party credit. **Meat for the Weaponmaster** guides players to the same packs. Wolf Meat remains a common cooking ingredient and previously collected meat still counts.
 - **Trophies for Doubters** directs players to 22 Thistle Boars. Each keeps the original 40% Cracked Tusk roll. More distant boars and ogres no longer supply this trophy.
 - The opening War Charm roll stays on the 22 local aggressive Bristlebacks. Only the 24 opening Invaders supply the Signal Horn. The Ash Stalkers supply the gated Ember Core roll. The Ash General retains its own bonus drops. The world-object rune objective stays tied to the stones.
-- **Between the Packs** needs four kills from 21 specific Flint Wolves, including five level 7, seven level 8 and nine level 9 wolves. **The Long Patrol** needs four kills from the 16 middle and upper trail wolves plus discovery of the patrol camp. The existing spawn lists identify which members count. A Flint Wolf elsewhere cannot advance either patrol.
-- Redwater pass, flats, ridge and Furnace objectives name their local species. The mixed ridge hunt retains its exact nine targets. All 44 quest IDs, objective IDs, required counts, item identities and existing spawn lists are unchanged.
+- **Between the Packs** and **The Long Patrol** accept all 47 Flint Wolves. Each requires five kills. The Long Patrol also requires discovery of the patrol camp.
+- Redwater pass, flats, ridge and Furnace objectives name their local species. High Ground accepts any combination of Flint Wolves, Reed Orjins and Sunscale Orjins. All 44 quest IDs, objective IDs and objective positions within the save data remain unchanged.
 
 ## Reward rules and maintenance
 
@@ -59,7 +59,13 @@ The 4–5 Oathfire Orjins already had the same eligible drops. Their pool includ
 | Bristleback Guard | Straight Quills | 27% | 33.75% |
 | Falls Ogre | Dented Pewter Cup | 34% | 42.5% |
 
-When adding a level, use the same `populationId`, display name and loot asset as its local peers. Give a new population a separate ID and loot asset. Keep the model family and skinning references in sync. Leave the ID empty for an unrelated legacy definition to retain exact-definition matching. Use a spawn list for hunts that select part of a population or multiple species. Inventory objectives still count the actual item. A creature reference limits map and hover guidance, and the loot table controls where it drops. Legacy destructive starter generators rebuild older content, so author Highlands changes on the current assets and run `MMORegionalCreatureTests`.
+## Quest authoring
+
+When adding a level, use the same `populationId`, display name and loot asset as its local peers. Give a new population a separate ID and loot asset. Keep the model family and skinning references in sync. For each kill counter, set `requiredCreature` to one enemy definition from the target population. All placements and levels sharing its nonempty `populationId` count. Set `alternativeKillPopulations` for additional populations sharing the counter. Use separate objectives when each population needs its own quota. The Highlands build checks that every selection exists in the scene and that no population appears twice on the same counter.
+
+Use the population name in the summary. Give directions in the offer text. For a required visit, add a separate discovery objective. Use a distinct population with its own name for a hunt unique to one area. Check quest credit, map markers, hover text and eligible party members together.
+
+Inventory objectives still count the actual item. A creature reference limits map and hover guidance, and the loot table controls where it drops. Legacy destructive starter generators rebuild older content, so author Highlands changes on the current assets and run `MMORegionalCreatureTests`.
 
 ## Validation
 

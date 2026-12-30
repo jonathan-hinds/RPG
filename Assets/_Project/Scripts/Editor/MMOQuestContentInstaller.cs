@@ -332,7 +332,7 @@ namespace RPGClone.EditorTools
                 "Good. Rough work, but it keeps the camp moving.",
                 "Collect 5 Matted Pelts.",
                 new[] { Objective("pelts", MMOQuestObjectiveType.CollectItem, "Matted Pelts", 5, items.MattedPelt) },
-                Reward(60, 35));
+                Reward(162, 35));
 
             quests.A2 = GetOrCreateQuest(
                 "razorcrag_supplies_02",
@@ -342,9 +342,9 @@ namespace RPGClone.EditorTools
                 "Those raiders are testing the edge of our camp. Push them back before they learn where our sentries are weakest.",
                 "They are still too bold.",
                 "That should buy our watch some breathing room.",
-                "Kill 6 Bristleback creatures.",
+                "Kill 6 Bristlebacks.",
                 new[] { Objective("kill_bristlebacks", MMOQuestObjectiveType.KillCreature, "Bristlebacks slain", 6, null, null, enemies.Bristleback) },
-                Reward(75, 45),
+                Reward(378, 45),
                 quests.A1);
 
             quests.A3 = GetOrCreateQuest(
@@ -357,7 +357,7 @@ namespace RPGClone.EditorTools
                 "You have a hunter's hands. Choose something from our stores.",
                 "Collect 3 Bristleback War Charms.",
                 new[] { Objective("war_charms", MMOQuestObjectiveType.CollectQuestItem, "War Charms", 3, items.BristlebackCharm, null, enemies.Bristleback) },
-                Reward(95, 70, items.BootRewards),
+                Reward(486, 70, items.BootRewards),
                 quests.A2);
 
             quests.B1 = GetOrCreateQuest(
@@ -370,7 +370,7 @@ namespace RPGClone.EditorTools
                 "The old marks still have a voice.",
                 "Collect 4 Valley Rune Shards.",
                 new[] { Objective("rune_shards", MMOQuestObjectiveType.CollectQuestItem, "Rune Shards", 4, items.ValleyRuneShard, null, null, "", "valley_rune_shard") },
-                Reward(60, 35));
+                Reward(162, 35));
 
             quests.B2 = GetOrCreateQuest(
                 "ancestral_watch_02",
@@ -382,7 +382,7 @@ namespace RPGClone.EditorTools
                 "The line will hold a little longer.",
                 "Use the Razorcrag Repair Hammer on 5 damaged fence posts.",
                 new[] { Objective("fence_posts", MMOQuestObjectiveType.UseItemOnWorldObject, "Fence posts repaired", 5, null, items.RepairHammer, null, "", "damaged_fence_post") },
-                Reward(75, 45),
+                Reward(234, 45),
                 quests.B1,
                 new[] { new MMOItemStack(items.RepairHammer, 1) });
 
@@ -396,7 +396,7 @@ namespace RPGClone.EditorTools
                 "Mahka hears more than most. I will not ignore this.",
                 "Speak to Warchief Korga.",
                 new[] { Objective("speak_warchief", MMOQuestObjectiveType.SpeakToNpc, "Warchief Korga spoken to", 1, null, null, null, "", "", "warchief_korga") },
-                Reward(95, 70, items.GloveRewards),
+                Reward(306, 70, items.GloveRewards),
                 quests.B2);
 
             quests.C1 = GetOrCreateQuest(
@@ -409,7 +409,7 @@ namespace RPGClone.EditorTools
                 "Korga sent you? Then listen closely.",
                 "Speak to Canyon Scout Rakka.",
                 new[] { Objective("speak_rakka", MMOQuestObjectiveType.SpeakToNpc, "Canyon Scout Rakka spoken to", 1, null, null, null, "", "", "canyon_scout_rakka") },
-                Reward(80, 55),
+                Reward(288, 55),
                 quests.A3,
                 null,
                 quests.B3);
@@ -424,7 +424,7 @@ namespace RPGClone.EditorTools
                 "These embers are wrong. They pulse like a drumbeat.",
                 "Collect 3 Ember Cores from ash canyon creatures.",
                 new[] { Objective("ember_cores", MMOQuestObjectiveType.CollectQuestItem, "Ember Cores", 3, items.EmberCore, null, enemies.AshCanyon) },
-                Reward(105, 80),
+                Reward(468, 80),
                 quests.C1);
 
             quests.C3 = GetOrCreateQuest(
@@ -437,7 +437,7 @@ namespace RPGClone.EditorTools
                 "The canyon still burns, but it no longer screams.",
                 "Use the Cooled Water Gourd on 3 smoldering vents.",
                 new[] { Objective("cool_vents", MMOQuestObjectiveType.UseItemOnWorldObject, "Smoldering vents cooled", 3, null, items.WaterGourd, null, "", "smoldering_vent") },
-                Reward(120, 95, items.ChestRewards),
+                Reward(648, 95, items.ChestRewards),
                 quests.C2,
                 new[] { new MMOItemStack(items.WaterGourd, 1) });
 
@@ -446,12 +446,12 @@ namespace RPGClone.EditorTools
                 "Break the Ash Line",
                 "warchief_korga",
                 "warchief_korga",
-                "Now we act. Cut down the canyon creatures nearest the road and show the camp that the valley still belongs to us.",
+                "Now we act. Cut down the Ash Stalkers nearest the road and show the camp that the valley still belongs to us.",
                 "The road is not clear yet.",
                 "The watch reports the path is quieter.",
-                "Kill 4 Ash Canyon creatures.",
-                new[] { Objective("kill_ash", MMOQuestObjectiveType.KillCreature, "Ash creatures slain", 4, null, null, enemies.AshCanyon) },
-                Reward(95, 80),
+                "Kill 5 Ash Stalkers.",
+                new[] { Objective("kill_ash", MMOQuestObjectiveType.KillCreature, "Ash Stalkers slain", 5, null, null, enemies.AshCanyon) },
+                Reward(612, 80),
                 quests.A3,
                 null,
                 quests.B3);
@@ -466,7 +466,7 @@ namespace RPGClone.EditorTools
                 "Good. Doubt shrinks when placed beside trophies.",
                 "Collect 3 Cracked Tusks.",
                 new[] { Objective("cracked_tusks", MMOQuestObjectiveType.CollectItem, "Cracked Tusks", 3, items.CrackedTusk) },
-                Reward(105, 85),
+                Reward(558, 85),
                 quests.D1);
 
             quests.D3 = GetOrCreateQuest(
@@ -479,7 +479,7 @@ namespace RPGClone.EditorTools
                 "You have done enough for your first day. Take your reward and keep your weapon close.",
                 "Speak to Warchief Korga.",
                 new[] { Objective("final_report", MMOQuestObjectiveType.SpeakToNpc, "Report delivered", 1, null, null, null, "", "", "warchief_korga") },
-                Reward(135, 120, items.LegRewards),
+                Reward(810, 120, items.LegRewards),
                 quests.D2);
 
             return quests;

@@ -24,7 +24,7 @@ MonoBehaviour:
     they learn where our sentries are weakest.
   progressText: They are still too bold.
   completionText: That should buy our watch some breathing room.
-  objectiveSummary: Kill 6 Bristleback creatures.
+  objectiveSummary: Kill 6 Bristlebacks.
   objectives:
   - objectiveId: kill_bristlebacks
     objectiveType: 2
@@ -39,7 +39,7 @@ MonoBehaviour:
     consumeRequiredItemsOnTurnIn: 1
   startItems: []
   rewards:
-    experience: 420
+    experience: 378
     moneyCopper: 45
     guaranteedItems: []
     choiceItems: []

@@ -7,7 +7,8 @@ Razorcrag Highlands is the first part of a 60-level game. The current route ends
 1. Pick a fixed level L, the trip in which the player will meet the content, and the job it should do. Price an upgrade against a guaranteed alternative. Balance normals around trained, ordinary equipment. Test one neglected slot, one unusually good item and a fresh weapon skill separately.
 2. Use the runtime rules below for existing systems and the **authoring estimates** for new content. The estimates are starting values for serialized assets. Never scale an enemy at runtime to its opponent. Preserve intentional differences and document departures in the content review.
 3. Count kills, quest gates, turn-ins, copper and minutes per circuit before setting rewards. Re-evaluate old trips if a new objective overlaps one. Include the one-player network session, a pair and a full group.
-4. Update the definition, the authoring installer if one exists, both relevant catalogs, the actual scene or placement source and any trainer or vendor. Keep stable IDs. Validate in the shared realm path, regenerate creation templates when starter data changes and refresh the external planner. See [multiplayer rules](../MULTIPLAYER_REMOTE_PARITY.md).
+4. Use [population-based kill objectives](Regional-creatures.md#quest-authoring) for every hunt. Keep required visits separate from kill credit.
+5. Update the definition, the authoring installer if one exists, both relevant catalogs, the actual scene or placement source and any trainer or vendor. Keep stable IDs. Validate in the shared realm path, regenerate creation templates when starter data changes and refresh the external planner. See [multiplayer rules](../MULTIPLAYER_REMOTE_PARITY.md).
 
 ## Rules implemented in the game
 

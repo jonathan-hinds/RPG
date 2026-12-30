@@ -676,10 +676,7 @@ namespace RPGClone.Multiplayer
                         enemyDefinition = enemy.Definition;
                     }
 
-                    questLog.RecordCreatureKilled(
-                        enemyDefinition,
-                        rewardEvent.creatureId,
-                        rewardEvent.isPartyCredit, rewardEvent.enemySpawnId);
+                    questLog.RecordCreatureKilled(enemyDefinition, rewardEvent.isPartyCredit);
                     return true;
 
                 default:

@@ -181,6 +181,12 @@ namespace RPGClone.Multiplayer
             }
             MMOPlayerInteractionService.Tick();
             MMORealmGroups.Tick();
+            if (actors.Count != 0)
+            {
+                double now = NetworkManager.Singleton.ServerTime.Time;
+                foreach (var actor in actors.Values) actor.AdvancePole(now);
+                foreach (var actor in actors.Values) actor.RefreshTotems();
+            }
             if (!checkpointInFlight && Time.unscaledTime >= checkpointAt)
             {
                 checkpointAt = Time.unscaledTime + 2f;

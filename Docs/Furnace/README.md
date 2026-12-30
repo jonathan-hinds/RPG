@@ -34,7 +34,7 @@ Use **Show original** on the 20 settlement comparisons to switch back to the gro
 
 The [previous approach](../../Assets/Experimental_ClassicInspiredWorld/Review/08%20Furnace.jpg) looked directly through a broad apron to the rear of the cave. Five of the six Stalkers stood between X 356 and 446 within an eight-metre band of Z. The road led past an isolated skull, a forge and two spear barrels. There was little reason to leave it. The two molds were already 139 m apart in plan, but neither location explained how the molds were used.
 
-The three reference images did not specify a boundary on a Highlands map. The cut follows the existing canyon and quarry roads, within X 385–574 and Z 1236–1456, feathering into the original terrain. The original chamber floor and beacon remain. The southern gate faces the road from Redwater. The upper path turns toward the quarry. The western shelf sits above the old forge. Three nearby wildlife homes moved to clear the works, with their original IDs. The seven eligible Sunscales retain their quest scope.
+The three reference images did not specify a boundary on a Highlands map. The cut follows the existing canyon and quarry roads, within X 385–574 and Z 1236–1456, feathering into the original terrain. The original chamber floor and beacon remain. The southern gate faces the road from Redwater. The upper path turns toward the quarry. The western shelf sits above the old forge. Three nearby wildlife homes moved to clear the works, with their original IDs. The seven local Sunscales belong to the wider Sunscale Orjin population.
 
 ### Reference decisions
 
@@ -143,13 +143,13 @@ The primary terrain blend uses the four existing layers with a steepness pass, c
 
 ## Quests and combat
 
-**Glass in the Ash** still requires four kills. All 22 Stalkers count, with 14 at level 9 and eight at level 10. The original six IDs remain in the pool. Level 9 kills alone can now complete the hunt. Exploration comes from the two molds and chamber, without adding a kill order or level gate. **A Better Lens** still requires two eligible Sunscales and both distinct molds. **Douse the Signal** retains its flask, named beacon and party behavior. No changes to rewards, prerequisites, respawn rates, aggression, movement, damage, transport or replication. Unity also serialized two empty reward references in each resaved quest.
+**Glass in the Ash** requires five kills. All 22 Stalkers count, with 14 at level 9 and eight at level 10. The original six IDs remain in the pool. Level 9 kills alone can now complete the hunt. Exploration comes from the two molds and chamber, without adding a kill order or level gate. **A Better Lens** requires five Sunscale Orjins from any of the 22 homes and both distinct molds. **Douse the Signal** retains its flask, named beacon and party behavior. See [current quest rewards and pacing](../Redwater-implementation.md#unlocks-and-pacing). Unity also serialized two empty reward references in each resaved quest.
 
 The molds moved to (506, 1267) and (486, 1439) in XZ. Their shortest measured walk was 175.7 m center to center. The beacon remains at (361, 1325), 180.2 m from the outer mold and 199.6 m from the quarry mold. The path to the beacon from the Redwater reference point measured 756.6 m. These distances exclude interaction range.
 
 ### Original level 9 trip projection
 
-The following estimate predates the cave inlet. The three definitions pay 2,425 XP and 425 copper. Model Redwater → outer mold → quarry → beacon → Redwater at 1,714.4 m, 7.25 m/s, 45 seconds for interactions and eight seconds per kill for local movement and loot. Budget 30, 20 or 14 seconds per fight for outdated, ordinary or exceptional gear. Use 65% of those times for two and 35% for five. Assume six level 9 kills, including two Sunscales intercepted on the approaches. This is an optimistic shared route. Wildlife detours, level 10 contact, respawns, recovery and deaths add time. The [progression rules](../Progression.md) give 90, 50 or 25 personal XP per level 9 kill.
+The following estimate predates the cave inlet and quest rebalance. The three definitions then paid 2,425 XP and 425 copper. Model Redwater → outer mold → quarry → beacon → Redwater at 1,714.4 m, 7.25 m/s, 45 seconds for interactions and eight seconds per kill for local movement and loot. Budget 30, 20 or 14 seconds per fight for outdated, ordinary or exceptional gear. Use 65% of those times for two and 35% for five. Assume six level 9 kills, including two Sunscales intercepted on the approaches. This is an optimistic shared route. Wildlife detours, level 10 contact, respawns, recovery and deaths add time. The [progression rules](../Progression.md) give 90, 50 or 25 personal XP per level 9 kill.
 
 | Players | Outdated | Ordinary | Exceptional | Personal XP | Guaranteed copper |
 |---:|---:|---:|---:|---:|---:|

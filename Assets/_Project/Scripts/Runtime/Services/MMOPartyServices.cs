@@ -257,7 +257,7 @@ namespace RPGClone.Services
                 if (recipient.GameObject.TryGetComponent(out Multiplayer.MMORealmActor actor))
                     actor.Statistics.RecordKill(!isPartyCredit);
                 var questLog = recipient.GameObject.GetComponent<MMOQuestLog>();
-                if (!questLog || !questLog.RecordCreatureKilled(enemyDefinition, creatureId, isPartyCredit, enemySpawnId))
+                if (!questLog || !questLog.RecordCreatureKilled(enemyDefinition, isPartyCredit))
                     continue;
 
                 RPGClone.Multiplayer.MMOSharedSessionState.PublishQuestKillCreditEvent(

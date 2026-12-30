@@ -41,9 +41,14 @@ public static partial class Atlas {
         "ef62580f40b34c349e62fd3c5b1e2137",
     };
     static void StaffKilns(Transform root){
-        var main=FurnaceQuest(1);var obj=main.Objectives.Single();
+        // Original homes in StalkerPosts order. The installer uses these as placement and cloning sources only.
+        string[] originals={
+            "aa7d49e0ddd64fb098347d1243893ad0","f6ee9c3018d54119b35669c3a107cf0c",
+            "25895c54adc64fe483b240253f1d17a6","1f049d48af3b444aa8be7d44afef9882",
+            "1a06d2e750074a2f89971c9529657215","3de32e987e1346f5bac8d37160188812"
+        };
         var all=All<MMOEnemyController>().ToDictionary(e=>e.SpawnId);
-        var posts=obj.EligibleSpawnIds.Select(id=>all[id]).ToList();
+        var posts=originals.Select(id=>all[id]).ToList();
         for(int i=0;i<StalkerPosts.Length;i++){
             var p=StalkerPosts[i];
             if(i>=posts.Count){
@@ -56,7 +61,6 @@ public static partial class Atlas {
             var t=posts[i].transform;t.position=Ground(p.x,p.z)+Vector3.up*.055f;
             t.rotation=Quaternion.Euler(0,i<6?94:i*137,0);Record(t.gameObject);
         }
-        obj.ConfigureSpawnPool(posts.Select(e=>e.SpawnId));EditorUtility.SetDirty(main);AssetDatabase.SaveAssetIfDirty(main);
         var molds=All<MMOQuestWorldInteractable>().Where(o=>o.WorldObjectId=="rw_lenses").ToDictionary(o=>o.InstanceId);
         var side=FurnaceQuest(3);
         foreach(var target in side.Objectives.SelectMany(o=>o.Targets)){
@@ -152,7 +156,7 @@ public static partial class Atlas {
     static void EstablishKilns(){
         CheckScene();var s=SceneManager.GetActiveScene();var terrain=All<Terrain>().Single();ground=terrain.terrainData;
         if(s.isDirty||s.GetRootGameObjects().Any(g=>g.name==PlaceName)||AssetDatabase.GetAssetPath(ground)!=Folder+"Highland.asset"
-            ||FurnaceQuest(1).Objectives.Single().EligibleSpawnIds.Count!=6||Pieces.Any(k=>!AssetDatabase.LoadAssetAtPath<GameObject>(Kilns+k+".prefab")))
+            ||All<MMOEnemyController>().Count(e=>e.Definition&&e.Definition.PopulationId=="furnace_stalker")!=6||Pieces.Any(k=>!AssetDatabase.LoadAssetAtPath<GameObject>(Kilns+k+".prefab")))
             throw new InvalidOperationException("Requires the original saved Furnace and complete kit");
         var root=new GameObject(PlaceName).transform;
         var body=new GameObject("Quenching pool").AddComponent<MMOWaterBody>();body.transform.SetParent(root);

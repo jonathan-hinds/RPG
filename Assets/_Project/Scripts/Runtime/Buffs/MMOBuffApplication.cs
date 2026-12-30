@@ -14,6 +14,7 @@ namespace RPGClone.Buffs
         public string Description;
         public Sprite Icon;
         public float DurationSeconds;
+        internal bool IsTotem;
         public bool BreakOnMovement;
         public bool IsHarmful;
         public int AttackPowerBonus;

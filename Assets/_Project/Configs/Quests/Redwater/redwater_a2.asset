@@ -15,24 +15,24 @@ MonoBehaviour:
   questId: redwater_a2
   displayName: Loose Reins
   questLevel: 7
-  minimumLevel: 7
+  minimumLevel: 6
   offeredByNpcId: rw_kanruk
   turnedInToNpcId: rw_kanruk
   prerequisiteQuests: []
   offerText: Our drivers found bridles and cut reins on the pass. Clear the Reed Orjins
     out before another team bolts.
-  progressText: Slay 3 Reed Orjins in the east pass.
+  progressText: Defeat 5 Reed Orjins.
   completionText: "These gloves will serve you better than the last driver\u2019s
     pair."
-  objectiveSummary: Slay 3 Reed Orjins in the east pass.
+  objectiveSummary: Defeat 5 Reed Orjins.
   objectives:
   - objectiveId: pass_orjin
     objectiveType: 2
-    summary: Pass Reed Orjins
-    requiredCount: 3
+    summary: Reed Orjins
+    requiredCount: 5
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}
-    requiredCreature: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 030b871cc5c78b54f8f523563bddf575, type: 2}
     requiredCreatureId: 
     requiredWorldObjectId: 
     requiredNpcId: 
@@ -41,19 +41,9 @@ MonoBehaviour:
     mapHints: []
     targetRule: 0
     targets: []
-    eligibleSpawnIds:
-    - 79681fd40c644f89904c7f347055398a
-    - 4ff61a1e5abc44a9b2ee1aff6c1559dd
-    - 763d7af0220d4dfcbee2923b1afff66c
-    - 393b54ff46674edda49dc9bfb3603b95
-    - abe58629fcbe469eaf10b2c5a7257451
-    - d5adc9f82f88449faae556acd27ec96f
-    - fdd46f7ea7a842a2a9b81514e12494f1
-    - 0703856d3302426bb78311e5deba2ba2
-    - d270dc47eacb4cd295f1bec3e7e2b6e1
   startItems: []
   rewards:
-    experience: 425
+    experience: 382
     moneyCopper: 85
     guaranteedItems: []
     choiceItems:

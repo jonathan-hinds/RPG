@@ -23,13 +23,18 @@ namespace RPGClone.EditorTools
                 foreach (RPGClone.Quests.MMOQuestWorldInteractable node in root.GetComponentsInChildren<RPGClone.Quests.MMOQuestWorldInteractable>(true))
                     if (string.IsNullOrWhiteSpace(node.InstanceId) || !worldIds.TryAdd(node.InstanceId, node.WorldObjectId))
                         throw new BuildFailedException("Missing/duplicate world object instance ID. Prepare world identities before building.");
-            System.Collections.Generic.HashSet<string> enemyIds = new();
+            HashSet<string> enemyIds = new();
+            HashSet<string> populations = new();
             foreach (GameObject root in scene.GetRootGameObjects())
                 foreach (RPGClone.Enemies.MMOEnemyController enemy in root.GetComponentsInChildren<RPGClone.Enemies.MMOEnemyController>(true))
+                {
                     if (!System.Guid.TryParseExact(enemy.SpawnId, "N", out _) || !enemyIds.Add(enemy.SpawnId))
                         throw new BuildFailedException("Missing/duplicate persistent enemy ID. Prepare world identities before building.");
+                    if (enemy.Definition && !string.IsNullOrWhiteSpace(enemy.Definition.PopulationId))
+                        populations.Add(enemy.Definition.PopulationId);
+                }
             if (scene.name == "Experimental_ClassicInspiredWorld")
-                ValidateQuestTargets(scene, worldIds, enemyIds);
+                ValidateQuestTargets(scene, worldIds, populations);
             if (report == null || report.summary.platform != BuildTarget.StandaloneLinux64
                 || report.summary.GetSubtarget<StandaloneBuildSubtarget>() != StandaloneBuildSubtarget.Server) return;
             GameObject[] roots = scene.GetRootGameObjects();
@@ -63,7 +68,7 @@ namespace RPGClone.EditorTools
             Debug.Log("World quests validated against realm content and scene identities.");
         }
 
-        private static void ValidateQuestTargets(Scene scene, Dictionary<string, string> worldIds, HashSet<string> enemyIds)
+        private static void ValidateQuestTargets(Scene scene, Dictionary<string, string> worldIds, HashSet<string> populations)
         {
             var catalog = AssetDatabase.LoadAssetAtPath<MMOQuestCatalog>("Assets/_Project/Configs/Quests/Starter_Quest_Catalog.asset");
             var realm = AssetDatabase.LoadAssetAtPath<MMORealmContent>("Assets/Resources/RPGClone/Realm/Content.asset");
@@ -83,8 +88,13 @@ namespace RPGClone.EditorTools
                     string context = quest.QuestId + "/" + objective.ObjectiveId;
                     if (!objectiveIds.Add(objective.ObjectiveId))
                         throw new BuildFailedException($"Duplicate objective {context}.");
-                    if (objective.IsScopedKill && objective.EligibleSpawnIds.Any(id => !enemyIds.Contains(id)))
-                        throw new BuildFailedException($"Missing enemy spawn for {context}.");
+                    if (objective.ObjectiveType == MMOQuestObjectiveType.KillCreature)
+                    {
+                        var seen = new HashSet<string>();
+                        foreach (var target in objective.AlternativeKillPopulations.Prepend(objective.RequiredCreature))
+                            if (!target || !populations.Contains(target.PopulationId) || !seen.Add(target.PopulationId))
+                                throw new BuildFailedException($"Missing, unplaced or duplicate kill population for {context}.");
+                    }
                     if (objective.TargetRule == MMOQuestTargetRule.Any) continue;
                     var keys = new HashSet<string>();
                     var instances = new HashSet<string>();

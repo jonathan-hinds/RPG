@@ -24,18 +24,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e94a8b427f927464883565df23bcdaa1, type: 2}
   - {fileID: 11400000, guid: be90d6d8deb276944b2f94a7102baa5a, type: 2}
   offerText: "You\u2019ve been to the toll cut. This time go deeper. Take down the
-    Mystics who send the signals and a Roadman who guards the lodge."
-  progressText: Defeat 2 Cinderhook Mystics and 1 Roadman.
+    Mystics who send the signals and the Roadmen who guard the lodge."
+  progressText: Defeat 5 Cinderhook Mystics and 5 Cinderhook Roadmen.
   completionText: The lodge is open. Let Sorra know the next crew can move.
-  objectiveSummary: Defeat 2 Cinderhook Mystics and 1 Roadman.
+  objectiveSummary: Defeat 5 Cinderhook Mystics and 5 Cinderhook Roadmen.
   objectives:
   - objectiveId: casters
     objectiveType: 2
-    summary: Mystics
-    requiredCount: 2
+    summary: Cinderhook Mystics
+    requiredCount: 5
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}
-    requiredCreature: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 2c44826f31d707742aa0a51d062cc015, type: 2}
     requiredCreatureId: 
     requiredWorldObjectId: 
     requiredNpcId: 
@@ -44,20 +44,13 @@ MonoBehaviour:
     mapHints: []
     targetRule: 0
     targets: []
-    eligibleSpawnIds:
-    - d9e23d83457049aab44645562355562a
-    - 2876c9fc36ec40349cf79d8432481932
-    - b0c3f3d04b7e4d57a8af777dcddf781f
-    - 7b95e8913140438f9433ced7946404a0
-    - 376422ecf92f4e20a2cc281dc6b9cef2
-    - f9ecc125bf934b34ae67b99b735a37c9
   - objectiveId: guard
     objectiveType: 2
-    summary: Roadman
-    requiredCount: 1
+    summary: Cinderhook Roadmen
+    requiredCount: 5
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}
-    requiredCreature: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 759122cfc82e77e46b2cb8cc857baf85, type: 2}
     requiredCreatureId: 
     requiredWorldObjectId: 
     requiredNpcId: 
@@ -66,14 +59,9 @@ MonoBehaviour:
     mapHints: []
     targetRule: 0
     targets: []
-    eligibleSpawnIds:
-    - 3c6dd4b3565d4fa89b2eeb49a56104ad
-    - 9b54f635b1ec4646a2f5f3aee4066150
-    - dfe7357fb0ac4395930980167528c4b6
-    - 77d266075cec4db1aed789179d1bb0e4
   startItems: []
   rewards:
-    experience: 600
+    experience: 540
     moneyCopper: 120
     guaranteedItems: []
     choiceItems: []

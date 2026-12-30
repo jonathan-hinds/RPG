@@ -50,7 +50,7 @@ MonoBehaviour:
     eligibleSpawnIds: []
   startItems: []
   rewards:
-    experience: 750
+    experience: 675
     moneyCopper: 110
     guaranteedItems:
     - item: {fileID: 11400000, guid: 8cd35ccd954df2246a964425152d14ee, type: 2}

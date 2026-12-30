@@ -108,7 +108,7 @@ class Route:
                     stock[i] += rng.randint(1, 2)
         turn("Wolves at the Palisade")
         turn("Meat for the Weaponmaster")
-        for _ in range(3):
+        for _ in range(quests["Break the First Wave"]["objectives"][0]["requiredCount"]):
             self.fight(4)
         turn("Break the First Wave")
         while self.level < 4:
@@ -119,7 +119,7 @@ class Route:
         turn("The Horn That Calls")
         turn("Plans Behind the Tusks")
         turn("Find the Canyon Scout")
-        hunt(5, 3, core, 4)
+        hunt(5, 3, core, quests["Break the Ash Line"]["objectives"][0]["requiredCount"])
         turn("Cores in the Ash")
         turn("Break the Ash Line")
         turn("Cool the Vents")
@@ -131,18 +131,28 @@ class Route:
     def trips(self, sides="", quiet=False):
         start = self.xp
         self.turn(redwater["road"])
-        fights = ("7777777", "7777", "78888", "8889", "999", "999X", "99X") if quiet else (
-            "77777777", "777777", "7888888", "88898889", "889999", "999XXX", "8999XX")
-        extra = dict(b="77", c="8888", e="999", f="99")
+        # Minimum contacts, or the same objectives plus 17 incidental encounters.
+        fights = ("7777777777", "77777", "78888", "8888899999", "99XXX", "9999X", "99999XXXXX") if quiet else (
+            "77777777777", "7777777", "7888888", "88888999998889", "88999XXX", "9999XXX", "8999999XXXXXX")
+        extra = dict(b="77777", c="88888", e="99999", f="99999")
         returns = []
         for key, marks in zip("abcdefg", fights):
             if key in sides:
                 marks += extra.get(key, "")
+            main = 3 if key in "abcd" else 2
+            jobs = [redwater[key + str(i)] for i in range(1, main + 1 + (key in sides))]
+            required = sum(o["requiredCount"] for q in jobs for o in q["objectives"]
+                           if o["objectiveType"] == 2)
+            assert len(marks) >= required and (not quiet or len(marks) == required), key
             for mark in marks:
                 self.fight(10 if mark == "X" else int(mark))
-            main = 3 if key in "abcd" else 2
-            for index in range(1, main + 1 + (key in sides)):
-                self.turn(redwater[key + str(index)])
+            for quest in jobs:
+                # A level 6 visitor can turn in both hunts before picking up A Crooked Mile.
+                if quest is redwater["a3"]:
+                    while self.level < quest["minimumLevel"]:
+                        self.fight(7)
+                        self.gate_kills += 1
+                self.turn(quest)
             returns.append(self.xp - start)
         return returns
 
@@ -163,14 +173,16 @@ if __name__ == "__main__":
             steps = run.trips(**options)
             print("Redwater", size, sides or "main", "kills", run.kills, "copper", run.copper,
                   "XP by return", steps, "gap to 10", thresholds[9] - run.xp)
-            # Carry each opening surplus. Close any gap to 7 with level 5 enemies.
+            # Carry the actual Oathfire XP through the introduction and first two hunts.
             ends = []
+            extra_kills = []
             for opening in runs:
                 route = Route(size)
                 route.xp = opening.xp
-                while route.level < 7:
-                    route.fight(5)
                 route.trips(**options)
+                extra_kills.append(route.gate_kills)
                 ends.append(route.xp - thresholds[9])
+            print("  Extra kills before A Crooked Mile:", sum(n > 0 for n in extra_kills),
+                  "runs, maximum", max(extra_kills))
             print("  With carry, median surplus", sorted(ends)[499],
                   "reached 10", sum(x >= 0 for x in ends), "/ 1000")

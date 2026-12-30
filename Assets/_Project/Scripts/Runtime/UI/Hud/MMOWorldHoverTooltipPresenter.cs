@@ -319,7 +319,7 @@ namespace RPGClone.UI
                     }
 
                     if (objective.ObjectiveType == MMOQuestObjectiveType.KillCreature
-                        && objective.MatchesCreature(enemy.Definition, enemy.name, enemy.SpawnId))
+                        && objective.MatchesKillPopulation(enemy.Definition))
                     {
                         int remaining = objective.RequiredCount - state.GetProgress(i);
                         AppendQuestLine(builder, quest, $"Kill objective: {remaining} remaining");

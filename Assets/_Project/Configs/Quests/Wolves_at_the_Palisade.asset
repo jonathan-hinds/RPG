@@ -26,7 +26,7 @@ MonoBehaviour:
   progressText: The supply trail is still full of howls.
   completionText: The road can breathe again. Now we can deal with what drove them
     here.
-  objectiveSummary: Kill 6 Briar Wolves near Oathfire.
+  objectiveSummary: Kill 6 Briar Wolves.
   objectives:
   - objectiveId: thin_displaced_wolves
     objectiveType: 2
@@ -43,7 +43,7 @@ MonoBehaviour:
     mapHints: []
   startItems: []
   rewards:
-    experience: 520
+    experience: 468
     moneyCopper: 65
     guaranteedItems: []
     choiceItems: []

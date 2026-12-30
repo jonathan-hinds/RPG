@@ -15,7 +15,7 @@ MonoBehaviour:
   questId: redwater_road
   displayName: The Road to Redwater
   questLevel: 7
-  minimumLevel: 7
+  minimumLevel: 6
   offeredByNpcId: warchief_korga
   turnedInToNpcId: rw_sorra
   prerequisiteQuests: []
@@ -42,10 +42,9 @@ MonoBehaviour:
     mapHints: []
     targetRule: 0
     targets: []
-    eligibleSpawnIds: []
   startItems: []
   rewards:
-    experience: 125
+    experience: 112
     moneyCopper: 25
     guaranteedItems: []
     choiceItems: []

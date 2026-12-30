@@ -155,9 +155,10 @@ namespace RPGClone.Multiplayer
 
         private void ProjectBuffs(Crafting.MMOActivitySnapshot state)
         {
-            if (!TryGetComponent(out Buffs.MMOCharacterBuffController buffs) && !string.IsNullOrEmpty(state.stance))
+            if (!TryGetComponent(out Buffs.MMOCharacterBuffController buffs) && (!string.IsNullOrEmpty(state.stance) || state.totemEffects != 0 || state.pole.order != 0))
                 buffs = gameObject.AddComponent<Buffs.MMOCharacterBuffController>();
             if (!buffs) return;
+            buffs.ProjectTotems(state);
             buffs.ProjectStance(state);
             buffs.ProjectMeals(state);
             buffs.ProjectBrews(state, (float)System.Math.Max(0,

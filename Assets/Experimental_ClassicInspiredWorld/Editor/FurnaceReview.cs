@@ -127,7 +127,7 @@ public static partial class Atlas {
         int missing=All<Transform>().Count(t=>PrefabUtility.IsPrefabAssetMissing(t.gameObject));
         w.WriteLine($"Saved roots {s.rootCount}, missing prefabs {missing}, enemies {homes.Length}, distinct IDs {homes.Select(e=>e.SpawnId).Distinct().Count()}");
         Test(s.rootCount>0&&missing==0&&homes.All(e=>!string.IsNullOrWhiteSpace(e.SpawnId))&&homes.Select(e=>e.SpawnId).Distinct().Count()==homes.Length,"Scene integrity");
-        Test(stalkers.Length==22&&pool.RequiredCount==4&&pool.EligibleSpawnIds.Count==22&&stalkers.All(e=>pool.IncludesSpawn(e.SpawnId)),"Stalker scope");
+        Test(stalkers.Length==22&&pool.RequiredCount==5&&homes.All(e=>pool.MatchesKillPopulation(e.Definition)==stalkers.Contains(e)),"Stalker population");
         var start=Ground(1060,1120);
         float Route(Vector3 a,Vector3 b,float tolerance=1.3f){
             var path=new NavMeshPath();

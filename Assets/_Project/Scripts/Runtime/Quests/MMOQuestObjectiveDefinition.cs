@@ -32,6 +32,7 @@ namespace RPGClone.Quests
         [SerializeField, Min(1)] private int requiredCount = 1;
         [SerializeField] private MMOItemDefinition requiredItem;
         [SerializeField] private MMOItemDefinition usableItem;
+        [Tooltip("For kills, select any level of the target population. All levels and placements count.")]
         [SerializeField] private MMOEnemyDefinition requiredCreature;
         [SerializeField] private string requiredCreatureId;
         [SerializeField] private string requiredWorldObjectId;
@@ -42,21 +43,21 @@ namespace RPGClone.Quests
 
         [SerializeField] private MMOQuestTargetRule targetRule;
         [SerializeField] private List<MMOQuestTarget> targets = new();
-        [SerializeField] private List<string> eligibleSpawnIds = new();
+        [Tooltip("For mixed hunts, add one definition per additional population sharing the same counter.")]
+        [SerializeField] private List<MMOEnemyDefinition> alternativeKillPopulations = new();
 
         public MMOQuestTargetRule TargetRule => targetRule;
         public IReadOnlyList<MMOQuestTarget> Targets => targets;
-        public IReadOnlyList<string> EligibleSpawnIds => eligibleSpawnIds;
-        public bool IsScopedKill => eligibleSpawnIds != null && eligibleSpawnIds.Count > 0;
-        public bool IncludesSpawn(string spawnId) => IsScopedKill && eligibleSpawnIds.Contains(spawnId);
+        public IReadOnlyList<MMOEnemyDefinition> AlternativeKillPopulations => alternativeKillPopulations;
 
-        public bool MatchesCreature(MMOEnemyDefinition candidate, string creatureId, string spawnId)
+        public bool MatchesKillPopulation(MMOEnemyDefinition candidate)
         {
-            // Patrols can include several species or only part of a pack.
-            if (IsScopedKill) return IncludesSpawn(spawnId);
-            if (requiredCreature != null) return requiredCreature.SharesPopulation(candidate);
-            return !string.IsNullOrWhiteSpace(requiredCreatureId)
-                && (requiredCreatureId == creatureId || (candidate != null && requiredCreatureId == candidate.name));
+            if (objectiveType != MMOQuestObjectiveType.KillCreature || !candidate
+                || string.IsNullOrWhiteSpace(candidate.PopulationId)) return false;
+            if (requiredCreature && requiredCreature.SharesPopulation(candidate)) return true;
+            foreach (var alternative in alternativeKillPopulations)
+                if (alternative && alternative.SharesPopulation(candidate)) return true;
+            return false;
         }
 
         public bool MatchesLootSource(MMOEnemyController enemy, MMOQuestDefinition quest)
@@ -65,8 +66,12 @@ namespace RPGClone.Quests
                 || enemy == null || enemy.Definition == null || enemy.Definition.LootTable == null)
                 return false;
 
-            if ((IsScopedKill || requiredCreature != null || !string.IsNullOrWhiteSpace(requiredCreatureId))
-                && !MatchesCreature(enemy.Definition, enemy.name, enemy.SpawnId))
+            if (requiredCreature != null)
+            {
+                if (!requiredCreature.SharesPopulation(enemy.Definition)) return false;
+            }
+            else if (!string.IsNullOrWhiteSpace(requiredCreatureId)
+                && requiredCreatureId != enemy.name && requiredCreatureId != enemy.Definition.name)
                 return false;
 
             foreach (var entry in enemy.Definition.LootTable.Entries)
@@ -91,12 +96,6 @@ namespace RPGClone.Quests
                 foreach (var site in targets) keys.Add(site.key);
                 requiredCount = keys.Count;
             }
-        }
-
-        public void ConfigureSpawnPool(IEnumerable<string> spawnIds)
-        {
-            eligibleSpawnIds = new List<string>(spawnIds);
-            partyCreditBehavior = MMOQuestPartyCreditBehavior.EligibleParty;
         }
 
         public string ObjectiveId => string.IsNullOrWhiteSpace(objectiveId) ? summary : objectiveId;
@@ -126,7 +125,8 @@ namespace RPGClone.Quests
             string newRequiredCreatureId = "",
             string newRequiredWorldObjectId = "",
             string newRequiredNpcId = "",
-            bool newConsumeRequiredItemsOnTurnIn = true)
+            bool newConsumeRequiredItemsOnTurnIn = true,
+            IEnumerable<MMOEnemyDefinition> newAlternativeKillPopulations = null)
         {
             objectiveId = string.IsNullOrWhiteSpace(newObjectiveId) ? newObjectiveId : newObjectiveId.Trim();
             objectiveType = newObjectiveType;
@@ -135,6 +135,8 @@ namespace RPGClone.Quests
             requiredItem = newRequiredItem;
             usableItem = newUsableItem;
             requiredCreature = newRequiredCreature;
+            alternativeKillPopulations = newAlternativeKillPopulations == null
+                ? new() : new List<MMOEnemyDefinition>(newAlternativeKillPopulations);
             requiredCreatureId = newRequiredCreatureId;
             requiredWorldObjectId = newRequiredWorldObjectId;
             requiredNpcId = newRequiredNpcId;

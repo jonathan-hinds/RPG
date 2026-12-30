@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earth’s Manifestation · Shaman totems</title>
+<style>
+*{box-sizing:border-box}
+body{background:#11171b;color:#f6efdf;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:3vw}
+header,section{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+h1,h2{font:normal 2.6rem/1.1 Georgia,serif;margin:.35em 0}
+h2{font-size:1.7rem}
+small,label{font-size:12px;color:#9ddfdc;letter-spacing:.15em;text-transform:uppercase}
+p{margin:4px 0 18px;color:#c0c7c6}
+video{width:100%;display:block;background:#080a0b;aspect-ratio:16/9}
+.viewer{display:grid;grid-template-columns:1fr 290px;gap:16px;margin:16px 0 28px}
+nav{display:flex;flex-direction:column;gap:5px}
+button,select{background:#1d272c;color:inherit;font:inherit;border:0;padding:10px 14px;text-align:left;cursor:pointer}
+button{flex:1;border-left:3px solid transparent}
+button:hover,select:hover{background:#2a3a40}
+button[aria-pressed=true]{background:#23393d;border-color:#87e3df}
+button span{display:block;font-size:.84rem;color:#b2bfc0}
+button b{font-weight:600}
+a{color:#9ddfdc}
+.row{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #39413f;gap:15px;padding:15px 0}
+.cell{display:flex;gap:13px;align-items:center}
+.cell img{height:56px;width:56px;border-radius:8px;border:1px solid #9c7847}
+.cell span{display:block;font-size:14px;color:#c9d3d3}
+.cell b{font-weight:500;color:#f1cf91}
+footer{font-size:.88rem;margin-top:24px;color:#adb9ba}
+@media(max-width:880px){.viewer,.row{grid-template-columns:1fr}h1{font-size:2rem}nav{gap:2px}button{padding:6px 10px}.cell img{height:44px;width:44px}}
+</style>
+<main>
+<header><div><small>Shaman &nbsp; / &nbsp; Earth’s Manifestation</small><h1>Ancestral totems</h1></div>
+<div><label for="speed">Playback </label><select id="speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select></div></header>
+<p>Unity art review · Razorcrag Highlands · 720p at 30 fps · Each clip loops.</p>
+<div class="viewer"><video id="screen" poster="Pole.jpg" src="Assemble.mp4" muted loop playsinline controls></video><nav aria-label="Choose a clip"></nav></div>
+<section><h2>Blessings</h2><a href="../../Shaman-totems.md">Implementation notes</a></section>
+<p>Learn each instant cast at the Shaman trainer. Each blessing changes after three seconds of sustained movement or stillness. Duel opponents lose each other’s blessings from countdown until the duel ends.</p>
+<div id="effects"></div>
+<footer>These clips use the runtime pole animation with scripted character motion. The icons and effects below the player are a reference for review. Connected multiplayer testing is pending.</footer>
+</main>
+<script>
+const clips=[
+['Assemble','Call and assemble','10 s · Wolf, Snapper, Lion, Falcon'],
+['Reconnect','Recast the Wolf','7 s · Close a gap and reattach on top'],
+['Pursuit','Move and catch up','13 s · Small steps, run, rush, plant'],
+['Running','Summon on the run','12 s · Falcon, Snapper, Wolf, Lion'],
+['Burn','Watch the wood change','9 s · Lift, burn and land up close']
+];
+const video=document.querySelector('video'),speed=document.querySelector('select');
+speed.onchange=()=>video.playbackRate=Number(speed.value);
+clips.forEach(([file,title,note],i)=>{
+ const b=document.createElement('button');
+ b.setAttribute('aria-pressed',i===0);
+ b.innerHTML='<b>'+title+'</b><span>'+note+'</span>';
+ b.onclick=()=>{
+  document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b));
+  video.removeAttribute('poster'); video.src=file+'.mp4';
+  video.playbackRate=Number(speed.value);
+  video.play();
+ };
+ document.querySelector('nav').append(b);
+});
+const animals=[
+['Wolf','Earth','Wilds Skin',5,16,'+40 armor.','+80 armor and +5 shield block value.'],
+['Snapper','Water','Oceans Current',6,20,'Restores 5 mana every 5 seconds.','+5 Intellect. Restores 5 mana every 5 seconds.'],
+['Lion','Fire','Volcanic Roar',8,25,'Melee attackers take 5 Nature damage.','+5 Strength. Melee attackers take 3 Nature damage.'],
+['Falcon','Wind','Winged Grace',10,30,'+5% movement speed.','+5% attack and casting speed.']
+];
+for(const [animal,element,name,level,mana,spirit,planted] of animals){
+ const row=document.createElement('div');row.className='row';
+ function cell(kind,label,description){
+  return '<div class="cell"><img alt="'+animal+' '+kind+'" src="../../../Assets/Resources/Totems/'+animal+kind+'.png"><div><b>'+label+'</b><span>'+description+'</span></div></div>';
+ }
+ row.innerHTML=cell('Cast',name+' Totem',animal+' · '+element+' · Level '+level+' · '+mana+' mana')+cell('Spirit','Spirit · Self',spirit)+cell('Planted','Planted · Party and self',planted);
+ document.querySelector('#effects').append(row);
+}
+</script>
+</html>
+

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a4c6e6fb7e37634a9d9ad2a12dc7533, type: 3}
+  m_Name: Shaman_Snapper_Totem
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Abilities.MMOAbilityDefinition
+  projectile:
+    enabled: 0
+    speed: 18
+    lifetime: 4
+    minimumTravelSeconds: 0
+    maximumTravelSeconds: 0
+    originOffset: {x: 0, y: 0, z: 0}
+    impactOffset: {x: 0, y: 0, z: 0}
+  abilityId: shaman_oceans_current_totem
+  displayName: Oceans Current Totem
+  description: Summon the Snapper of Water. Recasting moves it to the top. After
+    3 sec moving, only you gain the spirit blessing. Restores 5 mana every 5 seconds.
+    After 3 sec still, you and your party gain the planted blessing. +5 Intellect.
+    Restores 5 mana every 5 seconds.
+  icon: {fileID: 21300000, guid: 3153656920775c74c8ef1e2626edfe7f, type: 3}
+  targetType: 0
+  autoAttack: 0
+  toggled: 0
+  range: 0
+  cooldownSeconds: 0
+  manaCost: 20
+  manaCostSource: 0
+  maximumManaCostPercent: 0
+  castTimeSeconds: 0
+  channeled: 0
+  interruptOnMovement: 0
+  castOnSelfWhenFriendlyTargetInvalid: 0
+  resetCooldownOnCriticalHit: 0
+  animationStyle: 3
+  visualEffects: {fileID: 0}
+  areaRadius: 0
+  areaTargetFilter: 0
+  effects: []

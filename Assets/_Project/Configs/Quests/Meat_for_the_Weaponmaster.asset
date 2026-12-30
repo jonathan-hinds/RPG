@@ -39,7 +39,7 @@ MonoBehaviour:
     mapHints: []
   startItems: []
   rewards:
-    experience: 260
+    experience: 234
     moneyCopper: 55
     guaranteedItems: []
     choiceItems:

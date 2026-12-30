@@ -400,6 +400,14 @@ namespace RPGClone.Abilities
         {
             failureReason = string.Empty;
             targetCombatant = null;
+            int totem = Totem.Index(ability.AbilityId);
+            if (totem >= 0)
+            {
+                if (!TryGetComponent(out MMOCharacterCustomization character) || character.CharacterClass != MMOPlayableClass.Shaman)
+                    return Fail(ability, resolvedTarget, "Requires a Shaman.", out failureReason);
+                if (identity.Level < Totem.All[totem].Level)
+                    return Fail(ability, resolvedTarget, $"Requires level {Totem.All[totem].Level}.", out failureReason);
+            }
             if (GuardFailure(ability, resolvedTarget) is string reason)
                 return Fail(ability, resolvedTarget, reason, out failureReason);
             if (ability.RequiresGroundTarget)
@@ -951,6 +959,13 @@ namespace RPGClone.Abilities
 
         private void ApplyEffects(MMOAbilityDefinition ability, MMOCombatant target)
         {
+            int totem = Totem.Index(ability.AbilityId);
+            if (totem >= 0)
+            {
+                if (MMOGameplaySessionService.IsHostAuthority && TryGetComponent(out Multiplayer.MMORealmActor actor))
+                    actor.SummonTotem(totem);
+                return;
+            }
             if (ability.AbilityId == MMOAbilityDefinition.ChallengeId)
             {
                 target.GetComponent<MMOEnemyController>().Challenge(identity);

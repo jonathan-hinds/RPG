@@ -258,6 +258,20 @@ namespace RPGClone.Characters
             Changed?.Invoke(this);
         }
 
+        internal void SetTotemStats(int intellect, int strength, int block, int pulse)
+        {
+            if (stats.totemIntellect == intellect && stats.totemStrength == strength &&
+                stats.totemBlock == block && stats.totemMana == pulse) return;
+            EnsureStatBaseline();
+            stats.totemIntellect = intellect;
+            stats.totemStrength = strength;
+            stats.totemBlock = block;
+            stats.totemMana = pulse;
+            // A changing mana cap never refills the pool.
+            mana.SetMax(CalculateMaxMana(), false);
+            Changed?.Invoke(this);
+        }
+
         internal void SetWellFed(Inventory.MMOItemDefinition meal)
         {
             if (stats.wellFed == meal) return;

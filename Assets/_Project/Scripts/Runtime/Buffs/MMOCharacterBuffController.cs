@@ -475,6 +475,7 @@ namespace RPGClone.Buffs
                 var shield = equipment.GetEquippedItem(MMOEquipmentSlotType.OffHand);
                 if (shield && shield.IsShield) armor += shield.StatBonuses.BaseArmor;
             }
+            ApplyTotemStats(ref armor, ref haste, ref speed);
             identity.SetBuffBonuses(armor, healing, spellPower, threat, speed, haste);
             identity.SetWellFed(FindBuff("well_fed")?.Meal);
             identity.Stats.castingSpeedDebuff = castingSpeed;

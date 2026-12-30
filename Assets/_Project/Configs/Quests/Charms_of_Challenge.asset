@@ -39,7 +39,7 @@ MonoBehaviour:
     consumeRequiredItemsOnTurnIn: 1
   startItems: []
   rewards:
-    experience: 540
+    experience: 486
     moneyCopper: 70
     guaranteedItems: []
     choiceItems:

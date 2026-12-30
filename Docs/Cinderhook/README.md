@@ -98,7 +98,7 @@ Run **Tools → Classic Study → Cinderhook → Check fort routes** on the save
 
 - Unity reopened the scene with 22 roots and zero missing prefabs. The 18 existing Cinderhooks kept their IDs and positions. Adding 24 regular prefab instances brought the total to 42 guards and 756 distinct spawn IDs across the Highlands. Their homes and all 11 objective positions had complete paths from Redwater. Five existing wildlife spawn points moved outside the perimeter, three to the southern approach and two to the eastern verge. All five have paths from Redwater. Two existing scenic trees moved clear of the crossing and smokery. Combat, roaming code and network authority are unchanged.
 - Both original house entries had 61 of 61 floor samples with no capsule obstructions. The largest sampled step was 0.31 m at the counting house and 0.24 m at the lodge. Each new interior connected through. Both bridge probes were 48 m across including the landings. The three climbs measured 30.9–31.2 m. Both north and south bank probes connected. All 137 short [lane segments](Lanes.txt) completed. The longest path relative to the direct distance was 1.54×. Some direct hillside cuts remain steep. The nearest straight-line sample on the approach to the southern stair reaches 44° near the side bank. The navigation mesh follows the gentler line.
-- **An Unlawful Toll** keeps three Outrunners and one Mystic. The bandits cover the gate, yards and watches. **Paid Twice** separates the roll on the north tower from the manifest in the southern camp by 169.0 m of walkable route. **Leave the Cargo** retains any three of six. The shortest ordered three-crate path measured 86.2 m from first centre to last, excluding approach and interaction range. The western crates sit on different levels. Their walking route is considerably longer than their straight-line separation.
+- **An Unlawful Toll** requires five Outrunners and five Mystics. The bandits cover the gate, yards and watches. **Paid Twice** separates the roll on the north tower from the manifest in the southern camp by 169.0 m of walkable route. **Leave the Cargo** retains any three of six. The shortest ordered three-crate path measured 86.2 m from first centre to last, excluding approach and interaction range. The western crates sit on different levels. Their walking route is considerably longer than their straight-line separation.
 - The existing ration book, departure list and counterseal followed their cooking and records locations. The two proof locations are 151.4 m apart on the navigation mesh. Only position fields changed in the four quest definitions. The NPC counts, target IDs, required counts, quest texts, prerequisites, rewards and party rules are unchanged.
 
 ## Guard coverage
@@ -111,20 +111,20 @@ The saved scene passed all 10 targeted EditMode cases in MMOCinderhookTests and 
 
 ## Trip estimates and limits
 
-For a level 8 comparison, the three early turn-ins total 2,025 XP and 345 copper per eligible player. Model a 1.65 km return trip including the east approach, records and minimum freight stops, about 228 seconds running at 7.25 m/s. Allow 45 seconds for interaction and turn-in, then four required fights. The illustrative solo budgets per enemy are 30, 20 and 14 seconds for outdated, ordinary and exceptional gear. For sensitivity, scale combat time to 65% for two and 35% for five. This simple model excludes adds, gathering the group, respawns, competition, looting and recovery. Assuming three ordinary level 8 kills and one level 9 kill gives 85, 85, 85 and 89 XP before party sharing per the [progression standard](../Progression.md).
+For a level 8 comparison, the three early turn-ins total 1,823 XP and 345 copper per eligible player. Model a 1.65 km return trip including the east approach, records and minimum freight stops, about 228 seconds running at 7.25 m/s. Allow 45 seconds for interaction and turn-in, then ten required fights. The illustrative solo budgets per enemy are 30, 20 and 14 seconds for outdated, ordinary and exceptional gear. For sensitivity, scale combat time to 65% for two and 35% for five. This simple model excludes adds, gathering the group, respawns, competition, looting and recovery. Five level 8 kills at 85 XP and five level 9 kills at 89 XP give 870 XP before party sharing per the [progression standard](../Progression.md).
 
 | Eligible players | Outdated | Ordinary | Exceptional | Personal XP including kills | Guaranteed copper |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 6m 33s | 5m 53s | 5m 29s | 2,369 | 345 |
-| 2 | 5m 51s | 5m 25s | 5m 09s | 2,215 | 345 |
-| 5 | 5m 15s | 5m 01s | 4m 53s | 2,122 | 345 |
+| 1 | 9m 33s | 7m 53s | 6m 53s | 2,693 | 345 |
+| 2 | 7m 48s | 6m 43s | 6m 04s | 2,303 | 345 |
+| 5 | 6m 18s | 5m 43s | 5m 22s | 2,068 | 345 |
 
 As a sensitivity check, an extra two Outrunners on the same route would give the following totals. This holds distance and recovery time constant to isolate the additional fights. Guaranteed copper excludes random loot.
 
 | Eligible players | Outdated | Ordinary | Exceptional | Personal XP including kills | Guaranteed copper |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 7m 33s | 6m 33s | 5m 57s | 2,539 | 345 |
-| 2 | 6m 30s | 5m 51s | 5m 28s | 2,309 | 345 |
-| 5 | 5m 36s | 5m 15s | 5m 02s | 2,170 | 345 |
+| 1 | 10m 33s | 8m 33s | 7m 21s | 2,863 | 345 |
+| 2 | 8m 27s | 7m 09s | 6m 22s | 2,397 | 345 |
+| 5 | 6m 39s | 5m 57s | 5m 32s | 2,116 | 345 |
 
 These are projections. Connected player-build runs remain necessary to measure actual pursuit and leash behaviour, shoreline recovery after falls, party congestion, play time, earnings and rendering performance. The navigation tests exercise baked routes and geometry. They cannot prove every fall or live combat situation is safe.

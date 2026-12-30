@@ -77,7 +77,7 @@ namespace RPGClone.Buffs
             return true;
         }
 
-        public int MeleeRetaliationDamage => FindBuff("brew_Thorns") is { IsExpired: false } ? 2 : 0;
+        public int MeleeRetaliationDamage => (FindBuff("brew_Thorns") is { IsExpired: false } ? 2 : 0) + TotemThorns;
 
         public void ApplyGuardianShieldFrom(MMOCharacterBuffController healer, MMOAbilityDefinition spell)
         {

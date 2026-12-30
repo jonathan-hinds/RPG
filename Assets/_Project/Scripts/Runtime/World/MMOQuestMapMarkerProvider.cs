@@ -160,7 +160,7 @@ namespace RPGClone.World
             {
                 if (!IsTrackableEnemy(enemy)) continue;
                 bool matches = objective.ObjectiveType == MMOQuestObjectiveType.KillCreature
-                    ? objective.MatchesCreature(enemy.Definition, enemy.name, enemy.SpawnId)
+                    ? objective.MatchesKillPopulation(enemy.Definition)
                     : objective.MatchesLootSource(enemy, quest);
                 if (!matches) continue;
 

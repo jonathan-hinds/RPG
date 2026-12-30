@@ -113,3 +113,19 @@ MonoBehaviour:
     requiredClass: 0
     requiredLevel: 14
     priceCopper: 450
+  - ability: {fileID: 11400000, guid: 9081e7be798ee6b429044922536def86, type: 2}
+    requiredClass: 2
+    requiredLevel: 5
+    priceCopper: 0
+  - ability: {fileID: 11400000, guid: 2425b6ac0ac02854eb796cda73d60b87, type: 2}
+    requiredClass: 2
+    requiredLevel: 6
+    priceCopper: 0
+  - ability: {fileID: 11400000, guid: 80e573af39b138e4fa34bc57150c2ff1, type: 2}
+    requiredClass: 2
+    requiredLevel: 8
+    priceCopper: 0
+  - ability: {fileID: 11400000, guid: 0e3e2b0672b7c6145a3673ae57b32d69, type: 2}
+    requiredClass: 2
+    requiredLevel: 10
+    priceCopper: 0

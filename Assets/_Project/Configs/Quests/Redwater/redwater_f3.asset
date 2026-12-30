@@ -24,20 +24,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a0680554d0935d4a93e5e790cfb78b3, type: 2}
   offerText: Find the castings used to make the signal lenses. Check the quarry path
     as well as the outer Furnace. Watch for Sunscales in the scrub.
-  progressText: Compare both lens molds and defeat 2 level 9 Sunscale Orjins in the
-    Furnace scrub.
+  progressText: Compare both lens molds at the Furnace and defeat 5 Sunscale Orjins.
   completionText: "Two identical molds. I\u2019ll send the pattern to every watch
     post."
-  objectiveSummary: Compare both lens molds and defeat 2 level 9 Sunscale Orjins
-    in the Furnace scrub.
+  objectiveSummary: Compare both lens molds at the Furnace and defeat 5 Sunscale Orjins.
   objectives:
   - objectiveId: scrub
     objectiveType: 2
-    summary: Mature scrub Sunscales
-    requiredCount: 2
+    summary: Sunscale Orjins
+    requiredCount: 5
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}
-    requiredCreature: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 0e1bf3a7bc8f2c540a61c22f49cfc094, type: 2}
     requiredCreatureId: 
     requiredWorldObjectId: 
     requiredNpcId: 
@@ -46,14 +44,6 @@ MonoBehaviour:
     mapHints: []
     targetRule: 0
     targets: []
-    eligibleSpawnIds:
-    - 2df266d9ccef4016bd049440f52a6c10
-    - 11698568186f47c9b37e3b25c8c39c08
-    - e7e3f9e099d9452288758110d8b81fb4
-    - 063a61ddaec24e50a884389f163fe6ab
-    - 8735dc75fae145659cf0bf15207c50cb
-    - 113ae95a21cb4647b1283ca4692519ee
-    - 4a7991bf49d64c44badf834ff0e3538e
   - objectiveId: lenses
     objectiveType: 5
     summary: Molds compared
@@ -81,10 +71,9 @@ MonoBehaviour:
       position: {x: 486, y: 59.32317, z: 1439}
       radius: 6
       heightTolerance: 3
-    eligibleSpawnIds: []
   startItems: []
   rewards:
-    experience: 950
+    experience: 855
     moneyCopper: 190
     guaranteedItems: []
     choiceItems: []

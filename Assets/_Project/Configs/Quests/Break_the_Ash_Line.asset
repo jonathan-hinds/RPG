@@ -25,12 +25,12 @@ MonoBehaviour:
     the camp that the valley still belongs to us.
   progressText: The road is not clear yet.
   completionText: The watch reports the path is quieter.
-  objectiveSummary: Kill 4 Ash Stalkers.
+  objectiveSummary: Kill 5 Ash Stalkers.
   objectives:
   - objectiveId: kill_ash
     objectiveType: 2
     summary: Ash Stalkers slain
-    requiredCount: 4
+    requiredCount: 5
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}
     requiredCreature: {fileID: 11400000, guid: 7321c7d8091065b4eb2f6c571954af57, type: 2}
@@ -40,7 +40,7 @@ MonoBehaviour:
     consumeRequiredItemsOnTurnIn: 1
   startItems: []
   rewards:
-    experience: 680
+    experience: 612
     moneyCopper: 80
     guaranteedItems: []
     choiceItems: []

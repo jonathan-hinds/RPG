@@ -37,26 +37,24 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
-        public void PartyKillCountsForLegacyAndScopedObjectivesWithoutBypassingSpawnRules()
+        public void PartyKillCountsForEveryActiveHuntOfTheSamePopulation()
         {
-            var legacy = new MMOQuestObjectiveDefinition();
-            legacy.Configure("kill", MMOQuestObjectiveType.KillCreature, "Kill", 2, newRequiredCreatureId: "boar");
-            var scoped = new MMOQuestObjectiveDefinition();
-            scoped.Configure("near", MMOQuestObjectiveType.KillCreature, "Near", 1, newRequiredCreatureId: "boar");
-            scoped.ConfigureSpawnPool(new[] { "near" });
-            var quest = ScriptableObject.CreateInstance<MMOQuestDefinition>();
-            owned.Add(quest);
-            quest.Configure("party", "Party", 1, 1, "", "", "", "", "", "", new[] { legacy, scoped }, null);
-            var log = Actor(MMOEntityFaction.Player).gameObject.AddComponent<MMOQuestLog>();
-            var state = new MMOQuestRuntimeState(quest);
-            log.RestoreState(new[] {state}, null, null);
-            Assert.True(log.RecordCreatureKilled(null, "boar", true, "far"));
-            Assert.AreEqual(1, state.GetProgress(0));
-            Assert.Zero(state.GetProgress(1));
-            Assert.True(log.RecordCreatureKilled(null, "boar", false, "near"));
-            Assert.AreEqual(2, state.GetProgress(0));
-            Assert.AreEqual(1, state.GetProgress(1));
-            Assert.False(log.RecordCreatureKilled(null, "boar", true, "near"));
+            MMOQuestDefinition Read(string id) => AssetDatabase.LoadAssetAtPath<MMOQuestDefinition>(
+                "Assets/_Project/Configs/Quests/Redwater/redwater_" + id + ".asset");
+            var first = new MMOQuestRuntimeState(Read("b4"));
+            var second = new MMOQuestRuntimeState(Read("f3"));
+            var log = Actor().gameObject.AddComponent<MMOQuestLog>();
+            log.RestoreState(new[] { first, second }, null, null);
+            MMOEnemyDefinition Enemy(string name) => AssetDatabase.LoadAssetAtPath<MMOEnemyDefinition>(
+                "Assets/_Project/Configs/Enemies/" + name + "_Aggressive.asset");
+            Assert.False(log.RecordCreatureKilled(Enemy("SunscaleOrjin_Dawnscale_Level7"), true));
+            Assert.True(log.RecordCreatureKilled(Enemy("SunscaleOrjin_Level9"), true));
+            Assert.True(log.RecordCreatureKilled(Enemy("SunscaleOrjin"), false));
+            foreach (var state in new[] { first, second })
+            {
+                Assert.AreEqual(2, state.GetProgress(0));
+                Assert.Zero(state.GetProgress(1));
+            }
         }
 
         [Test]

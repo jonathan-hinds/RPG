@@ -362,6 +362,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ac266a76b1946554baf8085e344cab5b, type: 2}
   - {fileID: 11400000, guid: 82672ed1a7c215f4184dc1c6ffae275f, type: 2}
   - {fileID: 11400000, guid: 8332e2d4d07e5e045b25e5de4e8212e6, type: 2}
+  - {fileID: 11400000, guid: 9081e7be798ee6b429044922536def86, type: 2}
+  - {fileID: 11400000, guid: 2425b6ac0ac02854eb796cda73d60b87, type: 2}
+  - {fileID: 11400000, guid: 80e573af39b138e4fa34bc57150c2ff1, type: 2}
+  - {fileID: 11400000, guid: 0e3e2b0672b7c6145a3673ae57b32d69, type: 2}
   quests:
   - {fileID: 11400000, guid: 354221ad72e73f545bb7226bd703f9ae, type: 2}
   - {fileID: 11400000, guid: 38bcfd600ede493479d9c9bd40b0b491, type: 2}

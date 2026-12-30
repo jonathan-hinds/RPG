@@ -1,0 +1,30 @@
+{
+  "vertices": 6495,
+  "triangles": 12412,
+  "finite_vertices": true,
+  "valid_face_indices": true,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "degenerate_triangles": 0,
+  "watertight_after_welding": true,
+  "winding_consistent": true,
+  "positive_volume": true,
+  "bounds": [
+    [
+      -0.34299999475479126,
+      0.0,
+      -0.23587888479232788
+    ],
+    [
+      0.34299999475479126,
+      1.0,
+      0.2522212266921997
+    ]
+  ],
+  "static_mesh_ready": true,
+  "valid_uvs": true,
+  "valid_normals": true,
+  "has_uvs": true,
+  "has_base_color": true,
+  "note": "Validated for static props: closed manifold edges, consistent winding, positive volume and finite nondegenerate triangles. UV seam vertices are welded for checks only. Art quality, deformation edge flow and project-specific budgets still need review."
+}

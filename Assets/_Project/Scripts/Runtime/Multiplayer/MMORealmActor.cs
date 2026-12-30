@@ -9,7 +9,7 @@ using UnityEngine;
 namespace RPGClone.Multiplayer
 {
     [DisallowMultipleComponent]
-    public sealed class MMORealmActor : MonoBehaviour
+    public sealed partial class MMORealmActor : MonoBehaviour
     {
         private MMOCharacterPersistenceAgent persistence;
         private MMOCharacterIdentity identity;
@@ -191,6 +191,8 @@ namespace RPGClone.Multiplayer
                 if (!grounded || hit.point.y > point.y) point = hit.point;
                 grounded = true;
             }
+            pole = default;
+            buffs.SetTotems(0);
             death = MMODeathWalk.Fallen(point, transform.eulerAngles.y);
             releaseAt = Time.unscaledTimeAsDouble + MMODeathWalk.ReleaseDelay;
             abilities.CancelActiveCast("You died.");
@@ -257,6 +259,8 @@ namespace RPGClone.Multiplayer
             crafting.Capture(activity);
             if (buffs)
             {
+                activity.pole = pole;
+                activity.totemEffects = buffs.TotemEffects;
                 buffs.CaptureStance(activity);
                 buffs.CaptureMeals(activity);
                 activity.brews = buffs.CaptureBrews();

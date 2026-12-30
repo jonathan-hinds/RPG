@@ -57,17 +57,17 @@ namespace RPGClone.EditorTests
             MMOQuestDefinition ledger = LoadQuest("Orders_in_the_Ash");
 
             AssertObjective(wolves, MMOQuestObjectiveType.KillCreature, 6, "Wolf_Aggressive");
-            AssertObjective(invaders, MMOQuestObjectiveType.KillCreature, 3, "Bristleback_Invader_Aggressive");
+            AssertObjective(invaders, MMOQuestObjectiveType.KillCreature, 5, "Bristleback_Invader_Aggressive");
             AssertObjective(horn, MMOQuestObjectiveType.CollectQuestItem, 1, "Bristleback_Invader_Aggressive");
             Assert.That(horn.Objectives[0].RequiredItem.ItemId, Is.EqualTo("bristleback_signal_horn"));
             AssertObjective(ledger, MMOQuestObjectiveType.CollectQuestItem, 1, null);
             Assert.That(ledger.Objectives[0].RequiredItem.ItemId, Is.EqualTo("bristleback_march_ledger"));
             Assert.That(ledger.Objectives[0].RequiredWorldObjectId, Is.EqualTo("bristleback_command_cache"));
 
-            AssertRewards(wolves, 520, 65);
-            AssertRewards(invaders, 680, 90);
-            AssertRewards(horn, 760, 120);
-            AssertRewards(ledger, 1050, 175);
+            AssertRewards(wolves, 468, 65);
+            AssertRewards(invaders, 612, 90);
+            AssertRewards(horn, 684, 120);
+            AssertRewards(ledger, 945, 175);
         }
 
         [Test]

@@ -160,10 +160,10 @@ namespace RPGClone.EditorTests
             Assert.AreEqual(10, MMOExperienceScaling.CalculateQuestExperience(100, 30, 20));
         }
 
-        [TestCase(1, "", 15727)]
-        [TestCase(1, "c", 16849)]
-        [TestCase(2, "bce", 16751)]
-        [TestCase(5, "abcdef", 17599)]
+        [TestCase(1, "", 16330)]
+        [TestCase(1, "c", 17456)]
+        [TestCase(2, "bce", 16598)]
+        [TestCase(5, "abcdef", 16685)]
         public void RedwaterRouteUsesActualTurnInsAndLevelTransitions(int party, string optional, int expected)
         {
             var realm = Resources.Load<MMORealmContent>("RPGClone/Realm/Content");
@@ -183,8 +183,8 @@ namespace RPGClone.EditorTests
                 Add(MMOExperienceScaling.CalculateQuestExperience(q.Rewards.Experience, level, q.QuestLevel));
             }
             // Seven round trips. X is a level 10 guard. Side hunts are completed before turning in.
-            string[] fights = { "77777777", "777777", "7888888", "88898889", "889999", "999XXX", "8999XX" };
-            string[] extra = { "", "77", "8888", "", "999", "99", "" };
+            string[] fights = { "77777777777", "7777777", "7888888", "88888999998889", "88999XXX", "9999XXX", "8999999XXXXXX" };
+            string[] extra = { "", "77777", "88888", "", "99999", "99999", "" };
             TurnIn("road");
             for (int trip = 0; trip < fights.Length; ++trip)
             {

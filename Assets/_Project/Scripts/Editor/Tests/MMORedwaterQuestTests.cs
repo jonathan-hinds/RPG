@@ -72,18 +72,39 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
-        public void ScopedKillRequiresCorrectSpawnAndAllowsParty()
+        public void BothCatalogsUseTheSameQuestRewardsAndKillMinimum()
         {
-            var quest = Read("Redwater/redwater_b2");
-            var actor = new GameObject("Wolf credit");
+            var realm = Resources.Load<MMORealmContent>("RPGClone/Realm/Content");
+            var catalog = AssetDatabase.LoadAssetAtPath<MMOQuestCatalog>(
+                "Assets/_Project/Configs/Quests/Starter_Quest_Catalog.asset");
+            CollectionAssert.AreEquivalent(catalog.Quests, realm.quests);
+            Assert.AreEqual(44, catalog.Quests.Count);
+            Assert.AreEqual(23792, catalog.Quests.Sum(q => q.Rewards.Experience));
+            foreach (var quest in catalog.Quests)
+                foreach (var objective in quest.Objectives.Where(o => o.ObjectiveType == MMOQuestObjectiveType.KillCreature))
+                    Assert.That(objective.RequiredCount, Is.AtLeast(5), quest.QuestId + "/" + objective.ObjectiveId);
+        }
+
+        [TestCase(5, 0)]
+        [TestCase(6, 3)]
+        [TestCase(7, 9)]
+        public void RedwaterEntryOffersRespectPlayerLevel(int level, int expected)
+        {
+            var actor = new GameObject("Redwater arrival");
             try
             {
+                actor.AddComponent<MMOCharacterIdentity>().Configure("Visitor", level, null, Color.white,
+                    MMOEntityFaction.Player, true, null, 100, 100);
                 var log = actor.AddComponent<MMOQuestLog>();
-                var state = new MMOQuestRuntimeState(quest);
-                log.RestoreState(new[] {state}, null, null);
-                Assert.IsFalse(log.RecordCreatureKilled(null,"Wolf_Aggressive",false,"different_region"));
-                Assert.IsTrue(log.RecordCreatureKilled(null,"Wolf_Level7_Aggressive",true,quest.Objectives[0].EligibleSpawnIds[0]));
-                Assert.AreEqual(1, state.GetProgress(0));
+                var realm = Resources.Load<MMORealmContent>("RPGClone/Realm/Content");
+                var offers = realm.quests.Where(q => q.QuestId.StartsWith("redwater_") && log.CanAccept(q)).ToList();
+                Assert.AreEqual(expected, offers.Count);
+                if (level == 6)
+                {
+                    CollectionAssert.AreEquivalent(new[] { "redwater_road", "redwater_a1", "redwater_a2" },
+                        offers.Select(q => q.QuestId));
+                    Assert.AreEqual(899, offers.Sum(log.GetExperienceReward));
+                }
             }
             finally { Object.DestroyImmediate(actor); }
         }
@@ -196,7 +217,7 @@ namespace RPGClone.EditorTests
             var realm=AssetDatabase.LoadAssetAtPath<MMORealmContent>("Assets/Resources/RPGClone/Realm/Content.asset");
             var quests=realm.quests.Where(q=>q.QuestId.StartsWith("redwater_")).ToList();
             Assert.AreEqual(25,quests.Count);
-            Assert.AreEqual(16100,quests.Where(q=>q.QuestId!="redwater_road").Sum(q=>q.Rewards.Experience));
+            Assert.AreEqual(14491,quests.Where(q=>q.QuestId!="redwater_road").Sum(q=>q.Rewards.Experience));
             var equipment=quests.Where(q=>q.Rewards.ChoiceItems.Count>0).ToList();
             Assert.AreEqual(9,equipment.Count);
             foreach(var q in equipment)

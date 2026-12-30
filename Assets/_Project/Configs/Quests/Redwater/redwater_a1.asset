@@ -15,25 +15,25 @@ MonoBehaviour:
   questId: redwater_a1
   displayName: Copper in the Canvas
   questLevel: 7
-  minimumLevel: 7
+  minimumLevel: 6
   offeredByNpcId: rw_mava
   turnedInToNpcId: rw_mava
   prerequisiteQuests: []
   offerText: Something tore our wagon covers to ribbons. Copper scales were caught
     in the seams. Drive the Embercrests away from the east road while I patch the
     canvas.
-  progressText: Slay 4 Embercrests in the eastern foothills or east pass.
+  progressText: Defeat 5 Embercrests.
   completionText: "Claws explain the canvas. They don\u2019t explain the missing
     wagons."
-  objectiveSummary: Slay 4 Embercrests in the eastern foothills or east pass.
+  objectiveSummary: Defeat 5 Embercrests.
   objectives:
   - objectiveId: east_crest
     objectiveType: 2
-    summary: East road Embercrests
-    requiredCount: 4
+    summary: Embercrests
+    requiredCount: 5
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}
-    requiredCreature: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 8637d309c2d380749b94135a98830dc1, type: 2}
     requiredCreatureId: 
     requiredWorldObjectId: 
     requiredNpcId: 
@@ -42,20 +42,9 @@ MonoBehaviour:
     mapHints: []
     targetRule: 0
     targets: []
-    eligibleSpawnIds:
-    - be8026ec1ae34846ae62e1f8668478c9
-    - e1726071af624a4cb87c47e6f1197f96
-    - ab8cd2aabc3c4998933b45524e38c1e0
-    - 041d3e74ab98459f9bbd848edf7d526e
-    - abcdbc31aa514123a43310f1c6fec28f
-    - 3a1fd0fe0df540f088611ffbcd826601
-    - 3ab49eb8c74c428aa42f923984bf6149
-    - e292af9f93d44e4fad7d5c673e64fc72
-    - bcb720de1b654c3aaaf417c36958e7f3
-    - 055e65eaf8f04fe1a10a15f78a0db739
   startItems: []
   rewards:
-    experience: 450
+    experience: 405
     moneyCopper: 90
     guaranteedItems: []
     choiceItems: []

@@ -72,7 +72,7 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: 3e56f08fcc4053d4ca7b967c4985d9b7, type: 2}
     quantity: 1
   rewards:
-    experience: 380
+    experience: 342
     moneyCopper: 55
     guaranteedItems: []
     choiceItems:

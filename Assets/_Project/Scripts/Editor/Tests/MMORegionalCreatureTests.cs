@@ -61,21 +61,35 @@ namespace RPGClone.EditorTests
         [TestCase("Wolves_at_the_Palisade", "briar_wolf", 38)]
         [TestCase("Trophies_for_Doubters", "thistle_boar", 22)]
         [TestCase("Cores_in_the_Ash", "ash_stalker", 11)]
-        [TestCase("Redwater/redwater_b2", "flint_wolf", 21)]
-        [TestCase("Redwater/redwater_c4", "flint_wolf", 16)]
+        [TestCase("Break_the_Ash_Line", "ash_stalker", 11)]
+        [TestCase("Break_the_First_Wave", "bristleback_invader", 24)]
+        [TestCase("Bristleback_Pressure", "bristleback", 22)]
+        [TestCase("Redwater/redwater_a1", "embercrest", 20)]
+        [TestCase("Redwater/redwater_a2", "reed_orjin", 43)]
+        [TestCase("Redwater/redwater_b2", "flint_wolf", 47)]
+        [TestCase("Redwater/redwater_b4", "sunscale_orjin", 22)]
+        [TestCase("Redwater/redwater_c1", "ironhide_boar", 56)]
+        [TestCase("Redwater/redwater_c4", "flint_wolf", 47)]
+        [TestCase("Redwater/redwater_d1", "cinderhook_outrunner", 26)]
+        [TestCase("Redwater/redwater_d1", "cinderhook_mystic", 10, 1)]
+        [TestCase("Redwater/redwater_e1", "bristleback_lancer", 5)]
+        [TestCase("Redwater/redwater_e3", "flint_wolf,reed_orjin,sunscale_orjin", 112)]
         [TestCase("Redwater/redwater_f1", "furnace_stalker", 22)]
-        public void HuntMarkersAndCreditRespectTheLocalPack(string path, string population, int count)
+        [TestCase("Redwater/redwater_f3", "sunscale_orjin", 22)]
+        [TestCase("Redwater/redwater_g1", "cinderhook_mystic", 10)]
+        [TestCase("Redwater/redwater_g1", "cinderhook_roadman", 6, 1)]
+        public void HuntMarkersAndCreditCoverWholePopulations(string path, string population, int count, int index = 0)
         {
             var quest = AssetDatabase.LoadAssetAtPath<MMOQuestDefinition>("Assets/_Project/Configs/Quests/" + path + ".asset");
-            var objective = quest.Objectives.First(o => o.IsScopedKill || o.RequiredCreature);
+            var objective = quest.Objectives[index];
             var actor = new GameObject("Regional quest test");
             try
             {
                 var log = actor.AddComponent<MMOQuestLog>();
                 var state = new MMOQuestRuntimeState(quest);
                 log.RestoreState(new[] { state }, null, null);
-                var targets = enemies.Where(e => e.Definition.PopulationId == population
-                    && (!objective.IsScopedKill || objective.IncludesSpawn(e.SpawnId))).ToArray();
+                var populations = population.Split(',');
+                var targets = enemies.Where(e => populations.Contains(e.Definition.PopulationId)).ToArray();
                 Assert.AreEqual(count, targets.Length);
                 var markers = MMOQuestMapMarkerProvider.BuildTrackedQuestMarkers(log);
                 if (path == "Redwater/redwater_c4")
@@ -83,29 +97,24 @@ namespace RPGClone.EditorTests
                 CollectionAssert.AreEquivalent(targets.Select(e => e.transform.position),
                     markers.Where(m => m.MarkerType == MMOMapMarkerType.QuestCreatureArea
                         && m.Label == objective.Summary).Select(m => m.WorldPosition));
-                if (population == "furnace_stalker")
-                {
-                    Assert.AreEqual(4, objective.RequiredCount);
-                    CollectionAssert.AreEquivalent(targets.Select(e => e.SpawnId), objective.EligibleSpawnIds);
-                    var outsider = enemies.First(e => e.Definition.PopulationId == "ash_stalker");
-                    Assert.IsFalse(log.RecordCreatureKilled(outsider.Definition, outsider.name, false, outsider.SpawnId));
-                    foreach (var e in targets.GroupBy(e => e.Definition.Level).SelectMany(g => g.Take(2)))
-                        Assert.IsTrue(log.RecordCreatureKilled(e.Definition, e.name, false, e.SpawnId));
-                    Assert.AreEqual(4, state.GetProgress(0));
-                }
                 if (objective.RequiredItem != null)
                     CollectionAssert.AreEquivalent(targets, enemies.Where(e => objective.MatchesLootSource(e, quest)));
-                if (path == "Wolves_at_the_Palisade")
+                if (objective.ObjectiveType != MMOQuestObjectiveType.KillCreature) return;
+
+                foreach (var definition in enemies.Select(e => e.Definition).Distinct())
+                    Assert.AreEqual(populations.Contains(definition.PopulationId),
+                        objective.MatchesKillPopulation(definition), definition.name);
+                var variants = targets.Select(e => e.Definition).Distinct().ToArray();
+                for (int i = 0; i < objective.RequiredCount; i++)
                 {
-                    var other = enemies.First(e => e.Definition.PopulationId == "flint_wolf");
-                    Assert.IsFalse(log.RecordCreatureKilled(other.Definition, other.name, false, other.SpawnId));
-                    foreach (var level in new[] { 2, 3 })
-                    {
-                        var wolf = targets.First(e => e.Definition.Level == level);
-                        Assert.IsTrue(log.RecordCreatureKilled(wolf.Definition, wolf.name, level == 3, wolf.SpawnId));
-                    }
-                    Assert.AreEqual(2, state.GetProgress(0));
+                    var variant = variants[i % variants.Length];
+                    Assert.IsTrue(log.HasIncompleteKillObjective(variant));
+                    Assert.IsTrue(log.RecordCreatureKilled(variant, i % 2 == 1));
                 }
+                Assert.AreEqual(objective.RequiredCount, state.GetProgress(index));
+                Assert.IsFalse(log.RecordCreatureKilled(variants[0]));
+                Assert.AreEqual(quest.Objectives.Count == 1, log.IsReadyToTurnIn(state));
+                if (quest.Objectives.Count > 1) Assert.Zero(state.GetProgress(1 - index));
             }
             finally { Object.DestroyImmediate(actor); }
         }

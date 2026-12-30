@@ -1,6 +1,14 @@
 # Dedicated realm operations and acceptance
 
-**Active release** is Razorcrag Highlands, `dedicated-20261230-bristlebacks56`, game protocol 56. Use the [Windows client](../Builds/Bristlebacks56/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Bristlebacks56/RPG-Clone-Windows-2026-12-30-Bristlebacks56.zip). The updated terrain, collision and navigation require the matching client. See the [Bristleback kit](../Docs/Bristlebacks/Kit/Review.html) and [roads](../Docs/Bristlebacks/Trails/Review.html).
+**Active release** is Razorcrag Highlands, `dedicated-20261230-questhunts57`, game protocol 57. Use the [Windows client](../Builds/QuestHunts57/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/QuestHunts57/RPG-Clone-Windows-2026-12-30-QuestHunts57.zip). The [Redwater guide](../Docs/Redwater-implementation.md) covers the level 6 introduction, two early hunts and route projections. All 18 kill counters use creature populations. Existing objective IDs and ordering survive the new minimum counts. All 44 base XP rewards were reduced by 10% with whole-number rounding.
+
+Both strict builds passed and matched on 2,752 methods across 104 classes and both content exports. The two packages matched the level gates, summaries, counters and rewards in the quest assets. All 46 targeted Unity tests, 11 planner tests and 21 backend tests passed. The backend tests also passed on the host. Windows startup, ZIP integrity and the database rehearsal passed. Live checks confirmed zero service restarts, all 772 navigation agents on the mesh, 50 world objects, 15 patrols, roster integrity and login enforcement. Authenticated quest play remains untested.
+
+The empty-realm switch verified `/var/backups/rpg-clone/questhunts57-switch-20261230T185331Z/20261230T185331Z.sqlite`. With an empty realm, `sudo /opt/rpg-clone/releases/dedicated-20261230-questhunts57/Api/switch_questhunts57.sh rollback` restores Bristlebacks 56 with the current database. Use its matching client after rollback.
+
+### Previous Bristlebacks 56 deployment
+
+The previous release was Razorcrag Highlands, `dedicated-20261230-bristlebacks56`, game protocol 56. Use the [Windows client](../Builds/Bristlebacks56/Client/RPG%20Clone.exe) or [Windows ZIP](../Builds/Bristlebacks56/RPG-Clone-Windows-2026-12-30-Bristlebacks56.zip). The updated terrain, collision and navigation require the matching client. See the [Bristleback kit](../Docs/Bristlebacks/Kit/Review.html) and [roads](../Docs/Bristlebacks/Trails/Review.html).
 
 Both strict builds passed. Their content exports and 2,756 methods across 104 classes matched. Both packed worlds contained the ten camps and five Den groups, 43 road groups, 81 Bristleback homes and 134 kit placements. The client included all 14 detailed meshes and 14 distance meshes. Its headless startup and ZIP checks passed. All 21 backend tests passed locally and on the host. Both services started with zero restarts. The live realm reported 772 of 772 agents on the NavMesh, 50 world objects and 15 patrols. Database integrity, mail authorization and login enforcement passed. Authenticated gameplay remains untested.
 

@@ -366,7 +366,7 @@ namespace RPGClone.Quests
             if (changed) Changed?.Invoke(this);
         }
 
-        public bool HasIncompleteKillObjective(MMOEnemyDefinition creatureDefinition, string creatureId, string spawnId = null)
+        public bool HasIncompleteKillObjective(MMOEnemyDefinition creatureDefinition)
         {
             foreach (MMOQuestRuntimeState state in activeQuests)
             {
@@ -384,7 +384,7 @@ namespace RPGClone.Quests
                         continue;
                     }
 
-                    if (objective.MatchesCreature(creatureDefinition, creatureId, spawnId))
+                    if (objective.MatchesKillPopulation(creatureDefinition))
                     {
                         return true;
                     }
@@ -394,15 +394,7 @@ namespace RPGClone.Quests
             return false;
         }
 
-        public bool RecordCreatureKilled(MMOEnemyDefinition creatureDefinition, string creatureId)
-        {
-            return RecordCreatureKilled(creatureDefinition, creatureId, false);
-        }
-
-        public bool RecordCreatureKilled(
-            MMOEnemyDefinition creatureDefinition,
-            string creatureId,
-            bool isPartyCredit, string spawnId = null)
+        public bool RecordCreatureKilled(MMOEnemyDefinition creatureDefinition, bool isPartyCredit = false)
         {
             bool changed = false;
             foreach (MMOQuestRuntimeState state in activeQuests)
@@ -423,7 +415,7 @@ namespace RPGClone.Quests
                         continue;
                     }
 
-                    if (objective.MatchesCreature(creatureDefinition, creatureId, spawnId))
+                    if (objective.MatchesKillPopulation(creatureDefinition))
                     {
                         SetObjectiveProgress(state, i, state.GetProgress(i) + 1, true);
                         changed = true;

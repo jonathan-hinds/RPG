@@ -358,10 +358,11 @@ namespace RPGClone.Crafting
             received = Time.time - age;
             Activity = state;
             Tracked = string.IsNullOrEmpty(state.tracking) ? null : MMOProfession.FindProfession(state.tracking);
-            if (!TryGetComponent(out MMOCharacterBuffController buffs) && !string.IsNullOrEmpty(state.stance))
+            if (!TryGetComponent(out MMOCharacterBuffController buffs) && (!string.IsNullOrEmpty(state.stance) || state.totemEffects != 0 || state.pole.order != 0))
                 buffs = gameObject.AddComponent<MMOCharacterBuffController>();
             if (buffs)
             {
+                buffs.ProjectTotems(state);
                 buffs.ProjectStance(state);
                 buffs.ProjectMeals(state);
                 buffs.ProjectBrews(state, age);
@@ -376,6 +377,8 @@ namespace RPGClone.Crafting
         public Multiplayer.MMODeathWalk death;
         public double serverTime;
         public string profession, recipe, status, food, wellFed, tracking, gathering;
+        public Abilities.TotemPole pole;
+        public int totemEffects;
         public string stance;
         public double stanceStarted, stanceReady, reprisalUntil;
         public float duration;

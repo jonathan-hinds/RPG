@@ -60,17 +60,17 @@ namespace RPGClone.EditorTools
                 3,
                 BeastwardenNpcId,
                 BeastwardenNpcId,
-                "Gorrek's raids bloodied the bristlebacks, but their new invaders have driven the wolf packs toward our supply trail. Thin the pack before hunger turns the beasts on every runner leaving Razorcrag.",
+                "Gorrek's raids bloodied the bristlebacks, but their new invaders have driven the Briar Wolves toward our supply trail. Thin the pack before hunger turns the beasts on every runner leaving Razorcrag.",
                 "The supply trail is still full of howls.",
                 "The road can breathe again. Now we can deal with what drove them here.",
-                "Kill 6 Wolves.",
+                "Kill 6 Briar Wolves.",
                 Objective(
                     "thin_displaced_wolves",
                     MMOQuestObjectiveType.KillCreature,
-                    "Wolves slain",
+                    "Briar Wolves slain",
                     6,
                     creature: required.Wolf),
-                Reward(520, 65),
+                Reward(468, 65),
                 required.CharmsOfChallenge);
 
             MMOQuestDefinition breakTheFirstWave = GetOrCreateQuest(
@@ -79,17 +79,17 @@ namespace RPGClone.EditorTools
                 3,
                 BeastwardenNpcId,
                 OutriderNpcId,
-                "Those wolves were fleeing armored bristlebacks, not hunting on their own. Three invaders are probing the western approach. Break them, then report to Outrider Vesha at the forward watch.",
+                "Those wolves were fleeing armored bristlebacks, not hunting on their own. Five invaders are probing the western approach. Break them, then report to Outrider Vesha at the forward watch.",
                 "If Torak sent you, the first wave still stands between us.",
                 "I watched them fall. Their armor marks them as a spearhead, not common raiders.",
-                "Kill 3 Bristleback Invaders, then report to Outrider Vesha.",
+                "Kill 5 Bristleback Invaders, then report to Outrider Vesha.",
                 Objective(
                     "break_bristleback_first_wave",
                     MMOQuestObjectiveType.KillCreature,
                     "Bristleback Invaders slain",
-                    3,
+                    5,
                     creature: required.Invader),
-                Reward(680, 90),
+                Reward(612, 90),
                 wolvesAtThePalisade);
 
             MMOQuestDefinition theHornThatCalls = GetOrCreateQuest(
@@ -109,7 +109,7 @@ namespace RPGClone.EditorTools
                     1,
                     signalHorn,
                     creature: required.Invader),
-                Reward(760, 120),
+                Reward(684, 120),
                 breakTheFirstWave);
 
             MMOQuestDefinition ordersInTheAsh = GetOrCreateQuest(
@@ -129,7 +129,7 @@ namespace RPGClone.EditorTools
                     1,
                     marchLedger,
                     worldObjectId: CommandCacheWorldObjectId),
-                Reward(1050, 175),
+                Reward(945, 175),
                 theHornThatCalls);
 
             MMOQuestDefinition[] chain =
