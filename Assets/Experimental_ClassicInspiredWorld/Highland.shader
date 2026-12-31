@@ -18,6 +18,8 @@ Shader "Classic Study/Highland strata"
         _CourtArea ("Court origin XZ, inverse size and strength", Vector) = (0,0,0,0)
         [NoScaleOffset] _CrossroadsMap ("Redwater ground", 2D) = "black" {}
         _CrossroadsArea ("Redwater origin XZ, inverse size and strength", Vector) = (0,0,0,0)
+        [NoScaleOffset] _SailwatchMap ("Sailwatch exchange and lanes", 2D) = "black" {}
+        _SailwatchArea ("Sailwatch origin XZ, inverse size and strength", Vector) = (0,0,0,0)
         [HideInInspector] _Control ("Terrain Control Map", 2D) = "black" {}
         [HideInInspector] _TerrainHolesTexture ("Holes Map (RGB)", 2D) = "white" {}
         _FlatTint ("Flat Texture Tint", Color) = (1, 1, 1, 1)
@@ -128,6 +130,7 @@ Shader "Classic Study/Highland strata"
             TEXTURE2D(_CampSoil);
             TEXTURE2D(_CourtMap);
             TEXTURE2D(_CrossroadsMap);
+            TEXTURE2D(_SailwatchMap);
             TEXTURE2D(_Control);
             SAMPLER(sampler_Control);
 
@@ -152,6 +155,7 @@ Shader "Classic Study/Highland strata"
                 float _CampStrength;
                 float4 _CourtArea;
                 float4 _CrossroadsArea;
+                float4 _SailwatchArea;
                 float _FlatTilingSize;
                 float _FlatVariationTilingSize;
                 float _FlatVariationBlendStrength;
@@ -424,6 +428,22 @@ Shader "Classic Study/Highland strata"
                     half3 surface = lerp(lane, flags, .88 * smoothstep(.055, .29, marks.b));
                     surface *= 1 - marks.r * half3(.96,.96,.89);
                     albedo = lerp(albedo, surface * macroVariation, marks.a * (1 - steepBlend) * _CrossroadsArea.w);
+                }
+
+                // Keep the Highlands strata visible between the wheel tracks and under the stone.
+                float2 swUV = (input.positionWS.xz - _SailwatchArea.xy) * _SailwatchArea.z;
+                float2 swDx = ddx(swUV), swDy = ddy(swUV);
+                UNITY_BRANCH
+                if (_SailwatchArea.w > 0 && all(abs(swUV - 0.5) < 0.5))
+                {
+                    half4 marks = SAMPLE_TEXTURE2D_GRAD(_SailwatchMap, sampler_WearMap, swUV, swDx, swDy);
+                    half3 margin = lerp(soil, steepColor, max(steepBlend, paint.b));
+                    half3 lane = lerp(margin, pathColor * half3(.68,.65,.57), marks.g);
+                    half grit = dot(pathColor, half3(.32,.54,.14));
+                    half3 stone = lerp(grit * half3(.97,.78,.63), steepColor, .3);
+                    half3 surface = lerp(lane, stone * (.13 + marks.b * 1.09), smoothstep(.04, .24, marks.b));
+                    surface *= 1 - marks.r * half3(.96,.95,.84);
+                    albedo = lerp(albedo, surface * macroVariation, marks.a * (1 - steepBlend) * _SailwatchArea.w);
                 }
 
                 // Four metre cells address a 4 x 4 atlas of 80 m squares.

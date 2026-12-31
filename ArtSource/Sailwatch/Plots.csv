@@ -1,0 +1,21 @@
+label,model,x,z,yaw,ground,laneX,laneZ
+Exchange,HouseTwoStory,1921,2347,145,106.37,1927,2333
+South house,HouseTest,1999,2277,322,103.89,1985,2266
+East house,HouseTwoStory,2003,2346,199,103.89,1994,2330
+North house,HouseTest,1975,2368,3,103.89,1955,2370
+Gatehouse,HouseTwoStory,1887,2311,80,107.14,1904,2314
+Guard quarters,HouseTest,1868,2307,270,107.14,1875,2294
+Millers' row 1,HouseTest,1870,2389,271,110.05,1873,2375
+Millers' row 2,HouseTest,1886,2389.5,267,110.47,1885,2375
+Millers' row 3,HouseTwoStory,1903,2391,180,109.32,1899,2373
+Millers' row 4,HouseTest,1923,2389,270,108.21,1920,2378
+Wainwrights' row 1,HouseTwoStory,1877,2358,0,103.89,1879,2373
+Wainwrights' row 2,HouseTest,1894,2358,92,103.89,1891,2373
+Wainwrights' row 3,HouseTest,1866,2281.5,90,107.14,1873,2294
+Wainwrights' row 4,HouseTest,1883,2283,86,107.14,1894,2295
+Team stable and hayloft,HouseTwoStory,1998,2258,-84,103.89,1983,2260
+Tack workshop,HouseTest,2018,2298,3,103.89,2000,2307
+Sailcloth loft,HouseTwoStory,2041,2351,243,109.26,2030,2339
+Stillhouse,HouseTest,1997,2374.5,270,103.89,1994,2356
+East grain bin,HouseTwoStory,1973,2393,261,107.34,1961,2382
+West grain bin,HouseTwoStory,1994,2397,180,107.34,1986,2384

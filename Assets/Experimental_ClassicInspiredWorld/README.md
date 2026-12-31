@@ -1,5 +1,9 @@
 # Razorcrag Highlands · The Oathfire valley
 
+**Building standard** — Use each structure at its approved world scale with its working collision and entrances intact. Adapt the lot, terrain, approaches and adjacent yards to the structure. A different size requires a separately authored asset. See the [building scale and collision standard](../../Docs/Sailwatch-environment.md#building-scale-and-collision-standard-for-all-settlements).
+
+For the corrected town, open **Tools → Classic Study → Sailwatch → Inspect**. The four views cover the exchange, millers' lane, stillhouse and southern yard. **Check building access** tests every house in the saved Highlands scene.
+
 [Starting valley](Review/Valley.png) · [Gallery](Review/Gallery.html) · [World atlas](Review/Atlas.png) · [Encounters](Review/Pulls.png) · [Unity overhead](Review/20%20Highlands.jpg)
 
 Open **Experimental_ClassicInspiredWorld.unity** alone in Edit Mode. Use **Tools → Classic Study → Tour** to jump around in Scene view. Try **Smithy patio**, **Armoury interior**, **Council interior**, **Tailor interior**, **School interior**, **Rune mill**, **Scout post**, **Ash cut**, **Outrider**, **East pickets**, **Den** and **Command cache**. **Go to start** restores the opening camera angle. The tour enables lighting and fog and hides gizmos.

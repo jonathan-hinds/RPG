@@ -59,6 +59,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: 8b548a6b31fa9ec4a9ef2be7ea983baf, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SailwatchMap:
+        m_Texture: {fileID: 2800000, guid: 03c80ba3792932a408037ad9e22243b5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SteepTex:
         m_Texture: {fileID: 2800000, guid: c92f504eff7b5514fbb316059ff21173, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -102,6 +106,7 @@ Material:
     - _FlatVariationTint: {r: 1, g: 1, b: 1, a: 1}
     - _KilnArea: {r: 330, g: 1220, b: 0.00390625, a: 1}
     - _PathTint: {r: 1.12, g: 1.04, b: 0.94, a: 1}
+    - _SailwatchArea: {r: 1824, g: 2196, b: 0.00390625, a: 1}
     - _SteepTint: {r: 1, g: 1, b: 1, a: 1}
     - _WearArea: {r: 240, g: 736, b: 0.003125, a: 1}
   m_BuildTextureStacks: []

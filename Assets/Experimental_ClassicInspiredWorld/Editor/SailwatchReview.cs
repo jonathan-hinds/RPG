@@ -64,6 +64,43 @@ namespace ClassicStudy
             PathBetween("south",Ground(1930,2270),Ground(1910,2230));
             PathBetween("west",Ground(1907,2320),Ground(1821,2340));
             PathBetween("east",Ground(2010,2322),Ground(2075,2333));
+            var square=Ground(1951,2315);
+            PathBetween("millers' lane",square,Ground(1893,2381));
+            PathBetween("sail loft",square,Ground(2031,2346));
+            PathBetween("bank",square,Ground(1932,2336));
+            PathBetween("post",square,Ground(1936,2338));
+            foreach(var trainer in MMOHighlandPatrols.SailwatchTrainers())
+                PathBetween(trainer.person.Name,square,Ground(trainer.site.x,trainer.site.z));
+            foreach(var npc in town.GetComponentsInChildren<MonoBehaviour>()
+                .Where(n=>n is MMOQuestNpc or MMOClassTrainerNpc or MMOVendorNpc))
+                PathBetween(npc.name,square,npc.transform.position);
+            foreach(var watch in town.Cast<Transform>().SelectMany(ward=>ward.Cast<Transform>()).Where(t=>t.name=="North Watch"))
+                PathBetween(watch.parent.name+" stair landing "+watch.position,square,
+                    watch.TransformPoint(new Vector3(1.65f,6.49f,-2.65f)));
+            Atlas.VerifyStarterCover(terrain);
+            var verges=town.Find(Banks+"/Sheltered verges");
+            if (verges)
+            {
+                CheckBuildingAccess();
+                f.WriteLine("House scales, collision, thresholds and approaches passed");
+                var original=GameObject.Find("03 Sailwatch/scenictree_Optimized").transform;
+                foreach(Transform tree in verges)
+                {
+                    var trunk=tree.Find("Trunk").position;
+                    if(tree.lossyScale!=original.lossyScale || AbsGap(trunk)>.05f)
+                        f.WriteLine($"Check tree at {trunk}, scale {tree.lossyScale}");
+                }
+                float AbsGap(Vector3 p)=>Mathf.Abs(p.y-Ground(p.x,p.z).y);
+                foreach(var t in town.GetComponentsInChildren<Transform>().Where(t=>t.name=="DrapersRoof"))
+                foreach(int i in new[]{-1,1})
+                foreach(int j in new[]{-1,1})
+                {
+                    var p=t.TransformPoint(new Vector3(i*4.58f,0,j*3.78f));
+                    if(AbsGap(p)>.12f) f.WriteLine($"Check canopy foot at {p}, gap {AbsGap(p):F2}");
+                }
+                foreach(var npc in town.Cast<Transform>().Where(t=>t.GetComponent<MonoBehaviour>()))
+                    if(AbsGap(npc.position)>.05f) f.WriteLine($"Check footing for {npc.name}");
+            }
             var tower=field.Find("The second payroll").Cast<Transform>().Single(t=>t.name=="North Watch");
             var approach=tower.TransformPoint(new Vector3(-1.65f,0,-8));
             for(int flight=0;flight<2;flight++)

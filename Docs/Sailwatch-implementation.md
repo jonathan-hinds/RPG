@@ -30,7 +30,7 @@ Run `python Tools/SailwatchRoutes.py` to replay the [seven legs](Sailwatch.md#wh
 
 These are route projections. The model assumes 96 contacts, 19.4 km of travel and continuous party eligibility. At the design estimate of 563 copper from kills and 675 for Warrior lessons, buying ten, seven or four supplies at 20 copper leaves 888, 948 or 1,008 copper. Buying a 350 copper catch-up weapon reduces each by 350. Exceptional gear halving supply use saves 100, 60 or 40 copper respectively. Party collection time, deaths and time spent waiting for spawns require connected measurements.
 
-The level gap continues to affect the shared combat rolls, armor and XP calculations. No player-dependent spawns, special Sailwatch damage multipliers or new class ranks were introduced. Release client and server together on game protocol 61. Existing protocol 60 installations cannot use the new scene catalog.
+The level gap continues to affect the shared combat rolls, armor and XP calculations. No player-dependent spawns, special Sailwatch damage multipliers or new class ranks were introduced. Protocol 61 introduced the Sailwatch scene catalog. Protocol 62 introduced the [terrain revision](Sailwatch-environment.md). The corrected buildings, courts and navigation require protocol 63 on both client and server. Earlier clients still have the box colliders that blocked access to interiors.
 
 ## Verification
 
