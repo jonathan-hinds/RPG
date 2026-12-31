@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17e31634cf29cd646bcd11549e695b30, type: 3}
+  m_Name: hearthguard_embercrest_loot
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Loot.MMOLootTable
+  entries:
+  - item: {fileID: 11400000, guid: 01adbe41994d14945be30a08f01a4fb5, type: 2}
+    dropChance: 0.22
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 574a3e9f6b1ac034e9ac784d803e8fc3, type: 2}
+    dropChance: 0.015
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: c9258d6344c568e45889c4b16b88bbfc, type: 2}
+    dropChance: 0.0135
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 28012d1fdbfec7d4a9876b2f838707f9, type: 2}
+    dropChance: 0.008
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 0d423615142892c4991349b30e535e6e, type: 2}
+    dropChance: 0.055
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: cbd00bbbdd9bbc34da81557468adc552, type: 2}
+    dropChance: 0.04
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0

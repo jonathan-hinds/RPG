@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_06
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_06
+  displayName: Borrowed Warmth
+  questLevel: 11
+  minimumLevel: 10
+  offeredByNpcId: sw_pella
+  turnedInToNpcId: sw_torren
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: ba3ad31f71f7c884cb712f1b00711fc9, type: 2}
+  offerText: "The little ones drag cloth up to the warm draft. Look at the abandoned
+    nest here, then climb the east bend and compare it with the one above us. Catch
+    the third mill\u2019s exhaust flap with my hook. Send the heat away from the
+    road."
+  progressText: Inspect both nests, divert the vent at Sail 3 and report to Torren
+    at Sail 4.
+  completionText: The young will follow the warmth. I wish I could say that explained
+    the flashes.
+  objectiveSummary: Inspect both nests, divert the vent at Sail 3 and report to Torren
+    at Sail 4.
+  objectives:
+  - objectiveId: cold
+    objectiveType: 6
+    summary: Cold nest
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: cold
+      label: Cold nest
+      instanceId: sw_cold
+      position: {x: 2455, y: 122.216125, z: 2207}
+      radius: 8
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  - objectiveId: warm
+    objectiveType: 6
+    summary: Warm hollow
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: warm
+      label: Warm hollow
+      instanceId: sw_warm
+      position: {x: 2512, y: 131.5795, z: 2361}
+      radius: 8
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  - objectiveId: vent
+    objectiveType: 3
+    summary: Exhaust diverted
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 11400000, guid: 4aa6266326b098a418000c8b19590b3d, type: 2}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_vent
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: ed839f1232e479a83a46abaf45d8f8e4
+      label: Third sail exhaust
+      instanceId: ed839f1232e479a83a46abaf45d8f8e4
+      position: {x: 2451, y: 116.19361, z: 2496}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  startItems:
+  - item: {fileID: 11400000, guid: 4aa6266326b098a418000c8b19590b3d, type: 2}
+    quantity: 1
+  rewards:
+    experience: 1100
+    moneyCopper: 65
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

@@ -230,7 +230,7 @@ namespace RPGClone.EditorTests
                     Assert.IsTrue(visual.HideBaseBodyPart, id);
                 }
             }
-            Assert.AreEqual(15, ids.Count);
+            Assert.AreEqual(37, ids.Count);
         }
 
         [MenuItem("Tools/RPG Clone/NPCs/Check Highland patrols")]

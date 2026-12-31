@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_10
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_10
+  displayName: The Downhill Team
+  questLevel: 12
+  minimumLevel: 10
+  offeredByNpcId: sw_deka
+  turnedInToNpcId: sw_nesk
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 01ad43234f2535c47a108b4ff7ec2ccd, type: 2}
+  offerText: "They use the same pins the thieves pulled out of our wagons. Take this
+    spike. Jam both laden drags on the descent and mark the empty channel for me.
+    I\u2019ll get back under my own steam."
+  progressText: Pin two drags from Bone Orchard to the Bleached Giant, then mark
+    the return lane and tell Nesk.
+  completionText: "There he is. One boot and a grin. That\u2019s the first man I
+    can take off my list."
+  objectiveSummary: Pin two drags from Bone Orchard to the Bleached Giant, then mark
+    the return lane and tell Nesk.
+  objectives:
+  - objectiveId: drags
+    objectiveType: 3
+    summary: Loaded drags pinned
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 11400000, guid: 2cd0b48c9ee618542bb4652d974cd4c6, type: 2}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_drags
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: f24026be1ead0250124f831b8e67048d
+      label: Orchard drag
+      instanceId: f24026be1ead0250124f831b8e67048d
+      position: {x: 2120.6753, y: 60.518497, z: 1651.4342}
+      radius: 6
+      heightTolerance: 3
+    - key: 9a4da8fefcc0e7d516fb11d885f1f3b5
+      label: "Giant\u2019s drag"
+      instanceId: 9a4da8fefcc0e7d516fb11d885f1f3b5
+      position: {x: 2235.805, y: 52.57889, z: 1628.3561}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  - objectiveId: lane
+    objectiveType: 5
+    summary: Return lane marked
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_lane
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: 4fae320fde5411cc1463c6a33c2b4075
+      label: Empty channel
+      instanceId: 4fae320fde5411cc1463c6a33c2b4075
+      position: {x: 2160, y: 58.267715, z: 1602}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  startItems:
+  - item: {fileID: 11400000, guid: 2cd0b48c9ee618542bb4652d974cd4c6, type: 2}
+    quantity: 1
+  rewards:
+    experience: 1150
+    moneyCopper: 70
+    guaranteedItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: e0499319baae57143831308c09bcb542, type: 2}
+    - {fileID: 11400000, guid: 9b2d8e185d41e6d40bab9450e92b479a, type: 2}
+    - {fileID: 11400000, guid: 88663161c7002d847b430c7bb8c0f858, type: 2}
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

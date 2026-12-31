@@ -74,7 +74,7 @@ namespace RPGClone.EditorTests
                 Assert.Contains(MMOWeaponType.Wand, archetype.StartingWeaponSkills.ToList());
             }
             var wands = content.items.Where(x => x && x.IsWand).OrderBy(x => x.RequiredLevel).ToArray();
-            Assert.AreEqual(5, wands.Length);
+            Assert.AreEqual(7, wands.Length);
             float dps = 0;
             foreach (var item in wands)
             {
@@ -82,9 +82,15 @@ namespace RPGClone.EditorTests
                 Assert.AreEqual(MMOEquipmentSlotType.Ranged, item.EquipmentSlot);
                 Assert.IsTrue(item.Icon && item.EquipmentVisual.ModelPrefab.transform.Find("WandTip"));
                 Assert.AreEqual(MMOEquipmentSlotType.Ranged, item.EquipmentVisual.EquipmentSlot);
-                Assert.That(item.WeaponDps, Is.GreaterThan(dps).And.LessThan(10));
-                Assert.That(item.RequiredLevel, Is.InRange(1, 10));
-                dps = item.WeaponDps;
+                // The common catch-up wand should not replace a level 9 quest prize.
+                if (item.ItemId == "sw_wand")
+                    Assert.That(item.WeaponDps, Is.InRange(6.5f, dps));
+                else
+                {
+                    Assert.That(item.WeaponDps, Is.GreaterThan(dps).And.LessThan(10));
+                    dps = item.WeaponDps;
+                }
+                Assert.That(item.RequiredLevel, Is.InRange(1, 12));
                 Assert.False(MMOItemClassCompatibility.CanEquip(item, MMOPlayableClass.Warrior));
                 Assert.False(MMOItemClassCompatibility.CanEquip(item, MMOPlayableClass.Shaman));
             }

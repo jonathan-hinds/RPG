@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_20
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_20
+  displayName: No Grain for the Column
+  questLevel: 13
+  minimumLevel: 12
+  offeredByNpcId: sw_tekk
+  turnedInToNpcId: sw_oren
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 2d30710a5d8bf9c48805732b14410a72, type: 2}
+  offerText: Take the bar. Pry out the peg at Ledger Guards, then descend through
+    the cut and do the same at the table inside the Vault. With no peg to seal the
+    order, nobody gets their grain.
+  progressText: Defeat 5 Vault Invaders or Vault Lancers and pull both muster pegs.
+  completionText: No grain. No march. Korga gets a season to mend his line, and the
+    drivers get their road back. Varda wants you at the scales.
+  objectiveSummary: Defeat 5 Vault Invaders or Vault Lancers and pull both muster
+    pegs.
+  objectives:
+  - objectiveId: column
+    objectiveType: 2
+    summary: Vault Invaders or Lancers
+    requiredCount: 5
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 5b50331aa51f6184ebd9720acb2710a0, type: 2}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations:
+    - {fileID: 11400000, guid: 13d356f5994c941438f6dbcec50d210d, type: 2}
+  - objectiveId: pegs
+    objectiveType: 3
+    summary: Muster pegs pulled
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 11400000, guid: 05ff220b51e35674091dd7fca6858e57, type: 2}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_pegs
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: a708d997375421d6cd9b7a02e9b18732
+      label: Ledger Guards peg
+      instanceId: a708d997375421d6cd9b7a02e9b18732
+      position: {x: 1323, y: 103.888176, z: 2558}
+      radius: 6
+      heightTolerance: 3
+    - key: 68fa33465feffd7de8a77d145f0fe4be
+      label: Inner Vault peg
+      instanceId: 68fa33465feffd7de8a77d145f0fe4be
+      position: {x: 1320, y: 91.5217, z: 2676}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  startItems:
+  - item: {fileID: 11400000, guid: 05ff220b51e35674091dd7fca6858e57, type: 2}
+    quantity: 1
+  rewards:
+    experience: 1450
+    moneyCopper: 90
+    guaranteedItems: []
+    choiceItems:
+    - {fileID: 11400000, guid: 5afb5ca2ed3cadf4c9c88a518a9aa989, type: 2}
+    - {fileID: 11400000, guid: 13614385c9fee2f4d9c424eb3a21811f, type: 2}
+    - {fileID: 11400000, guid: f3c70accdfd7463409f959c3ef415450, type: 2}
+    - {fileID: 11400000, guid: 30d7cfdbc63ceec4790b6402fe5caee8, type: 2}
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

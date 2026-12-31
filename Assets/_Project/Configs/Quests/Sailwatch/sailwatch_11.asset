@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_11
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_11
+  displayName: Under the Jaw
+  questLevel: 12
+  minimumLevel: 10
+  offeredByNpcId: sw_iri
+  turnedInToNpcId: sw_iri
+  prerequisiteQuests: []
+  offerText: "Put a hand to this bowl. Mahka heard a voice in the broken stones.
+    Rakka heard it in the cores. Press the wax under the jaw and again on bare rock
+    south along the Old Pack Trail. Let\u2019s see if it needs a carving to speak."
+  progressText: Take two impressions, one under the jaw and one on the shoulder of
+    the Old Pack Trail.
+  completionText: The wax carries the very same rings. Whatever is sounding the stone
+    reaches farther than the marks we made.
+  objectiveSummary: Take two impressions, one under the jaw and one on the shoulder
+    of the Old Pack Trail.
+  objectives:
+  - objectiveId: stone
+    objectiveType: 5
+    summary: Impressions taken
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_stone
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: c60b11e3213d7b2ba9e7e981c7c3cafe
+      label: Carved socket
+      instanceId: c60b11e3213d7b2ba9e7e981c7c3cafe
+      position: {x: 2261, y: 52.57889, z: 1617}
+      radius: 6
+      heightTolerance: 3
+    - key: e140d017fe83f2999a38c4b859b3439f
+      label: Untouched seam
+      instanceId: e140d017fe83f2999a38c4b859b3439f
+      position: {x: 2274, y: 62.81715, z: 1454}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 900
+    moneyCopper: 50
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

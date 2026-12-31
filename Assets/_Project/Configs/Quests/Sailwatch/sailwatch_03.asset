@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_03
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_03
+  displayName: "Where the Herd Won\u2019t Go"
+  questLevel: 12
+  minimumLevel: 10
+  offeredByNpcId: sw_rell
+  turnedInToNpcId: sw_rell
+  prerequisiteQuests: []
+  offerText: I could set a trap behind the stable. What I need is a road I can take
+    a lamb down. Follow the fences east, the old bones south, and the wind gap west.
+    Keep a count for each range as you go.
+  progressText: Kill 5 Sicklefur Wolves near the mills, 5 Marrow Wolves along Fossil
+    Track and 5 Whistling Wolves on Redoubt cut.
+  completionText: "Three runs clear. The ewes can go east today. Tomorrow we\u2019ll
+    take the drovers up the cut."
+  objectiveSummary: Kill 5 Sicklefur Wolves near the mills, 5 Marrow Wolves along
+    Fossil Track and 5 Whistling Wolves on Redoubt cut.
+  objectives:
+  - objectiveId: sickles
+    objectiveType: 2
+    summary: Sicklefur Wolves
+    requiredCount: 5
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: a6579608542cf6c4ba3992b2d0579d94, type: 2}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+  - objectiveId: marrow
+    objectiveType: 2
+    summary: Marrow Wolves
+    requiredCount: 5
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 8b25ab5bbaa4a01469ea834ff2e425a4, type: 2}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+  - objectiveId: whistles
+    objectiveType: 2
+    summary: Whistling Wolves
+    requiredCount: 5
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 62a90eb37f7dae845804bb0f922496d3, type: 2}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 1400
+    moneyCopper: 90
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

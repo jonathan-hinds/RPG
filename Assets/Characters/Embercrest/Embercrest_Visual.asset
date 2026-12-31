@@ -22,6 +22,8 @@ MonoBehaviour:
   matchingEnemyDefinitions:
   - {fileID: 11400000, guid: 8637d309c2d380749b94135a98830dc1, type: 2}
   - {fileID: 11400000, guid: 2881b4b2677d9144dbdaaa27a1c2ff29, type: 2}
+  - {fileID: 11400000, guid: 483500534b455de43b870c31e9563e30, type: 2}
+  - {fileID: 11400000, guid: 6d65fea245dffed46b324a7297f95668, type: 2}
   sceneNamePrefixes:
   - Embercrest
   bodyType: 0

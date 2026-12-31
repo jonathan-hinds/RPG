@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_17
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_17
+  displayName: "The Buyer\u2019s Copy"
+  questLevel: 13
+  minimumLevel: 11
+  offeredByNpcId: sw_bera
+  turnedInToNpcId: sw_oren
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 2d38e0cac115b4e4b8cdcbf61709a050, type: 2}
+  offerText: The counterfoil is kept at the sorting loft, beyond the last picket.
+    Take a rubbing of the pay chest lid on your way in. Oren will need both halves
+    to read the order.
+  progressText: "Copy the pay chest at Final Picket and recover the Buyer\u2019s
+    Counterfoil at the sorting loft."
+  completionText: "A delivery tonight, paid with safe passage. They\u2019ll wait
+    for the signal before they muster. We can give them one."
+  objectiveSummary: "Copy the pay chest at Final Picket and recover the Buyer\u2019s
+    Counterfoil at the sorting loft."
+  objectives:
+  - objectiveId: lid
+    objectiveType: 5
+    summary: Pay chest copied
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_lid
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: b7fea50b1f16b04707e39252a51d080e
+      label: Picket pay chest
+      instanceId: b7fea50b1f16b04707e39252a51d080e
+      position: {x: 433, y: 110.04089, z: 2503}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  - objectiveId: foil
+    objectiveType: 0
+    summary: "Buyer\u2019s Counterfoil"
+    requiredCount: 1
+    requiredItem: {fileID: 11400000, guid: 57e5a4e657d220644aa9255080d8a737, type: 2}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_foil
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 1250
+    moneyCopper: 80
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

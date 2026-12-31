@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbb8c593811fb25438e7596430f0a789, type: 3}
+  m_Name: cinderhook_axleguard_l13
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Characters.MMOCharacterProfile
+  displayName: Cinderhook Axleguard
+  level: 13
+  portrait: {fileID: 0}
+  portraitTint: {r: 0.65, g: 0.24, b: 0.13, a: 1}
+  maxHealth: 352
+  maxMana: 0
+  faction: 3
+  baseStats:
+    stamina: 33
+    strength: 34
+    agility: 26
+    intellect: 5
+    spirit: 9
+    armor: 324
+    attackPower: 46
+    spellPower: 0
+    spellDamage: 0
+    healingPower: 0
+    meleeMinDamage: 8
+    meleeMaxDamage: 12
+    meleeAttackSpeed: 3.3
+    meleeRange: 3
+  selectable: 1

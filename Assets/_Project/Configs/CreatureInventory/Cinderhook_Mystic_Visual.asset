@@ -19,7 +19,8 @@ MonoBehaviour:
   normalTexture: {fileID: 0}
   animationSet: {fileID: 11400000, guid: 485abbc3a28074a459e2b8bb56a62c29, type: 2}
   defaultEnemyDefinition: {fileID: 11400000, guid: 2c44826f31d707742aa0a51d062cc015, type: 2}
-  matchingEnemyDefinitions: []
+  matchingEnemyDefinitions:
+  - {fileID: 11400000, guid: f8908f05b16ea444990557d5de1d8f7c, type: 2}
   sceneNamePrefixes: []
   bodyType: 0
   targetHeight: 2

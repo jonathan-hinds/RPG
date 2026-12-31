@@ -195,7 +195,10 @@ namespace RPGClone.EditorTests
         public void LevelTablesCoverEveryRollAndOnlyUseRealmMaterials()
         {
             CollectionAssert.AreEquivalent(new[] { "Boar", "Orjin", "SunscaleOrjin", "Wolf", "Embercrest", "Spiralhorn", "RustmaneSpiralhorn" },
-                table.wildlife.Select(e => e.name.Split('_')[0]).Distinct());
+                table.wildlife.Where(e => !UnityEditor.AssetDatabase.GetAssetPath(e).Contains("/Enemies/Sailwatch/")).Select(e => e.name.Split('_')[0]).Distinct());
+            CollectionAssert.AreEquivalent(new[] { "sicklefur_wolf", "marrow_wolf", "whistling_wolf", "sailcloth_embercrest",
+                    "hearthguard_embercrest", "scree_orjin", "huskback_boar" },
+                table.wildlife.Where(e => UnityEditor.AssetDatabase.GetAssetPath(e).Contains("/Enemies/Sailwatch/")).Select(e => e.PopulationId).Distinct());
             foreach (var level in Enumerable.Range(1, 17))
                 for (int roll = 0; roll < 100; roll++)
                 {

@@ -50,6 +50,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3c5c6792313ddbd4aa94d97eae4052a8, type: 2}
   - {fileID: 11400000, guid: a65a31a0142bed34dbb0dab336398313, type: 2}
   - {fileID: 11400000, guid: 53114fda0684c1e4abcb4eb4236dd7e9, type: 2}
+  - {fileID: 11400000, guid: a6579608542cf6c4ba3992b2d0579d94, type: 2}
+  - {fileID: 11400000, guid: 8b25ab5bbaa4a01469ea834ff2e425a4, type: 2}
+  - {fileID: 11400000, guid: e17d7cf26ddf86147ad876246a094c9d, type: 2}
+  - {fileID: 11400000, guid: 62a90eb37f7dae845804bb0f922496d3, type: 2}
+  - {fileID: 11400000, guid: 483500534b455de43b870c31e9563e30, type: 2}
+  - {fileID: 11400000, guid: 6d65fea245dffed46b324a7297f95668, type: 2}
+  - {fileID: 11400000, guid: 817910bbb56446c4a90f6edeb89d8c05, type: 2}
+  - {fileID: 11400000, guid: 5599637eca3e8b045925727dc34f5f52, type: 2}
+  - {fileID: 11400000, guid: 2a6601e4be44b524794035d3e112cf6e, type: 2}
+  - {fileID: 11400000, guid: b031c8fc78a80fc478a024a69b0027b8, type: 2}
   knife: {fileID: 11400000, guid: 6ffd54c98ee8d3d40b244cf684c8f724, type: 2}
   scraps: {fileID: 11400000, guid: 91d347df55bb1a249a1fa4d687680709, type: 2}
   light: {fileID: 11400000, guid: ab37dbaef36c43b47820303e90e98da1, type: 2}

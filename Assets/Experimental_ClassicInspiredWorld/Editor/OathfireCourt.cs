@@ -149,7 +149,7 @@ public static partial class Atlas {
         return mat;
     }
 
-    static void DressKit(GameObject kit,bool blue){
+    internal static void DressKit(GameObject kit,bool blue){
         // Read the FBX slots, since existing instances can still carry a
         // serialized array from an older version of the same model.
         var r=kit.GetComponentsInChildren<MeshRenderer>().Single();

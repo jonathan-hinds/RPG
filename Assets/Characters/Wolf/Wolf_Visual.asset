@@ -27,6 +27,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 926c7dafc13371c4e966d4cd084d7053, type: 2}
   - {fileID: 11400000, guid: 2d15c48c162a2b04588d2c4b864964c1, type: 2}
   - {fileID: 11400000, guid: c1488fadda5fe644c85ef5998317dcb9, type: 2}
+  - {fileID: 11400000, guid: a6579608542cf6c4ba3992b2d0579d94, type: 2}
+  - {fileID: 11400000, guid: 8b25ab5bbaa4a01469ea834ff2e425a4, type: 2}
+  - {fileID: 11400000, guid: e17d7cf26ddf86147ad876246a094c9d, type: 2}
+  - {fileID: 11400000, guid: 62a90eb37f7dae845804bb0f922496d3, type: 2}
   sceneNamePrefixes:
   - Wolf
   bodyType: 1

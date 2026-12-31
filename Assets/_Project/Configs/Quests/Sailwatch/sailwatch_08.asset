@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_08
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_08
+  displayName: One Pair of Boots
+  questLevel: 11
+  minimumLevel: 10
+  offeredByNpcId: sw_nesk
+  turnedInToNpcId: sw_deka
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 3d2430e49ff876845be557be5df6caad, type: 2}
+  offerText: The man who crossed the reeds alone came this far. His tracks turn south
+    where Fossil Track leaves the road west of here. Check the cookfire he left beside
+    the track, then head down past the steppe. Look behind the ribs at the Great
+    Kill.
+  progressText: Find the abandoned cookfire on Fossil Track and speak to Deka at
+    the Great Kill.
+  completionText: "You found my cookfire? Good. I\u2019ve only the one foot fit to
+    wear it. I followed the patrol\u2019s cold fires till I found this place."
+  objectiveSummary: Find the abandoned cookfire on Fossil Track and speak to Deka
+    at the Great Kill.
+  objectives:
+  - objectiveId: prints
+    objectiveType: 6
+    summary: "Driver\u2019s cookfire"
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: prints
+      label: "Driver\u2019s cookfire"
+      instanceId: sw_prints
+      position: {x: 1668, y: 80.07488, z: 1880}
+      radius: 8
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  - objectiveId: speak
+    objectiveType: 4
+    summary: Find the injured driver
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: sw_deka
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 800
+    moneyCopper: 45
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

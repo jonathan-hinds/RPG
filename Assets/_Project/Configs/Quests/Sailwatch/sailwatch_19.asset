@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_19
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_19
+  displayName: A False All Clear
+  questLevel: 13
+  minimumLevel: 12
+  offeredByNpcId: sw_oren
+  turnedInToNpcId: sw_tekk
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: c738dfcfe3966074a861256adf04afa4, type: 2}
+  offerText: Use this key on the shutter at First Orders, then the one on Banner
+    Hill. Give them the interval for an empty road. Report to Tekk by the hidden
+    cut before the call comes back.
+  progressText: Set both decoy shutters and return to Tekk.
+  completionText: Hear that? No answer. The runners are waiting and the column has
+    no orders. Go now.
+  objectiveSummary: Set both decoy shutters and return to Tekk.
+  objectives:
+  - objectiveId: decoys
+    objectiveType: 3
+    summary: False signals set
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 11400000, guid: 53b0767890672c449b84814ed244bd41, type: 2}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_decoys
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: a4825ade19ca094193f85280a5ffecf4
+      label: First Orders shutter
+      instanceId: a4825ade19ca094193f85280a5ffecf4
+      position: {x: 1576, y: 83.69652, z: 2410}
+      radius: 6
+      heightTolerance: 3
+    - key: 3e4d2f6ff6bb6b46c4799268aab0e79d
+      label: Banner Hill shutter
+      instanceId: 3e4d2f6ff6bb6b46c4799268aab0e79d
+      position: {x: 1444, y: 90.55728, z: 2554}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  startItems:
+  - item: {fileID: 11400000, guid: 53b0767890672c449b84814ed244bd41, type: 2}
+    quantity: 1
+  rewards:
+    experience: 1050
+    moneyCopper: 65
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

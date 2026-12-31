@@ -18,12 +18,13 @@ namespace RPGClone.World
 
         public event Action<MMOZoneDefinition> ZoneChanged;
         public MMOZoneDefinition CurrentZone => currentZone;
+        public string CurrentAreaName { get; private set; } = string.Empty;
         public IReadOnlyList<MMOZoneDefinition> Zones => zones;
 
         private void Awake()
         {
             ResolveReferences();
-            EnsureCurrentZone();
+            RefreshCurrentZone();
         }
 
         private void Update()
@@ -80,6 +81,10 @@ namespace RPGClone.World
         {
             EnsureCurrentZone();
             MMOZoneDefinition nextZone = ResolveZoneForPlayer();
+            // Area boundaries can be crossed without changing the map or its markers.
+            CurrentAreaName = nextZone != null && player != null
+                ? nextZone.AreaNameAt(player.position)
+                : string.Empty;
             if (nextZone == currentZone && !forceEvent)
             {
                 return;

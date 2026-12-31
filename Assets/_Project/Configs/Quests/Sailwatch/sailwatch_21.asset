@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_21
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_21
+  displayName: The First Honest Load
+  questLevel: 13
+  minimumLevel: 12
+  offeredByNpcId: sw_varda
+  turnedInToNpcId: sw_hesk
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: d9deff82952281b499ed266b99fd3206, type: 2}
+  offerText: "Sorra counted three that would get home. You\u2019ve bought us the
+    right to send a fourth. Sign the weighing register by the south yard. Carry the
+    count north to Hesk on this side of the pass."
+  progressText: Witness the public weighing and deliver the tally to Hesk at North
+    Gate.
+  completionText: The tally matches. Open the road! The folk down the other side
+    pay in salt. Ever seen where they get it?
+  objectiveSummary: Witness the public weighing and deliver the tally to Hesk at
+    North Gate.
+  objectives:
+  - objectiveId: scales
+    objectiveType: 5
+    summary: Weighing register signed
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_scales
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: 87c5451b38e7b44cc3968e97015a6e47
+      label: Weighing register
+      instanceId: 87c5451b38e7b44cc3968e97015a6e47
+      position: {x: 1943, y: 103.888176, z: 2267}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  - objectiveId: speak
+    objectiveType: 4
+    summary: Deliver the tally at North Gate
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: sw_hesk
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 700
+    moneyCopper: 40
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

@@ -23,6 +23,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 042f69ea79bc9b64097f4dc93a1aec45, type: 2}
   - {fileID: 11400000, guid: 6ead964afea441bfbd2ccd2c75409f5b, type: 2}
   - {fileID: 11400000, guid: 5d827734c3672064ba61aad10bef5f19, type: 2}
+  - {fileID: 11400000, guid: 8ba6dfabbb0f104469ecf15eefc016b5, type: 2}
+  - {fileID: 11400000, guid: f24017e8c7b9d4f499d6e26ae70d3c58, type: 2}
   sceneNamePrefixes:
   - Bristleback Creature
   bodyType: 0

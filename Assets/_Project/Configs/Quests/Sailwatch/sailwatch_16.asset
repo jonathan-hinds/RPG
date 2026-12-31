@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_16
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_16
+  displayName: A Clean Break
+  questLevel: 12
+  minimumLevel: 11
+  offeredByNpcId: sw_bera
+  turnedInToNpcId: sw_bera
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 2dba7d63e60ca544cb53acef563575b2, type: 2}
+  offerText: The Factors weigh the food and the Glasskeepers tell them when to move
+    it. Clear a path into the flour yard. The toll punch is still beside the ration
+    mark, if you know where to look.
+  progressText: Kill 5 Cinderhook Factors or Glasskeepers in any mix and compare
+    the exchange marks.
+  completionText: "There. A tusk pressed through the hook. They\u2019re feeding the
+    column in return for passage."
+  objectiveSummary: Kill 5 Cinderhook Factors or Glasskeepers in any mix and compare
+    the exchange marks.
+  objectives:
+  - objectiveId: dealers
+    objectiveType: 2
+    summary: Cinderhook Factors or Glasskeepers
+    requiredCount: 5
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 725b61a7a926d784fbd7314845c2a757, type: 2}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations:
+    - {fileID: 11400000, guid: f8908f05b16ea444990557d5de1d8f7c, type: 2}
+  - objectiveId: punch
+    objectiveType: 5
+    summary: Ration mark compared
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_punch
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: f3feb342e6af8ecf8c138403cec37714
+      label: Exchange bench
+      instanceId: f3feb342e6af8ecf8c138403cec37714
+      position: {x: 562, y: 110.834404, z: 2452}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 1050
+    moneyCopper: 65
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

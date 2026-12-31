@@ -415,6 +415,12 @@ namespace RPGClone.EditorTools
                 }
             }
 
+            // Expansion populations can share a rig without inheriting the original kill or loot IDs.
+            foreach (var match in definition.MatchingEnemyDefinitions)
+                if (match && AssetDatabase.GetAssetPath(match).StartsWith("Assets/_Project/Configs/Enemies/Sailwatch/")
+                    && !matchingEnemyDefinitions.Contains(match))
+                    matchingEnemyDefinitions.Add(match);
+
             definition.Configure(
                 creatureId,
                 displayName,

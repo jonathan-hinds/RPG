@@ -42,6 +42,17 @@ namespace RPGClone.Loot
             return generatedLoot;
         }
 
+        // The personal roll and the claim can be minutes apart. Another corpse may have
+        // supplied the last quest item, or its owner may have abandoned the quest.
+        public bool CanClaimQuestDrop(MMOItemDefinition item, MMOQuestLog log, int enemyLevel)
+        {
+            if (!item || item.ItemType != MMOItemType.Quest || !log) return false;
+            foreach (var entry in entries)
+                if (entry != null && entry.Item == item && entry.IncludesLevel(enemyLevel)
+                    && CanGenerateEntry(entry, log)) return true;
+            return false;
+        }
+
         private static bool CanGenerateEntry(MMOLootTableEntry entry, MMOQuestLog questLog)
         {
             if (entry.RequiredQuest == null)

@@ -78,6 +78,14 @@ namespace RPGClone.EditorTests
         [TestCase("Redwater/redwater_f3", "sunscale_orjin", 22)]
         [TestCase("Redwater/redwater_g1", "cinderhook_mystic", 10)]
         [TestCase("Redwater/redwater_g1", "cinderhook_roadman", 6, 1)]
+        [TestCase("Sailwatch/sailwatch_03", "sicklefur_wolf", 10)]
+        [TestCase("Sailwatch/sailwatch_03", "marrow_wolf", 10, 1)]
+        [TestCase("Sailwatch/sailwatch_03", "whistling_wolf", 10, 2)]
+        [TestCase("Sailwatch/sailwatch_05", "sailcloth_embercrest", 12)]
+        [TestCase("Sailwatch/sailwatch_09", "knuckle_trog", 10)]
+        [TestCase("Sailwatch/sailwatch_13", "redoubt_bristleback", 10)]
+        [TestCase("Sailwatch/sailwatch_16", "cinderhook_factor,cinderhook_glasskeeper", 14)]
+        [TestCase("Sailwatch/sailwatch_20", "vault_invader,vault_lancer", 14)]
         public void HuntMarkersAndCreditCoverWholePopulations(string path, string population, int count, int index = 0)
         {
             var quest = AssetDatabase.LoadAssetAtPath<MMOQuestDefinition>("Assets/_Project/Configs/Quests/" + path + ".asset");
@@ -114,7 +122,8 @@ namespace RPGClone.EditorTests
                 Assert.AreEqual(objective.RequiredCount, state.GetProgress(index));
                 Assert.IsFalse(log.RecordCreatureKilled(variants[0]));
                 Assert.AreEqual(quest.Objectives.Count == 1, log.IsReadyToTurnIn(state));
-                if (quest.Objectives.Count > 1) Assert.Zero(state.GetProgress(1 - index));
+                for (int other = 0; other < quest.Objectives.Count; other++)
+                    if (index != other) Assert.Zero(state.GetProgress(other));
             }
             finally { Object.DestroyImmediate(actor); }
         }

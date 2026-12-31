@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_18
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_18
+  displayName: Names in the Oven
+  questLevel: 12
+  minimumLevel: 11
+  offeredByNpcId: sw_bera
+  turnedInToNpcId: sw_nesk
+  prerequisiteQuests: []
+  offerText: Some of the drivers can still write. They scratch their names on the
+    bread jars. Search three different jars around both yards. Take word to Nesk
+    on the south road beyond Sailwatch.
+  progressText: Read messages on 3 different bread jars in the Breach and report
+    to Nesk.
+  completionText: Three more names. Leave the list up by the post. Families come
+    here before they go to the hall.
+  objectiveSummary: Read messages on 3 different bread jars in the Breach and report
+    to Nesk.
+  objectives:
+  - objectiveId: tins
+    objectiveType: 5
+    summary: Crew messages read
+    requiredCount: 3
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_tins
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 1
+    targets:
+    - key: 86cb43e12fadc068f4ac21137e3f7f32
+      label: "Baker\u2019s jar"
+      instanceId: 86cb43e12fadc068f4ac21137e3f7f32
+      position: {x: 601.3575, y: 110.834404, z: 2439.6865}
+      radius: 6
+      heightTolerance: 3
+    - key: 7ac8fe136f27cf6fac7c70f47aa8ee3c
+      label: "Porter\u2019s jar"
+      instanceId: 7ac8fe136f27cf6fac7c70f47aa8ee3c
+      position: {x: 591.57605, y: 110.834404, z: 2409.1921}
+      radius: 6
+      heightTolerance: 3
+    - key: e926bef46b9f8efe387d120d1a716aba
+      label: "Teamster\u2019s jar"
+      instanceId: e926bef46b9f8efe387d120d1a716aba
+      position: {x: 543.60004, y: 110.08989, z: 2431.984}
+      radius: 6
+      heightTolerance: 3
+    - key: ec56b165223d12fe7886b4d6592b23f2
+      label: "Guard\u2019s jar"
+      instanceId: ec56b165223d12fe7886b4d6592b23f2
+      position: {x: 516.60004, y: 111.680595, z: 2466.9895}
+      radius: 6
+      heightTolerance: 3
+    - key: 3b176119bf3ffab10554014e06b50494
+      label: Turned jar
+      instanceId: 3b176119bf3ffab10554014e06b50494
+      position: {x: 476.64, y: 110.35049, z: 2493}
+      radius: 6
+      heightTolerance: 3
+    - key: b1e3f54460cb94cb98ef525f1084b67b
+      label: Hidden jar
+      instanceId: b1e3f54460cb94cb98ef525f1084b67b
+      position: {x: 453.60004, y: 110.04089, z: 2472}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 950
+    moneyCopper: 55
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

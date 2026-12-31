@@ -29,6 +29,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 13660718a009be64e9f602f3e5d98771, type: 2}
   - {fileID: 11400000, guid: 669b04a0390fe5a4597690c953340c91, type: 2}
   - {fileID: 11400000, guid: 145be2146eb99f949bb7d88d6831b33c, type: 2}
+  - {fileID: 11400000, guid: 2a6601e4be44b524794035d3e112cf6e, type: 2}
+  - {fileID: 11400000, guid: b031c8fc78a80fc478a024a69b0027b8, type: 2}
   sceneNamePrefixes:
   - Boar
   bodyType: 1

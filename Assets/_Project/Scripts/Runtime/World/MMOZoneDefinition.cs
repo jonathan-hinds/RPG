@@ -33,6 +33,14 @@ namespace RPGClone.World
                 && worldPosition.z <= max.z;
         }
 
+        public string AreaNameAt(Vector3 worldPosition)
+        {
+            if (ZoneId == "razorcrag_study" && Contains(worldPosition))
+                return MMOHighlandAreas.Resolve(worldPosition.x, worldPosition.z);
+
+            return string.Empty;
+        }
+
         public Vector2 WorldToNormalized(Vector3 worldPosition)
         {
             Vector3 min = worldBounds.min;

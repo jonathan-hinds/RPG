@@ -21,6 +21,7 @@ MonoBehaviour:
   defaultEnemyDefinition: {fileID: 11400000, guid: 9cfb41f16f018a54986a7fbbdaa53e00, type: 2}
   matchingEnemyDefinitions:
   - {fileID: 11400000, guid: 9cfb41f16f018a54986a7fbbdaa53e00, type: 2}
+  - {fileID: 11400000, guid: d443d69ec9851d24ea2ec83eeb189be2, type: 2}
   sceneNamePrefixes:
   - Trog
   - Trog Caster

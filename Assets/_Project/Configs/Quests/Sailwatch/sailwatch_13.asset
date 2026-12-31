@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_13
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_13
+  displayName: Silencing the Runners
+  questLevel: 11
+  minimumLevel: 10
+  offeredByNpcId: sw_tekk
+  turnedInToNpcId: sw_tekk
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: e3b092e5de5a16d4ab50e5dfa12281cc, type: 2}
+  offerText: The runners work the length of Hidden Line. The plain Redoubt Bristlebacks
+    carry the count. Leave the scouts if you can. Copy the dispatch interval on the
+    hide before they scrape it clean.
+  progressText: Defeat 5 Redoubt Bristlebacks and copy the tally at Hidden Line.
+  completionText: "Six steps. Your outrider got it right. There\u2019s a second call
+    after the count."
+  objectiveSummary: Defeat 5 Redoubt Bristlebacks and copy the tally at Hidden Line.
+  objectives:
+  - objectiveId: relay
+    objectiveType: 2
+    summary: Redoubt Bristlebacks
+    requiredCount: 5
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 8ba6dfabbb0f104469ecf15eefc016b5, type: 2}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+  - objectiveId: tally
+    objectiveType: 5
+    summary: Interval copied
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_tally
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: f03b93db35c97149277b93e18ecc692d
+      label: Dispatch hide
+      instanceId: f03b93db35c97149277b93e18ecc692d
+      position: {x: 1305, y: 101.49545, z: 2236}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 950
+    moneyCopper: 55
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

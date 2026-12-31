@@ -4,7 +4,7 @@ using Stop = RPGClone.Characters.MMOPatrolRoute.Stop;
 
 namespace RPGClone.Characters
 {
-    public static class MMOHighlandPatrols
+    public static partial class MMOHighlandPatrols
     {
         public sealed class Walker
         {
@@ -30,7 +30,14 @@ namespace RPGClone.Characters
             }
         }
 
-        public static Walker[] Create() => new Walker[]
+        public static Walker[] Create()
+        {
+            var walkers = new List<Walker>(SouthernRoutes());
+            walkers.AddRange(SailwatchRoutes());
+            return walkers.ToArray();
+        }
+
+        private static Walker[] SouthernRoutes() => new Walker[]
         {
             // Oathfire. Roka's post, north barricade and Torak's corner.
             new(1, "Brakka", "Oathfire Guard", "Quiet past the barricade today. I can hear the smith from the far end of my rounds.",

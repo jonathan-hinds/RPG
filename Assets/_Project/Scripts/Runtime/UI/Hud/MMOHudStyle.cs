@@ -197,10 +197,10 @@ namespace RPGClone.UI
             Lettering(label, 12, Color.white);
         }
 
-        internal static void Minimap(RectTransform root, RectTransform mask, RectTransform markers,
-            Image ring, Text zone, Button zoomIn, Button zoomOut, Button map)
+        internal static RectTransform Minimap(RectTransform root, RectTransform mask, RectTransform markers,
+            Image ring, Text zone, Text area, Button zoomIn, Button zoomOut, Button map)
         {
-            Place(root, Vector2.one, -14, -12, 244, 252);
+            Place(root, Vector2.one, -14, -12, 244, 258);
             float diameter = mask.sizeDelta.x;
             Place(mask, Top, -5, -21, diameter, diameter);
             Place(markers, Top, -5, -21, diameter, diameter);
@@ -225,14 +225,29 @@ namespace RPGClone.UI
             Place(envelope.transform, Center, 0, 0, 36, 36);
             post.gameObject.AddComponent<MMOHudHint>().Title = "New mail at any mailbox";
             post.gameObject.SetActive(false);
-            var plaque = Draw(root, Shape.Plaque);
-            Place(plaque.transform, Top, -5, -213, 212, 34);
-            Place(zone.transform, Top, -5, -213, 186, 34);
+            return MinimapLabels(root, zone, area);
+        }
+
+        private static RectTransform MinimapLabels(RectTransform root, Text zone, Text area)
+        {
+            var plaque = Draw(root, Shape.Plaque).rectTransform;
+            LayoutMinimapPlaque(plaque, zone, false);
             zone.transform.SetAsLastSibling();
             Lettering(zone, 15, Gold);
             zone.resizeTextForBestFit = true;
             zone.resizeTextMinSize = 10;
             zone.resizeTextMaxSize = 15;
+            Place(area.transform, Top, -5, -236, 186, 16);
+            area.transform.SetAsLastSibling();
+            Lettering(area, 12, new Color32(233, 235, 228, 255));
+            return plaque;
+        }
+
+        internal static void LayoutMinimapPlaque(RectTransform plaque, Text zone, bool hasArea)
+        {
+            // Keep both lines within the top 270 pixels reserved by the bag windows.
+            Place(plaque, Top, -5, -213, 212, hasArea ? 45 : 34);
+            Place(zone.transform, Top, -5, hasArea ? -218 : -213, 186, hasArea ? 18 : 34);
         }
     }
 }

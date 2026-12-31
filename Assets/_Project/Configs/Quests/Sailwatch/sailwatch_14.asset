@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_14
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_14
+  displayName: The Other Half of the Call
+  questLevel: 12
+  minimumLevel: 10
+  offeredByNpcId: sw_tekk
+  turnedInToNpcId: sw_oren
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: e932d4a073dbf184986a00b3359eac5f, type: 2}
+  offerText: The trail runs west, then climbs north. Find the listening blind on
+    that climb. Compare its tally with the spear rack at Banner Hill, east of the
+    sentries. Take both counts home.
+  progressText: Compare the blind above Redoubt cut and the forward rack on Banner
+    Hill.
+  completionText: The long call opens the road west. Someone is paying for the privilege.
+    Varda keeps the ration accounts.
+  objectiveSummary: Compare the blind above Redoubt cut and the forward rack on Banner
+    Hill.
+  objectives:
+  - objectiveId: racks
+    objectiveType: 5
+    summary: Call tallies compared
+    requiredCount: 2
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_racks
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: a3e88334eaccc7a70aa100f3f6e7422a
+      label: Listening blind
+      instanceId: a3e88334eaccc7a70aa100f3f6e7422a
+      position: {x: 1150, y: 108.12835, z: 2375}
+      radius: 6
+      heightTolerance: 3
+    - key: ca7e7590e2eb6ca160a361aa8d106e81
+      label: Forward rack
+      instanceId: ca7e7590e2eb6ca160a361aa8d106e81
+      position: {x: 1466, y: 90.55728, z: 2541}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 1050
+    moneyCopper: 65
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

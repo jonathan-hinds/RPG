@@ -22,6 +22,8 @@ MonoBehaviour:
   matchingEnemyDefinitions:
   - {fileID: 11400000, guid: 2edf7fb63ddcd4b419b0ed36996cc960, type: 2}
   - {fileID: 11400000, guid: 1f0e4d380be1437c8c9b0fb09c343136, type: 2}
+  - {fileID: 11400000, guid: ec1f16e7ad672954faa12b0c2731ca5e, type: 2}
+  - {fileID: 11400000, guid: 74145978f19afb047ba0e9201c62bd41, type: 2}
   sceneNamePrefixes:
   - Ogre
   bodyType: 0

@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_02
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_02
+  displayName: Flour Under the Wax
+  questLevel: 10
+  minimumLevel: 9
+  offeredByNpcId: sw_nesk
+  turnedInToNpcId: sw_varda
+  prerequisiteQuests: []
+  offerText: Feel that grit underneath the seal? Keep the sample shut. Take it up
+    the last rise to Varda, at the northwest corner of Sailwatch market.
+  progressText: "Deliver Nesk\u2019s Sealed Flour Sample to Factor Varda."
+  completionText: Flour under unbroken wax. The sack was opened, filled again and
+    sealed with the stolen stamp.
+  objectiveSummary: "Deliver Nesk\u2019s Sealed Flour Sample to Factor Varda."
+  objectives:
+  - objectiveId: sealed_flour_sample
+    objectiveType: 1
+    summary: Sealed Flour Sample
+    requiredCount: 1
+    requiredItem: {fileID: 11400000, guid: 718040d78e45ceb41ac427b3654f3187, type: 2}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+  - objectiveId: speak
+    objectiveType: 4
+    summary: Present the sample to Varda
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: sw_varda
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+  startItems:
+  - item: {fileID: 11400000, guid: 718040d78e45ceb41ac427b3654f3187, type: 2}
+    quantity: 1
+  rewards:
+    experience: 600
+    moneyCopper: 35
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

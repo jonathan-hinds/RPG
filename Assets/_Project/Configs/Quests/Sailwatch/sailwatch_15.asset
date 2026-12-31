@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_15
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_15
+  displayName: Bread for Two Crews
+  questLevel: 12
+  minimumLevel: 11
+  offeredByNpcId: sw_varda
+  turnedInToNpcId: sw_bera
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 67987f5e8ed7206419549fee389f7d4f, type: 2}
+  offerText: The ration issue doubles beyond the horn posts. Find the oven on the
+    approach to Broken Barricade in the far west. Look for burnt loaves. Bera always
+    leaves one out for a hungry traveler.
+  progressText: "Find Bera\u2019s field oven west of Horn Sentries and speak to her."
+  completionText: "The cook at the Hollow fed two crews. The second unloaded here
+    after dark. I\u2019ve kept a little of every batch back for the drivers."
+  objectiveSummary: "Find Bera\u2019s field oven west of Horn Sentries and speak
+    to her."
+  objectives:
+  - objectiveId: speak
+    objectiveType: 4
+    summary: Find Bera at the west oven
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: sw_bera
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 850
+    moneyCopper: 55
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

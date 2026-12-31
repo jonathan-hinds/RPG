@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_09
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_09
+  displayName: Wages in Marrow
+  questLevel: 11
+  minimumLevel: 10
+  offeredByNpcId: sw_deka
+  turnedInToNpcId: sw_deka
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 0ce0619eb5ebb484c980e6c363d0226e, type: 2}
+  offerText: "Watch them feed. The ogres wait until the little hands have had their
+    fill. Clear the splitters between here and Bone Orchard, then look through the
+    portions and tell me what they\u2019re being paid."
+  progressText: Kill 5 Knuckle Trogs and inspect the marrow portions.
+  completionText: Marrow, still hot from the lightning. The ogres haul whole ribs
+    for the Trogs to split.
+  objectiveSummary: Kill 5 Knuckle Trogs and inspect the marrow portions.
+  objectives:
+  - objectiveId: knuckles
+    objectiveType: 2
+    summary: Knuckle Trogs
+    requiredCount: 5
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: d443d69ec9851d24ea2ec83eeb189be2, type: 2}
+    requiredCreatureId: 
+    requiredWorldObjectId: 
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+  - objectiveId: wages
+    objectiveType: 5
+    summary: Marrow portions searched
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_wages
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: f9ce9d1ac74e37685bafaa9eaa5b7c3a
+      label: "Splitter\u2019s share"
+      instanceId: f9ce9d1ac74e37685bafaa9eaa5b7c3a
+      position: {x: 2086, y: 73.00658, z: 1749}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 950
+    moneyCopper: 60
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

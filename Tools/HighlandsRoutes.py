@@ -51,9 +51,9 @@ class Route:
 
     def fight(self, enemy):
         level = self.level
-        assert level <= 11, "Highlands model only"
+        assert level <= 15, "Highlands model only"
         gap = enemy - level
-        zero = 5 if level <= 7 else 6 if level <= 9 else 7
+        zero = 5 if level <= 7 else 6 if level <= 9 else 7 if level <= 11 else 8
         scale = 1 + gap / zero if gap < 0 else min(1.2, 1 + .05 * gap)
         if level > 5 and enemy <= level - 5 - level // 10:
             scale = 0

@@ -90,6 +90,8 @@ namespace RPGClone.Characters
             if (Instance.terrain) Instance.PlaceBranches();
             foreach (var entry in OathfireTrainers())
                 Instance.PlaceTrainer(entry.job, entry.site, entry.person);
+            foreach (var entry in MMOHighlandPatrols.SailwatchTrainers())
+                Instance.PlaceTrainer(entry.job, entry.site, entry.person, "sw_", entry.facing);
             if (Instance.terrain) Instance.PlaceWeaponMerchant();
             foreach (var walker in MMOHighlandPatrols.Create())
                 Instance.patrols.Add(walker.Id, new Patrol { Walker = walker, Schedule = new MMOPatrolSchedule { id = walker.Id } });
@@ -207,6 +209,8 @@ namespace RPGClone.Characters
             PlaceBranch("Redwater", RedwaterBankerLocation, -90, RedwaterMailboxLocation, 90,
                 new MMOHighlandPatrols.Walker(39, "Vessa", "Banker", "", "hair_dark_brown",
                     "heatherwind_tunic", "heatherwind_handwraps", "reedbank_leggings", "reedbank_treads", null));
+            PlaceBranch("Sailwatch", TradePosition(terrain, MMOHighlandPatrols.Bank), 135,
+                MMOHighlandPatrols.Mail, 135, MMOHighlandPatrols.Clerk);
         }
 
         private void PlaceBranch(string town, Vector3 desk, float facing, Vector3 site, float postFacing,
@@ -284,14 +288,16 @@ namespace RPGClone.Characters
             visual.gameObject.SetActive(true);
         }
 
-        private void PlaceTrainer(Crafting.MMOProfession job, Vector3 position, MMOHighlandPatrols.Walker trainer)
+        private void PlaceTrainer(Crafting.MMOProfession job, Vector3 position, MMOHighlandPatrols.Walker trainer,
+            string townPrefix = "oathfire_", float? facing = null)
         {
             if (!terrain || !job) return;
             Transform visual = CreateVisual(trainer, position);
             PlaceTradeNpc(visual, terrain, position);
+            if (facing.HasValue) visual.rotation = Quaternion.Euler(0, facing.Value, 0);
             visual.gameObject.SetActive(false);
             visual.gameObject.AddComponent<Trainers.MMOClassTrainerNpc>()
-                .ConfigureProfession("oathfire_" + job.id, trainer.Name, job, alreadyGrounded: true);
+                .ConfigureProfession(townPrefix + job.id, trainer.Name, job, alreadyGrounded: true);
             visual.gameObject.SetActive(true);
         }
 

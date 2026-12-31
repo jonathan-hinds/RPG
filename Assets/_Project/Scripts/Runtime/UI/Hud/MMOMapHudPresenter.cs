@@ -43,6 +43,8 @@ namespace RPGClone.UI
         private RectTransform minimapMarkerLayer;
         private RectTransform minimapPlayerArrow;
         private Text minimapZoneText;
+        private Text minimapAreaText;
+        private RectTransform minimapPlaque;
         private RawImage minimapRawImage;
         private RectTransform largeMapRoot;
         private RectTransform largeMapImageRect;
@@ -195,6 +197,8 @@ namespace RPGClone.UI
             minimapMarkerLayer = null;
             minimapPlayerArrow = null;
             minimapZoneText = null;
+            minimapAreaText = null;
+            minimapPlaque = null;
             minimapRawImage = null;
             largeMapRoot = null;
             largeMapImageRect = null;
@@ -408,15 +412,17 @@ namespace RPGClone.UI
 
             minimapButtons = new[] { (RectTransform)zoomIn.transform, (RectTransform)zoomOut.transform, (RectTransform)mapButton.transform };
             minimapZoneText = MMOUiFactory.CreateText("Zone Name", minimapRoot, 12, FontStyle.Bold, TextAnchor.MiddleCenter);
-            minimapZoneText.rectTransform.anchorMin = new Vector2(0.5f, 1f);
-            minimapZoneText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-            minimapZoneText.rectTransform.pivot = new Vector2(0.5f, 1f);
-            minimapZoneText.rectTransform.anchoredPosition = new Vector2(-20f, -MinimapDiameter - 10f);
-            minimapZoneText.rectTransform.sizeDelta = new Vector2(190f, 22f);
+            minimapAreaText = MMOUiFactory.CreateText("Area Name", minimapRoot, 12, FontStyle.Bold, TextAnchor.MiddleCenter);
+            minimapAreaText.resizeTextForBestFit = true;
+            minimapAreaText.resizeTextMinSize = 10;
+            minimapAreaText.resizeTextMaxSize = 12;
+            Vector2 top = new(0.5f, 1f);
+            MMOHudStyle.Place(minimapZoneText.transform, top, -20, -MinimapDiameter - 10, 190, 22);
+            MMOHudStyle.Place(minimapAreaText.transform, top, -20, -MinimapDiameter - 30, 190, 18);
             minimapZoneText.color = new Color(1f, 0.86f, 0.42f, 1f);
             if (MMOHudStyle.Enabled)
-                MMOHudStyle.Minimap(minimapRoot, minimapMask, minimapMarkerLayer, border,
-                    minimapZoneText, zoomIn, zoomOut, mapButton);
+                minimapPlaque = MMOHudStyle.Minimap(minimapRoot, minimapMask, minimapMarkerLayer, border,
+                    minimapZoneText, minimapAreaText, zoomIn, zoomOut, mapButton);
         }
 
         private void BuildLargeMap()
@@ -685,6 +691,17 @@ namespace RPGClone.UI
             if (minimapZoneText != null)
             {
                 minimapZoneText.text = zoneName;
+            }
+
+            if (minimapAreaText != null)
+            {
+                string area = zone != null ? zoneService.CurrentAreaName : string.Empty;
+                if (minimapAreaText.text != area)
+                {
+                    minimapAreaText.text = area;
+                    if (minimapPlaque != null)
+                        MMOHudStyle.LayoutMinimapPlaque(minimapPlaque, minimapZoneText, area.Length > 0);
+                }
             }
 
             if (largeMapZoneText != null)

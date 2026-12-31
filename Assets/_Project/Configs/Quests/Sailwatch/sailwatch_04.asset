@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7c6418b419fe042ac03a47abbb3689, type: 3}
+  m_Name: sailwatch_04
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Quests.MMOQuestDefinition
+  questId: sailwatch_04
+  displayName: An Empty Sacking
+  questLevel: 10
+  minimumLevel: 10
+  offeredByNpcId: sw_varda
+  turnedInToNpcId: sw_pella
+  prerequisiteQuests:
+  - {fileID: 11400000, guid: 3d2430e49ff876845be557be5df6caad, type: 2}
+  offerText: Mava found scales caught in the canvas. Now our mill hands are losing
+    whole seams. East of the market, look at the sack below the first sail. Follow
+    the bend uphill until you reach Pella at the second.
+  progressText: Examine the torn sacking at Sail 1. Find Pella at Sail 2.
+  completionText: A full sack with its stitching gone. What kind of thief leaves
+    the grain?
+  objectiveSummary: Examine the torn sacking at Sail 1. Find Pella at Sail 2.
+  objectives:
+  - objectiveId: sack
+    objectiveType: 5
+    summary: Torn sack examined
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_sack
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: 7f27d57fc6f2bc6e755189ef3b158830
+      label: Split sacking
+      instanceId: 7f27d57fc6f2bc6e755189ef3b158830
+      position: {x: 2167, y: 107.855705, z: 2253}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+  startItems: []
+  rewards:
+    experience: 650
+    moneyCopper: 40
+    guaranteedItems: []
+    choiceItems: []
+    mageReplaces: {fileID: 0}
+    mageReward: {fileID: 0}

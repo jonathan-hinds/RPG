@@ -338,6 +338,13 @@ namespace RPGClone.Loot
             MMOPersonalLootItemState entry = personal.items[index];
             MMOItemDefinition item = MMOItemCatalog.FindLoadedById(entry.itemId);
             if (item == null || entry.quantity <= 0) return false;
+            if (item.ItemType == MMOItemType.Quest && TryGetComponent(out MMOEnemyController enemy)
+                && enemy.Definition && enemy.Definition.LootTable
+                && !enemy.Definition.LootTable.CanClaimQuestDrop(item, actor.GetComponent<MMOQuestLog>(), enemy.Definition.Level))
+            {
+                failure = "You no longer need that quest item.";
+                return false;
+            }
             int remaining = TransferLoot(inventory, item, entry.quantity);
             if (remaining == entry.quantity)
             {

@@ -27,6 +27,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 030b871cc5c78b54f8f523563bddf575, type: 2}
   - {fileID: 11400000, guid: 9dd46040100018846b29922486096904, type: 2}
   - {fileID: 11400000, guid: c9452862ce0b0ef45b6597fe3dd0fcba, type: 2}
+  - {fileID: 11400000, guid: 817910bbb56446c4a90f6edeb89d8c05, type: 2}
+  - {fileID: 11400000, guid: 5599637eca3e8b045925727dc34f5f52, type: 2}
   sceneNamePrefixes:
   - Orjin
   bodyType: 1
