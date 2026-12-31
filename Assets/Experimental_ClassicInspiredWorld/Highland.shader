@@ -16,6 +16,8 @@ Shader "Classic Study/Highland strata"
         _CampStrength ("Picket soil strength", Range(0,1)) = 0
         [NoScaleOffset] _CourtMap ("Oathfire ground", 2D) = "black" {}
         _CourtArea ("Court origin XZ, inverse size and strength", Vector) = (0,0,0,0)
+        [NoScaleOffset] _CrossroadsMap ("Redwater ground", 2D) = "black" {}
+        _CrossroadsArea ("Redwater origin XZ, inverse size and strength", Vector) = (0,0,0,0)
         [HideInInspector] _Control ("Terrain Control Map", 2D) = "black" {}
         [HideInInspector] _TerrainHolesTexture ("Holes Map (RGB)", 2D) = "white" {}
         _FlatTint ("Flat Texture Tint", Color) = (1, 1, 1, 1)
@@ -125,6 +127,7 @@ Shader "Classic Study/Highland strata"
             TEXTURE2D(_CampCells);
             TEXTURE2D(_CampSoil);
             TEXTURE2D(_CourtMap);
+            TEXTURE2D(_CrossroadsMap);
             TEXTURE2D(_Control);
             SAMPLER(sampler_Control);
 
@@ -148,6 +151,7 @@ Shader "Classic Study/Highland strata"
                 float4 _KilnArea;
                 float _CampStrength;
                 float4 _CourtArea;
+                float4 _CrossroadsArea;
                 float _FlatTilingSize;
                 float _FlatVariationTilingSize;
                 float _FlatVariationBlendStrength;
@@ -402,6 +406,24 @@ Shader "Classic Study/Highland strata"
                     half3 surface = lerp(lane, paving, smoothstep(.02, .29, marks.b));
                     surface *= 1 - marks.r * half3(.94,.97,.90);
                     albedo = lerp(albedo, surface * macroVariation, marks.a * _CourtArea.w);
+                }
+
+                float2 rwUV = (input.positionWS.xz - _CrossroadsArea.xy) * _CrossroadsArea.z;
+                float2 rwDx = ddx(rwUV), rwDy = ddy(rwUV);
+                UNITY_BRANCH
+                if (_CrossroadsArea.w > 0 && all(abs(rwUV - 0.5) < 0.5))
+                {
+                    // Contact, tread, broken flagstone relief and local coverage.
+                    half4 marks = SAMPLE_TEXTURE2D_GRAD(_CrossroadsMap, sampler_WearMap, rwUV, rwDx, rwDy);
+                    // Carry the Highlands soil and its world-space feature sizes through
+                    // the settlement. Reserve the pale stone for the public thresholds.
+                    half3 verge = lerp(soil, meadow * half3(.84,.88,.72), .27 + .22 * flatVariationMask);
+                    half3 lane = lerp(verge, pathColor * half3(.68,.64,.57), marks.g);
+                    half3 stone = lerp(dot(pathColor, half3(.33,.54,.13)) * half3(1.02,.79,.64), steepColor, .32);
+                    half3 flags = stone * (.164 + marks.b * 1.06);
+                    half3 surface = lerp(lane, flags, .88 * smoothstep(.055, .29, marks.b));
+                    surface *= 1 - marks.r * half3(.96,.96,.89);
+                    albedo = lerp(albedo, surface * macroVariation, marks.a * (1 - steepBlend) * _CrossroadsArea.w);
                 }
 
                 // Four metre cells address a 4 x 4 atlas of 80 m squares.

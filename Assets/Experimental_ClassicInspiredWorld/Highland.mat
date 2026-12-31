@@ -39,6 +39,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: 4e097eb6a535b044683550c4221a39c6, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _CrossroadsMap:
+        m_Texture: {fileID: 2800000, guid: e9a55a1b7ccac5f41aa87d7e6883f9fe, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _FlatTex:
         m_Texture: {fileID: 2800000, guid: 8b94c642fbf63304c955b641f7791691, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -93,6 +97,7 @@ Material:
     - _TriplanarBlendSharpness: 4
     m_Colors:
     - _CourtArea: {r: 2008, g: 388, b: 0.0078125, a: 1}
+    - _CrossroadsArea: {r: 964, g: 1024, b: 0.0052083335, a: 1}
     - _FlatTint: {r: 1, g: 1, b: 1, a: 1}
     - _FlatVariationTint: {r: 1, g: 1, b: 1, a: 1}
     - _KilnArea: {r: 330, g: 1220, b: 0.00390625, a: 1}

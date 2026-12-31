@@ -30,6 +30,26 @@ public static partial class Atlas {
                 MeasureCourt(house.GetComponentsInChildren<MeshFilter>(),log,true);
             }
         }
+        WithScaleCamera(path,log,Frame=>{
+            Frame("Approach",2063,470,-20,1);
+            Frame("Entry",2057,475,-8,4,5);
+            Frame("Deck",2056,486,164,13,3.8f,Gallery);
+            Frame("Dispatch",2078,455,84,3,7);
+            Frame("Rails",2059,465,-28,10,5);
+            Frame("Eaves",2067,464,-35,-5,8);
+            Frame("Trade",2056,454,-65,8);
+            Frame("Drapers",2053,456,-66,6,5);
+            Frame("Council",2093,463,99,6,5);
+            Frame("Bell",2078,498,90,5,6);
+            Frame("Belfry",2085,496,67,1,5);
+            Frame("Loom",2047,460,-73,-1,4);
+            Frame("Roster",2096,461,98,2,3.5f);
+            Frame("Bolts",2053,458,-38,18,3.5f);
+        });
+    }
+
+    delegate void ScaleView(string label,float x,float z,float yaw,float pitch=18,float orbit=8.5f,float rise=0);
+    static void WithScaleCamera(string path,TextWriter log,Action<ScaleView> views){
         ground=All<Terrain>().Single().terrainData;
         var cam=All<Camera>().Single(c=>c.name=="Main Camera");
         var g=EditorUtility.CreateGameObjectWithHideFlags("Scale camera",HideFlags.HideAndDontSave,typeof(Camera));
@@ -42,7 +62,7 @@ public static partial class Atlas {
             var player=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Player/PlayerCapsule.prefab");
             var archetype=AssetDatabase.LoadAssetAtPath<MMOCharacterArchetypeDefinition>("Assets/_Project/Configs/Archetypes/Orc_Warrior.asset");
             var catalog=AssetDatabase.LoadAssetAtPath<MMOCharacterAppearanceCatalog>("Assets/Resources/RPGClone/Character_Appearance_Catalog.asset");
-            void Frame(string label,float x,float z,float yaw,float pitch=18,float orbit=8.5f,float rise=0){
+            void Frame(string label,float x,float z,float yaw,float pitch,float orbit,float rise){
                 var p=Ground(x,z)+Vector3.up*rise;
                 marker.transform.SetPositionAndRotation(p,Quaternion.Euler(0,yaw,0));
                 // Give each view its own skinned renderer to avoid reusing matrices
@@ -65,20 +85,7 @@ public static partial class Atlas {
                 log.WriteLine($"{label} {p} yaw {yaw} pitch {pitch} orbit {orbit}");
             }
 
-            Frame("Approach",2063,470,-20,1);
-            Frame("Entry",2057,475,-8,4,5);
-            Frame("Deck",2056,486,164,13,3.8f,Gallery);
-            Frame("Dispatch",2078,455,84,3,7);
-            Frame("Rails",2059,465,-28,10,5);
-            Frame("Eaves",2067,464,-35,-5,8);
-            Frame("Trade",2056,454,-65,8);
-            Frame("Drapers",2053,456,-66,6,5);
-            Frame("Council",2093,463,99,6,5);
-            Frame("Bell",2078,498,90,5,6);
-            Frame("Belfry",2085,496,67,1,5);
-            Frame("Loom",2047,460,-73,-1,4);
-            Frame("Roster",2096,461,98,2,3.5f);
-            Frame("Bolts",2053,458,-38,18,3.5f);
+            views(Frame);
         }finally{ShaderUtil.allowAsyncCompilation=asyncShaders;Object.DestroyImmediate(marker);Object.DestroyImmediate(g);}
     }
     // Triangle UV derivatives in world metres. Include material tiling, imported
