@@ -47,9 +47,18 @@ public static partial class Atlas {
 
     [MenuItem(Menu+"Oathfire/Refresh market materials")]
     static void MarketMaterials(){
-        CourtTint("Madder",new Color(.48f,.147f,.082f));
-        CourtTint("Linen",new Color(.76f,.73f,.67f));
-        CourtTint("Woad",new Color(.108f,.28f,.36f));
+        const string path=CourtArt+"Canvas.png";
+        var imp=(TextureImporter)AssetImporter.GetAtPath(path);
+        if(!imp)throw new FileNotFoundException(path);
+        if(imp.maxTextureSize!=1024 || imp.wrapMode!=TextureWrapMode.Mirror || !imp.mipmapEnabled){
+            imp.maxTextureSize=1024;
+            imp.wrapMode=TextureWrapMode.Mirror;
+            imp.mipmapEnabled=true;
+            imp.textureCompression=TextureImporterCompression.CompressedHQ;
+            imp.SaveAndReimport();
+        }
+        CourtDyes(false);
+        CourtDyes(true);
         CourtTint("Glass",Color.white,true);
     }
 
@@ -108,7 +117,14 @@ public static partial class Atlas {
         AssetDatabase.SaveAssetIfDirty(ground);
     }
 
-    static Material CourtTint(string name, Color tint, bool glow=false){
+    static void CourtDyes(bool canopy){
+        CourtTint("Madder",new Color(.48f,.147f,.082f),canopy:canopy);
+        CourtTint("Linen",new Color(.76f,.73f,.67f),canopy:canopy);
+        CourtTint("Woad",new Color(.108f,.28f,.36f),canopy:canopy);
+    }
+
+    static Material CourtTint(string name, Color tint, bool glow=false,bool canopy=false){
+        if(canopy)name="Awning "+name;
         const string source="Assets/_Project/Art/Oathfire/Oathfire.mat";
         string path=CourtArt+name+".mat";
         var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -116,7 +132,12 @@ public static partial class Atlas {
             mat=new Material(AssetDatabase.LoadAssetAtPath<Material>(source)){name=name};
             AssetDatabase.CreateAsset(mat,path);
         }
+        if(!glow && !canopy){
+            mat.mainTexture=AssetDatabase.LoadAssetAtPath<Texture2D>(CourtArt+"Canvas.png");
+            mat.SetFloat("_Smoothness",.02f);
+        }
         mat.SetColor("_BaseColor",tint);
+        mat.SetColor("_Color",tint);
         if(glow){
             mat.globalIlluminationFlags=MaterialGlobalIlluminationFlags.BakedEmissive;
             mat.SetTexture("_EmissionMap",mat.GetTexture("_BaseMap"));
@@ -126,6 +147,79 @@ public static partial class Atlas {
         EditorUtility.SetDirty(mat);
         AssetDatabase.SaveAssetIfDirty(mat);
         return mat;
+    }
+
+    static void DressKit(GameObject kit,bool blue){
+        // Read the FBX slots, since existing instances can still carry a
+        // serialized array from an older version of the same model.
+        var r=kit.GetComponentsInChildren<MeshRenderer>().Single();
+        var source=PrefabUtility.GetCorrespondingObjectFromSource(r);
+        bool canopy=AssetDatabase.GetAssetPath(source)==CourtArt+"DrapersRoof.fbx";
+        Material Resolve(Material slot){
+            string path=slot.name switch {
+                "Oak"=>"Assets/House/Wood.mat",
+                "Quarry"=>Folder+"Cinderhook/Quarry.mat",
+                "Oathfire"=>"Assets/_Project/Art/Oathfire/Oathfire.mat",
+                "Glass"=>CourtArt+"Glass.mat",
+                "Linen" or "Woad" or "Madder"=>CourtArt+(canopy?"Awning ":"")+
+                    (blue&&slot.name=="Madder"?"Woad":slot.name)+".mat",
+                _=>throw new InvalidDataException("Unexpected market material "+slot.name)
+            };
+            var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+            return mat?mat:throw new FileNotFoundException(path);
+        }
+        r.sharedMaterials=source.sharedMaterials.Select(Resolve).ToArray();
+        PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+    }
+
+    [MenuItem(Menu+"Oathfire/Refresh canopy fabric")]
+    static void RefreshCanopyFabric(){
+        CheckScene();
+        var scene=SceneManager.GetActiveScene();
+        if(scene.isDirty)throw new InvalidOperationException("Save local edits before refreshing the awnings.");
+        var market=GameObject.Find(CourtRoot+"/"+CourtGroup).transform;
+        CourtDyes(true);
+        foreach(string name in new[]{"Dispatch shelter","Drapers' court"}){
+            var roof=market.Find(name).gameObject;
+            if(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(roof)!=CourtArt+"DrapersRoof.fbx")
+                throw new InvalidDataException(name);
+            DressKit(roof,name=="Dispatch shelter");
+        }
+        EditorSceneManager.MarkSceneDirty(scene);
+        if(!EditorSceneManager.SaveScene(scene))throw new IOException(scene.path);
+    }
+
+    [MenuItem(Menu+"Oathfire/Refresh built surfaces")]
+    static void RefreshBuiltSurfaces(){
+        CheckScene();
+        var scene=SceneManager.GetActiveScene();
+        if(scene.isDirty)throw new InvalidOperationException("Save or discard local edits first.");
+        var market=GameObject.Find(CourtRoot+"/"+CourtGroup).transform;
+        var bell=GameObject.Find("Oathfire graveyard/Passing bell").GetComponent<MeshRenderer>();
+        MarketMaterials();
+        var preview=EditorSceneManager.NewPreviewScene();
+        try{
+            var root=new GameObject("Bell finish");
+            SceneManager.MoveGameObjectToScene(root,preview);
+            // Only update the two renderer bindings on the existing prefab.
+            // Regenerating its hierarchy would reassign repeated collider IDs.
+            GateMason.Build(root.transform);
+            using(var edit=new PrefabUtility.EditPrefabContentsScope(NorthWatch)){
+                foreach(var r in root.GetComponentsInChildren<MeshRenderer>()){
+                    var saved=edit.prefabContentsRoot.transform.Find(r.name).GetComponent<MeshRenderer>();
+                    saved.sharedMaterials=r.sharedMaterials;
+                }
+            }
+            GateMason.BuildBell(root.transform);
+            bell.sharedMaterials=root.transform.Find("Passing bell").GetComponent<MeshRenderer>().sharedMaterials;
+        }finally{EditorSceneManager.ClosePreviewScene(preview);}
+        foreach(Transform t in market){
+            string asset=PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject);
+            if(asset!=null && asset.StartsWith(CourtArt) && asset.EndsWith(".fbx"))
+                DressKit(t.gameObject,t.name=="Dispatch shelter");
+        }
+        EditorSceneManager.MarkSceneDirty(scene);
+        if(!EditorSceneManager.SaveScene(scene))throw new IOException(scene.path);
     }
 
     [MenuItem(Menu+"Oathfire/Build market and banks once")]
@@ -140,13 +234,7 @@ public static partial class Atlas {
         var market=GameObject.Find("10 Watch roofs/Market").transform;
         var crate=market.Cast<Transform>().Single(a=>Vector3.Distance(a.position,new Vector3(2054,49.33f,459))<.1f);
         ImportCourt();
-        var wood=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Oathfire/Oathfire.mat");
         MarketMaterials();
-        Material Tint(string name)=>AssetDatabase.LoadAssetAtPath<Material>(CourtArt+name+".mat");
-        var linen=Tint("Linen");
-        var madder=Tint("Madder");
-        var woad=Tint("Woad");
-        var glass=Tint("Glass");
         var group=new GameObject(CourtGroup).transform;
         group.SetParent(town,false);
         Transform PlaceKit(string key,string name,Vector3 p,float yaw=0,float scale=1,bool blue=false){
@@ -156,13 +244,7 @@ public static partial class Atlas {
             var t=g.transform;
             t.SetPositionAndRotation(p,Quaternion.Euler(0,yaw,0));
             t.localScale=Vector3.one*scale;
-            foreach(var r in g.GetComponentsInChildren<MeshRenderer>()){
-                r.sharedMaterials=r.sharedMaterials.Select(m=>m.name switch {
-                    "Linen"=>linen,"Madder"=>blue?woad:madder,"Woad"=>woad,"Glass"=>glass,"Oathfire"=>wood,
-                    _=>throw new InvalidDataException("Unexpected market material "+m.name)
-                }).ToArray();
-                PrefabUtility.RecordPrefabInstancePropertyModifications(r);
-            }
+            DressKit(g,blue);
             Record(g);
             return t;
         }
@@ -252,7 +334,6 @@ public static partial class Atlas {
     }
     static void FinishCourt(Transform town, Transform group, Terrain terrain){
         var market=GameObject.Find("10 Watch roofs/Market").transform;
-        var wood=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Oathfire/Oathfire.mat");
         // Replace only the three loose internal hurdles. The repair line and
         // both watch platforms keep their existing approaches and defences.
         foreach(var hurdle in market.Cast<Transform>().Where(t=>t.name.Contains("Barbed") && Abs(t.position.z-469)<2 && Abs(t.position.x-2070)<22)){
@@ -260,8 +341,7 @@ public static partial class Atlas {
             var rail=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(CourtArt+"HitchRail.fbx"),group);
             rail.name="Delivery rail";
             rail.transform.SetPositionAndRotation(Ground(p.x,p.z),Quaternion.Euler(0,hurdle.eulerAngles.y,0));
-            rail.GetComponentInChildren<MeshRenderer>().sharedMaterial=wood;
-            PrefabUtility.RecordPrefabInstancePropertyModifications(rail.GetComponentInChildren<MeshRenderer>());
+            DressKit(rail,false);
             var box=rail.AddComponent<BoxCollider>();
             box.center=new Vector3(0,.7f,0);box.size=new Vector3(5.3f,1.48f,.62f);
             Record(rail);
@@ -330,4 +410,3 @@ public static partial class Atlas {
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
     }
 }}
-
