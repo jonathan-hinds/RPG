@@ -1,6 +1,6 @@
 # Oathfire Alchemy
 
-Velra teaches Alchemy for 10 copper on the west side of the Oathfire Trade District (X 2042, Z 456). Alchemy takes one of two primary profession slots. Herbalism pairs well with it. Any character can use a finished brew.
+Velra teaches Alchemy for 10 copper beside Oathfire’s well (X 2052.6, Z 436.8). Alchemy takes one of two primary profession slots. Herbalism pairs well with it. Any character can use a finished brew.
 
 Open the spellbook and click Alchemy. The first two recipes come with training. Each craft takes three seconds while standing still out of combat. Return to Velra for additional recipes. The number in the skill column is also the copper cost of each additional lesson.
 

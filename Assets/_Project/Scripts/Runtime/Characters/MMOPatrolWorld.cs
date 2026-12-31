@@ -32,6 +32,25 @@ namespace RPGClone.Characters
         private readonly Dictionary<byte, Patrol> patrols = new();
         private Terrain terrain;
         private GameObject prefab;
+
+        [System.Serializable]
+        public struct Resident
+        {
+            public byte id;
+            public Transform visual;
+        }
+
+        // The placed bodies are the same actors used by the realm. Keep moving
+        // residents hidden until Present receives the session clock and schedule.
+        [SerializeField] private Resident[] residents = System.Array.Empty<Resident>();
+        [SerializeField] private Transform oathfirePost;
+
+        private Transform Placed(byte id)
+        {
+            foreach (var resident in residents)
+                if (resident.id == id) return resident.visual;
+            return null;
+        }
         private bool connected;
         public int Count => patrols.Count;
         private readonly List<(string town, Transform banker, Transform mailbox)> branches = new();
@@ -52,68 +71,113 @@ namespace RPGClone.Characters
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (scene.name != "Experimental_ClassicInspiredWorld" || Instance != null) return;
-            var root = new GameObject("Highland patrols");
-            SceneManager.MoveGameObjectToScene(root, scene);
-            Instance = root.AddComponent<MMOPatrolWorld>();
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.TryGetComponent<MMOPatrolWorld>(out var placed))
+                {
+                    Instance = placed;
+                    break;
+                }
+            if (!Instance)
+            {
+                var host = new GameObject("Highland patrols");
+                SceneManager.MoveGameObjectToScene(host, scene);
+                Instance = host.AddComponent<MMOPatrolWorld>();
+            }
+            foreach (var resident in Instance.residents)
+                if (resident.visual) resident.visual.gameObject.SetActive(false);
             Instance.terrain = Terrain.activeTerrain;
-            root.AddComponent<Crafting.MMOGatheringWorld>();
+            Instance.gameObject.AddComponent<Crafting.MMOGatheringWorld>();
             if (Instance.terrain) Instance.PlaceBranches();
-            Instance.PlaceTrainer(Crafting.MMOProfession.Herbalism, OathfireHerbalistLocation,
-                new MMOHighlandPatrols.Walker(35, "Nema", "Herbalism Trainer", "", "hair_chestnut",
-                    "reedbank_jerkin", "heatherwind_handwraps", "heatherwind_breeches", "reedbank_treads", null));
-            Instance.PlaceTrainer(Crafting.MMOProfession.Enchanting, OathfireEnchanterLocation,
-                new MMOHighlandPatrols.Walker(37, "Ilyra", "Enchanting Trainer", "", "hair_chestnut",
-                    "heatherwind_tunic", "heatherwind_handwraps", "heatherwind_breeches", "reedbank_treads", null));
-            Instance.PlaceTrainer(Crafting.MMOProfession.Alchemy, OathfireAlchemistLocation,
-                new MMOHighlandPatrols.Walker(36, "Velra", "Alchemy Trainer", "", "hair_black",
-                    "heatherwind_tunic", "heatherwind_handwraps", "reedbank_leggings", "reedbank_treads", null));
-            Instance.PlaceTrainer(Crafting.MMOProfession.Cooking, OathfireCookLocation,
-                new MMOHighlandPatrols.Walker(33, "Morga", "Cooking Trainer", "", "hair_copper",
-                    "heatherwind_tunic", "threadbare_cloth_gloves", "reedbank_leggings", "reedbank_treads", null));
-            Instance.PlaceTrainer(Crafting.MMOProfession.Skinning, OathfireSkinnerLocation,
-                new MMOHighlandPatrols.Walker(34, "Kavra", "Skinning Trainer", "", "hair_dark_brown",
-                    "wolfpelt_vest", "wolfpelt_grips", "duskhide_leggings", "duskhide_treads", null));
-            Instance.PlaceTrainer(Crafting.MMOProfession.Tailoring, OathfireTailorLocation,
-                new MMOHighlandPatrols.Walker(40, "Sella", "Tailoring Trainer", "", "hair_black",
-                    "sweetfern_tunic", "darning_gloves", "quarry_breeches", "hearthstep_shoes", null));
-            Instance.PlaceTrainer(Crafting.MMOProfession.Leatherworking, OathfireLeatherworkerLocation,
-                new MMOHighlandPatrols.Walker(41, "Tavra", "Leatherworking Trainer", "", "hair_copper",
-                    "raincaller_mantlecoat", "stormdrum_grips", "red_mesa_leggings", "cloudstep_boots", null));
+            foreach (var entry in OathfireTrainers())
+                Instance.PlaceTrainer(entry.job, entry.site, entry.person);
             if (Instance.terrain) Instance.PlaceWeaponMerchant();
             foreach (var walker in MMOHighlandPatrols.Create())
                 Instance.patrols.Add(walker.Id, new Patrol { Walker = walker, Schedule = new MMOPatrolSchedule { id = walker.Id } });
         }
 
-        public static readonly Vector3 OathfireBankerLocation = new(2078, 0, 466);
-        public static readonly Vector3 OathfireHerbalistLocation = new(2042, 0, 452);
-        public static readonly Vector3 OathfireEnchanterLocation = new(2054, 0, 455);
-        public static readonly Vector3 OathfireAlchemistLocation = new(2042, 0, 456);
-        public static readonly Vector3 OathfireCookLocation = new(2055, 0, 450);
-        public static readonly Vector3 OathfireTailorLocation = new(2046, 0, 458);
-        public static readonly Vector3 OathfireSkinnerLocation = new(2046, 0, 450);
-        public static readonly Vector3 OathfireLeatherworkerLocation = new(2052, 0, 452);
+        public static IEnumerable<(Crafting.MMOProfession job, Vector3 site, MMOHighlandPatrols.Walker person)> OathfireTrainers()
+        {
+            yield return (Crafting.MMOProfession.Herbalism, OathfireHerbalistLocation,
+                new MMOHighlandPatrols.Walker(35, "Nema", "Herbalism Trainer", "", "hair_chestnut",
+                    "reedbank_jerkin", "heatherwind_handwraps", "heatherwind_breeches", "reedbank_treads", null));
+            yield return (Crafting.MMOProfession.Enchanting, OathfireEnchanterLocation,
+                new MMOHighlandPatrols.Walker(37, "Ilyra", "Enchanting Trainer", "", "hair_chestnut",
+                    "heatherwind_tunic", "heatherwind_handwraps", "heatherwind_breeches", "reedbank_treads", null));
+            yield return (Crafting.MMOProfession.Alchemy, OathfireAlchemistLocation,
+                new MMOHighlandPatrols.Walker(36, "Velra", "Alchemy Trainer", "", "hair_black",
+                    "heatherwind_tunic", "heatherwind_handwraps", "reedbank_leggings", "reedbank_treads", null));
+            yield return (Crafting.MMOProfession.Cooking, OathfireCookLocation,
+                new MMOHighlandPatrols.Walker(33, "Morga", "Cooking Trainer", "", "hair_copper",
+                    "heatherwind_tunic", "threadbare_cloth_gloves", "reedbank_leggings", "reedbank_treads", null));
+            yield return (Crafting.MMOProfession.Skinning, OathfireSkinnerLocation,
+                new MMOHighlandPatrols.Walker(34, "Kavra", "Skinning Trainer", "", "hair_dark_brown",
+                    "wolfpelt_vest", "wolfpelt_grips", "duskhide_leggings", "duskhide_treads", null));
+            yield return (Crafting.MMOProfession.Tailoring, OathfireTailorLocation,
+                new MMOHighlandPatrols.Walker(40, "Sella", "Tailoring Trainer", "", "hair_black",
+                    "sweetfern_tunic", "darning_gloves", "quarry_breeches", "hearthstep_shoes", null));
+            yield return (Crafting.MMOProfession.Leatherworking, OathfireLeatherworkerLocation,
+                new MMOHighlandPatrols.Walker(41, "Tavra", "Leatherworking Trainer", "", "hair_copper",
+                    "raincaller_mantlecoat", "stormdrum_grips", "red_mesa_leggings", "cloudstep_boots", null));
+        }
 
-        // Around the existing western timber canopy, clear of the east road.
-        public static readonly Vector3 TradeCourt = new(2049, 0, 455);
+        public static MMOHighlandPatrols.Walker OathfireBanker() =>
+            new MMOHighlandPatrols.Walker(38, "Branna", "Banker", "", "hair_copper",
+                    "reedbank_jerkin", "threadbare_cloth_gloves", "heatherwind_breeches", "reedbank_treads", null);
+
+        public static MMOHighlandPatrols.Walker OathfireWeapons() =>
+            new MMOHighlandPatrols.Walker(42, "Runa Ironhand", "Weapons Merchant", "", "hair_dark_brown",
+                "wolfpelt_vest", "stormdrum_grips", "red_mesa_leggings", "duskhide_treads", null);
+
+        public static readonly Vector3 OathfireBankerLocation = new(2078, 0, 466);
+        // Face customers approaching each workplace. Only the tailor and smith
+        // stand on built floors, so they retain the height of the shop interior.
+        public static readonly Vector3 OathfireHerbalistLocation = new(2046.6f, 0, 466);
+        public static readonly Vector3 OathfireEnchanterLocation = new(2067.5f, 0, 423.8f);
+        public static readonly Vector3 OathfireAlchemistLocation = new(2052.6f, 0, 436.8f);
+        public static readonly Vector3 OathfireCookLocation = new(2061, 0, 451.7f);
+        public static readonly Vector3 OathfireTailorLocation = new(2053.5f, 0, 457.7f);
+        public static readonly Vector3 OathfireSkinnerLocation = new(2082.3f, 0, 457.6f);
+        public static readonly Vector3 OathfireLeatherworkerLocation = new(2048.3f, 0, 453.2f);
+
         public static Vector3 VendorSite(string id) => id switch
         {
-            "quartermaster_grakka" => new(2050, 0, 450),
-            "oathfire_weapon_merchant" => new(2054, 0, 459),
-            "blacksmith_durgan" => new(2050, 0, 460),
-            "tailor_velara" => new(2042, 0, 460),
-            "huntsman_roka" => new(2046, 0, 462),
+            "quartermaster_grakka" => new(2078, 0, 457),
+            "oathfire_weapon_merchant" => new(2094, 0, 443),
+            "blacksmith_durgan" => new(2099.1f, 50.24f, 435.25f),
+            "tailor_velara" => new(2034.15f, 50.07f, 459.6f),
+            "huntsman_roka" => new(2046, 0, 448),
             _ => default
         };
 
-        // Anchor the capsule and selection ring directly to the terrain.
-        // Physics bounds can still describe the old site until the next sync.
+        private static float TradeFacing(Vector3 site)
+        {
+            if (site == OathfireHerbalistLocation) return 150;
+            if (site == OathfireEnchanterLocation) return 62;
+            if (site == OathfireAlchemistLocation) return 52;
+            if (site == OathfireCookLocation) return 47;
+            if (site == OathfireTailorLocation) return 207;
+            if (site == OathfireSkinnerLocation) return 196;
+            if (site == OathfireLeatherworkerLocation) return 54;
+            if (site == VendorSite("quartermaster_grakka")) return 263;
+            if (site == VendorSite("oathfire_weapon_merchant")) return 320;
+            if (site == VendorSite("blacksmith_durgan")) return 330;
+            if (site == VendorSite("tailor_velara")) return 125;
+            if (site == VendorSite("huntsman_roka")) return 69;
+            return -100;
+        }
+
+        public static Vector3 TradePosition(Terrain ground, Vector3 site)
+        {
+            if (site.y == 0) site.y = ground.SampleHeight(site) + ground.transform.position.y;
+            else if (Physics.Raycast(site + Vector3.up * .4f, Vector3.down, out var floor, .6f,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && floor.normal.y > .95f)
+                site.y = floor.point.y;
+            return site;
+        }
+
         public static void PlaceTradeNpc(Transform npc, Terrain ground, Vector3 site)
         {
-            site.y = ground.SampleHeight(site) + ground.transform.position.y;
-            Vector3 toward = TradeCourt - site;
-            toward.y = 0;
-            npc.SetPositionAndRotation(site, Quaternion.LookRotation(toward));
-
+            npc.SetPositionAndRotation(TradePosition(ground, site), Quaternion.Euler(0, TradeFacing(site), 0));
             AlignBoots(npc);
         }
 
@@ -139,8 +203,7 @@ namespace RPGClone.Characters
             Vector3 point = OathfireBankerLocation;
             point.y = terrain.SampleHeight(point) + terrain.transform.position.y;
             PlaceBranch("Oathfire", point, -100, OathfireMailboxLocation, -100,
-                new MMOHighlandPatrols.Walker(38, "Branna", "Banker", "", "hair_copper",
-                    "reedbank_jerkin", "threadbare_cloth_gloves", "heatherwind_breeches", "reedbank_treads", null));
+                OathfireBanker());
             PlaceBranch("Redwater", RedwaterBankerLocation, -90, RedwaterMailboxLocation, 90,
                 new MMOHighlandPatrols.Walker(39, "Vessa", "Banker", "", "hair_dark_brown",
                     "heatherwind_tunic", "heatherwind_handwraps", "reedbank_leggings", "reedbank_treads", null));
@@ -154,8 +217,9 @@ namespace RPGClone.Characters
             banker.rotation = Quaternion.Euler(0, facing, 0);
             AlignBoots(banker);
             site.y = terrain.SampleHeight(site) + terrain.transform.position.y;
-            var mailbox = Instantiate(Resources.Load<GameObject>("RPGClone/Cinderpost"),
-                site, Quaternion.Euler(0, postFacing, 0), transform).transform;
+            var mailbox = town == "Oathfire" && oathfirePost ? oathfirePost :
+                Instantiate(Resources.Load<GameObject>("RPGClone/Cinderpost"), transform).transform;
+            mailbox.SetPositionAndRotation(site, Quaternion.Euler(0, postFacing, 0));
             mailbox.name = town + " Mailbox";
             branches.Add((town, banker, mailbox));
         }
@@ -212,8 +276,7 @@ namespace RPGClone.Characters
         private void PlaceWeaponMerchant()
         {
             const string id = "oathfire_weapon_merchant";
-            var smith = new MMOHighlandPatrols.Walker(42, "Runa Ironhand", "Weapons Merchant", "", "hair_dark_brown",
-                "wolfpelt_vest", "stormdrum_grips", "red_mesa_leggings", "duskhide_treads", null);
+            var smith = OathfireWeapons();
             var visual = CreateVisual(smith, VendorSite(id));
             visual.gameObject.SetActive(false);
             visual.gameObject.AddComponent<MMOVendorNpc>()
@@ -319,17 +382,27 @@ namespace RPGClone.Characters
 
         private Transform CreateVisual(MMOHighlandPatrols.Walker walker, Vector3 position)
         {
-            if (prefab == null) prefab = Resources.Load<GameObject>("RPGClone/HighlandWalker");
-            var go = Instantiate(prefab, position, Quaternion.identity, transform);
+            var body = Placed(walker.Id);
+            if (!body)
+            {
+                if (prefab == null) prefab = Resources.Load<GameObject>("RPGClone/HighlandWalker");
+                body = Instantiate(prefab, position, Quaternion.identity, transform).transform;
+            }
+            body.position = position;
+            ConfigureVisual(body.gameObject, walker, MMORealmContent.Current);
+            body.gameObject.SetActive(true);
+            return body;
+        }
+
+        public static void ConfigureVisual(GameObject go, MMOHighlandPatrols.Walker walker, MMORealmContent content)
+        {
             go.name = walker.Name;
             go.GetComponent<MMOStandardNpcIdentity>().Configure(null, walker.Name, walker.Title, MMONpcIdentityRole.Friendly, true);
             var visuals = go.GetComponent<MMONpcVisualAuthoring>();
-            var content = MMORealmContent.Current;
             visuals.Configure(visuals.AppearanceCatalog, "hair_" + (1 + walker.Id % 6), walker.HairColor,
                 "face_" + (1 + (walker.Id * 5) % 6), content.FindItem(walker.Chest)?.EquipmentVisual,
                 content.FindItem(walker.Hands)?.EquipmentVisual, content.FindItem(walker.Legs)?.EquipmentVisual,
                 content.FindItem(walker.Feet)?.EquipmentVisual);
-            return go.transform;
         }
 
         private void TryTalk(Transform player, Vector2 pointer)

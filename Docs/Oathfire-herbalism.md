@@ -1,6 +1,6 @@
 # Herbalism in the Razorcrag Highlands
 
-Train with **Nema** in the Oathfire Trade District (X 2042, Z 452). Apprentice Herbalism costs 10 copper and occupies one of the two primary profession slots. A character can have Skinning, Herbalism and Cooking together. The trainer grants **Track Herbs** with the profession.
+Train with **Nema** by the cart in the northwest yard (X 2046.6, Z 466). Apprentice Herbalism costs 10 copper and occupies one of the two primary profession slots. A character can have Skinning, Herbalism and Cooking together. The trainer grants **Track Herbs** with the profession.
 
 Click Track Herbs in the spellbook or drag the ability to the action bar. The active ability shows nearby available plants as gold circles on the minimap. Point at one for its name and required skill. Press the same ability again to turn tracking off. Like [Find Herbs](https://www.wowhead.com/classic/spell%3D8387/find-herbs), the ability is a toggle for a single resource category. The ability stays learned until you unlearn Herbalism. Its active state lasts for the current realm session. Only one type of resource can be tracked at once.
 

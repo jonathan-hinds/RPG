@@ -52,12 +52,16 @@ namespace RPGClone.Buffs
 
         private bool HasSpirit(int bit) => (TotemEffects & bit) != 0;
         private bool HasPlanted(int bit) => (TotemEffects & (bit << 4)) != 0;
-        private int TotemThorns => HasPlanted(4) ? 3 : HasSpirit(4) ? 5 : 0;
+        internal int TotemThorns => HasPlanted(4) ? 3 : HasSpirit(4) ? 5 : 0;
+        internal int TotemArmor => HasPlanted(1) ? 80 : HasSpirit(1) ? 40 : 0;
+        internal float TotemMovement => HasSpirit(8) ? .05f : 0f;
+        internal float TotemHaste => HasPlanted(8) ? .05f : 0f;
+
         private void ApplyTotemStats(ref int armor, ref float haste, ref float speed)
         {
-            armor += HasPlanted(1) ? 80 : HasSpirit(1) ? 40 : 0;
-            if (HasSpirit(8)) speed += .05f;
-            if (HasPlanted(8)) haste += .05f;
+            armor += TotemArmor;
+            speed += TotemMovement;
+            haste += TotemHaste;
             identity.SetTotemStats(HasPlanted(2) ? 5 : 0, HasPlanted(4) ? 5 : 0,
                 HasPlanted(1) ? 5 : 0, HasPlanted(2) || HasSpirit(2) ? 5 : 0);
         }

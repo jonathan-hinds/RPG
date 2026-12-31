@@ -4,6 +4,8 @@ Use the matching protocol 29 client for every account. A good route starts at th
 
 ## At Oathfire
 
+For the current scene, see [Oathfire workplaces and the west lookout](Oathfire-quest-hub.md#finding-people-in-edit-mode). The coordinates below describe the earlier playtest.
+
 **Trade District.** Five profession trainers previously stood along the same short stretch as Grakka. Four shops and five trainers now face the western timber canopy. The canopy is at X 2049, Z 455. Build 31 removes the district marker from the map and minimap. This uses the existing terrain, canopy and food rack. The mailbox and bank remain to the east. Class trainers and quest givers have not moved. The idea of grouping services by neighborhood follows [Blizzard's Stormwind city tour](https://news.blizzard.com/en-us/article/23149291/wow-classic-city-tour-stormwind).
 
 | NPC | Service | X | Z |

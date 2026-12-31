@@ -5,10 +5,13 @@ using RPGClone.Abilities;
 using RPGClone.Buffs;
 using RPGClone.Characters;
 using RPGClone.Combat;
+using RPGClone.Inventory;
 using RPGClone.Multiplayer;
 using RPGClone.PlayerInteraction;
 using RPGClone.Trainers;
+using RPGClone.UI;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace RPGClone.EditorTests
 {
@@ -98,7 +101,7 @@ namespace RPGClone.EditorTests
                 var entry=offers.Offers.Single(o=>o.Ability==ability);
                 Assert.AreEqual(MMOPlayableClass.Shaman,entry.RequiredClass);
                 Assert.AreEqual(animal.Level,entry.RequiredLevel);
-                Assert.AreEqual(MMOSpecialization.EarthsManifestation,MMOAbilitySpecializations.ForAbility(entry.RequiredClass,ability));
+                Assert.AreEqual(MMOSpecialization.EarthsShattering,MMOAbilitySpecializations.ForAbility(entry.RequiredClass,ability));
                 Assert.AreEqual(MMOAbilityTargetType.Self,ability.TargetType);
                 Assert.IsTrue(MMOSessionCombatAuthority.RequiresHostResolution(ability));
                 Assert.AreEqual(0,ability.CastTimeSeconds);
@@ -111,6 +114,87 @@ namespace RPGClone.EditorTests
             }
             Assert.AreEqual(12,icons.Count);
             Assert.IsFalse(icons.Contains(null));
+        }
+
+        [Test]
+        public void OpenCharacterSheetTracksSpiritPlantedAndRemovedBonuses()
+        {
+            const BindingFlags methods = BindingFlags.Instance | BindingFlags.NonPublic;
+            var actor = new GameObject("Totem recipient");
+            var window = Object.Instantiate(Resources.Load<GameObject>("RPGClone/UI/Windows/CharacterWindow"));
+            var shield = ScriptableObject.CreateInstance<MMOItemDefinition>();
+            try
+            {
+                actor.AddComponent<MMOCharacterCustomization>().Configure(MMOPlayableRace.Orc, MMOPlayableClass.Shaman);
+                var identity = actor.AddComponent<MMOCharacterIdentity>();
+                var stats = new MMOCharacterStats();
+                stats.Configure(10, 18, 10, 10, 10, 100, 0, 0, 1, 2, 2, 3);
+                identity.Configure("Test", 10, null, Color.white, MMOEntityFaction.Player, true, stats, 240, 315);
+                var equipment = actor.AddComponent<MMOCharacterEquipment>();
+                window.SetActive(true);
+                var panel = window.AddComponent<MMOCharacterPanelPresenter>();
+                panel.Configure(identity, equipment);
+                var frame = window.GetComponent<MMOStandardWindow>();
+                typeof(MMOCharacterPanelPresenter).GetMethod("StyleCharacter", methods).Invoke(panel,
+                    new object[] { frame.ContentRoot, frame.FindRect("Paper Doll") });
+                Text attributes = frame.FindText("Base Stats Values"), combat = frame.FindText("Combat Stats Values");
+                string Row(Text values, string label)
+                {
+                    var names = frame.FindText(values.name.Replace("Values", "Labels")).text.Split('\n');
+                    return values.text.Split('\n')[System.Array.IndexOf(names, label)];
+                }
+                // The controller can arrive with the first party blessing, after the panel opens.
+                var buffs = actor.AddComponent<MMOCharacterBuffController>();
+                void Apply(int self, int party)
+                {
+                    typeof(MMOCharacterBuffController).GetMethod("SetTotems", methods).Invoke(buffs,
+                        new object[] { MMOCharacterBuffController.CombineTotems(self, party) });
+                    typeof(MMOCharacterPanelPresenter).GetMethod("LateUpdate", methods).Invoke(panel, null);
+                }
+                Apply(4, 0);
+                StringAssert.StartsWith("5 ", Row(combat, "Thorns"));
+                Apply(15, 0);
+                StringAssert.StartsWith("160 ", Row(attributes, "Armor"));
+                StringAssert.Contains("(+40)", Row(attributes, "Armor"));
+                StringAssert.Contains("(+5)", Row(attributes, "Mana per 5 s"));
+                StringAssert.StartsWith("105% ", Row(attributes, "Move speed"));
+                Assert.AreEqual("100%", Row(combat, "Cast speed"));
+                Apply(0, 15);
+                StringAssert.StartsWith("200 ", Row(attributes, "Armor"));
+                StringAssert.Contains("(+80)", Row(attributes, "Armor"));
+                Assert.AreEqual("0", Row(attributes, "Shield block"));
+                Assert.AreEqual("100%", Row(attributes, "Move speed"));
+                StringAssert.StartsWith("23 ", Row(attributes, "Strength"));
+                StringAssert.StartsWith("15 ", Row(attributes, "Intellect"));
+                StringAssert.StartsWith("3 ", Row(combat, "Thorns"));
+                foreach (var label in new[] { "Attack speed", "Cast speed" })
+                {
+                    StringAssert.StartsWith("105% ", Row(combat, label));
+                    StringAssert.Contains("(+5%)", Row(combat, label));
+                }
+                shield.ConfigureShield("shield", "Shield", "", MMOItemQuality.Common, 37, 6, null, 0);
+                Assert.IsTrue(equipment.TryEquip(shield));
+                Apply(0, 15);
+                StringAssert.StartsWith("12 ", Row(attributes, "Shield block"));
+                StringAssert.Contains("(+6)", Row(attributes, "Shield block"));
+                foreach (var text in new[] { attributes, combat, frame.FindText("Base Stats Labels"), frame.FindText("Combat Stats Labels") })
+                {
+                    Assert.AreEqual(10, text.text.Split('\n').Length);
+                    Assert.LessOrEqual(text.preferredHeight, text.rectTransform.rect.height, text.name);
+                    Assert.LessOrEqual(text.preferredWidth, text.rectTransform.rect.width, text.name);
+                }
+                Apply(0, 0);
+                Assert.AreEqual("6", Row(attributes, "Shield block"));
+                Assert.AreEqual("0", Row(combat, "Thorns"));
+                Assert.AreEqual("0", Row(attributes, "Mana per 5 s"));
+                StringAssert.DoesNotContain("(+", attributes.text + combat.text);
+            }
+            finally
+            {
+                Object.DestroyImmediate(window);
+                Object.DestroyImmediate(actor);
+                Object.DestroyImmediate(shield);
+            }
         }
 
         [Test]

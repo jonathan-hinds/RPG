@@ -47,8 +47,8 @@ namespace RPGClone.EditorTests
         [TestCase(MMOPlayableClass.Mage, "Frozen", "mage_frostbolt mage_frost_wave")]
         [TestCase(MMOPlayableClass.Mage, "Molten", "mage_fireball mage_fireball_rank2 mage_fire_blast mage_flamestrike mage_molten_armor")]
         [TestCase(MMOPlayableClass.Shaman, "Earth's Healing", "shaman_healing_beam shaman_water_shield")]
-        [TestCase(MMOPlayableClass.Shaman, "Earth's Shattering", "shaman_empower_weapon")]
-        [TestCase(MMOPlayableClass.Shaman, "Earth's Manifestation", "shaman_lightning_bolt shaman_frost_shock shaman_earthquake shaman_wilds_skin_totem shaman_oceans_current_totem shaman_volcanic_roar_totem shaman_winged_grace_totem")]
+        [TestCase(MMOPlayableClass.Shaman, "Earth's Shattering", "shaman_empower_weapon shaman_wilds_skin_totem shaman_oceans_current_totem shaman_volcanic_roar_totem shaman_winged_grace_totem")]
+        [TestCase(MMOPlayableClass.Shaman, "Earth's Manifestation", "shaman_lightning_bolt shaman_frost_shock shaman_earthquake")]
         public void ClassTabShowsOnlyItsKnownSpells(MMOPlayableClass type, string tab, string ids)
         {
             character.Configure(MMOPlayableRace.Orc, type);

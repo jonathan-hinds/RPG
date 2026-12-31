@@ -10,7 +10,14 @@ namespace RPGClone.World
     public sealed class MMOGraveyard : MonoBehaviour
     {
         private MMODeathWalk.Site site;
-        private GameObject healer;
+        [SerializeField] private GameObject healer;
+
+        private void Awake()
+        {
+            // A placed healer is visible for scene authoring. Only a spirit in
+            // range can see or interact with it in a running session.
+            if (healer) healer.SetActive(false);
+        }
         private MMOGraveyardArt art;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -24,7 +31,22 @@ namespace RPGClone.World
         {
             if (!MMORealmConfiguration.UseHighlands || scene.name != MMORealmConfiguration.WorldScene ||
                 MMORealmConfiguration.IsServerProcess) return;
-            Create(MMODeathWalk.Oathfire);
+            MMOGraveyard oathfire = null;
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.TryGetComponent(out MMOGraveyard yard) &&
+                    (yard.transform.position - MMODeathWalk.Oathfire.Center).sqrMagnitude < .01f)
+                {
+                    oathfire = yard;
+                    break;
+                }
+            if (oathfire)
+            {
+                oathfire.site = MMODeathWalk.Oathfire;
+                if (oathfire.healer)
+                    oathfire.healer.GetComponent<MMOSpiritRender>().Configure(true);
+                oathfire.enabled = true;
+            }
+            else Create(MMODeathWalk.Oathfire);
             Create(MMODeathWalk.Redwater);
         }
 

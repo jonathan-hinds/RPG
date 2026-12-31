@@ -1,6 +1,6 @@
 # Oathfire Enchanting
 
-Find **Ilyra**, the Enchanting Trainer, at the east edge of the western trade canopy (X 2054, Z 455). Bring 10 copper and a free primary profession slot. Apprentice training starts at 1/75.
+Find **Ilyra**, the Enchanting Trainer, in the school forecourt (X 2067.5, Z 423.8). Bring 10 copper and a free primary profession slot. Apprentice training starts at 1/75.
 
 ## First enchant
 

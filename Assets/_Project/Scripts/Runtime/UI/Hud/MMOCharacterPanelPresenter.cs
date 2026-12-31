@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using RPGClone.Buffs;
 using RPGClone.Characters;
 using RPGClone.Combat;
 using RPGClone.Inventory;
@@ -20,6 +21,7 @@ namespace RPGClone.UI
         private Text levelText;
         private Text baseStatsValuesText;
         private Text combatStatsValuesText;
+        private MMOCharacterBuffController buffController;
         private RectTransform leftSlots;
         private RectTransform rightSlots;
         private RectTransform bottomSlots;
@@ -148,10 +150,14 @@ namespace RPGClone.UI
 
         private void Subscribe()
         {
+            if (!isActiveAndEnabled) return;
             if (character != null)
             {
                 character.Changed -= OnCharacterChanged;
                 character.Changed += OnCharacterChanged;
+                character.BuffControllerReady -= BindBuffs;
+                if (character.TryGetComponent(out MMOCharacterBuffController controller)) BindBuffs(controller);
+                else character.BuffControllerReady += BindBuffs;
             }
 
             if (equipment != null)
@@ -161,11 +167,23 @@ namespace RPGClone.UI
             }
         }
 
+        private void BindBuffs(MMOCharacterBuffController controller)
+        {
+            character.BuffControllerReady -= BindBuffs;
+            if (buffController) buffController.BuffsChanged -= OnBuffsChanged;
+            buffController = controller;
+            buffController.BuffsChanged += OnBuffsChanged;
+            statsPending = true;
+        }
+
         private void Unsubscribe()
         {
+            if (buffController) buffController.BuffsChanged -= OnBuffsChanged;
+            buffController = null;
             if (character != null)
             {
                 character.Changed -= OnCharacterChanged;
+                character.BuffControllerReady -= BindBuffs;
             }
 
             if (equipment != null)
@@ -176,14 +194,17 @@ namespace RPGClone.UI
 
         // A realm result can change level, several stats and equipment in one pass.
         // Recreate the slot widgets once, after the final notification.
-        private bool refreshPending;
+        private bool refreshPending, statsPending;
+        private void OnBuffsChanged(MMOCharacterBuffController controller) => statsPending = true;
         private void OnCharacterChanged(MMOCharacterIdentity changedCharacter) => refreshPending = true;
         private void OnEquipmentChanged(MMOCharacterEquipment changedEquipment) => refreshPending = true;
 
         private void LateUpdate()
         {
             selected?.Tick?.Invoke();
-            if (refreshPending && (tabs.Count == 0 || selected == tabs[0])) Refresh();
+            if (tabs.Count > 0 && selected != tabs[0]) return;
+            if (refreshPending) Refresh();
+            else if (statsPending) RefreshStats();
         }
 
         private Tab AddTab(string title, MMOHudGraphic.Shape icon, System.Action<bool> show, System.Action tick = null)
@@ -307,6 +328,8 @@ namespace RPGClone.UI
             }
             if (MMOWindowStyle.Active)
             {
+                // Three additional rows per column. The window scales to the available viewport.
+                root.sizeDelta = MMOStandardWindow.WindowSize + new Vector2(0, 51);
                 StyleCharacter(content, paperDoll);
                 characterWindow = window;
                 MMOStatisticsPage statistics = null;
@@ -360,13 +383,13 @@ namespace RPGClone.UI
                 MMOWindowStyle.Fit(MMOUiFactory.FindButtonLabel(rotate), 16, 21);
                 rotate.onClick.AddListener(() => model.Rotate(side * 30));
             }
-            Stats("Base Stats", "ATTRIBUTES", "Strength\nAgility\nStamina\nIntellect\nSpirit\nArmor (own Lv)\nBlock", 0, baseStatsValuesText);
-            Stats("Combat Stats", "COMBAT", "Attack power\nMelee hit\nSpeed\nSpell damage\nSpell healing\nCritical strike\nDodge", 208, combatStatsValuesText);
+            Stats("Base Stats", "ATTRIBUTES", "Strength\nAgility\nStamina\nIntellect\nSpirit\nArmor\nDR (own Lv)\nShield block\nMana per 5 s\nMove speed", 0, baseStatsValuesText);
+            Stats("Combat Stats", "COMBAT", "Attack power\nMelee hit\nSwing time\nAttack speed\nCast speed\nSpell damage\nSpell healing\nCritical strike\nDodge\nThorns", 208, combatStatsValuesText);
 
             void Stats(string key, string caption, string names, float x, Text values)
             {
                 var panel = content.Find(key + " Panel") as RectTransform ?? MMOUiFactory.CreateRect(key + " Panel", content);
-                MMOHudStyle.Place(panel, Vector2.zero, x, 0, 198, 152);
+                MMOHudStyle.Place(panel, Vector2.zero, x, 0, 198, 203);
                 MMOWindowStyle.Panel(panel, MMOHudGraphic.Shape.Card, false);
                 MMOWindowStyle.Caption(panel, caption, 12, 6, 170);
                 var labels = panel.Find(key + " Labels")?.GetComponent<Text>() ??
@@ -375,13 +398,16 @@ namespace RPGClone.UI
                 labels.color = MMOWindowStyle.Muted;
                 values.transform.SetParent(panel, false);
                 values.color = MMOWindowStyle.Body;
+                values.supportRichText = true;
+                labels.horizontalOverflow = values.horizontalOverflow = HorizontalWrapMode.Overflow;
+                labels.resizeTextForBestFit = values.resizeTextForBestFit = false;
                 labels.alignment = TextAnchor.UpperLeft;
                 values.alignment = TextAnchor.UpperRight;
                 labels.fontSize = values.fontSize = 13;
                 labels.fontStyle = values.fontStyle = FontStyle.Normal;
                 labels.lineSpacing = values.lineSpacing = 1.05f;
-                MMOHudStyle.Place(labels.transform, Vector2.up, 12, -31, 104, 118);
-                MMOHudStyle.Place(values.transform, Vector2.one, -12, -31, 86, 118);
+                MMOHudStyle.Place(labels.transform, Vector2.up, 12, -31, 88, 166);
+                MMOHudStyle.Place(values.transform, Vector2.one, -12, -31, 86, 166);
             }
         }
 
@@ -412,8 +438,7 @@ namespace RPGClone.UI
                 if (character && character.TryGetComponent(out MMOCharacterCustomization customization))
                     levelText.text += $"   •   {customization.Race} {customization.CharacterClass}";
             }
-            baseStatsValuesText.text = character != null ? FormatBaseStatValues(character) : string.Empty;
-            combatStatsValuesText.text = character != null ? FormatCombatStatValues(character) : string.Empty;
+            RefreshStats();
 
             MMOUiFactory.DestroyChildren(leftSlots);
             MMOUiFactory.DestroyChildren(rightSlots);
@@ -522,7 +547,22 @@ namespace RPGClone.UI
             };
         }
 
-        private static string FormatBaseStatValues(MMOCharacterIdentity character)
+        private void RefreshStats()
+        {
+            statsPending = false;
+            var buffs = character ? character.GetComponent<MMOCharacterBuffController>() : null;
+            baseStatsValuesText.text = FormatBaseStatValues(character, buffs);
+            combatStatsValuesText.text = FormatCombatStatValues(character, buffs);
+        }
+
+        // Totals already include these bonuses. Only annotate the effective blessing.
+        private static string Bonus(int amount, string unit = "") =>
+            amount > 0 ? $" <color=#82E59B>(+{amount}{unit})</color>" : string.Empty;
+
+        private static string Speed(float multiplier, float bonus) =>
+            $"{multiplier * 100:0.#}%" + Bonus(Mathf.RoundToInt(bonus * 100), "%");
+
+        private static string FormatBaseStatValues(MMOCharacterIdentity character, MMOCharacterBuffController buffs)
         {
             MMOCharacterStats stats = character != null ? character.Stats : null;
             if (stats == null)
@@ -531,10 +571,15 @@ namespace RPGClone.UI
             }
 
             float reduction = 100f * MMOCombatResolver.ArmorReduction(stats.Armor, character.Level);
-            return $"{stats.Strength}\n{stats.Agility}\n{stats.Stamina}\n{stats.Intellect}\n{stats.Spirit}\n{stats.Armor} ({reduction:0.#}%)\n{MMOCombatResolver.GetBlockValue(character)}";
+            int block = MMOCombatResolver.GetBlockValue(character, out int blockBonus);
+            return $"{stats.Strength}{Bonus(stats.totemStrength)}\n{stats.Agility}\n{stats.Stamina}\n" +
+                $"{stats.Intellect}{Bonus(stats.totemIntellect)}\n{stats.Spirit}\n" +
+                $"{stats.Armor}{Bonus(buffs?.TotemArmor ?? 0)}\n{reduction:0.#}%\n" +
+                $"{block}{Bonus(blockBonus)}\n{stats.ManaPerFive}{Bonus(stats.totemMana)}\n" +
+                Speed(stats.MovementSpeedMultiplier, buffs?.TotemMovement ?? 0);
         }
 
-        private static string FormatCombatStatValues(MMOCharacterIdentity character)
+        private static string FormatCombatStatValues(MMOCharacterIdentity character, MMOCharacterBuffController buffs)
         {
             MMOCharacterStats stats = character != null ? character.Stats : null;
             if (stats == null)
@@ -543,9 +588,13 @@ namespace RPGClone.UI
             }
 
             var weapon = MMOCombatResolver.PreviewSwing(character, coefficient: MMOCombatResolver.OutgoingDamageMultiplier(character));
-            int bonus = character.TryGetComponent(out RPGClone.Buffs.MMOCharacterBuffController buffs)
-                ? buffs.CalculateMeleeAttackBonusDamage() : 0;
-            return $"{stats.AttackPower}\n{weapon.Minimum + bonus}-{weapon.Maximum + bonus}\n{MMOCombatResolver.GetAttackSpeed(character):0.00}\n{stats.SpellDamage}\n{stats.HealingPower}\n{stats.CriticalStrikeChance:0.0}%\n{stats.DodgeChance:0.0}%";
+            int bonus = buffs?.CalculateMeleeAttackBonusDamage() ?? 0;
+            float haste = buffs?.TotemHaste ?? 0;
+            return $"{stats.AttackPower}\n{weapon.Minimum + bonus}-{weapon.Maximum + bonus}\n" +
+                $"{MMOCombatResolver.GetAttackSpeed(character):0.00} s\n{Speed(stats.AttackSpeedMultiplier, haste)}\n" +
+                $"{Speed(stats.CastSpeedMultiplier, haste)}\n{stats.SpellDamage}\n{stats.HealingPower}\n" +
+                $"{stats.CriticalStrikeChance:0.0}%\n{stats.DodgeChance:0.0}%\n" +
+                $"{buffs?.MeleeRetaliationDamage ?? 0}{Bonus(buffs?.TotemThorns ?? 0)}";
         }
     }
 }

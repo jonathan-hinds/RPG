@@ -99,7 +99,7 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
-        public void TradeCourtBootsAndCapsulesMeetTerrainThroughoutIdle()
+        public void TradeBootsAndCapsulesMeetTerrainOrShopFloorThroughoutIdle()
         {
             var scene = SceneManager.GetSceneByPath(MMORealmConfiguration.WorldScenePath);
             bool opened = !scene.isLoaded;
@@ -115,6 +115,8 @@ namespace RPGClone.EditorTests
                 {
                     var site = MMOPatrolWorld.VendorSite(vendor.VendorId);
                     if (site == default) continue;
+                    Assert.That(Vector3.Distance(vendor.transform.position, MMOPatrolWorld.TradePosition(terrain, site)),
+                        Is.LessThan(.01f), vendor.name + " scene and live positions differ");
                     Check(vendor.gameObject, site);
                     count++;
                 }
@@ -147,6 +149,14 @@ namespace RPGClone.EditorTests
                         MMOPatrolWorld.PlaceTradeNpc(actor.transform, terrain, site);
                         Physics.SyncTransforms();
                         float floor = terrain.SampleHeight(site) + terrain.transform.position.y;
+                        if (site.y != 0)
+                        {
+                            var surface = Physics.RaycastAll(site + Vector3.up * .35f, Vector3.down, .6f, ~0,
+                                    QueryTriggerInteraction.Ignore)
+                                .Where(h => h.normal.y > .95f && !h.collider.GetComponentInParent<Vendors.MMOVendorNpc>())
+                                .OrderBy(h => h.distance).First();
+                            floor = surface.point.y;
+                        }
                         Assert.AreEqual(floor, actor.GetComponent<Collider>().bounds.min.y, .001f, source.name);
                         var model = actor.GetComponentInChildren<Animator>(true).gameObject;
                         var animator = new SerializedObject(actor.GetComponent<MMOPlayerLocomotionAnimator>());
@@ -167,7 +177,8 @@ namespace RPGClone.EditorTests
                                 {
                                     Vector3 p = matrix.MultiplyPoint3x4(vertex);
                                     if (p.y > floor + .2f) continue;
-                                    gap = Mathf.Min(gap, p.y - terrain.SampleHeight(p) - terrain.transform.position.y);
+                                    float support = site.y == 0 ? terrain.SampleHeight(p) + terrain.transform.position.y : floor;
+                                    gap = Mathf.Min(gap, p.y - support);
                                 }
                             }
                             lowest = Mathf.Min(lowest, gap);

@@ -4,7 +4,7 @@
 
 ## Learning and casting
 
-All four trainer lessons cost zero copper for visual and balance review. They appear under **Earth’s Manifestation** once learned. Each is an instant self cast with the existing instant-action recovery. A totem has no timed expiration. It lasts for the life of the realm actor and clears on death or disconnect. Class creation templates are unchanged.
+All four trainer lessons cost zero copper for visual and balance review. They appear under **Earth’s Shattering** once learned. Each is an instant self cast with the existing instant-action recovery. A totem has no timed expiration. It lasts for the life of the realm actor and clears on death or disconnect. Class creation templates are unchanged.
 
 | Trainer level | Spell | Mana | Spirit, owner only | Planted, owner and party |
 |---|---|---:|---|---|
@@ -13,7 +13,7 @@ All four trainer lessons cost zero copper for visual and balance review. They ap
 | 8 | Volcanic Roar Totem · Lion · Fire | 25 | 5 Nature damage to melee attackers | 3 Nature damage to melee attackers and 5 Strength |
 | 10 | Winged Grace Totem · Falcon · Wind | 30 | 5% movement speed | 5% attack and casting speed |
 
-The trainer offers use the existing starter and realm catalogs. Reinstall from **Tools → RPG Clone → Totems → Install**. The action and two buff paintings for each beast are individual 256 px sprite imports. The unit frame reads the current buff description and shows no expiry timer. Bonuses from different beasts combine. Identical blessings do not stack. A planted copy takes priority over a moving one, including the lower Lion damage and the Falcon change of role. Block requires a shield and uses the ordinary stance calculation. Intellect raises a mana user's cap by 75 without granting current mana. The return to spirit can clamp excess mana.
+The trainer offers use the existing starter and realm catalogs. Reinstall from **Tools → RPG Clone → Totems → Install**. The action and two buff paintings for each beast are individual 256 px sprite imports. The unit frame reads the current buff description and shows no expiry timer. The character sheet includes each totem contribution in the total and shows the bonus in green. Movement, attack and cast speeds are percentages of normal speed. Swing time is in seconds. Shield block includes stance and Strength effects only when the character can block. Bonuses from different beasts combine. Identical blessings do not stack. A planted copy takes priority over a moving one, including the lower Lion damage and the Falcon change of role. Block requires a shield and uses the ordinary stance calculation. Intellect raises a mana user's cap by 75 without granting current mana. The return to spirit can clamp excess mana.
 
 ## Authority and movement
 
@@ -52,4 +52,4 @@ For a fixed 47-kill Redwater main route, the audit projects 15,727 / 13,932 / 12
 
 The focused EditMode suite covers all six-cast sequences, both thresholds, transient and repeated blessings, active and pending duels, training, packaging and spellbook tabs. The recorded shots use **Tools → RPG Clone → Totems → Capture** with the Highlands scene open, followed by `python ArtSource/Totems/Encode.py`. The sampler drives the same pole renderer with scripted positions, independently of combat.
 
-**Pending after art approval.** Reserve a matching protocol for the next client and server build. Use authenticated one-player, two-player and full-party sessions on separate machines. Check an existing and a newly trained character, delayed or late snapshots, movement through slopes, actual tooltips, shield blocks, thorns, mana pulses, hostile duel start and end, third-party benefits, party departures, death and reconnect. Compare the three gear sets across whole trips and log elapsed time, XP, copper and recovery. No build, deployment or connected playtest was performed during art review.
+**Live testing on [protocol 58](../Server/README.md).** With the matching Windows client, visit Mahru Raincaller or Naru Reedwalker and learn each available totem. Use authenticated one-player, two-player and full-party sessions on separate machines. Check an existing and a newly trained character, delayed or late snapshots, movement through slopes, actual tooltips, shield blocks, thorns, mana pulses, hostile duel start and end, third-party benefits, party departures, death and reconnect. Compare the three gear sets across whole trips and log elapsed time, XP, copper and recovery. The Windows startup check stopped before login. Authenticated gameplay remains untested.

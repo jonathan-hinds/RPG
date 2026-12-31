@@ -76,9 +76,8 @@ namespace RPGClone.Abilities
                     }
                     break;
                 case MMOPlayableClass.Shaman when id.StartsWith("shaman_", StringComparison.Ordinal):
-                    if (Totem.Index(id) >= 0) return MMOSpecialization.EarthsManifestation;
                     if (id == "shaman_water_shield") return MMOSpecialization.EarthsHealing;
-                    if (id == "shaman_empower_weapon") return MMOSpecialization.EarthsShattering;
+                    if (id == "shaman_empower_weapon" || Totem.Index(id) >= 0) return MMOSpecialization.EarthsShattering;
                     foreach (var effect in ability.Effects)
                         if (effect?.EffectType == MMOAbilityEffectType.Heal) return MMOSpecialization.EarthsHealing;
                     foreach (var effect in ability.Effects)

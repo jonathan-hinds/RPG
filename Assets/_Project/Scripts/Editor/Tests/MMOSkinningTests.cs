@@ -149,10 +149,12 @@ namespace RPGClone.EditorTests
                 foreach (var site in sites)
                 {
                     Assert.That(sites.Count(other => Vector3.Distance(other, site) < 2), Is.EqualTo(1), site.ToString());
-                    var standing = site + Vector3.up * (terrain.SampleHeight(site) + terrain.transform.position.y);
+                    var standing = MMOPatrolWorld.TradePosition(terrain, site);
                     var obstacles = Physics.OverlapCapsule(standing + Vector3.up * .55f, standing + Vector3.up * 1.62f,
                         .37f, ~0, QueryTriggerInteraction.Ignore);
-                    Assert.IsEmpty(obstacles.Where(c => !(c is TerrainCollider)).Select(c => c.name).ToArray(), site.ToString());
+                    Assert.IsEmpty(obstacles.Where(c => !(c is TerrainCollider) &&
+                        !(c.TryGetComponent<MMOVendorNpc>(out var occupant) && MMOPatrolWorld.VendorSite(occupant.VendorId) == site))
+                        .Select(c => c.name).ToArray(), site.ToString());
                 }
                 var animals = roots.SelectMany(r => r.GetComponentsInChildren<Enemies.MMOEnemyController>(true))
                     .Where(e => table.wildlife.Contains(e.Definition)).ToList();

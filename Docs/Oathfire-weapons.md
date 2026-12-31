@@ -1,6 +1,6 @@
 # Oathfire weapons and shields
 
-Find **Runa Ironhand, Weapons Merchant** in the Oathfire Trade District. She stands near Blacksmith Durgan, on the side toward Ilyra. Her map position is X 2054, Z 459. Right-click her within five units and use the merchant page arrows to see the full stock.
+Find **Runa Ironhand, Weapons Merchant** outside Oathfire’s forge (X 2094, Z 443). Blacksmith Durgan works inside. Right-click her within five units and use the merchant page arrows to see the full stock.
 
 Warriors can use swords, maces and shields. Shamans can use maces, staves and shields. Mages can use staves. A two-handed weapon or staff takes both hands. Wands keep their existing sources and stats.
 

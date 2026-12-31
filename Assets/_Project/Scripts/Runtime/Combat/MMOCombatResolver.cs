@@ -264,8 +264,11 @@ namespace RPGClone.Combat
             return shield != null && shield.IsShield;
         }
 
-        public static int GetBlockValue(MMOCharacterIdentity identity)
+        public static int GetBlockValue(MMOCharacterIdentity identity) => GetBlockValue(identity, out _);
+
+        internal static int GetBlockValue(MMOCharacterIdentity identity, out int totemBonus)
         {
+            totemBonus = 0;
             if (!CanBlock(identity))
             {
                 return 0;
@@ -274,8 +277,14 @@ namespace RPGClone.Combat
             MMOCharacterEquipment equipment = identity.GetComponent<MMOCharacterEquipment>();
             MMOItemDefinition shield = equipment != null ? equipment.GetEquippedItem(MMOEquipmentSlotType.OffHand) : null;
             int shieldValue = shield != null ? shield.ShieldBlockValue : 0;
-            int strengthValue = identity.Stats != null ? Mathf.FloorToInt(identity.Stats.Strength / 20f) : 0;
-            return Mathf.Max(0, shieldValue + strengthValue + (identity.Stats?.totemBlock ?? 0)) * (identity.Stats?.protectiveStance == true ? (identity.Stats.braced ? 3 : 2) : 1);
+            var stats = identity.Stats;
+            if (stats == null) return Mathf.Max(0, shieldValue);
+            int multiplier = stats.protectiveStance ? (stats.braced ? 3 : 2) : 1;
+            int Block(int strength, int bonus) =>
+                Mathf.Max(0, shieldValue + Mathf.FloorToInt(strength / 20f) + bonus) * multiplier;
+            int total = Block(stats.Strength, stats.totemBlock);
+            totemBonus = total - Block(stats.Strength - stats.totemStrength, 0);
+            return total;
         }
 
         private static bool RollMiss(int weaponSkill, int defenseSkill)

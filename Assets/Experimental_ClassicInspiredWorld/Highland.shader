@@ -14,6 +14,8 @@ Shader "Classic Study/Highland strata"
         [NoScaleOffset] _CampCells ("Camp tile lookup", 2D) = "black" {}
         [NoScaleOffset] _CampSoil ("Picket soil atlas", 2D) = "black" {}
         _CampStrength ("Picket soil strength", Range(0,1)) = 0
+        [NoScaleOffset] _CourtMap ("Oathfire ground", 2D) = "black" {}
+        _CourtArea ("Court origin XZ, inverse size and strength", Vector) = (0,0,0,0)
         [HideInInspector] _Control ("Terrain Control Map", 2D) = "black" {}
         [HideInInspector] _TerrainHolesTexture ("Holes Map (RGB)", 2D) = "white" {}
         _FlatTint ("Flat Texture Tint", Color) = (1, 1, 1, 1)
@@ -122,6 +124,7 @@ Shader "Classic Study/Highland strata"
             TEXTURE2D(_KilnWear);
             TEXTURE2D(_CampCells);
             TEXTURE2D(_CampSoil);
+            TEXTURE2D(_CourtMap);
             TEXTURE2D(_Control);
             SAMPLER(sampler_Control);
 
@@ -144,6 +147,7 @@ Shader "Classic Study/Highland strata"
                 float4 _WearArea;
                 float4 _KilnArea;
                 float _CampStrength;
+                float4 _CourtArea;
                 float _FlatTilingSize;
                 float _FlatVariationTilingSize;
                 float _FlatVariationBlendStrength;
@@ -381,6 +385,23 @@ Shader "Classic Study/Highland strata"
                     albedo = lerp(albedo, floorColor * macroVariation, site.a);
                     half ash = site.r;
                     albedo *= 1 - half3(0.94h, 0.96h, 0.75h) * ash * saturate(_KilnArea.w);
+                }
+
+                float2 courtUV = (input.positionWS.xz - _CourtArea.xy) * _CourtArea.z;
+                float2 courtDx = ddx(courtUV), courtDy = ddy(courtUV);
+                UNITY_BRANCH
+                if (_CourtArea.w > 0 && all(abs(courtUV - 0.5) < 0.5))
+                {
+                    // R ground contact, G compacted path, B paving relief, A local coverage.
+                    half4 marks = SAMPLE_TEXTURE2D_GRAD(_CourtMap, sampler_WearMap, courtUV, courtDx, courtDy);
+                    half3 bank = lerp(meadow * half3(.84,.79,.66), flatColor, .33 + .29 * flatVariationMask);
+                    half3 lane = lerp(bank, pathColor * half3(.67,.61,.54), marks.g);
+                    half3 grit = dot(pathColor, half3(.32,.55,.13)) * half3(1.14,.76,.49);
+                    half3 paving = lerp(grit, steepColor, .24) * (.09 + marks.b * 1.04);
+                    paving = lerp(paving, lane, .14 + .19 * (1 - marks.g));
+                    half3 surface = lerp(lane, paving, smoothstep(.02, .29, marks.b));
+                    surface *= 1 - marks.r * half3(.94,.97,.90);
+                    albedo = lerp(albedo, surface * macroVariation, marks.a * _CourtArea.w);
                 }
 
                 // Four metre cells address a 4 x 4 atlas of 80 m squares.
