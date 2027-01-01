@@ -12,7 +12,8 @@ namespace RPGClone.World
         QuestArea,
         PlayerCharacter,
         Resource,
-        Corpse
+        Corpse,
+        QuestAvailable
     }
 
     public readonly struct MMOMapMarkerData
@@ -26,6 +27,7 @@ namespace RPGClone.World
         public readonly Color Color;
         public readonly bool IsArea;
         public readonly float HeadingDegrees;
+        public bool IsQuestIndicator => MarkerType is MMOMapMarkerType.QuestAvailable or MMOMapMarkerType.QuestTurnIn;
 
         public MMOMapMarkerData(
             string markerId,

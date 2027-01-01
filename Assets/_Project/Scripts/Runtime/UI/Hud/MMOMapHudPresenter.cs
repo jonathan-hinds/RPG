@@ -18,6 +18,7 @@ namespace RPGClone.UI
         private const int MinimapTextureSize = 512;
         private const int LargeMapTextureSize = 1024;
         private const float MinimapDiameter = 190f;
+        private const float MinimapMarkerInset = 10f;
         private const float MinimapCorpseSize = 25f;
         private const float MinimapDefaultZoom = 72f;
         private const float MinimapMinZoom = 36f;
@@ -68,6 +69,13 @@ namespace RPGClone.UI
         private readonly List<MMOMapMarkerData> markerScratch = new();
         private readonly List<MapMarkerView> minimapMarkerViews = new();
         private readonly List<MapMarkerView> largeMapMarkerViews = new();
+        private readonly HashSet<(Vector3 position, MMOMapMarkerType type)> minimapQuestActions = new();
+        private readonly List<Vector2> questIndicatorPositions = new();
+        private static readonly Vector2[] QuestIndicatorOffsets =
+        {
+            Vector2.zero, new(16, 0), new(-16, 0), new(0, 21), new(0, -21),
+            new(16, 21), new(-16, 21), new(16, -21), new(-16, -21)
+        };
         private readonly Dictionary<(string quest, string objective), (int index, float distance)> nearestCreature = new();
 
         private void Awake()
@@ -808,7 +816,7 @@ namespace RPGClone.UI
 
             nextMarkerRefreshTime = Time.unscaledTime + MarkerRefreshSeconds;
             markerScratch.Clear();
-            markerScratch.AddRange(MMOQuestMapMarkerProvider.BuildTrackedQuestMarkers(questLog));
+            markerScratch.AddRange(MMOQuestMapMarkerProvider.BuildQuestMarkers(questLog));
             MMOPlayerMapMarkerProvider.AddRemotePlayerMarkers(markerScratch);
             if (player && player.TryGetComponent(out RPGClone.Player.MMOPlayerMotor motor) &&
                 motor.Life.phase == Multiplayer.MMOLifePhase.Spirit)
@@ -929,6 +937,7 @@ namespace RPGClone.UI
             }
 
             RectTransform icon = CreateMarkerIcon($"Marker {marker.MarkerId}", minimapMarkerLayer, marker, clamped ? WithAlpha(marker.Color, 0.72f) : marker.Color, true);
+            if (marker.IsQuestIndicator && clamped) icon.gameObject.SetActive(false);
             icon.anchoredPosition = local;
             icon.localRotation = ResolveMarkerRotation(marker);
             MapMarkerView markerView = new(marker, icon, area);
@@ -988,8 +997,8 @@ namespace RPGClone.UI
         private Vector2 WorldToMinimapPosition(in MMOMapMarkerData marker, float halfSize, out bool clamped)
         {
             Vector3 delta = marker.WorldPosition - player.position;
-            Vector2 local = new Vector2(delta.x, delta.z) / Mathf.Max(1f, minimapZoom) * halfSize;
-            float max = halfSize - 10f;
+            Vector2 local = new Vector2(delta.x, delta.z) / Mathf.Clamp(minimapZoom, MinimapMinZoom, MinimapMaxZoom) * halfSize;
+            float max = halfSize - MinimapMarkerInset;
             if (marker.MarkerType == MMOMapMarkerType.Corpse && minimapButtons != null)
             {
                 // The zoom, map and mail buttons overlap the rim. Stop at the first
@@ -999,7 +1008,7 @@ namespace RPGClone.UI
                 if (unread && unread.gameObject.activeSelf) max = ClearButton((RectTransform)unread, direction, max);
             }
             clamped = local.magnitude > max;
-            return clamped ? local.normalized * max : local;
+            return clamped && !marker.IsQuestIndicator ? local.normalized * max : local;
         }
 
         private float ClearButton(RectTransform button, Vector2 direction, float radius)
@@ -1039,10 +1048,12 @@ namespace RPGClone.UI
             // A shared loot table can produce hundreds of targets. Keep all local
             // targets, but only one direction per distant creature objective.
             nearestCreature.Clear();
+            minimapQuestActions.Clear();
             Vector3 here = player.position;
             for (int i = 0; i < minimapMarkerViews.Count; i++)
             {
                 var marker = minimapMarkerViews[i].Marker;
+                if (marker.IsQuestIndicator) minimapQuestActions.Add((marker.WorldPosition, marker.MarkerType));
                 if (marker.MarkerType != MMOMapMarkerType.QuestCreatureArea) continue;
                 var key = (marker.Detail, marker.Label);
                 var delta = marker.WorldPosition - here;
@@ -1056,10 +1067,34 @@ namespace RPGClone.UI
             }
 
             Bounds mapBounds = ResolveMapBounds();
+            questIndicatorPositions.Clear();
             for (int i = 0; i < largeMapMarkerViews.Count; i++)
             {
                 UpdateLargeMapMarkerPosition(largeMapMarkerViews[i], mapBounds);
             }
+        }
+
+        // Separate crowded world map icons independently of the player's position.
+        private Vector2 PlaceLargeMapQuestIndicator(Vector2 point)
+        {
+            Vector2 position = point;
+            foreach (Vector2 offset in QuestIndicatorOffsets)
+            {
+                Vector2 candidate = point + offset;
+                if (Mathf.Max(Mathf.Abs(candidate.x), Mathf.Abs(candidate.y)) > LargeMapSize * .5f - 10f) continue;
+                bool occupied = false;
+                foreach (Vector2 other in questIndicatorPositions)
+                {
+                    if (Mathf.Abs(candidate.x - other.x) >= 15f || Mathf.Abs(candidate.y - other.y) >= 20f) continue;
+                    occupied = true;
+                    break;
+                }
+                if (occupied) continue;
+                position = candidate;
+                break;
+            }
+            questIndicatorPositions.Add(position);
+            return position;
         }
 
         private void UpdateMinimapMarkerPosition(MapMarkerView markerView, float halfSize, int index)
@@ -1071,9 +1106,24 @@ namespace RPGClone.UI
 
             Vector2 local = WorldToMinimapPosition(markerView.Marker, halfSize, out bool clamped);
             var marker = markerView.Marker;
-            bool visible = marker.MarkerType == MMOMapMarkerType.Resource ? !clamped :
-                !clamped || marker.MarkerType != MMOMapMarkerType.QuestCreatureArea ||
-                nearestCreature[(marker.Detail, marker.Label)].index == index;
+            // The arrow draws over the NPC. Only a co-located ! and ? split
+            // their anchor, with fixed spacing even as the player walks past.
+            if (marker.IsQuestIndicator && !clamped)
+            {
+                bool offer = marker.MarkerType == MMOMapMarkerType.QuestAvailable;
+                var other = offer ? MMOMapMarkerType.QuestTurnIn : MMOMapMarkerType.QuestAvailable;
+                if (minimapQuestActions.Contains((marker.WorldPosition, other)))
+                {
+                    local.x += offer ? -7f : 7f;
+                    clamped = local.magnitude > halfSize - MinimapMarkerInset;
+                }
+            }
+            bool visible = !clamped || marker.MarkerType switch
+            {
+                MMOMapMarkerType.Resource => false,
+                MMOMapMarkerType.QuestCreatureArea => nearestCreature[(marker.Detail, marker.Label)].index == index,
+                _ => !marker.IsQuestIndicator
+            };
             if (markerView.Icon.gameObject.activeSelf != visible) markerView.Icon.gameObject.SetActive(visible);
             if (!visible)
             {
@@ -1081,6 +1131,7 @@ namespace RPGClone.UI
                 return;
             }
             markerView.Icon.anchoredPosition = local;
+            if (marker.IsQuestIndicator) return;
             if (markerView.CorpseSymbol)
             {
                 markerView.PointToBody(local, clamped);
@@ -1110,7 +1161,7 @@ namespace RPGClone.UI
             markerView.Area.sizeDelta = new Vector2(radiusPixels * 2f, radiusPixels * 2f);
         }
 
-        private static void UpdateLargeMapMarkerPosition(MapMarkerView markerView, Bounds mapBounds)
+        private void UpdateLargeMapMarkerPosition(MapMarkerView markerView, Bounds mapBounds)
         {
             if (markerView.Icon == null)
             {
@@ -1118,6 +1169,8 @@ namespace RPGClone.UI
             }
 
             Vector2 local = WorldToLargeMapPosition(mapBounds, markerView.Marker.WorldPosition);
+            if (markerView.Marker.IsQuestIndicator)
+                local = PlaceLargeMapQuestIndicator(local);
             markerView.Icon.anchoredPosition = local;
             markerView.Icon.localRotation = ResolveMarkerRotation(markerView.Marker);
 
@@ -1177,6 +1230,21 @@ namespace RPGClone.UI
 
         private RectTransform CreateMarkerIcon(string objectName, Transform parent, MMOMapMarkerData marker, Color color, bool minimap)
         {
+            if (marker.IsQuestIndicator)
+            {
+                var glyph = MMOUiFactory.CreateText(objectName, parent, minimap ? 21 : 23, FontStyle.Bold, TextAnchor.MiddleCenter);
+                glyph.text = marker.MarkerType == MMOMapMarkerType.QuestTurnIn ? "?" : "!";
+                glyph.color = marker.Color;
+                glyph.rectTransform.sizeDelta = new Vector2(15f, 20f);
+                glyph.horizontalOverflow = HorizontalWrapMode.Overflow;
+                glyph.verticalOverflow = VerticalWrapMode.Overflow;
+                glyph.raycastTarget = true;
+                var outline = glyph.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color(.10f, .045f, .01f, 1f);
+                outline.effectDistance = new Vector2(1.5f, -1.5f);
+                return glyph.rectTransform;
+            }
+
             if (marker.MarkerType == MMOMapMarkerType.Corpse)
             {
                 return CreateIcon(objectName, parent, null, Color.clear, Vector2.one * (minimap ? MinimapCorpseSize : 30f));
@@ -1477,7 +1545,7 @@ namespace RPGClone.UI
             MMOTooltipContent content = new(title, marker.Color);
             if (!string.IsNullOrWhiteSpace(marker.Detail))
             {
-                string detailPrefix = marker.MarkerType is MMOMapMarkerType.PlayerCharacter or MMOMapMarkerType.Resource or MMOMapMarkerType.Corpse ? string.Empty : "Quest: ";
+                string detailPrefix = marker.IsQuestIndicator || marker.MarkerType is MMOMapMarkerType.PlayerCharacter or MMOMapMarkerType.Resource or MMOMapMarkerType.Corpse ? string.Empty : "Quest: ";
                 content.Add($"{detailPrefix}{marker.Detail}", 11, FontStyle.Bold, new Color(1f, 0.86f, 0.35f, 1f));
             }
 
@@ -1497,7 +1565,8 @@ namespace RPGClone.UI
                 MMOMapMarkerType.Corpse => "Your body",
                 MMOMapMarkerType.Resource => "Gathering node",
                 MMOMapMarkerType.PlayerCharacter => "Player",
-                MMOMapMarkerType.QuestTurnIn => "Turn in objective",
+                MMOMapMarkerType.QuestAvailable => "Available quest",
+                MMOMapMarkerType.QuestTurnIn => "Ready to turn in",
                 MMOMapMarkerType.QuestNpc => "Speak objective",
                 MMOMapMarkerType.QuestCreatureArea => "Creature objective",
                 MMOMapMarkerType.QuestWorldObject => "World object objective",

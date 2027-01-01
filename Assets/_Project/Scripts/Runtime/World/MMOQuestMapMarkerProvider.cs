@@ -15,7 +15,7 @@ namespace RPGClone.World
         private static readonly Color WorldObjectColor = new(0.25f, 0.76f, 1f, 1f);
         private static readonly Color NpcColor = new(0.45f, 1f, 0.42f, 1f);
 
-        public static List<MMOMapMarkerData> BuildTrackedQuestMarkers(MMOQuestLog questLog)
+        public static List<MMOMapMarkerData> BuildQuestMarkers(MMOQuestLog questLog)
         {
             List<MMOMapMarkerData> markers = new();
             if (questLog == null)
@@ -24,24 +24,25 @@ namespace RPGClone.World
             }
 
             SceneQuestMarkerSources sources = SceneQuestMarkerSources.Capture();
+            Dictionary<string, string> readyByNpc = new();
             foreach (MMOQuestRuntimeState state in questLog.ActiveQuests)
             {
-                if (state == null || state.Quest == null || !state.Tracked)
-                {
-                    continue;
-                }
-
+                if (state == null || !state.Quest) continue;
+                MMOQuestDefinition quest = state.Quest;
                 if (questLog.IsReadyToTurnIn(state))
                 {
-                    AddNpcMarker(markers, sources, state.Quest.TurnedInToNpcId, $"{state.Quest.QuestId}_turn_in", state.Quest.DisplayName, "Turn in", MMOMapMarkerType.QuestTurnIn, TurnInColor);
+                    string id = quest.TurnedInToNpcId;
+                    if (string.IsNullOrWhiteSpace(id)) continue;
+                    readyByNpc.TryGetValue(id, out string titles);
+                    readyByNpc[id] = AppendTitle(titles, quest);
                     continue;
                 }
 
-                MMOQuestDefinition quest = state.Quest;
+                if (!state.Tracked) continue;
                 for (int i = 0; i < quest.Objectives.Count; i++)
                 {
                     MMOQuestObjectiveDefinition objective = quest.Objectives[i];
-                    if (objective == null || state.GetProgress(i) >= objective.RequiredCount)
+                    if (objective == null || quest.IsTurnInConversation(objective) || state.GetProgress(i) >= objective.RequiredCount)
                     {
                         continue;
                     }
@@ -50,8 +51,28 @@ namespace RPGClone.World
                 }
             }
 
+            // Tracking only controls field objectives. Match the NPC's dialogue
+            // and group quests by action so multiple offers share one tooltip.
+            foreach (var npc in sources.Npcs)
+            {
+                if (!npc || !npc.isActiveAndEnabled) continue;
+                string available = null;
+                foreach (var quest in npc.OfferedQuests)
+                    if (questLog.CanAccept(quest))
+                        available = AppendTitle(available, quest);
+
+                if (available != null)
+                    markers.Add(new MMOMapMarkerData($"available_{MarkerObjectId(npc)}", npc.DisplayName, available,
+                        npc.transform.position, 0f, MMOMapMarkerType.QuestAvailable, ObjectiveColor, false));
+                if (readyByNpc.TryGetValue(npc.NpcId, out string ready))
+                    markers.Add(new MMOMapMarkerData($"turn_in_{MarkerObjectId(npc)}", npc.DisplayName, ready,
+                        npc.transform.position, 0f, MMOMapMarkerType.QuestTurnIn, TurnInColor, false));
+            }
             return markers;
         }
+
+        private static string AppendTitle(string titles, MMOQuestDefinition quest) =>
+            titles == null ? quest.DisplayName : titles + "\n" + quest.DisplayName;
 
         private static void AddObjectiveMarkers(List<MMOMapMarkerData> markers, SceneQuestMarkerSources sources, MMOQuestRuntimeState state, MMOQuestObjectiveDefinition objective, int objectiveIndex)
         {

@@ -243,6 +243,8 @@ namespace RPGClone.UI
             for (int i = 0; i < state.Quest.Objectives.Count; i++)
             {
                 MMOQuestObjectiveDefinition objective = state.Quest.Objectives[i];
+                if (state.Quest.IsTurnInConversation(objective)) continue;
+                if (builder.Length > 0) builder.AppendLine();
                 builder.Append(objective.Summary);
                 builder.Append(" ");
                 builder.Append(state.GetProgress(i));
@@ -258,13 +260,8 @@ namespace RPGClone.UI
                         builder.Append(site.label).Append("</color>  ");
                     }
                 }
-                if (i < state.Quest.Objectives.Count - 1)
-                {
-                    builder.AppendLine();
-                }
             }
-
-            return builder.ToString();
+            return builder.Length == 0 ? state.Quest.ObjectiveSummary : builder.ToString();
         }
     }
 }

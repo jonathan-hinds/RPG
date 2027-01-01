@@ -54,6 +54,74 @@ namespace RPGClone.EditorTests
         }
 
         [Test]
+        public void QuestIconsStayOnWorldMapAndOnlyAppearInsideCircularMinimap()
+        {
+            var root = new GameObject("Map", typeof(RectTransform));
+            try
+            {
+                var player = MMOUiFactory.CreateRect("Player", root.transform);
+                var map = root.AddComponent<MMOMapHudPresenter>();
+                map.Configure(null, player, null);
+                var mini = MMOUiFactory.CreateRect("Minimap", root.transform);
+                var large = MMOUiFactory.CreateRect("World map", root.transform);
+                const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
+                void Bind(string name, object value) => typeof(MMOMapHudPresenter).GetField(name, flags).SetValue(map, value);
+                void Invoke(string name, params object[] args) => typeof(MMOMapHudPresenter).GetMethod(name, flags).Invoke(map, args);
+                Bind("minimapMarkerLayer", mini);
+                Bind("largeMapMarkerLayer", large);
+                Bind("minimapZoom", 72f);
+                var position = new Vector3(55, 200, 55);
+                foreach (var type in new[] { MMOMapMarkerType.QuestAvailable, MMOMapMarkerType.QuestTurnIn })
+                {
+                    var marker = new MMOMapMarkerData(type.ToString(), "Chief", "Report", position, 0, type, Color.yellow, false);
+                    Invoke("AddMinimapMarker", marker);
+                    Invoke("AddLargeMapMarker", marker);
+                }
+
+                void Check(bool visible)
+                {
+                    for (int i = 0; i < 2; i++)
+                    {
+                        string symbol = i == 0 ? "!" : "?";
+                        Assert.AreEqual(visible, mini.GetChild(i).gameObject.activeSelf);
+                        Assert.True(large.GetChild(i).gameObject.activeSelf);
+                        Assert.AreEqual(symbol, mini.GetChild(i).GetComponent<Text>().text);
+                        Assert.AreEqual(symbol, large.GetChild(i).GetComponent<Text>().text);
+                    }
+                }
+                Check(false); // Inside the camera square, outside the circle, even on creation.
+                Invoke("UpdateMarkerPositions");
+                Check(false);
+                Bind("minimapZoom", 108f);
+                Invoke("UpdateMarkerPositions");
+                Check(true);
+                Assert.AreNotEqual(mini.GetChild(0).position, mini.GetChild(1).position);
+                Assert.AreNotEqual(large.GetChild(0).position, large.GetChild(1).position);
+                player.position = new Vector3(-100, 0, 0);
+                Invoke("UpdateMarkerPositions");
+                Check(false);
+                // Walk across the NPC and through the old arrow exclusion radius.
+                // Both symbols must move exactly with the map, including at center.
+                Invoke("AddMinimapMarker", new MMOMapMarkerData("other", "Scout", "Visit", position + Vector3.forward * 3,
+                    0, MMOMapMarkerType.QuestAvailable, Color.yellow, false));
+                for (int x = -26; x <= 26; x++)
+                {
+                    player.position = position + Vector3.right * x;
+                    Invoke("UpdateMarkerPositions");
+                    Check(true);
+                    var offer = ((RectTransform)mini.GetChild(0)).anchoredPosition;
+                    var ready = ((RectTransform)mini.GetChild(1)).anchoredPosition;
+                    var expected = Vector2.left * (x * 95f / 108f);
+                    Assert.Less(Vector2.Distance(expected, (offer + ready) * .5f), .001f);
+                    Assert.Less(Vector2.Distance(Vector2.right * 14f, ready - offer), .001f);
+                    var scout = ((RectTransform)mini.GetChild(2)).anchoredPosition;
+                    Assert.Less(Vector2.Distance(expected + Vector2.up * (3 * 95f / 108f), scout), .001f);
+                }
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test]
         public void MovingWithinZoneUpdatesOnlyMinimapSubtitleAndClearsItWhenPlayerLeaves()
         {
             var root = new GameObject("Map", typeof(RectTransform));

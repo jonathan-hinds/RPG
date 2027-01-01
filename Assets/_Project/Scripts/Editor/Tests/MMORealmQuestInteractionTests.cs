@@ -11,10 +11,13 @@ using RPGClone.Enemies;
 using RPGClone.Multiplayer;
 using RPGClone.Quests;
 using RPGClone.Services;
+using RPGClone.UI;
+using RPGClone.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 namespace RPGClone.EditorTests
@@ -34,6 +37,128 @@ namespace RPGClone.EditorTests
             }
             owned.Clear();
             MMOGameplaySessionService.EndSession();
+        }
+
+        [Test]
+        public void AcceptedReportAppearsAtRecipientBeforeSpeakingAndStillRequiresRewardSelection()
+        {
+            var quest = AssetDatabase.LoadAssetAtPath<MMOQuestDefinition>("Assets/_Project/Configs/Quests/Words_for_the_Warchief.asset");
+            var log = Actor().gameObject.AddComponent<MMOQuestLog>();
+            var giver = QuestNpc(quest.OfferedByNpcId, quest);
+            var recipient = QuestNpc(quest.TurnedInToNpcId);
+            bool Has(MMOQuestNpc npc, MMOMapMarkerType type) => MMOQuestMapMarkerProvider.BuildQuestMarkers(log)
+                .Any(m => m.Label == npc.DisplayName && m.MarkerType == type && m.WorldPosition == npc.transform.position);
+
+            Assert.False(Has(giver, MMOMapMarkerType.QuestAvailable));
+            log.RestoreState(null, quest.PrerequisiteQuests, null);
+            Assert.True(Has(giver, MMOMapMarkerType.QuestAvailable));
+            Assert.True(log.TryAccept(quest));
+            Assert.False(Has(giver, MMOMapMarkerType.QuestAvailable));
+            Assert.AreEqual(MMOQuestState.ReadyToTurnIn, log.GetQuestState(quest));
+            Assert.Contains(quest, log.GetTurnInQuestsForNpc(recipient.NpcId));
+            Assert.True(Has(recipient, MMOMapMarkerType.QuestTurnIn));
+            Assert.False(MMOQuestMapMarkerProvider.BuildQuestMarkers(log).Any(m => m.MarkerType == MMOMapMarkerType.QuestNpc));
+            log.FindActiveState(quest).SetTracked(false);
+            Assert.True(Has(recipient, MMOMapMarkerType.QuestTurnIn));
+            Assert.False(log.TryComplete(quest));
+            Assert.True(log.TryComplete(quest, quest.Rewards.ChoiceItems.First()));
+            Assert.False(Has(recipient, MMOMapMarkerType.QuestTurnIn));
+            Assert.False(Has(giver, MMOMapMarkerType.QuestAvailable));
+        }
+
+        [TestCase("Report_to_the_Warchief")]
+        [TestCase("Find_the_Canyon_Scout")]
+        [TestCase("Redwater/redwater_road")]
+        [TestCase("Sailwatch/sailwatch_15")]
+        [TestCase("Sailwatch/sailwatch_08")]
+        [TestCase("Sailwatch/sailwatch_12")]
+        [TestCase("Sailwatch/sailwatch_21")]
+        public void RestoredReportsOnlyRequireTheOtherObjectives(string path)
+        {
+            var quest = AssetDatabase.LoadAssetAtPath<MMOQuestDefinition>("Assets/_Project/Configs/Quests/" + path + ".asset");
+            var log = Actor().gameObject.AddComponent<MMOQuestLog>();
+            var state = new MMOQuestRuntimeState(quest);
+            log.RestoreState(new[] { state }, null, null);
+            if (quest.Objectives.Count > 1)
+            {
+                Assert.False(log.HasReadyTurnInForNpc(quest.TurnedInToNpcId));
+                Assert.False(log.TryComplete(quest));
+                state.SetProgress(0, quest.Objectives[0].RequiredCount);
+            }
+            Assert.True(log.HasReadyTurnInForNpc(quest.TurnedInToNpcId));
+            Assert.Zero(state.GetProgress(quest.Objectives.Count - 1));
+        }
+
+        [Test]
+        public void AcceptingReportAtTheSameNpcOpensRewardChoiceInPlace()
+        {
+            var quest = AssetDatabase.LoadAssetAtPath<MMOQuestDefinition>("Assets/_Project/Configs/Quests/Report_to_the_Warchief.asset");
+            var actor = Actor();
+            actor.Configure("Reporter", 3, null, Color.white, MMOEntityFaction.Player, true, null, 100, 100);
+            var log = actor.gameObject.AddComponent<MMOQuestLog>();
+            log.RestoreState(null, quest.PrerequisiteQuests, null);
+            var npc = QuestNpc(quest.OfferedByNpcId, quest);
+            var root = new GameObject("Quest dialog", typeof(RectTransform));
+            owned.Add(root);
+            var dialog = root.AddComponent<MMOQuestDialogPresenter>();
+            typeof(MMOQuestDialogPresenter).GetMethod("BuildFrame", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(dialog, null);
+            Button ActionButton(string name) => root.GetComponentsInChildren<Button>().Single(b => b.name == name);
+            dialog.OpenNpc(npc, log);
+            ActionButton("Quest " + quest.DisplayName).onClick.Invoke();
+            ActionButton("Accept Button").onClick.Invoke();
+            Assert.True(root.activeSelf);
+            Assert.AreEqual(MMOQuestState.ReadyToTurnIn, log.GetQuestState(quest));
+            Assert.False(ActionButton("Complete Button").interactable);
+            ActionButton("Reward " + quest.Rewards.ChoiceItems[0].DisplayName).onClick.Invoke();
+            Assert.True(ActionButton("Complete Button").interactable);
+            ActionButton("Complete Button").onClick.Invoke();
+            Assert.AreEqual(MMOQuestState.Completed, log.GetQuestState(quest));
+        }
+
+        [Test]
+        public void DeliveryIndicatorRequiresTheItemAndTurnInConsumesIt()
+        {
+            var quest = AssetDatabase.LoadAssetAtPath<MMOQuestDefinition>("Assets/_Project/Configs/Quests/Sailwatch/sailwatch_02.asset");
+            var log = Actor().gameObject.AddComponent<MMOQuestLog>();
+            var bag = log.GetComponent<MMOInventoryContainer>();
+            var item = quest.Objectives[0].RequiredItem;
+            var recipient = QuestNpc(quest.TurnedInToNpcId);
+            log.RestoreState(new[] { new MMOQuestRuntimeState(quest) }, null, null);
+            bool Ready() => MMOQuestMapMarkerProvider.BuildQuestMarkers(log)
+                .Any(m => m.Label == recipient.DisplayName && m.MarkerType == MMOMapMarkerType.QuestTurnIn);
+            Assert.True(bag.TryAddItem(item, 1, out _));
+            Assert.True(Ready());
+            Assert.True(bag.TryRemoveItem(item, 1));
+            Assert.False(Ready());
+            Assert.False(log.TryComplete(quest));
+            Assert.True(bag.TryAddItem(item, 1, out _));
+            Assert.True(log.TryComplete(quest));
+            Assert.Zero(bag.CountItem(item));
+        }
+
+        [Test]
+        public void ConversationWithSomeoneElseStillRequiresAVisit()
+        {
+            var quest = ScriptableObject.CreateInstance<MMOQuestDefinition>();
+            owned.Add(quest);
+            var objective = new MMOQuestObjectiveDefinition();
+            objective.Configure("ask", MMOQuestObjectiveType.SpeakToNpc, "Ask the scout", 1, newRequiredNpcId: "scout");
+            quest.Configure("ask_scout", "Ask", 1, "chief", "chief", "", "", "", "", new[] { objective }, null);
+            var log = Actor().gameObject.AddComponent<MMOQuestLog>();
+            Assert.True(log.TryAccept(quest));
+            log.RecordSpeakToNpc("chief");
+            Assert.False(log.TryComplete(quest));
+            log.RecordSpeakToNpc("scout");
+            Assert.True(log.TryComplete(quest));
+        }
+
+        private MMOQuestNpc QuestNpc(string id, params MMOQuestDefinition[] offers)
+        {
+            var node = new GameObject("Test " + id, typeof(BoxCollider));
+            owned.Add(node);
+            var npc = node.AddComponent<MMOQuestNpc>();
+            npc.Configure(id, node.name, offers);
+            return npc;
         }
 
         [Test]

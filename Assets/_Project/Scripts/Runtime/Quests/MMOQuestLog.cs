@@ -433,11 +433,6 @@ namespace RPGClone.Quests
 
         public void RecordSpeakToNpc(string npcId)
         {
-            if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
-            {
-                RPGClone.Multiplayer.MMORealmCommands.Send("quest.speak", npcId);
-                return;
-            }
             if (string.IsNullOrWhiteSpace(npcId))
             {
                 return;
@@ -457,8 +452,14 @@ namespace RPGClone.Quests
                     MMOQuestObjectiveDefinition objective = quest.Objectives[i];
                     if (objective.ObjectiveType == MMOQuestObjectiveType.SpeakToNpc
                         && objective.RequiredNpcId == npcId
+                        && !quest.IsTurnInConversation(objective)
                         && state.GetProgress(i) < objective.RequiredCount)
                     {
+                        if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(this))
+                        {
+                            RPGClone.Multiplayer.MMORealmCommands.Send("quest.speak", npcId);
+                            return;
+                        }
                         SetObjectiveProgress(state, i, objective.RequiredCount, true);
                         changed = true;
                     }
@@ -575,7 +576,8 @@ namespace RPGClone.Quests
             RefreshCollectionObjective(state, false);
             for (int i = 0; i < state.Quest.Objectives.Count; i++)
             {
-                if (state.GetProgress(i) < state.Quest.Objectives[i].RequiredCount)
+                var objective = state.Quest.Objectives[i];
+                if (!state.Quest.IsTurnInConversation(objective) && state.GetProgress(i) < objective.RequiredCount)
                 {
                     return false;
                 }

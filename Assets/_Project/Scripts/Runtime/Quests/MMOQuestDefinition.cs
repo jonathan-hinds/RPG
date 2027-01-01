@@ -46,6 +46,13 @@ namespace RPGClone.Quests
         public IReadOnlyList<MMOItemStack> StartItems => startItems;
         public MMOQuestRewardDefinition Rewards => rewards;
 
+        // The realm checks proximity to this NPC on completion. Only conversations
+        // with other NPCs need their own progress credit before the hand-in.
+        public bool IsTurnInConversation(MMOQuestObjectiveDefinition objective) =>
+            objective.ObjectiveType == MMOQuestObjectiveType.SpeakToNpc
+            && !string.IsNullOrWhiteSpace(objective.RequiredNpcId)
+            && objective.RequiredNpcId == TurnedInToNpcId;
+
         public void Configure(
             string newQuestId,
             string newDisplayName,

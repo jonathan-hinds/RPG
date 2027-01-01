@@ -128,6 +128,7 @@ namespace RPGClone.UI
                 for (int i = 0; i < state.Quest.Objectives.Count; i++)
                 {
                     MMOQuestObjectiveDefinition objective = state.Quest.Objectives[i];
+                    if (state.Quest.IsTurnInConversation(objective)) continue;
                     builder.Append("  ");
                     builder.Append(objective.Summary);
                     builder.Append(" ");

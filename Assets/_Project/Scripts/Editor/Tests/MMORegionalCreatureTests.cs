@@ -99,7 +99,7 @@ namespace RPGClone.EditorTests
                 var populations = population.Split(',');
                 var targets = enemies.Where(e => populations.Contains(e.Definition.PopulationId)).ToArray();
                 Assert.AreEqual(count, targets.Length);
-                var markers = MMOQuestMapMarkerProvider.BuildTrackedQuestMarkers(log);
+                var markers = MMOQuestMapMarkerProvider.BuildQuestMarkers(log);
                 if (path == "Redwater/redwater_c4")
                     Assert.AreEqual(1, markers.Count(m => m.Label == "Patrol camp"));
                 CollectionAssert.AreEquivalent(targets.Select(e => e.transform.position),

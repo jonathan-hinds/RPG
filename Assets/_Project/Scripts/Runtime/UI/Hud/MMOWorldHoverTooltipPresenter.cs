@@ -289,6 +289,7 @@ namespace RPGClone.UI
                 {
                     MMOQuestObjectiveDefinition objective = quest.Objectives[i];
                     if (objective.ObjectiveType != MMOQuestObjectiveType.SpeakToNpc
+                        || quest.IsTurnInConversation(objective)
                         || objective.RequiredNpcId != npc.NpcId
                         || state.GetProgress(i) >= objective.RequiredCount)
                     {

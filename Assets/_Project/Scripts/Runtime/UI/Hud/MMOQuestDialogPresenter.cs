@@ -487,6 +487,8 @@ namespace RPGClone.UI
             if (actionPending || questLog == null || selectedQuest == null) return;
             actionPending = true;
             int version = dialogVersion;
+            var submittedQuest = selectedQuest;
+            bool accepting = !selectedQuestTurnIn;
             acceptButton.interactable = false;
             completeButton.interactable = false;
             try
@@ -494,11 +496,14 @@ namespace RPGClone.UI
                 bool succeeded;
                 if (RPGClone.Multiplayer.MMORealmCommands.ShouldRoute(questLog))
                     succeeded = await RPGClone.Multiplayer.MMORealmMessages.SendAndWaitAsync(new RPGClone.Multiplayer.MMORealmCommand
-                    { kind = selectedQuestTurnIn ? "quest.complete" : "quest.accept", id = selectedQuest.QuestId, choice = selectedReward != null ? selectedReward.ItemId : null });
-                else succeeded = selectedQuestTurnIn ? questLog.TryComplete(selectedQuest, selectedReward) : questLog.TryAccept(selectedQuest);
+                    { kind = accepting ? "quest.accept" : "quest.complete", id = submittedQuest.QuestId, choice = selectedReward != null ? selectedReward.ItemId : null });
+                else succeeded = accepting ? questLog.TryAccept(submittedQuest) : questLog.TryComplete(submittedQuest, selectedReward);
                 if (this == null || version != dialogVersion) return;
-                if (succeeded) Close();
-                else RefreshList();
+                if (!succeeded) RefreshList();
+                else if (accepting && npc && submittedQuest.TurnedInToNpcId == npc.NpcId
+                    && submittedQuest.Objectives.Count == 1 && submittedQuest.IsTurnInConversation(submittedQuest.Objectives[0]))
+                    OpenQuest(submittedQuest, true);
+                else Close();
             }
             finally { if (this != null && version == dialogVersion) actionPending = false; }
         }
