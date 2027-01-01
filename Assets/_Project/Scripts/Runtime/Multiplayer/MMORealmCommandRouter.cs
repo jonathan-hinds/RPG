@@ -182,9 +182,9 @@ namespace RPGClone.Multiplayer
                     if (!beginning.IsSharedAvailable) { failure = "This object is no longer available."; return false; }
                     if (!Near(actor, beginning, beginning.InteractionDistance)) { failure = "Move closer to the object."; return false; }
                     if (!quests.CanUsePendingItemOnWorldObject(beginning.WorldObjectId, beginning.InstanceId)
-                        && (beginning.LootItem == null || !quests.NeedsWorldItem(beginning.WorldObjectId, beginning.LootItem)))
+                        && (beginning.LootItem == null || !quests.NeedsWorldItem(beginning.WorldObjectId, beginning.LootItem, beginning.InstanceId)))
                     { failure = "You do not need this object for an active quest."; return false; }
-                    actor.BeginWorldInteraction(command.id, beginning.InteractionCastSeconds);
+                    actor.BeginWorldInteraction(command.id, beginning.InteractionCastSeconds, quests.RequiresClearApproach(beginning.WorldObjectId));
                     return true;
                 case "world.loot":
                 case "world.use":

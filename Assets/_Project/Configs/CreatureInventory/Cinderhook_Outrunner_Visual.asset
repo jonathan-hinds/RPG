@@ -21,6 +21,8 @@ MonoBehaviour:
   defaultEnemyDefinition: {fileID: 11400000, guid: 2e85db0700d19a14f95ff43178f11372, type: 2}
   matchingEnemyDefinitions:
   - {fileID: 11400000, guid: 725b61a7a926d784fbd7314845c2a757, type: 2}
+  - {fileID: 11400000, guid: e0399b4641dbe6d43a959c03d552a3b4, type: 2}
+  - {fileID: 11400000, guid: 1ed3ddf1fd90dfd4388178a193d8d807, type: 2}
   sceneNamePrefixes: []
   bodyType: 0
   targetHeight: 2

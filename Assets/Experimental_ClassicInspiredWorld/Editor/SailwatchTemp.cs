@@ -16,6 +16,8 @@ public static partial class Sailwatch {
             var scene=Start();
             Existing();
             switch(key){
+            case "outposts": SaveOutposts();break;
+            case "campcheck": CheckOutposts();break;
             case "before": InspectTown(); Views("before");break;
             case "after": Views("after");break;
             case "refresh": AssetDatabase.Refresh();break;

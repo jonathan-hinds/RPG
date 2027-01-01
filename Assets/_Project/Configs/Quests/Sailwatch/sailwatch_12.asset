@@ -20,36 +20,79 @@ MonoBehaviour:
   turnedInToNpcId: sw_tekk
   prerequisiteQuests:
   - {fileID: 11400000, guid: 2fed76df1b1d52744a00d02a5790ad91, type: 2}
-  offerText: "Vesha\u2019s ledger gives six steps between the short calls. Go west
-    to First Orders and sight along the rack. Take the lower fork southwest behind
-    the rise. Tekk knows which call the scouts answer."
-  progressText: Survey First Orders and find Tekk near Hidden Line.
-  completionText: That call counts axles. I used to carry the tally till I slipped
-    my bonds.
-  objectiveSummary: Survey First Orders and find Tekk near Hidden Line.
+  offerText: Vesha counted six steps between the calls. At First Orders they stretch
+    a hide across a great frame. Take the light, middle and heavy mallets from their
+    racks. Strike the marching call on that hide and listen for the answer. Tekk
+    waits southwest, behind the rise.
+  progressText: Take a Ceremonial Drum Mallet from each of three racks at First Orders.
+    Use them on the marching drum, then meet Tekk near Hidden Line.
+  completionText: "I heard it. Two short calls back from the ridge. That\u2019s how
+    they count axles. I carried the tally myself until I slipped my bonds."
+  objectiveSummary: Take a Ceremonial Drum Mallet from each of three racks at First
+    Orders. Use them on the marching drum, then meet Tekk near Hidden Line.
   objectives:
-  - objectiveId: calls
-    objectiveType: 6
-    summary: First Orders sightline
-    requiredCount: 1
-    requiredItem: {fileID: 0}
+  - objectiveId: mallet
+    objectiveType: 0
+    summary: Ceremonial Drum Mallets
+    requiredCount: 3
+    requiredItem: {fileID: 11400000, guid: 0670b73d91b014549b1fcebf14592e85, type: 2}
     usableItem: {fileID: 0}
     requiredCreature: {fileID: 0}
     requiredCreatureId: 
-    requiredWorldObjectId: 
+    requiredWorldObjectId: sw_mallet
     requiredNpcId: 
     partyCreditBehavior: 0
     consumeRequiredItemsOnTurnIn: 1
     mapHints: []
     targetRule: 2
     targets:
-    - key: calls
-      label: First Orders sightline
-      instanceId: sw_calls
-      position: {x: 1606, y: 83.69652, z: 2384}
-      radius: 8
+    - key: 275f87c7595d757d39a531dcd9665fde
+      label: Light mallet rack
+      instanceId: 275f87c7595d757d39a531dcd9665fde
+      position: {x: 1584, y: 83.69652, z: 2394}
+      radius: 6
+      heightTolerance: 3
+    - key: 71946482b0787687cfb39e73139ec837
+      label: Middle mallet rack
+      instanceId: 71946482b0787687cfb39e73139ec837
+      position: {x: 1609, y: 83.69652, z: 2402}
+      radius: 6
+      heightTolerance: 3
+    - key: dfa54f622ee3d1956b2f858283c5bd23
+      label: Heavy mallet rack
+      instanceId: dfa54f622ee3d1956b2f858283c5bd23
+      position: {x: 1595, y: 83.69652, z: 2376}
+      radius: 6
       heightTolerance: 3
     alternativeKillPopulations: []
+    requireEarlierObjectives: 0
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
+  - objectiveId: march
+    objectiveType: 3
+    summary: Marching call sounded
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 11400000, guid: 0670b73d91b014549b1fcebf14592e85, type: 2}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_march
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: bd935215011986c9de1619c24c1de74b
+      label: Warhide marching drum
+      instanceId: bd935215011986c9de1619c24c1de74b
+      position: {x: 1606, y: 83.69652, z: 2384}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+    requireEarlierObjectives: 1
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
   - objectiveId: speak
     objectiveType: 4
     summary: "Find Tekk\u2019s blind"
@@ -66,6 +109,9 @@ MonoBehaviour:
     targetRule: 0
     targets: []
     alternativeKillPopulations: []
+    requireEarlierObjectives: 0
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
   startItems: []
   rewards:
     experience: 850

@@ -46,6 +46,20 @@ namespace RPGClone.Quests
         [Tooltip("For mixed hunts, add one definition per additional population sharing the same counter.")]
         [SerializeField] private List<MMOEnemyDefinition> alternativeKillPopulations = new();
 
+        [SerializeField] private bool requireEarlierObjectives;
+        [SerializeField] private bool spendUsableItem;
+        [SerializeField] private MMOItemDefinition actionReward;
+        public bool RequireEarlierObjectives => requireEarlierObjectives;
+        public bool SpendUsableItem => spendUsableItem;
+        public MMOItemDefinition ActionReward => actionReward;
+
+        public void ConfigureFieldAction(bool spendTool = false, MMOItemDefinition reward = null)
+        {
+            requireEarlierObjectives = true;
+            spendUsableItem = spendTool;
+            actionReward = reward;
+        }
+
         public MMOQuestTargetRule TargetRule => targetRule;
         public IReadOnlyList<MMOQuestTarget> Targets => targets;
         public IReadOnlyList<MMOEnemyDefinition> AlternativeKillPopulations => alternativeKillPopulations;

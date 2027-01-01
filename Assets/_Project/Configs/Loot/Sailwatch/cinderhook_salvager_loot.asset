@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17e31634cf29cd646bcd11549e695b30, type: 3}
+  m_Name: cinderhook_salvager_loot
+  m_EditorClassIdentifier: Assembly-CSharp::RPGClone.Loot.MMOLootTable
+  entries:
+  - item: {fileID: 11400000, guid: bc3cc70f05d967840a4036e206e43954, type: 2}
+    dropChance: 0.55
+    minQuantity: 1
+    maxQuantity: 2
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 2e7b40caa9b2b2141b7054a5fab9097b, type: 2}
+    dropChance: 0.22
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 28012d1fdbfec7d4a9876b2f838707f9, type: 2}
+    dropChance: 0.011
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 3517e646989fe68429b22506c9e07bc4, type: 2}
+    dropChance: 0.012
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 62c1b86a21c212b4b8bd23b2a6ed711c, type: 2}
+    dropChance: 0.0125
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 33e71602ff694a6449d2aca784cb1cc9, type: 2}
+    dropChance: 0.48
+    minQuantity: 1
+    maxQuantity: 3
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: ee4ac28233abe674faa0f7d67733053b, type: 2}
+    dropChance: 0.015
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 0}
+    onlyDropWhileQuestNeedsItem: 0
+  - item: {fileID: 11400000, guid: 275e255133cea044c9a83b1f832858a6, type: 2}
+    dropChance: 1
+    minQuantity: 1
+    maxQuantity: 1
+    minEnemyLevel: 0
+    maxEnemyLevel: 0
+    requiredQuest: {fileID: 11400000, guid: 31dc5fe6d26228c44aab7a4350a27e83, type: 2}
+    onlyDropWhileQuestNeedsItem: 1

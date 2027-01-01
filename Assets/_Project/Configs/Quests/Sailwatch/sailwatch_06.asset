@@ -20,62 +20,92 @@ MonoBehaviour:
   turnedInToNpcId: sw_torren
   prerequisiteQuests:
   - {fileID: 11400000, guid: ba3ad31f71f7c884cb712f1b00711fc9, type: 2}
-  offerText: "The little ones drag cloth up to the warm draft. Look at the abandoned
-    nest here, then climb the east bend and compare it with the one above us. Catch
-    the third mill\u2019s exhaust flap with my hook. Send the heat away from the
-    road."
-  progressText: Inspect both nests, divert the vent at Sail 3 and report to Torren
-    at Sail 4.
-  completionText: The young will follow the warmth. I wish I could say that explained
-    the flashes.
-  objectiveSummary: Inspect both nests, divert the vent at Sail 3 and report to Torren
-    at Sail 4.
+  offerText: Feel that draft? The brood moved uphill when the second mill stopped.
+    Three eggs are still down here in the cloth. Carry them up the east bend and
+    tuck one into each of the warm cradles. Then take my hook to the third sail and
+    turn the heat away from the road.
+  progressText: Take an egg from each cold nest, use the eggs in three warm cradles,
+    then use the Flap Hook at Sail 3. Find Torren at Sail 4.
+  completionText: "Three little shells rattling in the warm straw. I can hear them
+    from here. Now, about those flashes\u2026"
+  objectiveSummary: Take an egg from each cold nest, use the eggs in three warm cradles,
+    then use the Flap Hook at Sail 3. Find Torren at Sail 4.
   objectives:
-  - objectiveId: cold
-    objectiveType: 6
-    summary: Cold nest
-    requiredCount: 1
-    requiredItem: {fileID: 0}
+  - objectiveId: egg
+    objectiveType: 0
+    summary: Abandoned Embercrest Eggs recovered
+    requiredCount: 3
+    requiredItem: {fileID: 11400000, guid: a09508fa3c0fecc4293252a3128be6b6, type: 2}
     usableItem: {fileID: 0}
     requiredCreature: {fileID: 0}
     requiredCreatureId: 
-    requiredWorldObjectId: 
+    requiredWorldObjectId: sw_egg
     requiredNpcId: 
     partyCreditBehavior: 0
-    consumeRequiredItemsOnTurnIn: 1
+    consumeRequiredItemsOnTurnIn: 0
     mapHints: []
     targetRule: 2
     targets:
-    - key: cold
+    - key: 29dcaeeba7a0156dcc037226d4e32e6a
       label: Cold nest
-      instanceId: sw_cold
-      position: {x: 2455, y: 122.216125, z: 2207}
-      radius: 8
+      instanceId: 29dcaeeba7a0156dcc037226d4e32e6a
+      position: {x: 2455, y: 122.21205, z: 2207}
+      radius: 6
+      heightTolerance: 3
+    - key: 040a7a87cc12dc1ef95bede5f8bf7d9c
+      label: Torn nest
+      instanceId: 040a7a87cc12dc1ef95bede5f8bf7d9c
+      position: {x: 2470, y: 120.2466, z: 2209}
+      radius: 6
+      heightTolerance: 3
+    - key: 60c326e20aa5a95492f693d8d65bafe9
+      label: Downwind nest
+      instanceId: 60c326e20aa5a95492f693d8d65bafe9
+      position: {x: 2467, y: 118.806076, z: 2226}
+      radius: 6
       heightTolerance: 3
     alternativeKillPopulations: []
-  - objectiveId: warm
-    objectiveType: 6
-    summary: Warm hollow
-    requiredCount: 1
+    requireEarlierObjectives: 0
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
+  - objectiveId: brood
+    objectiveType: 3
+    summary: Eggs settled in separate cradles
+    requiredCount: 3
     requiredItem: {fileID: 0}
-    usableItem: {fileID: 0}
+    usableItem: {fileID: 11400000, guid: a09508fa3c0fecc4293252a3128be6b6, type: 2}
     requiredCreature: {fileID: 0}
     requiredCreatureId: 
-    requiredWorldObjectId: 
+    requiredWorldObjectId: sw_brood
     requiredNpcId: 
     partyCreditBehavior: 0
     consumeRequiredItemsOnTurnIn: 1
     mapHints: []
     targetRule: 2
     targets:
-    - key: warm
+    - key: ab713aee7a0a96d8ca2126553b20d72b
       label: Warm hollow
-      instanceId: sw_warm
-      position: {x: 2512, y: 131.5795, z: 2361}
-      radius: 8
+      instanceId: ab713aee7a0a96d8ca2126553b20d72b
+      position: {x: 2512, y: 131.57541, z: 2361}
+      radius: 6
+      heightTolerance: 3
+    - key: 3cffe735f0c1e2566f2380e25034f2b2
+      label: Lower cradle
+      instanceId: 3cffe735f0c1e2566f2380e25034f2b2
+      position: {x: 2509, y: 131.31905, z: 2345}
+      radius: 6
+      heightTolerance: 3
+    - key: cd20ee33ee1c4a784ae03205a2af49a4
+      label: Sheltered cradle
+      instanceId: cd20ee33ee1c4a784ae03205a2af49a4
+      position: {x: 2515, y: 130.94061, z: 2377}
+      radius: 6
       heightTolerance: 3
     alternativeKillPopulations: []
-  - objectiveId: vent
+    requireEarlierObjectives: 1
+    spendUsableItem: 1
+    actionReward: {fileID: 0}
+  - objectiveId: draft
     objectiveType: 3
     summary: Exhaust diverted
     requiredCount: 1
@@ -83,7 +113,7 @@ MonoBehaviour:
     usableItem: {fileID: 11400000, guid: 4aa6266326b098a418000c8b19590b3d, type: 2}
     requiredCreature: {fileID: 0}
     requiredCreatureId: 
-    requiredWorldObjectId: sw_vent
+    requiredWorldObjectId: sw_draft
     requiredNpcId: 
     partyCreditBehavior: 0
     consumeRequiredItemsOnTurnIn: 1
@@ -97,6 +127,9 @@ MonoBehaviour:
       radius: 6
       heightTolerance: 3
     alternativeKillPopulations: []
+    requireEarlierObjectives: 1
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
   startItems:
   - item: {fileID: 11400000, guid: 4aa6266326b098a418000c8b19590b3d, type: 2}
     quantity: 1

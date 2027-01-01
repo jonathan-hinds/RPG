@@ -20,37 +20,61 @@ MonoBehaviour:
   turnedInToNpcId: sw_nesk
   prerequisiteQuests:
   - {fileID: 11400000, guid: 5eb9f8b26f4996a46a61f3765e83964e, type: 2}
-  offerText: I got three loads away clean. Now a wheel has turned up on the road
-    north with our old brand. Take the main road by the abandoned watch. Check the
-    rear axle at the wreck beyond the climb, then tell Nesk at the Relief Post what
-    you saw.
-  progressText: Inspect the rear of the Ransacked Convoy and report to Nesk.
-  completionText: Under that tar? A fourth axle. So somebody kept a team of their
-    own.
-  objectiveSummary: Inspect the rear of the Ransacked Convoy and report to Nesk.
+  offerText: Three loads, three stamped axles. So why did a scout find our wheel
+    on a fourth? The Cinderhooks are stripping a convoy above the abandoned watch.
+    Take a prybar off a salvager and lever the plate out from under the tar. Nesk
+    will know the mark.
+  progressText: "Loot a Salvager\u2019s Prybar at the Ransacked Convoy. Use it on
+    the rear axle to recover the Concealed Axle Brand for Nesk."
+  completionText: "There\u2019s the nick in the stamp. Sorra made it herself. Somebody
+    kept a fourth team on the road."
+  objectiveSummary: "Loot a Salvager\u2019s Prybar at the Ransacked Convoy. Use it
+    on the rear axle to recover the Concealed Axle Brand for Nesk."
   objectives:
-  - objectiveId: axle
-    objectiveType: 6
-    summary: Stripped axle
+  - objectiveId: prybar
+    objectiveType: 1
+    summary: "Salvager\u2019s Prybar"
     requiredCount: 1
-    requiredItem: {fileID: 0}
+    requiredItem: {fileID: 11400000, guid: 275e255133cea044c9a83b1f832858a6, type: 2}
     usableItem: {fileID: 0}
-    requiredCreature: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: e0399b4641dbe6d43a959c03d552a3b4, type: 2}
     requiredCreatureId: 
     requiredWorldObjectId: 
     requiredNpcId: 
     partyCreditBehavior: 0
     consumeRequiredItemsOnTurnIn: 1
     mapHints: []
+    targetRule: 0
+    targets: []
+    alternativeKillPopulations: []
+    requireEarlierObjectives: 0
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
+  - objectiveId: extract
+    objectiveType: 3
+    summary: Concealed Axle Brand recovered
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 11400000, guid: 275e255133cea044c9a83b1f832858a6, type: 2}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_extract
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
     targetRule: 2
     targets:
-    - key: axle
-      label: Stripped axle
-      instanceId: sw_axle
+    - key: 5dee8340ea39ea551081b39eb930c55b
+      label: Tarred rear axle
+      instanceId: 5dee8340ea39ea551081b39eb930c55b
       position: {x: 1452, y: 83.23262, z: 1934}
-      radius: 8
+      radius: 6
       heightTolerance: 3
     alternativeKillPopulations: []
+    requireEarlierObjectives: 1
+    spendUsableItem: 0
+    actionReward: {fileID: 11400000, guid: 4035801070538174faa077a50b0b373a, type: 2}
   startItems: []
   rewards:
     experience: 450

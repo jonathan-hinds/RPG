@@ -252,48 +252,44 @@ namespace RPGClone.Quests
             return false;
         }
 
-        public bool NeedsWorldItem(string worldObjectId, MMOItemDefinition item)
+        public bool NeedsWorldItem(string worldObjectId, MMOItemDefinition item, string instance = null) =>
+            FindPickup(worldObjectId, item, instance, out _, out _);
+
+        private bool FindPickup(string category, MMOItemDefinition item, string instance,
+            out MMOQuestRuntimeState state, out int index)
         {
-            if (string.IsNullOrWhiteSpace(worldObjectId) || item == null)
+            state = null;
+            index = -1;
+            if (string.IsNullOrWhiteSpace(category) || !item) return false;
+            foreach (var active in activeQuests)
             {
-                return false;
-            }
-
-            foreach (MMOQuestRuntimeState state in activeQuests)
-            {
-                MMOQuestDefinition quest = state.Quest;
-                if (quest == null)
+                if (!active.Quest) continue;
+                for (int i = 0; i < active.Quest.Objectives.Count; ++i)
                 {
-                    continue;
-                }
-
-                for (int i = 0; i < quest.Objectives.Count; i++)
-                {
-                    MMOQuestObjectiveDefinition objective = quest.Objectives[i];
-                    if (objective.ObjectiveType == MMOQuestObjectiveType.CollectQuestItem
-                        && objective.RequiredItem == item
-                        && objective.RequiredWorldObjectId == worldObjectId
-                        && state.GetProgress(i) < objective.RequiredCount)
-                    {
-                        return true;
-                    }
+                    var o = active.Quest.Objectives[i];
+                    if (o.ObjectiveType != MMOQuestObjectiveType.CollectQuestItem ||
+                        o.RequiredItem != item || o.RequiredWorldObjectId != category ||
+                        !active.NeedsTarget(i, instance)) continue;
+                    state = active;
+                    index = i;
+                    return true;
                 }
             }
-
             return false;
         }
 
-        public bool TryLootWorldItem(string worldObjectId, MMOItemDefinition item, int quantity)
+        public bool TryLootWorldItem(string worldObjectId, MMOItemDefinition item, int quantity, string instance = null)
         {
-            if (!NeedsWorldItem(worldObjectId, item))
-            {
-                return false;
-            }
-
+            if (!FindPickup(worldObjectId, item, instance, out var state, out int index)) return false;
             ResolveReferences();
-            if (inventory == null || !inventory.CanAddItem(item, Mathf.Max(1, quantity))
-                || !inventory.TryAddItem(item, Mathf.Max(1, quantity), out int remaining) || remaining > 0)
+            bool named = state.UsesChecklist(state.Quest.Objectives[index]);
+            if (quantity < 1 || (named && quantity != 1) || !inventory || !inventory.CanAddItem(item, quantity))
+                return false;
+            // Mark before the inventory notification so observers see a consistent checklist.
+            if (named && !state.TryMarkTarget(index, instance)) return false;
+            if (!inventory.TryAddItem(item, quantity, out int remaining) || remaining > 0)
             {
+                RefreshCollectionObjective(state, false);
                 return false;
             }
 
@@ -301,6 +297,20 @@ namespace RPGClone.Quests
             Changed?.Invoke(this);
             return true;
         }
+
+        internal bool RequiresClearApproach(string category)
+        {
+            foreach (var state in activeQuests)
+                foreach (var goal in state.Quest.Objectives)
+                    if (goal.RequiredWorldObjectId == category && (goal.RequireEarlierObjectives ||
+                        goal.ObjectiveType == MMOQuestObjectiveType.CollectQuestItem && state.UsesChecklist(goal)))
+                        return true;
+            return false;
+        }
+
+        internal MMOItemDefinition PendingActionReward(string category, string instance) =>
+            FindAction(category, instance, false, out var state, out int index)
+                ? state.Quest.Objectives[index].ActionReward : null;
 
         public bool CanBeginUseQuestItem(MMOItemDefinition item)
         {
@@ -336,11 +346,14 @@ namespace RPGClone.Quests
             shareCredit = false;
             if (!FindAction(category, instance, shared, out var state, out int index)) return false;
             var o = state.Quest.Objectives[index];
+            if (o.ActionReward && (!inventory || !inventory.CanAddItem(o.ActionReward, 1)
+                || !inventory.TryAddItem(o.ActionReward, 1, out _))) return false;
             if (!state.TryMarkTarget(index, instance)) return false;
             shareCredit = o.PartyCreditBehavior == MMOQuestPartyCreditBehavior.EligibleParty;
             if (o.ObjectiveType == MMOQuestObjectiveType.UseItemOnWorldObject && pendingUsableItem == o.UsableItem)
                 pendingUsableItem = null;
             SetObjectiveProgress(state, index, state.GetProgress(index) + 1, true);
+            if (o.SpendUsableItem) inventory.TryRemoveItem(o.UsableItem, 1);
             Changed?.Invoke(this);
             return true;
         }
@@ -643,6 +656,17 @@ namespace RPGClone.Quests
                 if (IsCollectObjective(objective) && objective.RequiredItem != null)
                 {
                     int count = inventory != null ? inventory.CountItem(objective.RequiredItem) : 0;
+                    if (objective.ObjectiveType == MMOQuestObjectiveType.CollectQuestItem && state.UsesChecklist(objective))
+                    {
+                        // Delivered units remain collected across inventory changes and reconnects.
+                        for (int j = 0; j < state.Quest.Objectives.Count; ++j)
+                        {
+                            var use = state.Quest.Objectives[j];
+                            if (use.SpendUsableItem && use.UsableItem == objective.RequiredItem)
+                                count += state.GetProgress(j);
+                        }
+                        count = state.ReconcilePickups(objective, count);
+                    }
                     SetObjectiveProgress(state, i, Mathf.Min(count, objective.RequiredCount), notifyProgress);
                 }
             }
@@ -734,6 +758,7 @@ namespace RPGClone.Quests
                     continue;
                 }
 
+                AddQuestCleanupItem(cleanupItems, objective.ActionReward, true);
                 AddQuestCleanupItem(cleanupItems, objective.UsableItem, objective.ObjectiveType == MMOQuestObjectiveType.UseItemOnWorldObject);
                 AddQuestCleanupItem(cleanupItems, objective.RequiredItem, objective.ObjectiveType == MMOQuestObjectiveType.CollectQuestItem || objective.ObjectiveType == MMOQuestObjectiveType.Interact);
             }
@@ -929,7 +954,7 @@ namespace RPGClone.Quests
                 {
                     MMOQuestObjectiveDefinition objective = quest.Objectives[i];
                     if (objective.ObjectiveType == MMOQuestObjectiveType.UseItemOnWorldObject
-                        && objective.UsableItem == item
+                        && objective.UsableItem == item && ActionUnlocked(state, i)
                         && state.GetProgress(i) < objective.RequiredCount)
                     {
                         return true;
@@ -940,6 +965,14 @@ namespace RPGClone.Quests
             return false;
         }
 
+        private static bool ActionUnlocked(MMOQuestRuntimeState state, int index)
+        {
+            if (!state.Quest.Objectives[index].RequireEarlierObjectives) return true;
+            for (int i = 0; i < index; ++i)
+                if (state.GetProgress(i) < state.Quest.Objectives[i].RequiredCount) return false;
+            return true;
+        }
+
         private bool FindAction(string category, string instance, bool shared, out MMOQuestRuntimeState state, out int objectiveIndex)
         {
             foreach (var active in activeQuests)
@@ -947,7 +980,7 @@ namespace RPGClone.Quests
                 for (int i = 0; i < active.Quest.Objectives.Count; i++)
                 {
                     var o = active.Quest.Objectives[i];
-                    if (o.RequiredWorldObjectId != category || !active.NeedsTarget(i, instance)) continue;
+                    if (o.RequiredWorldObjectId != category || !active.NeedsTarget(i, instance) || !ActionUnlocked(active, i)) continue;
                     if (shared && o.PartyCreditBehavior != MMOQuestPartyCreditBehavior.EligibleParty) continue;
                     if (o.ObjectiveType == MMOQuestObjectiveType.UseItemOnWorldObject)
                     {

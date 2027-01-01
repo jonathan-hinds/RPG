@@ -20,45 +20,82 @@ MonoBehaviour:
   turnedInToNpcId: sw_varda
   prerequisiteQuests:
   - {fileID: 11400000, guid: 84abd3561f9dace4f826ca5dd48243c1, type: 2}
-  offerText: I tied down every sail at dusk. There was still a flash from the watch
-    as each cart went by. Take a reading at North Watch, west of here. Copy the shutter
-    stops for Varda.
-  progressText: Survey North Watch and copy the stops on the signal frame.
-  completionText: A receiver. You broke their lamp in the Furnace, but the men at
-    this end still have their glass. Speak with Oren at the west watch.
-  objectiveSummary: Survey North Watch and copy the stops on the signal frame.
+  offerText: I tied down every sail at dusk. Still saw a flash for each passing cart.
+    Cinderhook has taken North Watch. Look for mirror cases at the sightline, in
+    the freight shelter and upstairs in the tower. The signalmen carry a wrench that
+    fits the shutter.
+  progressText: Loot a Shutter Adjustment Wrench and three Concealed Signal Mirrors
+    at North Watch. Use the wrench to jam the receiver. Report to Varda.
+  completionText: See this hinge? They could count my wagons all the way from the
+    mill road. Oren needs to hear about this.
+  objectiveSummary: Loot a Shutter Adjustment Wrench and three Concealed Signal Mirrors
+    at North Watch. Use the wrench to jam the receiver. Report to Varda.
   objectives:
-  - objectiveId: watch
-    objectiveType: 6
-    summary: North Watch sightline
+  - objectiveId: wrench
+    objectiveType: 1
+    summary: Shutter Adjustment Wrench
     requiredCount: 1
-    requiredItem: {fileID: 0}
+    requiredItem: {fileID: 11400000, guid: 9e0b2fecd3369d64da961e705ca0066e, type: 2}
     usableItem: {fileID: 0}
-    requiredCreature: {fileID: 0}
+    requiredCreature: {fileID: 11400000, guid: 1ed3ddf1fd90dfd4388178a193d8d807, type: 2}
     requiredCreatureId: 
     requiredWorldObjectId: 
     requiredNpcId: 
     partyCreditBehavior: 0
     consumeRequiredItemsOnTurnIn: 1
     mapHints: []
-    targetRule: 2
-    targets:
-    - key: watch
-      label: North Watch sightline
-      instanceId: sw_watch
-      position: {x: 2082, y: 109.33285, z: 2502}
-      radius: 8
-      heightTolerance: 3
+    targetRule: 0
+    targets: []
     alternativeKillPopulations: []
-  - objectiveId: stops
-    objectiveType: 5
-    summary: Shutter stops copied
-    requiredCount: 1
-    requiredItem: {fileID: 0}
+    requireEarlierObjectives: 0
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
+  - objectiveId: mirror
+    objectiveType: 0
+    summary: Concealed Signal Mirrors
+    requiredCount: 3
+    requiredItem: {fileID: 11400000, guid: 8c916081fd00d9d43a90a20d083ae9d5, type: 2}
     usableItem: {fileID: 0}
     requiredCreature: {fileID: 0}
     requiredCreatureId: 
-    requiredWorldObjectId: sw_stops
+    requiredWorldObjectId: sw_mirror
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: 049058cad5614bbe1a3bea2102ea9ef1
+      label: Sightline mirror case
+      instanceId: 049058cad5614bbe1a3bea2102ea9ef1
+      position: {x: 2082, y: 109.33285, z: 2502}
+      radius: 6
+      heightTolerance: 3
+    - key: 312cb9a3222f048193cff43d454b030b
+      label: Freight shelter case
+      instanceId: 312cb9a3222f048193cff43d454b030b
+      position: {x: 2101, y: 110.66349, z: 2504}
+      radius: 6
+      heightTolerance: 3
+    - key: 21297e44ff6401c61ebaf19787d9d1dc
+      label: Tower mirror case
+      instanceId: 21297e44ff6401c61ebaf19787d9d1dc
+      position: {x: 2081.2, y: 120.01011, z: 2517.3}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+    requireEarlierObjectives: 0
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
+  - objectiveId: receiver
+    objectiveType: 3
+    summary: Receiver disabled
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 11400000, guid: 9e0b2fecd3369d64da961e705ca0066e, type: 2}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_receiver
     requiredNpcId: 
     partyCreditBehavior: 0
     consumeRequiredItemsOnTurnIn: 1
@@ -68,10 +105,13 @@ MonoBehaviour:
     - key: 39d52b685a6289e243159446ac5612cf
       label: Signal rack
       instanceId: 39d52b685a6289e243159446ac5612cf
-      position: {x: 2072.9436, y: 107.79861, z: 2498.04}
+      position: {x: 2072.9436, y: 107.79466, z: 2498.04}
       radius: 6
       heightTolerance: 3
     alternativeKillPopulations: []
+    requireEarlierObjectives: 1
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
   startItems: []
   rewards:
     experience: 850

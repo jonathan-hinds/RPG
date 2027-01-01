@@ -69,6 +69,20 @@ namespace RPGClone.Quests
             return false;
         }
 
+        // Reopen the last pickup if its item was lost. Each named site grants one unit.
+        internal int ReconcilePickups(MMOQuestObjectiveDefinition objective, int quantity)
+        {
+            string prefix = objective.ObjectiveId + "/";
+            int kept = 0;
+            for (int i = 0; i < creditedTargets.Count; ++i)
+            {
+                if (!creditedTargets[i].StartsWith(prefix, StringComparison.Ordinal)) continue;
+                if (kept < quantity) kept++;
+                else creditedTargets.RemoveAt(i--);
+            }
+            return kept;
+        }
+
         internal bool TryMarkTarget(int index, string instanceId)
         {
             var o = quest.Objectives[index];

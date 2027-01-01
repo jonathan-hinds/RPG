@@ -83,7 +83,24 @@ namespace RPGClone.EditorTests
             {
                 Assert.False(log.HasReadyTurnInForNpc(quest.TurnedInToNpcId));
                 Assert.False(log.TryComplete(quest));
-                state.SetProgress(0, quest.Objectives[0].RequiredCount);
+                // A report can follow several named pickups and a tool action.
+                foreach (var o in quest.Objectives.Where(g => !quest.IsTurnInConversation(g)))
+                {
+                    Assert.False(log.HasReadyTurnInForNpc(quest.TurnedInToNpcId));
+                    if (o.UsableItem) Assert.True(log.TryBeginUseQuestItem(o.UsableItem));
+                    foreach (var t in o.Targets)
+                    {
+                        if (o.ObjectiveType == MMOQuestObjectiveType.CollectQuestItem)
+                            Assert.True(log.TryLootWorldItem(o.RequiredWorldObjectId, o.RequiredItem, 1, t.instanceId));
+                        else
+                            Assert.True(log.TryUsePendingItemOnWorldObject(o.RequiredWorldObjectId, t.instanceId));
+                    }
+                }
+                var restored = new MMOQuestRuntimeState(quest);
+                restored.RestoreProgress(quest.Objectives.Select(o => o.ObjectiveId).ToList(),
+                    state.ObjectiveProgress.ToList(), state.CreditedTargets.ToList(), state.LegacyCounters.ToList());
+                log.RestoreState(new[] { restored }, null, null);
+                state = restored;
             }
             Assert.True(log.HasReadyTurnInForNpc(quest.TurnedInToNpcId));
             Assert.Zero(state.GetProgress(quest.Objectives.Count - 1));
@@ -288,6 +305,20 @@ namespace RPGClone.EditorTests
             Assert.That(MMOAutoAttackController.IsValidAttackTarget(player, enemy), Is.True);
             enemy.Health.SetCurrent(0);
             Assert.That(MMOAutoAttackController.IsValidAttackTarget(player, enemy), Is.False);
+        }
+
+        [Test]
+        public void GuardedSiteInterruptsTheServerOpeningWhenCombatStarts()
+        {
+            var actor = Actor().gameObject.AddComponent<MMORealmActor>();
+            var fighter = actor.gameObject.AddComponent<MMOCombatant>();
+            actor.BeginWorldInteraction("rack", 2, true);
+            Assert.True(actor.IsInteracting);
+            fighter.RegisterCombatActivity();
+            Assert.False(actor.IsInteracting);
+            actor.BeginWorldInteraction("ordinary", 2);
+            fighter.RegisterCombatActivity();
+            Assert.True(actor.IsInteracting);
         }
 
         [Test]

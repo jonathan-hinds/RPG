@@ -84,8 +84,11 @@ namespace RPGClone.Multiplayer
             inputAt = Time.unscaledTime;
         }
 
-        public void BeginWorldInteraction(string worldId, float seconds)
+        public void BeginWorldInteraction(string worldId, float seconds, bool interruptOnCombat = false)
         {
+            CompleteWorldInteraction();
+            if (interruptOnCombat && TryGetComponent(out Combat.MMOCombatant fighter))
+                fighter.CombatActivity += InterruptOpening;
             interactionWorldId = worldId;
             interactionReadyAt = Time.unscaledTime + Mathf.Max(0f, seconds);
             interactionExpiresAt = interactionReadyAt + 60f;
@@ -96,7 +99,17 @@ namespace RPGClone.Multiplayer
             && Time.unscaledTime + 0.15f >= interactionReadyAt && Time.unscaledTime <= interactionExpiresAt
             && (transform.position - interactionOrigin).sqrMagnitude <= 0.25f;
 
-        public void CompleteWorldInteraction() { interactionWorldId = null; }
+        private void InterruptOpening(Combat.MMOCombatant fighter)
+        {
+            if (IsInteracting) CompleteWorldInteraction();
+        }
+
+        public void CompleteWorldInteraction()
+        {
+            if (interactionWorldId != null && TryGetComponent(out Combat.MMOCombatant fighter))
+                fighter.CombatActivity -= InterruptOpening;
+            interactionWorldId = null;
+        }
 
         public bool RememberCommand(string requestId)
         {

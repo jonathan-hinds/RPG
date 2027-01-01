@@ -15,16 +15,21 @@ namespace ClassicStudy
         static void BakeHollowWear()
         {
             CheckScene();
-            var town = HollowTown();
+            BakeSoil(HollowTown(), false);
+        }
+
+        internal static void BakeSoil(Transform town, bool breach)
+        {
             var terrain = All<Terrain>().Single();
             var material = terrain.materialTemplate;
             if (AssetDatabase.GetAssetPath(material) != Folder + "Highland.mat" ||
-                !material.HasProperty("_WearArea") || !town.Find("08 Roadworks and banks"))
+                !material.HasProperty("_WearArea") || (!breach && !town.Find("08 Roadworks and banks")))
                 throw new InvalidOperationException("Expected the Highlands terrain and Cinderhook roadworks.");
 
             const int size = 2048;
-            const float x0 = 240, z0 = 736, extent = 320, step = extent / size;
-            const string path = Folder + "Cinderhook/SoilWear.png";
+            float x0 = breach ? 202 : 240, z0 = breach ? 2376 : 736;
+            float extent = breach ? 352 : 320, step = extent / size;
+            string path = Folder + (breach ? "Cinderhook/BreachWear.png" : "Cinderhook/SoilWear.png");
             var mask = new float[size * size];
             float Fade(float d, float width) => 1 - SmoothStep(0, 1, Clamp01(d / width));
 
@@ -170,10 +175,22 @@ namespace ClassicStudy
                     mask[k] = Max(mask[k], wear);
                 }
             }
-            Wheels(new(552,964), new(541,957), new(531,951), new(520,950), new(501,949),
-                new(491,945), new(481,927), new(470,915), new(457,910), new(436,911), new(421,910));
-            Wheels(new(380,910), new(368,906), new(354,901), new(341,906), new(332,909), new(314,906));
-            Wheels(new(453,909), new(455,899), new(464,893), new(476,892), new(484,894));
+            if (breach)
+            {
+                Wheels(new(531,2447),new(509,2457),new(495,2465),new(476,2476),new(464,2491),
+                    new(447,2504),new(430,2508),new(418,2508),new(397,2500),new(380,2499),new(362,2504));
+                Wheels(new(337,2497),new(362,2504),new(368,2515),new(372,2530),new(372,2550));
+                Wheels(new(372,2598),new(372,2615),new(367,2630),new(352,2640),new(332,2647),new(316,2641));
+                Wheels(new(315,2574),new(338,2574),new(395,2574),new(418,2574),new(443,2569));
+                Wheels(new(437,2587),new(439,2604),new(446,2620),new(445,2635),new(423,2644));
+            }
+            else
+            {
+                Wheels(new(552,964), new(541,957), new(531,951), new(520,950), new(501,949),
+                    new(491,945), new(481,927), new(470,915), new(457,910), new(436,911), new(421,910));
+                Wheels(new(380,910), new(368,906), new(354,901), new(341,906), new(332,909), new(314,906));
+                Wheels(new(453,909), new(455,899), new(464,893), new(476,892), new(484,894));
+            }
 
             var pixels = new byte[mask.Length];
             for (int k = 0; k < pixels.Length; k++)
@@ -204,8 +221,8 @@ namespace ClassicStudy
             importer.mipmapEnabled = true;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.SaveAndReimport();
-            material.SetTexture("_WearMap", AssetDatabase.LoadAssetAtPath<Texture2D>(path));
-            material.SetVector("_WearArea", new Vector4(x0, z0, 1 / extent, 1));
+            material.SetTexture(breach ? "_BreachWear" : "_WearMap", AssetDatabase.LoadAssetAtPath<Texture2D>(path));
+            material.SetVector(breach ? "_BreachArea" : "_WearArea", new Vector4(x0, z0, 1 / extent, 1));
             EditorUtility.SetDirty(material);
             AssetDatabase.SaveAssetIfDirty(material);
             terrain.Flush();

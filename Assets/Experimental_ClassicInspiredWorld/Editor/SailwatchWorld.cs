@@ -114,6 +114,18 @@ namespace ClassicStudy
             }
             switch(art)
             {
+                case "Drum":
+                    CampArt("Bristlebacks/StretchingFrame",30,1);
+                    break;
+                case "Rack":
+                    CampArt("Bristlebacks/SpearRest",19,.87f);
+                    break;
+                case "Bedding":
+                    CampArt("Furnace/SleepingHide",47,.88f);
+                    break;
+                case "Cache":
+                    Prop(t,"Rustic_Wooden_Crate",p,19,1.4f);
+                    break;
                 case "Drag":
                     CampArt("Bristlebacks/Drag",120,1);
                     break;

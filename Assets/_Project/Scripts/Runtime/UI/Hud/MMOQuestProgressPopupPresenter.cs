@@ -120,6 +120,10 @@ namespace RPGClone.UI
                 return;
             }
 
+            // The receiving player hears the distant reply after confirmed credit.
+            if (progressEvent.CompletedThisUpdate && progressEvent.Objective.RequiredWorldObjectId == "sw_march")
+                PlaySignal();
+
             BuildIfNeeded();
             Text text = GetOrCreateText();
             text.text = FormatProgress(progressEvent);
@@ -136,6 +140,38 @@ namespace RPGClone.UI
             }
 
             LayoutActivePopups();
+        }
+
+        private void PlaySignal()
+        {
+            // Three impacts on stretched hide, then two quieter answering knocks.
+            const int rate = 22050;
+            var samples = new float[rate * 4];
+            var noise = new System.Random(731);
+            void Strike(float time, float hz, float amplitude)
+            {
+                int start = (int)(time * rate);
+                for (int i = 0; i < rate / 2; i++)
+                {
+                    float t = i / (float)rate;
+                    float phase = Mathf.PI * 2 * hz * (t + .009f * (1 - Mathf.Exp(-27 * t)));
+                    float skin = Mathf.Sin(phase) + .27f * Mathf.Sin(1.62f * phase);
+                    float attack = (float)(noise.NextDouble() - .5) * Mathf.Exp(-100 * t);
+                    samples[start+i] += amplitude * (skin * Mathf.Exp(-14 * t) + attack);
+                }
+            }
+            Strike(0,145,.29f);
+            Strike(.34f,115,.33f);
+            Strike(.68f,89,.41f);
+            Strike(2.8f,111,.15f);
+            Strike(3.16f,111,.12f);
+            var clip = AudioClip.Create("First Orders reply", samples.Length, 1, rate, false);
+            clip.SetData(samples, 0);
+            var source = gameObject.AddComponent<AudioSource>();
+            source.spatialBlend = 0;
+            source.PlayOneShot(clip);
+            Destroy(source, 5);
+            Destroy(clip, 5);
         }
 
         private Text GetOrCreateText()

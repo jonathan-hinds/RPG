@@ -89,8 +89,23 @@ namespace ClassicStudy
             if(source.IsWand) it.SetWandSchool(source.WandSchool);
             return it;
         }
-        static void Equipment()
+        static void Equipment(bool fieldOnly=false)
         {
+            QuestItem("prybar","Salvager's Prybar","Work the fork under the axle plate at the Ransacked Convoy.");
+            QuestItem("axle_brand","Concealed Axle Brand","The wheel stamp under the tar belongs to Sorra's fourth wagon.");
+            QuestItem("egg","Abandoned Embercrest Egg","Still warm. Set one in each cradle above the east bend.",3);
+            QuestItem("wrench","Shutter Adjustment Wrench","Lock the receiver at North Watch after removing its mirrors.");
+            QuestItem("mirror","Concealed Signal Mirror","A swivel on the back points the glass down the wagon road.",3);
+            QuestItem("bindings","Deka's Splint Bindings","Long strips of clean linen to hold a brace in place.");
+            QuestItem("brace","Deka's Walking Brace","Fit the slats to Deka's leg at his bedding behind the ribs.");
+            QuestItem("mallet","Ceremonial Drum Mallet","Three weights of hide. Strike the marching call at First Orders.",3);
+            if(fieldOnly)
+            {
+                Rewards[7]=new[]{Item("sw_mill_maul"),Item("sw_mill_hammer"),Item("sw_mill_staff")};
+                Arms["cinderhook_salvager"]=Item("sw_factor_blade");
+                Arms["cinderhook_signalman"]=Item("sw_factor_blade");
+                return;
+            }
             QuestItem("sealed_flour_sample","Sealed Flour Sample","Nesk's wax seal has flour trapped underneath.");
             QuestItem("waxed_cord","Waxed Cord Bundle","Pella needs three lengths for the rescue sling.",3);
             QuestItem("flap_hook","Miller's Flap Hook","Hook the exhaust flap at Sail 3.");
@@ -141,16 +156,19 @@ namespace ClassicStudy
             }
             Rewards[10]=boots.ToArray();
             Arms["cinderhook_factor"]=Weapon("factor_blade","Factor's Blade","millguard_saber",11,4,7,2.1f,null,true);
+            Arms["cinderhook_salvager"]=Item("sw_factor_blade");
+            Arms["cinderhook_signalman"]=Item("sw_factor_blade");
             Arms["cinderhook_glasskeeper"]=Weapon("glass_rod","Glasskeeper's Rod","sailsong_staff",12,6,9,2.9f,null,true);
             Arms["cinderhook_axleguard"]=Weapon("axle_sword","Axleguard's Sword","valley_greatsword",13,8,12,3.3f,null,true);
         }
 
-        static void Profiles()
+        static void Profiles(bool fieldOnly=false)
         {
             var skin=Read<MMOSkinningTable>("Assets/Resources/RPGClone/Professions/SkinningTable.asset");
             void Define(string model,string id,string title,int level,int hp,int armor,int min,int max,float sec,
                 int ap=0,int power=0,int mana=0)
             {
+                if(fieldOnly && id is not ("cinderhook_salvager" or "cinderhook_signalman" or "fossil_scavenger" or "muster_drummer"))return;
                 string key=id+"_l"+level;
                 var example=Templates[model];
                 var src=example.CharacterProfile;
@@ -180,6 +198,8 @@ namespace ClassicStudy
                     drops.Add(new MMOLootTableEntry(row.Item,row.DropChance,row.MinQuantity,row.MaxQuantity));
                 if(model=="flint_wolf")
                     drops.Add(example.LootTable.Entries.Single(row=>row.Item.ItemId=="wolf_ribs"));
+                if(id=="cinderhook_salvager") drops.Add(new MMOLootTableEntry(Item("sw_prybar"),1,1,1,Quests[1],true));
+                if(id=="cinderhook_signalman") drops.Add(new MMOLootTableEntry(Item("sw_wrench"),1,1,1,Quests[7],true));
                 if(id=="sailcloth_embercrest")
                     drops.Add(new MMOLootTableEntry(Item("sw_waxed_cord"),.65f,1,1,Quests[5],true));
                 loot.Configure(drops);
@@ -209,6 +229,10 @@ namespace ClassicStudy
             Define("bristleback_scout","redoubt_scout","Redoubt Scout",11,220,293,15,23,2.1f);
             Define("bristleback_invader","vault_invader","Vault Invader",12,265,448,15,22,2.5f,116);
             Define("bristleback_lancer","vault_lancer","Vault Lancer",13,293,502,16,24,2.5f,124);
+            Define("cinderhook_outrunner","cinderhook_salvager","Cinderhook Salvager",10,229,267,4,7,2.1f,84);
+            Define("cinderhook_outrunner","cinderhook_signalman","Cinderhook Signalman",11,248,293,4,7,2.1f,94);
+            Define("trog_caster","fossil_scavenger","Fossil Track Scavenger",11,215,182,11,17,2.5f,0,28,120);
+            Define("bristleback","muster_drummer","Bristleback Drummer",11,232,334,18,26,2.4f);
             Define("cinderhook_outrunner","cinderhook_factor","Cinderhook Factor",11,266,293,4,7,2.1f,94);
             Define("cinderhook_mystic","cinderhook_glasskeeper","Cinderhook Glasskeeper",12,275,194,6,9,2.9f,54,32,60);
             Define("cinderhook_roadman","cinderhook_axleguard","Cinderhook Axleguard",13,352,376,8,12,3.3f,114);
@@ -224,7 +248,7 @@ namespace ClassicStudy
             LoadAssets();
             SaveAssets();
         }
-        static void LoadAssets()
+        static void LoadAssets(bool fieldOnly=false)
         {
             Items.Clear(); Enemies.Clear(); Models.Clear(); Sources.Clear(); Quests.Clear(); Arms.Clear(); Rewards.Clear();
             items=Read<MMOItemCatalog>(Config+"Items/Starter_Item_Catalog.asset");
@@ -237,9 +261,9 @@ namespace ClassicStudy
                 var d=Read<MMOEnemyDefinition>(AssetDatabase.GUIDToAssetPath(guid));
                 if(!string.IsNullOrEmpty(d.PopulationId))Templates.TryAdd(d.PopulationId,d);
             }
-            for(int i=1;i<=21;i++) Quests[i]=Asset<MMOQuestDefinition>("Quests",$"sailwatch_{i:00}");
-            Equipment();
-            Profiles();
+            for(int i=1;i<=21;i++) Quests[i]=fieldOnly ? catalog.FindById($"sailwatch_{i:00}") : Asset<MMOQuestDefinition>("Quests",$"sailwatch_{i:00}");
+            Equipment(fieldOnly);
+            Profiles(fieldOnly);
         }
         static void LinkVisuals()
         {

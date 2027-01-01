@@ -20,42 +20,96 @@ MonoBehaviour:
   turnedInToNpcId: sw_deka
   prerequisiteQuests:
   - {fileID: 11400000, guid: 3d2430e49ff876845be557be5df6caad, type: 2}
-  offerText: The man who crossed the reeds alone came this far. His tracks turn south
-    where Fossil Track leaves the road west of here. Check the cookfire he left beside
-    the track, then head down past the steppe. Look behind the ribs at the Great
-    Kill.
-  progressText: Find the abandoned cookfire on Fossil Track and speak to Deka at
-    the Great Kill.
-  completionText: "You found my cookfire? Good. I\u2019ve only the one foot fit to
-    wear it. I followed the patrol\u2019s cold fires till I found this place."
-  objectiveSummary: Find the abandoned cookfire on Fossil Track and speak to Deka
-    at the Great Kill.
+  offerText: "One bootprint and a long scrape. Deka\u2019s hurt. Scavengers have
+    picked over his cookfire on Fossil Track. Look beside the pot for the linen and
+    in their rack for his brace. Follow the trail down to the Great Kill and fit
+    it to him behind the ribs."
+  progressText: "Take Deka\u2019s Splint Bindings and Walking Brace from the Trogs.
+    Use the brace at Deka\u2019s bedding at the Great Kill, then speak to him."
+  completionText: "A little tighter there. Good. I could walk out in one boot if
+    I had to. First, have a look at what they\u2019re hauling."
+  objectiveSummary: "Take Deka\u2019s Splint Bindings and Walking Brace from the
+    Trogs. Use the brace at Deka\u2019s bedding at the Great Kill, then speak to
+    him."
   objectives:
-  - objectiveId: prints
-    objectiveType: 6
-    summary: "Driver\u2019s cookfire"
+  - objectiveId: bindings
+    objectiveType: 0
+    summary: "Deka\u2019s Splint Bindings"
     requiredCount: 1
-    requiredItem: {fileID: 0}
+    requiredItem: {fileID: 11400000, guid: ddf57018e90070e4d84ae346b1f499c7, type: 2}
     usableItem: {fileID: 0}
     requiredCreature: {fileID: 0}
     requiredCreatureId: 
-    requiredWorldObjectId: 
+    requiredWorldObjectId: sw_bindings
     requiredNpcId: 
     partyCreditBehavior: 0
     consumeRequiredItemsOnTurnIn: 1
     mapHints: []
     targetRule: 2
     targets:
-    - key: prints
-      label: "Driver\u2019s cookfire"
-      instanceId: sw_prints
+    - key: 2a13b5c7bc8af3fc56d5816b45175fe1
+      label: Cookfire supplies
+      instanceId: 2a13b5c7bc8af3fc56d5816b45175fe1
       position: {x: 1668, y: 80.07488, z: 1880}
-      radius: 8
+      radius: 6
       heightTolerance: 3
     alternativeKillPopulations: []
+    requireEarlierObjectives: 0
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
+  - objectiveId: brace
+    objectiveType: 0
+    summary: "Deka\u2019s Walking Brace"
+    requiredCount: 1
+    requiredItem: {fileID: 11400000, guid: 6b7c9aea4aba8a947ae299febe4c432e, type: 2}
+    usableItem: {fileID: 0}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_brace
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: b1e99cf0f51627278a67f6e9cec97048
+      label: "Scavengers\u2019 rack"
+      instanceId: b1e99cf0f51627278a67f6e9cec97048
+      position: {x: 1653, y: 81.96301, z: 1884}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+    requireEarlierObjectives: 0
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
+  - objectiveId: splint
+    objectiveType: 3
+    summary: "Deka\u2019s leg braced"
+    requiredCount: 1
+    requiredItem: {fileID: 0}
+    usableItem: {fileID: 11400000, guid: 6b7c9aea4aba8a947ae299febe4c432e, type: 2}
+    requiredCreature: {fileID: 0}
+    requiredCreatureId: 
+    requiredWorldObjectId: sw_splint
+    requiredNpcId: 
+    partyCreditBehavior: 0
+    consumeRequiredItemsOnTurnIn: 1
+    mapHints: []
+    targetRule: 2
+    targets:
+    - key: 1a986aecd131fcb4231b12317f8c4ef2
+      label: "Deka\u2019s bedding"
+      instanceId: 1a986aecd131fcb4231b12317f8c4ef2
+      position: {x: 1933, y: 70.30865, z: 1848}
+      radius: 6
+      heightTolerance: 3
+    alternativeKillPopulations: []
+    requireEarlierObjectives: 1
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
   - objectiveId: speak
     objectiveType: 4
-    summary: Find the injured driver
+    summary: Speak to Deka
     requiredCount: 1
     requiredItem: {fileID: 0}
     usableItem: {fileID: 0}
@@ -69,6 +123,9 @@ MonoBehaviour:
     targetRule: 0
     targets: []
     alternativeKillPopulations: []
+    requireEarlierObjectives: 0
+    spendUsableItem: 0
+    actionReward: {fileID: 0}
   startItems: []
   rewards:
     experience: 800

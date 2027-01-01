@@ -75,7 +75,8 @@ namespace RPGClone.World
             ("War Vault", 1320, 2680, 66, 86),
             ("Horn Sentries", 1140, 2610, 58, 51),
             ("Broken Barricade", 601, 2429, 29, 35),
-            ("The Breach", 435, 2510, 95, 78),
+            ("The Breach", 399, 2501, 135, 116),
+            ("The Breach", 367, 2612, 140, 126),
         };
 
         // Simplified road centre lines from the Highlands route survey.

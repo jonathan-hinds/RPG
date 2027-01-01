@@ -229,7 +229,17 @@ namespace RPGClone.Quests
                     return;
                 }
 
-                context.InteractionCaster.TryBeginCast($"Opening {DisplayName}", interactionCastSeconds, CompleteInteraction, out _);
+                string action = WorldObjectId switch
+                {
+                    "sw_march" => "Sounding the marching call",
+                    "sw_extract" => "Prying off the axle brand",
+                    "sw_brood" => "Settling the egg",
+                    "sw_draft" => "Turning the exhaust flap",
+                    "sw_receiver" => "Jamming the shutter",
+                    "sw_splint" => "Fitting Deka’s brace",
+                    _ => $"Opening {DisplayName}"
+                };
+                context.InteractionCaster.TryBeginCast(action, interactionCastSeconds, CompleteInteraction, out _);
             }
             finally { if (this != null) opening = false; }
         }
@@ -258,7 +268,7 @@ namespace RPGClone.Quests
                 return;
             }
 
-            if (lootItem == null || !questLog.NeedsWorldItem(WorldObjectId, lootItem))
+            if (lootItem == null || !questLog.NeedsWorldItem(WorldObjectId, lootItem, InstanceId))
             {
                 return;
             }
@@ -278,7 +288,7 @@ namespace RPGClone.Quests
 
             MMOQuestLog questLog = ResolvePlayerQuestLog();
             return questLog != null
-                && ((lootItem != null && questLog.NeedsWorldItem(WorldObjectId, lootItem))
+                && ((lootItem != null && questLog.NeedsWorldItem(WorldObjectId, lootItem, InstanceId))
                     || questLog.CanUsePendingItemOnWorldObject(WorldObjectId, InstanceId));
         }
 
@@ -305,11 +315,12 @@ namespace RPGClone.Quests
             RPGClone.Multiplayer.MMORealmActor realmActor = actor.GetComponent<RPGClone.Multiplayer.MMORealmActor>();
             if (log == null || realmActor == null) return false;
             if (!realmActor.CanCompleteWorldInteraction(InstanceId)) { failure = "Open the object again before looting it."; return false; }
-            if (!useItem && lootItem != null && !actor.GetComponent<MMOInventoryContainer>().CanAddItem(lootItem, lootQuantity))
+            var incoming = useItem ? log.PendingActionReward(WorldObjectId, InstanceId) : lootItem;
+            if (incoming && !actor.GetComponent<MMOInventoryContainer>().CanAddItem(incoming, useItem ? 1 : lootQuantity))
             { failure = "Your inventory is full."; return false; }
             bool shareCredit = false;
             bool succeeded = useItem ? log.TryRecordAction(WorldObjectId, InstanceId, false, out shareCredit)
-                : lootItem != null && log.TryLootWorldItem(WorldObjectId, lootItem, lootQuantity);
+                : lootItem != null && log.TryLootWorldItem(WorldObjectId, lootItem, lootQuantity, InstanceId);
             if (succeeded)
             {
                 realmActor.CompleteWorldInteraction();

@@ -8,6 +8,8 @@ Shader "Classic Study/Highland strata"
         _PathTex ("Painted Path Texture", 2D) = "white" {}
         _StudyMap ("Paint weights", 2D) = "white" {}
         [NoScaleOffset] _WearMap ("Local soil wear", 2D) = "white" {}
+        [NoScaleOffset] _BreachWear ("Breach soil wear", 2D) = "white" {}
+        _BreachArea ("Breach origin XZ, inverse size and strength", Vector) = (0,0,0,0)
         _WearArea ("Wear origin XZ, inverse size and strength", Vector) = (0,0,0,0)
         [NoScaleOffset] _KilnWear ("Furnace soil", 2D) = "white" {}
         _KilnArea ("Furnace origin XZ, inverse size and strength", Vector) = (0,0,0,0)
@@ -124,6 +126,7 @@ Shader "Classic Study/Highland strata"
             TEXTURE2D(_PathTex);
             SAMPLER(sampler_PathTex);
             TEXTURE2D(_StudyMap); SAMPLER(sampler_StudyMap);
+            TEXTURE2D(_BreachWear);
             TEXTURE2D(_WearMap); SAMPLER(sampler_WearMap);
             TEXTURE2D(_KilnWear);
             TEXTURE2D(_CampCells);
@@ -150,6 +153,7 @@ Shader "Classic Study/Highland strata"
                 half4 _FlatVariationTint;
                 half4 _SteepTint;
                 half4 _PathTint;
+                float4 _BreachArea;
                 float4 _WearArea;
                 float4 _KilnArea;
                 float _CampStrength;
@@ -378,6 +382,14 @@ Shader "Classic Study/Highland strata"
                 {
                     half wear = SAMPLE_TEXTURE2D_GRAD(_WearMap, sampler_WearMap, wearUV, wearDx, wearDy).r;
                     albedo *= lerp(1.0h, wear, saturate(_WearArea.w));
+                }
+                float2 breachUV = (input.positionWS.xz - _BreachArea.xy) * _BreachArea.z;
+                float2 breachDx = ddx(breachUV), breachDy = ddy(breachUV);
+                UNITY_BRANCH
+                if (_BreachArea.w > 0 && all(abs(breachUV - 0.5) < 0.5))
+                {
+                    half wear = SAMPLE_TEXTURE2D_GRAD(_BreachWear, sampler_WearMap, breachUV, breachDx, breachDy).r;
+                    albedo *= lerp(1.0h, wear, saturate(_BreachArea.w));
                 }
                 float2 kilnUV = (input.positionWS.xz - _KilnArea.xy) * _KilnArea.z;
                 float2 kilnDx = ddx(kilnUV), kilnDy = ddy(kilnUV);

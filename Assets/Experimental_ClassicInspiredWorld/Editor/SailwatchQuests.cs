@@ -41,16 +41,6 @@ namespace ClassicStudy
             o.Configure("speak",MMOQuestObjectiveType.SpeakToNpc,title,1,newRequiredNpcId:"sw_"+contact);
             return o;
         }
-        static MMOQuestObjectiveDefinition See(string key,string title,float x,float z,string art)
-        {
-            var o=new MMOQuestObjectiveDefinition();
-            o.Configure(key,MMOQuestObjectiveType.Discover,title,1);
-            var p=Site(x,z,title,13);
-            Dress(field,title,art,p,false);
-            o.ConfigureTargets(MMOQuestTargetRule.AllNamed,new[]{new MMOQuestTarget{
-                key=key,label=title,instanceId="sw_"+key,position=p,radius=8,heightTolerance=3}});
-            return o;
-        }
         static MMOQuestObjectiveDefinition Act(string key,string label,string art,params (string,float,float)[] sites)
             =>Use(key,label,null,art,sites);
         static MMOQuestObjectiveDefinition Tins()=>Act("tins","Crew messages read","Tin",
@@ -86,21 +76,18 @@ namespace ClassicStudy
             var reward=new MMOQuestRewardDefinition();
             Rewards.TryGetValue(n,out var options);
             reward.Configure(xp,money,null,options);
-            var start=goals.Where(o=>o.UsableItem).Select(o=>o.UsableItem).Distinct().Select(i=>new MMOItemStack(i,1)).ToList();
+            var start=goals.Where(o=>o.UsableItem && !goals.Any(g=>g.RequiredItem==o.UsableItem)).Select(o=>o.UsableItem).Distinct().Select(i=>new MMOItemStack(i,1)).ToList();
             if(n==2)start.Add(new MMOItemStack(Item("sw_sealed_flour_sample"),1));
             var previous=pre<0?catalog.FindById("redwater_g2"):pre>0?Quests[pre]:null;
             if(pre!=0&&!previous)throw new Exception("Missing prerequisite for "+title);
+            EditorUtility.SetDirty(Quests[n]);
             Quests[n].Configure($"sailwatch_{n:00}",title,level,min,from,to,offer,summary,completion,summary,goals,reward,
                 previous?new[]{previous}:null,start);
         }
 
         static void Campaign()
         {
-            Q(1,"The Fourth Axle",9,10,-1,"rw_sorra","sw_nesk",450,25,
-                "I got three loads away clean. Now a wheel has turned up on the road north with our old brand. Take the main road by the abandoned watch. Check the rear axle at the wreck beyond the climb, then tell Nesk at the Relief Post what you saw.",
-                "Inspect the rear of the Ransacked Convoy and report to Nesk.",
-                "Under that tar? A fourth axle. So somebody kept a team of their own.",
-                See("axle","Stripped axle",1452,1934,"Cart"));
+            FieldQuests();
             Q(2,"Flour Under the Wax",9,10,0,"sw_nesk","sw_varda",600,35,
                 "Feel that grit underneath the seal? Keep the sample shut. Take it up the last rise to Varda, at the northwest corner of Sailwatch market.",
                 "Deliver Nesk’s Sealed Flour Sample to Factor Varda.",
@@ -121,21 +108,6 @@ namespace ClassicStudy
                 "Recover 3 Waxed Cord Bundles from Sailcloth Embercrests for Pella.",
                 "Good long pieces, too. Hold that end a moment. We’ll have him down before the sun goes.",
                 Collect("waxed_cord","Waxed Cord Bundles",3,"sailcloth_embercrest_l10"));
-            Q(6,"Borrowed Warmth",10,11,4,"sw_pella","sw_torren",1100,65,
-                "The little ones drag cloth up to the warm draft. Look at the abandoned nest here, then climb the east bend and compare it with the one above us. Catch the third mill’s exhaust flap with my hook. Send the heat away from the road.",
-                "Inspect both nests, divert the vent at Sail 3 and report to Torren at Sail 4.",
-                "The young will follow the warmth. I wish I could say that explained the flashes.",
-                See("cold","Cold nest",2455,2207,"Nest"),See("warm","Warm hollow",2512,2361,"Nest"),Use("vent","Exhaust diverted","flap_hook","Shutter",("Third sail exhaust",2451,2496)));
-            Q(7,"A Sail at Rest",10,11,6,"sw_torren","sw_varda",850,50,
-                "I tied down every sail at dusk. There was still a flash from the watch as each cart went by. Take a reading at North Watch, west of here. Copy the shutter stops for Varda.",
-                "Survey North Watch and copy the stops on the signal frame.",
-                "A receiver. You broke their lamp in the Furnace, but the men at this end still have their glass. Speak with Oren at the west watch.",
-                See("watch","North Watch sightline",2082,2502,"Scope"),Act("stops","Shutter stops copied","Shutter",("Signal rack",2073,2498)));
-            Q(8,"One Pair of Boots",10,11,2,"sw_nesk","sw_deka",800,45,
-                "The man who crossed the reeds alone came this far. His tracks turn south where Fossil Track leaves the road west of here. Check the cookfire he left beside the track, then head down past the steppe. Look behind the ribs at the Great Kill.",
-                "Find the abandoned cookfire on Fossil Track and speak to Deka at the Great Kill.",
-                "You found my cookfire? Good. I’ve only the one foot fit to wear it. I followed the patrol’s cold fires till I found this place.",
-                See("prints","Driver’s cookfire",1668,1880,"Tracks"),Speak("deka","Find the injured driver"));
             Q(9,"Wages in Marrow",10,11,8,"sw_deka","sw_deka",950,60,
                 "Watch them feed. The ogres wait until the little hands have had their fill. Clear the splitters between here and Bone Orchard, then look through the portions and tell me what they’re being paid.",
                 "Kill 5 Knuckle Trogs and inspect the marrow portions.",
@@ -151,11 +123,6 @@ namespace ClassicStudy
                 "Take two impressions, one under the jaw and one on the shoulder of the Old Pack Trail.",
                 "The wax carries the very same rings. Whatever is sounding the stone reaches farther than the marks we made.",
                 Act("stone","Impressions taken","Stone",("Carved socket",2261,1617),("Untouched seam",2274,1454)));
-            Q(12,"Six Steps Between Calls",10,11,7,"sw_oren","sw_tekk",850,50,
-                "Vesha’s ledger gives six steps between the short calls. Go west to First Orders and sight along the rack. Take the lower fork southwest behind the rise. Tekk knows which call the scouts answer.",
-                "Survey First Orders and find Tekk near Hidden Line.",
-                "That call counts axles. I used to carry the tally till I slipped my bonds.",
-                See("calls","First Orders sightline",1606,2384,"Scope"),Speak("tekk","Find Tekk’s blind"));
             Q(13,"Silencing the Runners",10,11,12,"sw_tekk","sw_tekk",950,55,
                 "The runners work the length of Hidden Line. The plain Redoubt Bristlebacks carry the count. Leave the scouts if you can. Copy the dispatch interval on the hide before they scrape it clean.",
                 "Defeat 5 Redoubt Bristlebacks and copy the tally at Hidden Line.",

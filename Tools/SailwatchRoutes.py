@@ -8,11 +8,13 @@ from HighlandsRoutes import Route, thresholds, quests
 JOBS = {int(q["questId"].split("_")[1]): q for q in quests.values()
         if q["questId"].startswith("sailwatch_")}
 # Kilometres, enemy contacts at levels 9 through 13, hand-ins in order.
+# Same itinerary. Budget two salvagers, two additional nest defenders, three
+# signalmen, two scavengers and two drummers for a direct solo approach.
 LEGS = (
-    (2.30, (3, 2, 0, 0, 0), (1, 2)),
-    (2.25, (0, 12, 4, 0, 0), (4, 5, 6, 7)),
-    (3.55, (0, 4, 12, 4, 0), (8, 9, 11, 10)),
-    (2.70, (0, 0, 13, 4, 0), (12, 13, 14, 3)),
+    (2.30, (3, 4, 0, 0, 0), (1, 2)),
+    (2.25, (0, 12, 9, 0, 0), (4, 5, 6, 7)),
+    (3.55, (0, 4, 14, 4, 0), (8, 9, 11, 10)),
+    (2.70, (0, 0, 15, 4, 0), (12, 13, 14, 3)),
     (4.65, (0, 0, 4, 11, 4), (15, 16, 17, 18)),
     (3.15, (0, 0, 4, 9, 6), (19, 20)),
     (.80, (0, 0, 0, 0, 0), (21,)),
