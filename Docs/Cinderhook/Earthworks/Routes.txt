@@ -1,0 +1,231 @@
+OK 27 roots, prefab integrity
+OK Scenic trees in the Breach and approaches 20
+OK Full-size tree scenictree2_Optimized (480.2, 104.1, 2734.8) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (507.0, 111.3, 2568.1) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (486.0, 110.6, 2596.0) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (282.0, 117.8, 2628.0) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (417.0, 124.9, 2701.0) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree2_Optimized (339.2, 104.8, 2415.2) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree3_Optimized (474.5, 106.8, 2388.7) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree3_Optimized (282.0, 111.7, 2535.0) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (424.4, 122.1, 2432.0) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (362.7, 123.1, 2459.2) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (391.9, 114.5, 2543.6) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (297.1, 112.0, 2583.8) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (404.8, 119.7, 2602.1) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (475.8, 113.2, 2565.9) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (302.9, 136.2, 2695.3) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (464.1, 134.5, 2686.7) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (489.2, 114.6, 2444.8) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (255.3, 116.4, 2604.1) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (367.1, 126.3, 2697.0) scale (1.00, 1.00, 1.00)
+OK Full-size tree scenictree_Optimized (513.2, 115.1, 2482.1) scale (1.00, 1.00, 1.00)
+OK 883 unique spawn IDs
+OK SunscaleOrjin_Aggressive 244 (528.2, 110.5, 2487.5) from oven 188.4 nearest 28.7 roam 8 
+OK SunscaleOrjin_Aggressive 245 (535.4, 113.3, 2515.2) from oven 177.0 nearest 28.7 roam 8 
+OK SunscaleOrjin_Aggressive 246 (566.4, 115.3, 2517.8) from oven 146.7 nearest 31.2 roam 8 
+OK Orjin_Level5_Aggressive 307 (301.3, 113.7, 2759.4) from oven 512.5 nearest 31.5 roam 8 
+OK Orjin_Level5_Aggressive 308 (331.2, 114.8, 2769.3) from oven 486.5 nearest 29.8 roam 7 
+OK Orjin_Level5_Aggressive 309 (354.3, 112.5, 2750.5) from oven 459.0 nearest 29.8 roam 8 
+OK SunscaleOrjin_Aggressive 310 (376.1, 113.0, 2775.7) from oven 449.5 nearest 33.4 roam 8 
+OK Orjin_Level5_Aggressive 369 (644.9, 109.5, 2851.9) from oven 537.2 nearest 34.8 roam 8 
+OK Boar_Level5_Aggressive 370 (617.4, 112.1, 2830.8) from oven 504.3 nearest 34.8 roam 8 
+OK Orjin_Level5_Aggressive 371 (570.9, 110.1, 2833.0) from oven 463.1 nearest 46.6 roam 7 
+OK Orjin_Level5_Aggressive 396 (266.0, 115.4, 2510.0) from oven 461.3 nearest 51.5 roam 8 
+OK Orjin_Level5_Aggressive 397 (288.0, 121.4, 2460.0) from oven 458.0 nearest 31.4 roam 7 
+OK Orjin_Level5_Aggressive 398 (288.0, 123.0, 2414.0) from oven 464.0 nearest 46.0 roam 6 
+OK SunscaleOrjin_Aggressive 531 (472.0, 126.3, 2724.0) from oven 347.0 nearest 42.6 roam 6 
+OK Orjin_Level5_Aggressive 532 (431.0, 114.7, 2723.0) from oven 379.9 nearest 41.8 roam 5 
+OK Boar_Level5_Aggressive 533 (391.0, 109.4, 2734.0) from oven 420.3 nearest 40.4 roam 7 
+OK Boar_Level5_Aggressive 544 (392.7, 111.5, 2398.5) from oven 340.9 nearest 29.1 roam 5 
+OK SunscaleOrjin_Aggressive 545 (328.0, 108.9, 2388.0) from oven 406.6 nearest 49.7 roam 8 
+OK SunscaleOrjin_Level8_Aggressive 546 (376.7, 108.9, 2374.3) from oven 363.7 nearest 29.1 roam 8 
+OK Wolf_Aggressive 639 (259.0, 113.9, 2561.0) from oven 466.5 nearest 51.5 roam 5 
+OK Boar_Level5_Aggressive 646 (321.0, 110.5, 2733.0) from oven 492.8 nearest 33.1 roam 7 
+OK Cinderhook Factor 1 (L11) (647.0, 113.4, 2441.0) from oven 88.0 nearest 33.2 roam 8 
+OK Cinderhook Factor 2 (L11) (621.0, 110.8, 2419.0) from oven 118.6 nearest 29.7 roam 8 
+OK Cinderhook Factor 3 (L11) (617.0, 110.8, 2455.0) from oven 103.0 nearest 32.6 roam 7 
+OK Cinderhook Factor 4 (L11) (599.0, 110.8, 2399.0) from oven 151.2 nearest 29.7 roam 8 
+OK Cinderhook Factor 5 (L11) (586.0, 110.8, 2445.0) from oven 134.5 nearest 20.0 roam 6 
+OK Cinderhook Factor 6 (L11) (568.0, 110.8, 2423.0) from oven 161.1 nearest 23.7 roam 8 
+OK Cinderhook Factor 7 (L11) (545.6, 109.7, 2415.3) from oven 187.0 nearest 23.7 roam 6 
+OK Cinderhook Factor 8 (L11) (539.0, 110.8, 2451.0) from oven 178.4 nearest 16.1 roam 8 
+OK Cinderhook Glasskeeper 1 (L12) (574.0, 110.8, 2461.0) from oven 141.7 nearest 20.0 roam 8 
+OK Cinderhook Glasskeeper 2 (L12) (523.0, 110.7, 2453.0) from oven 196.0 nearest 16.1 roam 8 
+OK Cinderhook Glasskeeper 3 (L12) (489.0, 110.2, 2481.0) from oven 240.7 nearest 20.6 roam 8 
+OK Cinderhook Glasskeeper 4 (L12) (479.0, 111.0, 2463.0) from oven 238.7 nearest 20.6 roam 8 
+OK Cinderhook Glasskeeper 5 (L12) (476.0, 112.7, 2504.0) from oven 256.7 nearest 23.2 roam 7 
+OK Cinderhook Glasskeeper 6 (L12) (453.0, 110.0, 2505.0) from oven 273.5 nearest 23.2 roam 8 
+OK Cinderhook Axleguard 1 (L13) (465.0, 110.4, 2482.0) from oven 260.2 nearest 23.6 roam 8 
+OK Cinderhook Axleguard 2 (L13) (433.0, 110.1, 2486.0) from oven 290.5 nearest 24.6 roam 8 
+OK Cinderhook Axleguard 3 (L13) (426.0, 110.0, 2516.0) from oven 300.6 nearest 24.1 roam 8 
+OK Cinderhook Axleguard 4 (L13) (471.0, 112.6, 2532.0) from oven 246.4 nearest 28.4 roam 6 
+OK Cinderhook Factor - Breach 01 (L11) (498.7, 115.7, 2512.2) from oven 231.5 nearest 24.3 roam 8 
+OK Cinderhook Factor - Breach 02 (L11) (455.0, 116.1, 2450.0) from oven 265.8 nearest 27.8 roam 7 
+OK Cinderhook Factor - Breach 03 (L11) (412.2, 115.1, 2473.8) from oven 310.2 nearest 24.2 roam 8 
+OK Cinderhook Factor - Breach 04 (L11) (389.0, 115.4, 2461.0) from oven 335.6 nearest 26.5 roam 6 
+OK Cinderhook Factor - Breach 05 (L11) (355.0, 120.5, 2450.0) from oven 369.1 nearest 30.5 roam 6 
+OK Cinderhook Factor - Breach 06 (L11) (332.0, 121.0, 2482.0) from oven 392.4 nearest 28.2 roam 8 
+OK Cinderhook Factor - Breach 07 (L11) (367.0, 111.7, 2497.0) from oven 357.9 nearest 27.7 roam 5 
+OK Cinderhook Factor - Breach 08 (L11) (317.2, 103.2, 2571.0) from oven 406.9 nearest 30.8 roam 6 
+OK Cinderhook Factor - Breach 09 (L11) (442.1, 105.8, 2568.9) from oven 280.0 nearest 33.2 roam 6 
+OK Cinderhook Factor - Breach 10 (L11) (333.2, 130.7, 2649.9) from oven 421.6 nearest 24.7 roam 6 
+OK Cinderhook Factor - Breach 11 (L11) (426.0, 122.9, 2642.0) from oven 327.9 nearest 25.7 roam 6 
+OK Cinderhook Glasskeeper - Breach 01 (L12) (424.1, 110.3, 2540.0) from oven 294.7 nearest 24.1 roam 8 
+OK Cinderhook Glasskeeper - Breach 02 (L12) (385.0, 111.1, 2519.0) from oven 339.3 nearest 28.4 roam 8 
+OK Cinderhook Glasskeeper - Breach 03 (L12) (335.0, 118.8, 2510.0) from oven 388.4 nearest 28.2 roam 7 
+OK Cinderhook Glasskeeper - Breach 04 (L12) (319.0, 123.1, 2455.0) from oven 408.0 nearest 30.0 roam 5 
+OK Cinderhook Glasskeeper - Breach 05 (L12) (374.3, 118.3, 2426.5) from oven 354.0 nearest 30.5 roam 4 
+OK Cinderhook Glasskeeper - Breach 06 (L12) (459.0, 118.0, 2601.0) from oven 282.7 nearest 32.6 roam 7 
+OK Cinderhook Glasskeeper - Breach 07 (L12) (295.7, 116.5, 2606.5) from oven 443.2 nearest 43.6 roam 8 
+OK Cinderhook Glasskeeper - Breach 08 (L12) (354.5, 125.6, 2661.3) from oven 415.8 nearest 24.7 roam 8 
+OK Cinderhook Glasskeeper - Breach 09 (L12) (393.0, 124.6, 2654.0) from oven 362.6 nearest 27.9 roam 8 
+OK Cinderhook Glasskeeper - Breach 10 (L12) (431.0, 126.5, 2667.0) from oven 346.1 nearest 25.7 roam 8 
+OK Cinderhook Axleguard - Breach 01 (L13) (393.4, 112.9, 2488.9) from oven 330.3 nearest 24.2 roam 5 
+OK Cinderhook Axleguard - Breach 02 (L13) (364.0, 113.8, 2538.0) from oven 354.8 nearest 28.5 roam 6 
+OK Cinderhook Axleguard - Breach 03 (L13) (313.0, 115.4, 2543.0) from oven 406.4 nearest 30.8 roam 5 
+OK Cinderhook Axleguard - Breach 04 (L13) (411.0, 96.6, 2576.0) from oven 313.3 nearest 33.2 roam 6 
+OK Cinderhook Axleguard - Breach 05 (L13) (379.0, 114.0, 2603.0) from oven 377.6 nearest 26.5 roam 5 
+OK Cinderhook Axleguard - Breach 06 (L13) (350.6, 120.3, 2620.5) from oven 395.1 nearest 33.9 roam 6 
+OK Cinderhook Axleguard - Breach 07 (L13) (389.0, 119.0, 2627.0) from oven 357.4 nearest 26.5 roam 7 
+OK Cinderhook Axleguard - Breach 08 (L13) (302.0, 134.9, 2650.0) from oven 453.5 nearest 26.5 roam 6 
+OK Cinderhook Axleguard - Breach 09 (L13) (286.0, 137.5, 2671.0) from oven 478.5 nearest 26.5 roam 6 
+OK Cinderhook Axleguard - Breach 10 (L13) (461.0, 128.0, 2632.0) from oven 329.1 nearest 32.6 roam 7 
+OK Through Tollgate (495.00, 110.32, 2465.00) 18.0 m
+OK Watch (458.00, 116.13, 2421.00) 31.2 m
+OK North watch (491.00, 115.11, 2543.00)
+OK Through Bunkhouse (478.00, 113.03, 2517.00) 18.0 m
+OK Through Smokery (433.00, 115.29, 2462.00) 13.0 m
+OK Through DryingShed (423.05, 110.33, 2537.52) 11.0 m
+OK Through CustomsRuin (407.00, 117.68, 2448.00) 19.2 m
+OK Through Bunkhouse (345.00, 120.09, 2466.00) 18.0 m
+OK Through Bunkhouse (346.00, 117.07, 2531.00) 18.0 m
+OK Through Smokery (318.00, 121.70, 2497.00) 13.0 m
+OK Through Smokery (379.00, 118.00, 2436.00) 13.0 m
+OK Through DryingShed (390.98, 113.61, 2479.37) 11.8 m
+OK Through DryingShed (319.37, 123.09, 2461.02) 11.0 m
+OK HouseTest entry (397.00, 110.67, 2520.00)
+OK Watch (311.00, 118.78, 2527.00) 31.1 m
+OK North watch (359.00, 120.38, 2419.00)
+OK Through DryingShed (452.02, 109.22, 2583.69) 11.0 m
+OK Through Tollgate (372.00, 115.75, 2615.00) 18.0 m
+OK Watch (472.00, 117.96, 2618.00) 31.1 m
+OK Watch (271.00, 133.36, 2644.00) 31.1 m
+OK HouseTwoStory entry (301.00, 137.18, 2667.00)
+OK Through Bunkhouse (340.00, 129.54, 2674.00) 18.0 m
+OK Through Bunkhouse (405.00, 124.61, 2663.00) 18.0 m
+OK Through Smokery (326.00, 122.15, 2628.00) 13.0 m
+OK Through Smokery (455.00, 131.83, 2655.00) 13.0 m
+OK Through Smokery (285.00, 117.83, 2619.00) 13.0 m
+OK Through DryingShed (358.01, 125.61, 2667.26) 11.0 m
+OK Through DryingShed (402.91, 119.15, 2630.73) 11.0 m
+OK Through CustomsRuin (383.00, 124.80, 2671.00) 19.2 m
+OK Through CustomsRuin (431.00, 126.50, 2667.00) 19.2 m
+OK North watch (345.00, 120.30, 2627.00)
+OK Exchange bench (562.00, 110.83, 2452.00)
+OK Picket pay chest (433.00, 110.04, 2503.00)
+OK Sorting loft accounts (451.86, 116.53, 2525.17)
+OK Baker’s jar (601.36, 110.83, 2439.69)
+OK Porter’s jar (591.58, 110.83, 2409.19)
+OK Teamster’s jar (543.60, 110.09, 2431.98)
+OK Guard’s jar (516.60, 111.68, 2466.99)
+OK Turned jar (476.64, 110.35, 2493.00)
+OK Hidden jar (453.60, 110.04, 2472.00)
+OK Road (532.00, 110.52, 2448.00) to (510.00, 110.50, 2456.00) 23.4 m
+OK Road (510.00, 110.50, 2456.00) to (495.00, 110.32, 2465.00) 17.5 m
+OK Road (495.00, 110.32, 2465.00) to (476.00, 110.53, 2476.00) 22.1 m
+OK Road (476.00, 110.53, 2476.00) to (464.00, 110.04, 2491.00) 19.2 m
+OK Road (464.00, 110.04, 2491.00) to (447.00, 110.04, 2504.00) 21.4 m
+OK Road (447.00, 110.04, 2504.00) to (430.00, 110.04, 2508.00) 17.5 m
+OK Road (430.00, 110.04, 2508.00) to (418.00, 110.04, 2508.00) 12.0 m
+OK Road (418.00, 110.04, 2508.00) to (397.00, 110.04, 2500.00) 26.4 m
+OK Road (397.00, 110.04, 2500.00) to (380.00, 110.05, 2499.00) 17.0 m
+OK Road (380.00, 110.05, 2499.00) to (362.00, 112.97, 2504.00) 18.9 m
+OK Road (476.00, 110.53, 2476.00) to (470.00, 112.13, 2464.00) 13.5 m
+OK Road (470.00, 112.13, 2464.00) to (458.00, 116.13, 2451.00) 18.1 m
+OK Road (458.00, 116.13, 2451.00) to (443.00, 115.44, 2456.00) 15.8 m
+OK Road (443.00, 115.44, 2456.00) to (435.00, 115.29, 2470.00) 19.8 m
+OK Road (435.00, 115.29, 2470.00) to (427.00, 112.88, 2480.00) 13.0 m
+OK Road (427.00, 112.88, 2480.00) to (411.00, 115.15, 2474.00) 17.3 m
+OK Road (411.00, 115.15, 2474.00) to (400.00, 117.68, 2461.00) 17.4 m
+OK Road (400.00, 117.68, 2461.00) to (390.00, 116.51, 2457.00) 11.0 m
+OK Road (464.00, 110.04, 2491.00) to (477.00, 113.03, 2505.00) 19.3 m
+OK Road (477.00, 113.03, 2505.00) to (485.00, 114.28, 2528.00) 25.1 m
+OK Road (485.00, 114.28, 2528.00) to (482.00, 115.08, 2548.00) 20.4 m
+OK Road (482.00, 115.08, 2548.00) to (462.00, 110.29, 2559.00) 23.3 m
+OK Road (462.00, 110.29, 2559.00) to (443.00, 105.85, 2569.00) 21.9 m
+OK Road (443.00, 105.85, 2569.00) to (418.00, 99.28, 2574.00) 26.4 m
+OK Road (447.00, 110.04, 2504.00) to (454.00, 110.04, 2515.00) 13.0 m
+OK Road (430.00, 110.04, 2508.00) to (432.00, 110.04, 2520.00) 12.2 m
+OK Road (432.00, 110.04, 2520.00) to (425.00, 110.05, 2531.00) 13.0 m
+OK Road (425.00, 110.05, 2531.00) to (403.00, 113.11, 2540.00) 24.0 m
+OK Road (403.00, 113.11, 2540.00) to (384.00, 113.64, 2536.00) 19.4 m
+OK Road (384.00, 113.64, 2536.00) to (372.00, 113.03, 2530.00) 13.4 m
+OK Road (362.00, 112.97, 2504.00) to (337.00, 120.78, 2497.00) 28.7 m
+OK Road (337.00, 120.78, 2497.00) to (335.00, 120.78, 2485.00) 12.2 m
+OK Road (335.00, 120.78, 2485.00) to (330.00, 121.52, 2474.00) 12.1 m
+OK Road (330.00, 121.52, 2474.00) to (331.00, 121.33, 2461.00) 13.0 m
+OK Road (331.00, 121.33, 2461.00) to (337.00, 122.47, 2454.00) 9.3 m
+OK Road (337.00, 122.47, 2454.00) to (352.00, 120.63, 2449.00) 15.9 m
+OK Road (352.00, 120.63, 2449.00) to (368.00, 119.45, 2451.00) 16.3 m
+OK Road (368.00, 119.45, 2451.00) to (390.00, 116.51, 2457.00) 23.0 m
+OK Road (335.00, 120.78, 2485.00) to (353.00, 113.58, 2483.00) 19.4 m
+OK Road (353.00, 113.58, 2483.00) to (369.00, 113.90, 2472.00) 19.5 m
+OK Road (369.00, 113.90, 2472.00) to (390.00, 116.51, 2457.00) 25.9 m
+OK Road (337.00, 120.78, 2497.00) to (342.00, 118.85, 2511.00) 15.0 m
+OK Road (342.00, 118.85, 2511.00) to (356.00, 116.58, 2518.00) 16.0 m
+OK Road (356.00, 116.58, 2518.00) to (372.00, 113.03, 2530.00) 20.3 m
+OK Road (380.00, 110.05, 2499.00) to (382.00, 110.86, 2510.00) 11.2 m
+OK Road (382.00, 110.86, 2510.00) to (387.00, 111.10, 2519.00) 10.3 m
+OK Road (380.00, 110.05, 2499.00) to (376.00, 113.15, 2485.00) 16.4 m
+OK Road (376.00, 113.15, 2485.00) to (369.00, 113.90, 2472.00) 14.8 m
+OK Road (342.00, 118.85, 2511.00) to (330.00, 118.78, 2523.00) 19.4 m
+OK Road (330.00, 118.78, 2523.00) to (322.00, 118.16, 2535.00) 14.4 m
+OK Road (322.00, 118.16, 2535.00) to (315.00, 109.21, 2559.00) 26.6 m
+OK Road (315.00, 109.21, 2559.00) to (315.00, 102.20, 2574.00) 21.1 m
+OK Road (315.00, 102.20, 2574.00) to (306.00, 111.97, 2591.00) 23.4 m
+OK Road (306.00, 111.97, 2591.00) to (296.00, 116.47, 2606.00) 18.5 m
+OK Road (296.00, 116.47, 2606.00) to (301.00, 120.56, 2627.00) 22.0 m
+OK Road (301.00, 120.56, 2627.00) to (316.00, 129.46, 2641.00) 23.2 m
+OK Road (362.00, 112.97, 2504.00) to (368.00, 111.16, 2515.00) 12.7 m
+OK Road (368.00, 111.16, 2515.00) to (372.00, 113.03, 2530.00) 15.6 m
+OK Road (372.00, 113.03, 2530.00) to (372.00, 113.64, 2550.00) 20.0 m
+OK Road (372.00, 113.64, 2550.00) to (372.00, 113.64, 2598.00) 48.0 m
+OK Road (372.00, 113.64, 2598.00) to (372.00, 115.75, 2615.00) 17.1 m
+OK Road (372.00, 115.75, 2615.00) to (367.00, 119.75, 2630.00) 16.4 m
+OK Road (367.00, 119.75, 2630.00) to (352.00, 120.92, 2640.00) 19.5 m
+OK Road (352.00, 120.92, 2640.00) to (332.00, 130.76, 2647.00) 24.9 m
+OK Road (332.00, 130.76, 2647.00) to (316.00, 129.46, 2641.00) 17.1 m
+OK Road (315.00, 102.20, 2574.00) to (338.00, 95.37, 2574.00) 24.1 m
+OK Road (338.00, 95.37, 2574.00) to (360.00, 94.11, 2574.00) 22.0 m
+OK Road (360.00, 94.11, 2574.00) to (381.00, 94.07, 2574.00) 21.0 m
+OK Road (381.00, 94.07, 2574.00) to (398.00, 94.25, 2574.00) 17.0 m
+OK Road (398.00, 94.25, 2574.00) to (418.00, 99.28, 2574.00) 20.6 m
+OK Road (443.00, 105.85, 2569.00) to (437.00, 109.62, 2587.00) 19.3 m
+OK Road (437.00, 109.62, 2587.00) to (439.00, 116.86, 2604.00) 18.7 m
+OK Road (439.00, 116.86, 2604.00) to (446.00, 117.38, 2620.00) 17.5 m
+OK Road (446.00, 117.38, 2620.00) to (445.00, 124.23, 2635.00) 17.4 m
+OK Road (445.00, 124.23, 2635.00) to (423.00, 123.19, 2644.00) 23.8 m
+OK Road (423.00, 123.19, 2644.00) to (405.00, 121.47, 2643.00) 18.1 m
+OK Road (405.00, 121.47, 2643.00) to (386.00, 119.43, 2634.00) 21.1 m
+OK Road (386.00, 119.43, 2634.00) to (367.00, 119.75, 2630.00) 19.4 m
+OK Road (316.00, 129.46, 2641.00) to (303.00, 133.92, 2648.00) 15.5 m
+OK Road (303.00, 133.92, 2648.00) to (308.00, 136.33, 2659.00) 12.3 m
+OK Road (316.00, 129.46, 2641.00) to (326.00, 131.37, 2648.00) 12.3 m
+OK Road (326.00, 131.37, 2648.00) to (343.00, 128.72, 2656.00) 19.0 m
+OK Road (343.00, 128.72, 2656.00) to (363.00, 125.15, 2650.00) 21.2 m
+OK Road (363.00, 125.15, 2650.00) to (386.00, 124.25, 2650.00) 23.0 m
+OK Road (386.00, 124.25, 2650.00) to (405.00, 121.47, 2643.00) 20.4 m
+OK Road (386.00, 124.25, 2650.00) to (382.00, 124.80, 2661.00) 11.7 m
+OK Road (382.00, 124.80, 2661.00) to (383.00, 124.80, 2671.00) 10.1 m
+OK Road (423.00, 123.19, 2644.00) to (431.00, 125.74, 2649.00) 9.8 m
+OK Road (431.00, 125.74, 2649.00) to (444.00, 131.04, 2650.00) 16.7 m
+OK Road (386.00, 119.43, 2634.00) to (388.00, 122.14, 2643.00) 9.6 m
+OK Road (388.00, 122.14, 2643.00) to (386.00, 124.25, 2650.00) 7.6 m
+OK Road (352.00, 120.92, 2640.00) to (343.00, 128.72, 2656.00) 19.9 m
+OK Road (343.00, 128.72, 2656.00) to (340.00, 129.54, 2666.00) 11.2 m
+OK Road (372.00, 114.39, 2604.00) to (365.00, 114.99, 2607.00) 7.6 m
+OK Road (365.00, 114.99, 2607.00) to (355.00, 113.61, 2604.00) 10.6 m
+OK Road (443.00, 105.85, 2569.00) to (432.00, 108.02, 2563.00) 12.7 m
+OK Road (432.00, 108.02, 2563.00) to (425.00, 108.17, 2563.00) 7.0 m
+0 failures

@@ -118,10 +118,18 @@ namespace ClassicStudy
                 }
             }
 
+            var earthworks = breach ? town.Find("06 Earthworks and thresholds") : null;
             foreach (var t in town.GetComponentsInChildren<Transform>())
             {
                 var c = new Vector2(t.position.x, t.position.z);
-                if (t.name == "Buried ledge" || t.name == "Cut bank")
+                if (earthworks && t.parent == earthworks &&
+                    t.TryGetComponent<MeshCollider>(out var facing) && t.name != "Buried ledge")
+                {
+                    // Project the hand-built returns along their courses.
+                    var run = facing.bounds.center - t.position;
+                    Foot(c, c + new Vector2(run.x, run.z) * 2, .55f, .46f);
+                }
+                else if (t.name == "Buried ledge" || t.name == "Cut bank")
                     Foot(c, c, Min(t.lossyScale.x, t.lossyScale.z) * .77f, .49f);
                 else if (t.name == "Trunk") Foot(c, c, 1.72f, .44f);
                 else if (t.name.Contains("Campfire_Cauldron")) Foot(c, c, 1.1f, .72f);

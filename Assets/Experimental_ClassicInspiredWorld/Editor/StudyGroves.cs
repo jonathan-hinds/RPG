@@ -25,7 +25,7 @@ public static partial class Atlas {
         var points=new List<Vector3>();
         foreach(var f in tree.GetComponentsInChildren<MeshFilter>()){
             if(!f.sharedMesh || !f.GetComponent<Renderer>().sharedMaterials.Any(m=>m && m.name.Contains("Bark")))continue;
-            using var md=Mesh.AcquireReadOnlyMeshData(f.sharedMesh);
+            using var md=MeshUtility.AcquireReadOnlyMeshData(f.sharedMesh);
             using var verts=new Unity.Collections.NativeArray<Vector3>(md[0].vertexCount,Unity.Collections.Allocator.Temp);
             md[0].GetVertices(verts);
             foreach(var v in verts)points.Add(f.transform.TransformPoint(v));
@@ -39,12 +39,25 @@ public static partial class Atlas {
         return result;
     }
 
+    internal static bool FullSizeScenic(Transform tree){
+        var path=PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(tree.gameObject);
+        return ScenicGuids.Contains(AssetDatabase.AssetPathToGUID(path)) &&
+            tree.localScale==Vector3.one && tree.lossyScale==Vector3.one;
+    }
+
+    internal static void PlantScenic(int model,Transform parent,Vector3 position,float yaw){
+        var path=AssetDatabase.GUIDToAssetPath(ScenicGuids[model-36]);
+        models[model]=AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        Plant(model,parent,position,Quaternion.Euler(0,yaw,0));
+    }
+
     static void Plant(int model,Transform parent,Vector3 p,Quaternion rotation){
         if(model<36||model>38)throw new InvalidDataException("Expected a full-size Scenic Tree.");
         var prefab=models[model];
         if(AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(prefab))!=ScenicGuids[model-36])
             throw new InvalidDataException("Unexpected scenic prefab.");
         var tree=(GameObject)PrefabUtility.InstantiatePrefab(prefab,parent);
+        if(!FullSizeScenic(tree.transform))throw new InvalidOperationException("Scenic trees require unit scale.");
         tree.transform.SetPositionAndRotation(Vector3.zero,Quaternion.identity);
         var offset=RootOffset(tree,model);
         tree.transform.SetPositionAndRotation(p-rotation*offset,rotation);

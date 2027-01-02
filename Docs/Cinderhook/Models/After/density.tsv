@@ -1,0 +1,17 @@
+Mesh	Surface	Base pixels	Area m2	P10 px/m	Median px/m	P90 px/m
+TollFrame	Wood	1024x1024	1118.28	284	284	284
+TollFrame	Iron	512x256	147.90	284	284	284
+TollFrame	Quarry	1024x1024	202.39	306	306	306
+TollFrame	Cloth	512x1024	62.64	135	167	183
+TollColour	Wood	1024x1024	38.87	284	284	284
+TollColour	Iron	512x256	9.86	284	284	284
+TollColour	Quarry	1024x1024	14.99	306	306	306
+TollColour	Cloth	512x1024	20.14	167	209	233
+BrokenRail	Wood	1024x1024	181.96	284	284	284
+BrokenRail	Iron	512x256	6.58	284	284	284
+RationSacks	Wood	1024x1024	41.80	284	284	284
+RationSacks	Linen	1024x1024	20.19	284	284	284
+RationScales	Wood	1024x1024	61.71	284	284	284
+RationScales	Iron	512x256	42.92	284	284	284
+RationScales	Quarry	1024x1024	28.62	306	306	306
+RationScales	Linen	1024x1024	3.66	284	284	284

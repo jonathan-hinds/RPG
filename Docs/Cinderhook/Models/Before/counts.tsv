@@ -1,0 +1,6 @@
+Model	Instances	Triangles	Vertices	Submeshes	Materials	Size
+TollFrame	1	3076	5936	4	Wood, Iron, Quarry, Cloth	(24.12, 12.67, 4.20)
+TollColour	5	584	1082	4	Wood, Iron, Quarry, Cloth	(3.50, 9.76, 1.56)
+BrokenRail	7	384	768	2	Wood, Iron	(9.87, 5.27, 1.37)
+RationSacks	3	1078	2156	2	Wood, Linen	(4.00, 2.18, 2.70)
+RationScales	1	1086	2150	4	Wood, Iron, Quarry, Linen	(8.19, 7.30, 1.88)

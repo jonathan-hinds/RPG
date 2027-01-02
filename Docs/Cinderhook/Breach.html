@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Breach · Cinderhook</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b1715;color:#f3e7d0;font:16px/1.55 system-ui}
+main{max-width:1480px;margin:auto;padding:3vw}small,a{color:#efb57a}small{letter-spacing:.16em;text-transform:uppercase}
+h1{font:normal clamp(36px,5vw,78px) Georgia;margin:8px 0 18px}
+p{max-width:76ch;color:#d7c6b5}button{font:inherit;cursor:pointer;color:inherit;background:none;padding:6px 12px;border:1px solid #706054;border-radius:3px}
+button[aria-pressed=true]{background:#efb57a;color:#211910}nav{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 12px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{margin:0}figcaption{padding:6px 0}img{display:block;width:100%;aspect-ratio:11/8}a{text-underline-offset:4px}
+@media(max-width:780px){section{grid-template-columns:1fr}main{padding:18px}}
+</style>
+<main>
+<small>Highlands &nbsp; / &nbsp; Cinderhook</small>
+<h1>The Breach</h1>
+<a href="Models/Review.html">Compare the five receiving yard models and their triangle counts →</a>
+<nav aria-label="View"></nav>
+<section>
+<figure><figcaption>Before</figcaption><a><img alt="Original fort"></a></figure>
+<figure><figcaption>After</figcaption><a><img alt="Regraded fort"></a></figure>
+</section>
+<p id="caption"></p>
+<p>Unity editor views with fog off. Each pair uses the same target coordinates on the ground, angle and distance. The camera follows the change in elevation. Open either image for full resolution.</p>
+<a href="Breach-art.md">Art review</a> &nbsp; / &nbsp; <a href="Earthworks/Routes.txt">Fort routes</a> &nbsp; / &nbsp; <a href="Earthworks/Barricade.txt">Approach checks</a>
+</main>
+<script>
+const views=[
+["Arrival","Broken Barricade","The road passes under a timber toll frame. The torn red cloth marks the first guard, with the smokery visible through the opening."],
+["Turn","Southern fork","The lookout and short fence runs define the turn. The open ground between them keeps the porter’s jars in view."],
+["Scales","Flour yard","The barrel line now separates the road from a raised store. A sack hangs on the balance beside the path up to the dry goods."],
+["Smoke","Roadside smokery","A worn ramp climbs from the guard’s position to a sheltered passage. The hearth and racks share a level patch on the bank."],
+["Bread","Exchange road","The cart points down the open lane to Final Picket. The striped counter stays easy to pick out between the two raised yards."],
+["street","Drovers’ square","The street dips below the west watch. The sheltered yard on the left and the uphill track ahead are now on different levels."],
+["gate","Final Picket","Compare the two sides of the arch. The south wall climbs into the bank and the red cloth stays visible across the approach."],
+["fork","The fork","Look between the bunkhouse and the counting house. The climb leads to the second gate, with a shorter footpath on the right."],
+["road","High crossing","Old paving widens at the bridgehead and gives way to dirt on the climb to the upper toll."],
+["span","Freight cut","The lower road keeps both exits. Smaller shelves step down from the bridge supports to the edge of the track."],
+["cook","West kitchen","A level hearth and a worn patch between the racks tie this kitchen to the smokery."],
+["lodge","Lodge","A short retaining course supports the tent above the bend. The stair up to the lodge ends in a small paved yard."],
+["store","Winter stores","A receiving apron extends from the porch to the edge of the slope. The backing trees break the repeated roofline."],
+["rear","Upper yard","The high road climbs west towards the lodge. A second route leads right to the stores."],
+["vista","Basin","Follow the pale wagon road from the lower gate. The narrower paths recede into darker ground around the buildings."]
+]
+function show(i){
+ const [id,title,note]=views[i]
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ document.querySelectorAll('img').forEach((img,j)=>{
+   const src='Earthworks/'+(j?'new':'old')+id+'.jpg'
+   img.src=img.parentNode.href=src
+   img.alt=title+(j?' after grading':' before grading')
+ })
+ document.querySelector('#caption').textContent=note
+}
+views.forEach((v,i)=>{
+ const b=document.createElement('button')
+ b.textContent=v[1]
+ b.onclick=()=>{location.hash=v[0]}
+ document.querySelector('nav').append(b)
+})
+function openView(){
+ const i=views.findIndex(v=>v[0]===location.hash.slice(1))
+ show(Math.max(0,i))
+}
+window.addEventListener('hashchange',openView)
+openView()
+</script>
+</html>

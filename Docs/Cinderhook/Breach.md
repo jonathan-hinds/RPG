@@ -1,5 +1,29 @@
 # The Breach
 
+[Compare the approach and fort](Breach.html) · [Art review](Breach-art.md) · [Fort routes and trees](Earthworks/Routes.txt) · [Approach checks](Earthworks/Barricade.txt)
+
+## Broken Barricade to Final Picket
+
+[Compare the models before and after refinement](Models/Review.html) · [Imported triangle counts](Models/After/counts.tsv) · [Material scale](Models/After/density.tsv)
+
+The ten outer guards cover the receiving end of the Breach. Follow the wagon road through the timber frame. On the right, a balance weighs flour before it goes under cover or to the striped exchange bench. On the left, the smokery overlooks the bend. The gaps in the pickets lead back to the old southern fork. [Compare the view from that fork](Breach.html#Turn).
+
+The scene group **Broken Barricade - Cinderhook receiving yard** holds the new work. [BreachBarricade.cs](../../Assets/Experimental_ClassicInspiredWorld/Editor/BreachBarricade.cs) records the one-time grade, paint and placement pass. The [Blender source](../../ArtSource/Cinderhook/weighhouse.py) shares the fort’s materials and construction details. Use **Tools / Classic Study / Cinderhook / Check Broken Barricade** after baking navigation to review the saved approach. This pass adds no trees and changes no spawn or quest positions.
+
+## Inside Final Picket
+
+![The climb across Drovers’ square](Earthworks/newstreet.jpg)
+
+### The climb through the fort
+
+At the fork the player can climb west to the watch kitchens or turn north through the gap to the bridge. The cook yard is 10.7 m above the junction. The deck is 19.5 m above the freight track. From below, the near bank hides the upper toll and the far side of the arch frames the exit. The two outside climbs meet again on the road to the lodge, roughly 43 m above the cut. The exchange and its quest objects remain at the original level.
+
+The group **06 Earthworks and thresholds** holds the fitted stonework, ledges, trees and fuel. The existing Highlands terrain holds the changes to elevation, layer weights and foliage. [BreachEarthworks.cs](../../Assets/Experimental_ClassicInspiredWorld/Editor/BreachEarthworks.cs) records the one-time edit to the first expansion. It refuses to grade the saved result again. Change existing objects in the scene for subsequent edits.
+
+Use the full-size Scenic Trees from the Highlands grove system. The eleven former scaled copies have been removed. The new group has twelve trees with their original prefab scales and trunk colliders. **Check Breach** also checks trees around the perimeter. Keep the main street and guarded stair landings clear when relocating trunks.
+
+## First expansion, before regrading
+
 ![The approach to the Breach](BreachAfter.jpg)
 
 [Before the expansion](BreachBefore.jpg) from the same camera. [Across the bridge](BreachRoad.jpg) and [below the span](BreachCut.jpg) show the two ways into the upper fort. Images are editor captures in the playable Highlands.
@@ -8,7 +32,7 @@
 
 The pale road from Broken Barricade passes under the first pair of red hangings into Final Picket. The original flour exchange, six bread jars, pay chest and upstairs counterfoil stay in place. The five kills for **A Clean Break** can still be made on the approach. The branch beyond the forge leads past the counting house, drovers’ square and cook tents. Look for the second roofed gate over the bridge. The freight track under the arch has an exit at each end and leads to the same high yard. The lodge overlooks the stores from the west.
 
-The two gates divide the traffic instead of closing the perimeter. The collapsed walls allow flanking approaches. The high span is about 14 m above the dry track. Open sheds, meat racks, cauldrons, carts, pitch and armour mark work areas off the wheel tracks. Five bunkhouses, six smokeries, six sheds, three ruined halls and both house models use Hollow’s existing art. Four stair watches and three new North Watch towers join the original sorting loft. The two crossings in Hollow inspired the grade separation here. This basin has no new water.
+The two gates divide the traffic instead of closing the perimeter. The collapsed walls allow flanking approaches. The high span originally stood about 14 m above the dry track. Open sheds, meat racks, cauldrons, carts, pitch and armour mark work areas off the wheel tracks. Five bunkhouses, six smokeries, six sheds, three ruined halls and both house models use Hollow’s existing art. Four stair watches and three new North Watch towers join the original sorting loft. The two crossings in Hollow inspired the grade separation here. This basin has no new water.
 
 ## Authoring and verification
 

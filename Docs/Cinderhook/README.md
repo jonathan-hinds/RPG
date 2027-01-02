@@ -1,5 +1,13 @@
 # Cinderhook Hollow
 
+## Full-size grove trees
+
+[Gate approach](Earthworks/HollowGate.jpg) · [Counting house](Earthworks/HollowCounting.jpg)
+
+The eight trees in **08 Roadworks and banks** now use the standard grove prefabs at unit scale. Their trunk positions stay fixed as the canopies and colliders return to full size. Use the original, full-size Scenic Trees specified in [the project instructions](../../AGENTS.md). Never shrink trees or substitute smaller models to fit a space. The older terrain gallery below predates this correction.
+
+Run **Tools → Classic Study → Cinderhook → Check fort routes** after saving and baking navigation. The [current Hollow report](Earthworks/HollowRoutes.txt) includes the source and scale checks for all 13 trees across the fort and nearby banks. [The Breach](Breach.md) has a separate route report.
+
 [Compare the terrain pass from eight fixed cameras](Road.html) · [Current route checks](Road/Routes.txt) · [East approach](Road/NewApproach.jpg)
 
 ![Looking east from the counting house after the terrain pass](Road/NewDown.jpg)

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Broken Barricade · Model comparisons</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f5ebda;--gold:#ebba78;--muted:#c6b6a3;--edge:#52463b}
+body{background:#191714;color:var(--paper);font:16px/1.54 system-ui;margin:0}
+main{max-width:1620px;margin:auto;padding:clamp(18px,3vw,52px)}
+header,.strip,figcaption,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+a{color:var(--gold);text-underline-offset:4px}header{letter-spacing:.15em;text-transform:uppercase;font-size:.78rem;color:var(--gold)}
+h1,h2{font:normal clamp(32px,4vw,62px)/1.1 Georgia;margin:14px 0}
+h2{font-size:clamp(26px,3vw,39px)}
+button{background:transparent;color:var(--paper);border:1px solid var(--edge);border-radius:4px;font:inherit;padding:.4em .85em;cursor:pointer}
+button:hover{border-color:var(--gold)}button[aria-pressed=true]{background:var(--gold);color:#271b12;border-color:transparent}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 20px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;min-width:0}
+img{display:block;width:100%;border-radius:3px;background:#453d38}
+figcaption{font-size:.92rem;margin-bottom:6px}figcaption span,#impact{color:var(--gold);font-variant-numeric:tabular-nums}
+p{color:var(--muted);max-width:90ch;margin:.6em 0 1em}
+hr{border:0;border-top:1px solid var(--edge);margin:32px 0 22px}
+#note{color:var(--paper);max-width:96ch;margin:16px 0}
+table{border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;width:100%}
+th,td{border-bottom:1px solid var(--edge);padding:10px}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--muted)}tfoot{color:var(--gold);font-weight:600}
+footer{justify-content:flex-start;font-size:.9rem}
+@media(max-width:760px){section{grid-template-columns:1fr}button{font-size:14px}td,th{padding:6px;font-size:13px}}
+</style>
+<main>
+<header><a href="../Breach.html">The Breach</a> Broken Barricade &nbsp; / &nbsp; Model review</header>
+<div class="strip"><h1>The receiving yard</h1><span id="impact">17 placements &nbsp; · &nbsp; 1,977 fewer triangles</span></div>
+<nav aria-label="Compare models and road views"></nav>
+<section>
+<figure><figcaption>Before <span></span></figcaption><a target="_blank"><img alt=""></a></figure>
+<figure><figcaption>Refined <span></span></figcaption><a target="_blank"><img alt=""></a></figure>
+</section>
+<p id="note"></p>
+<p>Matched Unity cameras and lighting. Select either image for full resolution. Use the arrow keys to change views.</p>
+<hr>
+<h2>Geometry budget</h2>
+<div style="overflow:auto">
+<table>
+<thead><tr><th>Model</th><th>Placed</th><th>Before</th><th>Refined</th><th>Saved per model</th><th>Saved across yard</th></tr></thead>
+<tbody></tbody>
+<tfoot><tr><td>All placements</td><td>17</td><td>13,004</td><td>11,027</td><td>15.2%</td><td>1,977</td></tr></tfoot>
+</table></div>
+<p>Counts use imported Unity triangles. The total counts every placement once at full detail. Visibility, shadows, batching and distance culling affect actual frame cost. The five meshes retain the same materials and submesh counts.</p>
+<footer><a href="../Breach-art.md">Audit</a><a href="Before/counts.tsv">Original mesh data</a><a href="After/counts.tsv">Refined mesh data</a><a href="After/density.tsv">Texel density</a><a href="../Earthworks/Barricade.txt">Route checks</a></footer>
+</main>
+<script>
+const views=[
+ ['TollFrame','Toll frame','Compare the line of the span, the larger braces beneath it and the uneven tops of the two fence returns. The iron straps sit over the joints. The banners leave the centre open.',1,3076,2618],
+ ['TollColour','Road banner','A tapered, iron-bound post carries a crossbar on short brackets. The tails pull away from the wood. The two faces have different hems and a much coarser grid through the middle.',5,584,373],
+ ['BrokenRail','Broken rail','Read from left to right. The high brace holds, two boards split below the rail and the far post leans with the fallen end. The bottom rail still ties the posts together.',7,384,368],
+ ['RationSacks','Flour sacks','The weight spreads at the heel. Each bag settles differently on the pallet. Loose cloth folds back over an off-centre tie, replacing the old cylindrical neck.',3,1078,988],
+ ['RationScales','Balance','The loaded pan sits lower. The tapered arms turn around a visible axle held between iron cheeks. Braces flare into the supports. The pan rims and the two different weights stay legible.',1,1086,1004],
+ ['Road','Approach','At road distance, look for the lifted ends of the span and the differences between the hanging cloth on each side. The gap still frames the smokery.'],
+ ['Yard','Weighing yard','The angle of the balance and the pale flour load distinguish it from a second gate. Compare the height of each pan against the uprights.'],
+ ['Fork','South fork','Look at the broken fence to the right of the jars. The falling run ends below the line of travel. The banner on the left marks the watch.']
+]
+const fmt=n=>n.toLocaleString('en-US')
+let active=0
+function show(){
+ active=Math.max(0,views.findIndex(v=>v[0]===location.hash.slice(1)))
+ const [id,label,note,count,old,now]=views[active]
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(active===i)))
+ document.querySelectorAll('figure').forEach((f,i)=>{
+   const image=f.querySelector('img')
+   const src=(i?'After/':'Before/')+id+'.jpg'
+   image.src=f.querySelector('a').href=src
+   image.alt=label+(i?' after refinement':' before refinement')
+   image.style.aspectRatio=count?'4 / 3':'16 / 9'
+   f.querySelector('span').textContent=count?fmt(i?now:old)+' triangles':'Road view'
+ })
+ document.querySelector('#note').textContent=note
+}
+views.forEach(([id,title,,count,old,now])=>{
+ const b=document.createElement('button')
+ b.textContent=title
+ b.onclick=()=>{location.hash=id}
+ document.querySelector('nav').append(b)
+ if(count){
+    const row=document.querySelector('tbody').insertRow()
+    const a=document.createElement('a')
+    a.href='#'+id
+    a.textContent=title
+    row.insertCell().append(a)
+    for(const n of [count,old,now,old-now,(old-now)*count])row.insertCell().textContent=fmt(n)
+ }
+})
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ location.hash=views[(active+(e.key==='ArrowLeft'?-1:1)+views.length)%views.length][0]
+})
+window.addEventListener('hashchange',show)
+show()
+</script>
+</html>

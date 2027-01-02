@@ -37,6 +37,12 @@ Before changing player growth, combat, abilities, encounters, equipment, loot, q
 - Check the Unity console/editor log for `Invalid serialized file header`, `Problem detected while opening the Scene file`, and missing prefab GUID errors.
 - Preserve scene `.meta` GUIDs when replacing scene contents, especially build-setting scenes.
 
+## Trees
+
+- Always use the full-size Scenic Trees already planted across the Highlands. Use only `scenictree_Optimized`, `scenictree2_Optimized` and `scenictree3_Optimized` from `Assets/Scenic Trees/WithFoliage/Prefabs`. Never use the smaller tree assets.
+- Keep tree roots at unit local and world scale (1, 1, 1). No size variation, scaled parents or reduced copies from another settlement. Use the grove planting routine in `StudyGroves.cs` to seat the trunk and collider. If a tree crowds a building, sightline or path, move it or omit it.
+- Verify the source prefab and scale of every tree in the edited area after saving. Under **Tools → Classic Study**, run **Sailwatch → Check Breach** for the Breach and **Cinderhook → Check fort routes** for Hollow. Check the tree results in both reports.
+
 ## Spell VFX
 
 - For new spells and other classes, use the revised mage effects in [Docs/SpellVFX.md](Docs/SpellVFX.md) as the visual reference. Keep fire free of yellow tendrils, wire-like trails and connecting beams. Preserve each class's identity, original effects and network timing.

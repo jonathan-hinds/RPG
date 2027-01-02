@@ -233,10 +233,7 @@ namespace ClassicStudy
                 string key=p.key;
                 if(key is "Factor" or "Axleguard" or "Glasskeeper")continue;
                 if(key=="Tree"){
-                    var tree=Object.Instantiate(stock.First(t=>t.name=="scenictree_Optimized"),group);
-                    tree.name="Bank tree";
-                    tree.SetPositionAndRotation(Ground(p.x,p.z)-Vector3.up*1.1f,Quaternion.Euler(0,p.yaw,0));
-                    tree.localScale=Vector3.one*(.37f+.001f*Repeat(p.yaw,140));
+                    Atlas.PlantScenic(36,group,Ground(p.x,p.z),p.yaw);
                     continue;
                 }
                 if(key=="NorthWatch"){
@@ -454,6 +451,12 @@ namespace ClassicStudy
             var all=All<MMOEnemyController>();
             Report(scene.rootCount>0&&!All<Transform>().Any(t=>PrefabUtility.IsPrefabAssetMissing(t.gameObject)),
                 $"{scene.rootCount} roots, prefab integrity");
+            var trees=All<Transform>().Where(t=>t.name=="Trunk"&&t.parent)
+                .Where(t=>t.IsChildOf(root) || t.position.x>=208&&t.position.x<=527&&t.position.z>=2378&&t.position.z<=2742)
+                .Select(t=>t.parent).Distinct().ToArray();
+            Report(trees.Length>0,"Scenic trees in the Breach and approaches "+trees.Length);
+            foreach(var tree in trees)
+                Report(Atlas.FullSizeScenic(tree),$"Full-size tree {tree.name} {tree.position:F1} scale {tree.lossyScale:F2}");
             Report(all.Select(e=>e.SpawnId).Distinct().Count()==all.Length && all.All(e=>!string.IsNullOrEmpty(e.SpawnId)),
                 $"{all.Length} unique spawn IDs");
             var path=new NavMeshPath();

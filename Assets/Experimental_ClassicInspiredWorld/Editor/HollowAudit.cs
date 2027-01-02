@@ -14,6 +14,41 @@ namespace ClassicStudy
 {
     public static partial class Atlas
     {
+        static Transform[] HollowTrees(Transform town) => All<Transform>()
+            .Where(t => t.name == "Trunk" && t.parent &&
+                (t.IsChildOf(town) || t.position.x >= 225 && t.position.x <= 552 &&
+                 t.position.z >= 736 && t.position.z <= 1040))
+            .Select(t => t.parent).Distinct().ToArray();
+
+        [MenuItem("Tools/Classic Study/Cinderhook/Restore full-size grove trees")]
+        static void RestoreHollowTrees()
+        {
+            CheckScene();
+            var scene = SceneManager.GetActiveScene();
+            if (scene.isDirty || EditorApplication.isPlaying || SceneManager.sceneCount != 1)
+                throw new InvalidOperationException("Open the saved Highlands alone in Edit Mode.");
+            var trees = HollowTrees(HollowTown()).Where(t => !FullSizeScenic(t)).ToArray();
+            if (trees.Length == 0) return;
+            foreach (var t in trees)
+            {
+                var path = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject);
+                if (!ScenicGuids.Contains(AssetDatabase.AssetPathToGUID(path)) || t.parent.lossyScale != Vector3.one)
+                    throw new InvalidOperationException("Replace this tree with a grove prefab under an unscaled parent: " + t.name);
+            }
+            // Keep the bark in the same place, even for an off-centre pivot.
+            foreach (var tree in trees)
+            {
+                var trunk = tree.Find("Trunk");
+                var position = trunk.position;
+                tree.localScale = Vector3.one;
+                tree.position += position - trunk.position;
+                Record(tree.gameObject);
+            }
+            EditorSceneManager.MarkSceneDirty(scene);
+            if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save Hollow trees.");
+            Debug.Log($"Restored {trees.Length} full-size Scenic Trees in Cinderhook Hollow.");
+        }
+
         [MenuItem("Tools/Classic Study/Cinderhook/Check fort routes")]
         static void AuditKeep()
         {
@@ -26,6 +61,14 @@ namespace ClassicStudy
             ground = All<Terrain>().Single().terrainData;
             var water = town.GetComponentInChildren<MMOWaterBody>();
             var enemies = town.GetComponentsInChildren<MMOEnemyController>();
+            var trees = HollowTrees(town);
+            if (trees.Length == 0) throw new InvalidOperationException("No Hollow trees found");
+            foreach (var tree in trees)
+            {
+                bool full = FullSizeScenic(tree);
+                if (!full) failures++;
+                w.WriteLine($"{(full ? "OK" : "FAIL")} tree {tree.name} {tree.Find("Trunk").position:F1} scale {tree.lossyScale:F2}");
+            }
             w.WriteLine($"Roots {s.rootCount}, enemies {enemies.Length}, unique {enemies.Select(e => e.SpawnId).Distinct().Count()}, missing prefabs {All<Transform>().Count(t => PrefabUtility.IsPrefabAssetMissing(t.gameObject))}");
             // Measure on the saved NavMesh. A missing endpoint and a disconnected path are different failures.
             Vector3 home = Ground(1060, 1120);
@@ -45,6 +88,22 @@ namespace ClassicStudy
                 w.WriteLine($"{label} {p:F2} {(d < 0 ? "FAIL" : "ok")} via {hit:F2}, {d:F1} m");
             }
             var population = All<MMOEnemyController>().ToArray();
+            // Test the way in from the street and reserve space around the
+            // thresholds for the enlarged trunk colliders.
+            foreach (var house in town.GetComponentsInChildren<Transform>().Where(t => t.name is "HouseTest" or "HouseTwoStory"))
+            {
+                var street = house.name == "HouseTest" ? Ground(438, 963) : Ground(329, 954);
+                float length = Distance(street, house.position + Vector3.up, 2, out _);
+                var bounds = BoundsOf(house.gameObject);
+                float gap = trees.Min(t => {
+                    var trunk = t.Find("Trunk").GetComponent<CapsuleCollider>();
+                    var p = trunk.bounds.center;
+                    p.y = bounds.center.y;
+                    return Vector3.Distance(bounds.ClosestPoint(p), p) - trunk.bounds.extents.x;
+                });
+                if (gap < 0) failures++;
+                w.WriteLine($"{(gap >= 0 && length > 0 ? "OK" : "FAIL")} {house.name} street to interior {length:F1} m, nearest trunk beyond building bounds {gap:F1} m");
+            }
             if (population.Any(e => string.IsNullOrWhiteSpace(e.SpawnId)) ||
                 population.Select(e => e.SpawnId).Distinct().Count() != population.Length)
             {
